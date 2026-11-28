@@ -89,7 +89,9 @@ export interface TcaauCoreDocument {
     reference_url: string;
     canonical_pdf_path: string;
     canonical_pdf_workspace_path: string;
+    prior_canonical_pdf_path?: string;
     canonical_diagram_path: string;
+    prior_13lrgf_diagram_path: string;
     prior_canonical_diagram_path: string;
     historical_diagram_pdf_path: string;
     canon_structure: string;
@@ -182,6 +184,7 @@ export interface TcaauCoreDocument {
     };
     diagram_2x4_definitive: {
       asset_path: string;
+      prior_13lrgf_asset_path: string;
       prior_lrgf_asset_path: string;
       prior_figure_3_asset_path: string;
       date: string;
@@ -232,6 +235,11 @@ export interface TcaauCoreDocument {
       }>;
       arrow_multiplicity: number;
       role_labels_status: string;
+      preserved_previous_13lrgf: {
+        asset_path: string;
+        date: string;
+        note: string;
+      };
       preserved_previous_lrgf: {
         asset_path: string;
         date: string;
@@ -488,40 +496,49 @@ export function verifyTcaauCore(core: TcaauCoreDocument = loadTcaauCore()): Tcaa
   const diag = core.tesseract_and_projections.diagram_2x4_definitive;
   const arrowCounts = new Map<
     string,
-    { straight: number; loop: number; labels: Set<string> }
+    { arrow: string; straight: number; loop: number; labels: Set<string> }
   >();
+  const flowTotals = new Map<string, number>();
   for (const row of [...diag.top_row_transitions, ...diag.bottom_row_transitions]) {
-    const sEntry = arrowCounts.get(row.straight_transition) ?? {
+    const sLabel =
+      row.straight_transition === row.real_transition ? row.continuous_label : row.dashed_label;
+    const sKey = `${row.straight_transition}::${sLabel}`;
+    const sEntry = arrowCounts.get(sKey) ?? {
+      arrow: row.straight_transition,
       straight: 0,
       loop: 0,
       labels: new Set<string>(),
     };
     sEntry.straight += 1;
-    sEntry.labels.add(
-      row.straight_transition === row.real_transition ? row.continuous_label : row.dashed_label
-    );
-    arrowCounts.set(row.straight_transition, sEntry);
+    sEntry.labels.add(sLabel);
+    arrowCounts.set(sKey, sEntry);
+    flowTotals.set(row.straight_transition, (flowTotals.get(row.straight_transition) ?? 0) + 1);
 
-    const lEntry = arrowCounts.get(row.loop_transition) ?? {
+    const lLabel =
+      row.loop_transition === row.real_transition ? row.continuous_label : row.dashed_label;
+    const lKey = `${row.loop_transition}::${lLabel}`;
+    const lEntry = arrowCounts.get(lKey) ?? {
+      arrow: row.loop_transition,
       straight: 0,
       loop: 0,
       labels: new Set<string>(),
     };
     lEntry.loop += 1;
-    lEntry.labels.add(
-      row.loop_transition === row.real_transition ? row.continuous_label : row.dashed_label
-    );
-    arrowCounts.set(row.loop_transition, lEntry);
+    lEntry.labels.add(lLabel);
+    arrowCounts.set(lKey, lEntry);
+    flowTotals.set(row.loop_transition, (flowTotals.get(row.loop_transition) ?? 0) + 1);
   }
   const eachArrowOccursFourTimes =
+    flowTotals.size === 2 &&
+    [...flowTotals.values()].every((count) => count === diag.arrow_multiplicity) &&
     arrowCounts.size === 4 &&
-    [...arrowCounts.values()].every((v) => v.straight + v.loop === diag.arrow_multiplicity);
+    [...arrowCounts.values()].every((v) => v.straight + v.loop === 4);
   const eachArrowBalancedByDomain =
     arrowCounts.size === 4 &&
     [...arrowCounts.values()].every((v) => v.straight === 2 && v.loop === 2 && v.labels.size === 1) &&
     diag.per_arrow_domain_balance.length === 4 &&
     diag.per_arrow_domain_balance.every((entry) => {
-      const counts = arrowCounts.get(entry.arrow);
+      const counts = arrowCounts.get(`${entry.arrow}::${entry.frame_label}`);
       return Boolean(
         counts &&
           counts.straight === entry.straight_count &&
@@ -546,6 +563,8 @@ export function verifyTcaauCore(core: TcaauCoreDocument = loadTcaauCore()): Tcaa
   const assetPathMatches =
     diag.asset_path === core.canonical_edition.canonical_diagram_path &&
     diag.asset_path === tesseract.cleanForm.assetPath &&
+    diag.prior_13lrgf_asset_path === core.canonical_edition.prior_13lrgf_diagram_path &&
+    diag.prior_13lrgf_asset_path === tesseract.cleanForm.prior13LrgfAssetPath &&
     diag.prior_lrgf_asset_path === core.canonical_edition.prior_canonical_diagram_path &&
     diag.prior_lrgf_asset_path === tesseract.cleanForm.priorLrgfAssetPath &&
     diag.prior_figure_3_asset_path === tesseract.cleanForm.figura3AssetPath;
@@ -573,9 +592,12 @@ export function verifyTcaauCore(core: TcaauCoreDocument = loadTcaauCore()): Tcaa
       mat.mediates_between.join(',') === vac.coincides_with_in_superposition.join(',')
   );
 
-  const canonicalPdfExists = fs.existsSync(
-    path.join(ROOT, core.canonical_edition.canonical_pdf_workspace_path)
-  );
+  const canonicalPdfExists =
+    fs.existsSync(path.join(ROOT, core.canonical_edition.canonical_pdf_workspace_path)) &&
+    (!core.canonical_edition.prior_canonical_pdf_path ||
+      fs.existsSync(
+        path.join(ROOT, 'public', core.canonical_edition.prior_canonical_pdf_path.replace(/^\/+/, ''))
+      ));
   const canonicalDiagramExists = fs.existsSync(
     path.join(ROOT, 'public', core.canonical_edition.canonical_diagram_path.replace(/^\/+/, ''))
   );

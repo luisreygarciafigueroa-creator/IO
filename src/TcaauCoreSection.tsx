@@ -56,6 +56,7 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
             href={core.canonical_edition.canonical_pdf_path}
             target="_blank"
             rel="noreferrer"
+            title={core.canonical_edition.edition_label}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-200 text-xs font-medium transition"
           >
             <FileText className="w-3.5 h-3.5" />
@@ -335,7 +336,7 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                   rel="noreferrer"
                   className="text-[10.5px] font-mono text-amber-300 hover:underline"
                 >
-                  Lámina 28 nov (13LRGF)
+                  Lámina 28 nov (LRGF13)
                 </a>
               </div>
               <p className="text-slate-300 text-[11px] leading-relaxed">

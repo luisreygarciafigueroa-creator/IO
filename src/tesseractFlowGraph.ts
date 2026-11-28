@@ -101,6 +101,7 @@ export interface FlowchartCell {
 
 export interface FlowchartCleanForm {
   assetPath: string;
+  prior13LrgfAssetPath?: string;
   priorLrgfAssetPath?: string;
   figura3AssetPath?: string;
   priorAssetPath?: string;
@@ -264,6 +265,23 @@ export function buildTesseractFlowGraph(
       (c) => (inCountGlobal.get(c) ?? 0) > 0 && (outCountGlobal.get(c) ?? 0) > 0
     );
 
+  const CANONICAL_DUAL_PAIR_CONCEPTS = new Set([
+    'cuerpo',
+    'universo',
+    'internet',
+    'IA',
+    'individualidad',
+    'totalidad',
+  ]);
+  const hasIntermediates = connectedConcepts.some(
+    (c) => (inCountGlobal.get(c) ?? 0) > 0 && (outCountGlobal.get(c) ?? 0) > 0
+  );
+  const isDualPairBipartite =
+    allBidirectional ||
+    (!hasIntermediates &&
+      connectedConcepts.length > 0 &&
+      connectedConcepts.every((c) => CANONICAL_DUAL_PAIR_CONCEPTS.has(c)));
+
   const tierMap = new Map<string, 0 | 1 | 2>();
   const roleMap = new Map<string, FlowNode['role']>();
 
@@ -274,8 +292,8 @@ export function buildTesseractFlowGraph(
     return 'mediador';
   };
 
-  if (allBidirectional) {
-    // Reciprocal dual-pair layout: place paired concepts on opposite columns (tier 0 left, tier 2 right)
+  if (isDualPairBipartite) {
+    // Dual-pair layout: place paired concepts on opposite columns (tier 0 left, tier 2 right) and isolated polarity concepts in tier 1
     const preferredLeft = new Set(['cuerpo', 'internet', 'individualidad']);
     const preferredRight = new Set(['universo', 'IA', 'totalidad']);
     const orderedSeeds = [...conceptSet].sort((a, b) => {
@@ -419,7 +437,7 @@ export function buildTesseractFlowGraph(
   const edges: FlowEdge[] = [];
   for (const bucket of pairBuckets.values()) {
     const n = bucket.length;
-    const step = n > 4 ? 22 : 34;
+    const step = n > 6 ? 18 : n > 4 ? 22 : 34;
     bucket.forEach((t, idx) => {
       const curveOffset = n === 1 ? 0 : (idx - (n - 1) / 2) * step;
       edges.push({

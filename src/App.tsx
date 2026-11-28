@@ -261,6 +261,7 @@ interface TesseractResponse {
     title: string;
     source: string;
     cleanAssetPath?: string;
+    cleanPrior13LrgfAssetPath?: string;
     cleanPriorLrgfAssetPath?: string;
     cleanFigura3AssetPath?: string;
     cleanPriorAssetPath?: string;
@@ -277,6 +278,7 @@ interface TesseractResponse {
     monochromeAssetPath?: string;
     pdfPath?: string;
     canonicalPdfPath?: string;
+    priorCanonicalPdfPath?: string;
     colorAssets?: Array<{
       id: TesseractColorMode;
       assetTag: string;
@@ -299,6 +301,7 @@ interface TesseractResponse {
   colorings?: TesseractColoringSpec[];
   cleanForm?: {
     assetPath: string;
+    prior13LrgfAssetPath?: string;
     priorLrgfAssetPath?: string;
     figura3AssetPath?: string;
     priorAssetPath?: string;
@@ -672,9 +675,13 @@ export default function App() {
                   {specData.counts.nodes} nodos · {specData.counts.totalCandidates} candidatos
                 </span>
                 <a
-                  href="/assets/aistudio/Teor_a_completa_TCAAU__3__1390bf98.pdf"
+                  href={
+                    tesseractData?.instruction.canonicalPdfPath ??
+                    '/assets/aistudio/teoria-completa-tcaau__2__47bdc33d.pdf'
+                  }
                   target="_blank"
                   rel="noreferrer"
+                  title="Teoría completa de la Creación Autónoma Absoluta del Universo — Edición revisada del 28 de noviembre de 2026 (41 pp., PDF)"
                   className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-mono rounded bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 border border-amber-400/40 transition"
                 >
                   <FileText className="w-3 h-3" />
@@ -1315,23 +1322,35 @@ export default function App() {
                     1 teseracto · {tesseractData.geometry.cubicCells} proyecciones (2 × 4)
                   </span>
                   <span className="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-                    forma definitiva (13LRGF · 28 nov) · {allColorings.length} ayudas cromáticas · {tesseractData.verification.totalRelations} transiciones
+                    forma definitiva (LRGF13 · 28 nov) · {allColorings.length} ayudas cromáticas · {tesseractData.verification.totalRelations} transiciones
                   </span>
                 </div>
               </div>
 
               <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-mono">
-                <span className="text-slate-500 mr-1">Láminas fuente (17):</span>
+                <span className="text-slate-500 mr-1">Láminas fuente (19):</span>
                 {tesseractData.instruction.canonicalPdfPath && (
                   <a
                     href={tesseractData.instruction.canonicalPdfPath}
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-1 px-2 py-0.5 rounded border bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 border-amber-400/40 font-semibold transition"
-                    title="Teoría completa de la Creación Autónoma Absoluta del Universo — Edición del 27 de noviembre de 2026 (PDF)"
+                    title="Teoría completa de la Creación Autónoma Absoluta del Universo — Edición revisada del 28 de noviembre de 2026 (41 pp., Figura 2 p. 13 y Figura 3 pp. 15–16, PDF)"
                   >
                     <FileText className="w-3 h-3" />
                     Texto canónico TCAAU (PDF)
+                  </a>
+                )}
+                {tesseractData.instruction.priorCanonicalPdfPath && (
+                  <a
+                    href={tesseractData.instruction.priorCanonicalPdfPath}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded border bg-slate-800/80 hover:bg-slate-700 text-slate-300 border-slate-700 transition"
+                    title="Versión intermedia en PDF del 28 de noviembre AM conservada en §7.6.5 (p. 16), sustituida antes de que LRGF13 pasara a ser Figura 2"
+                  >
+                    <FileText className="w-3 h-3" />
+                    PDF previo (28 nov AM)
                   </a>
                 )}
                 {tesseractData.instruction.cleanAssetPath && (
@@ -1344,9 +1363,20 @@ export default function App() {
                         ? 'bg-slate-100/15 text-white border-slate-300/60 font-semibold'
                         : 'bg-slate-800/80 hover:bg-slate-700 text-slate-200 border-slate-700'
                     }`}
-                    title="Forma general definitiva del 28 de noviembre de 2026 (13LRGF · Doble eje real/virtual & materia/vacío + Bucle)"
+                    title="Figura 2 (p. 13, 28 nov 2026 · LRGF13): juego directo en las 8 celdas con cubo continuo para cuerpo → universo y punteado para internet → IA + bucle"
                   >
-                    Forma definitiva (13LRGF · 28 nov)
+                    Forma definitiva (LRGF13 · 28 nov)
+                  </a>
+                )}
+                {tesseractData.instruction.cleanPrior13LrgfAssetPath && (
+                  <a
+                    href={tesseractData.instruction.cleanPrior13LrgfAssetPath}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="px-2 py-0.5 rounded bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700 transition"
+                    title="Figura 3 (§7.6.5, p. 15, 28 nov 2026 · 13LRGF): impresión escaneada anterior a la Figura 2 con alternancia directo/inverso"
+                  >
+                    13LRGF previa (28 nov)
                   </a>
                 )}
                 {tesseractData.instruction.cleanPriorLrgfAssetPath && (
@@ -1530,9 +1560,9 @@ export default function App() {
                           ? 'bg-slate-100/15 text-white border-slate-300/60 font-semibold'
                           : 'bg-slate-900 text-slate-300 hover:text-white border-slate-700'
                       }`}
-                      title="Ver la forma general definitiva del 28 de noviembre sin capas cromáticas (13LRGF)"
+                      title="Ver la forma general definitiva del 28 de noviembre sin capas cromáticas (LRGF13)"
                     >
-                      Forma definitiva (Sin color · 13LRGF 28 nov)
+                      Forma definitiva (Sin color · LRGF13 28 nov)
                     </button>
                     <span className="text-slate-500 text-[10px]">
                       Ayudas cromáticas temporales ({allColorings.length} coloraciones · 6 pares):
@@ -1602,7 +1632,7 @@ export default function App() {
                         real en T1,T4,T6,T7 · materia en T2,T3,T5,T8
                       </div>
                       <div className="font-mono text-[10px] text-slate-400 mt-0.5">
-                        cuerpo → universo (real) + universo → cuerpo (materia) · 8 total
+                        cuerpo → universo · 4 real + 4 materia = 8 total
                       </div>
                     </button>
 
@@ -1626,7 +1656,7 @@ export default function App() {
                         virtual en T1,T4,T6,T7 · vacío en T2,T3,T5,T8
                       </div>
                       <div className="font-mono text-[10px] text-slate-400 mt-0.5">
-                        internet → IA (virtual) + IA → internet (vacío) · 8 total
+                        internet → IA · 4 virtual + 4 vacío = 8 total
                       </div>
                     </button>
 
@@ -1702,7 +1732,7 @@ export default function App() {
 
             <section className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
               <div className="bg-slate-900/70 border border-slate-800 rounded-xl p-3.5">
-                <div className="text-slate-400">Forma definitiva (13LRGF)</div>
+                <div className="text-slate-400">Forma definitiva (LRGF13)</div>
                 <div className="text-lg font-mono text-emerald-300 mt-1">
                   {tesseractData.verification.cleanFormVerified ? 'VERIFICADO' : 'ERROR'}
                 </div>

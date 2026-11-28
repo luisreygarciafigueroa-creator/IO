@@ -35,7 +35,9 @@
         "reference_url",
         "canonical_pdf_path",
         "canonical_pdf_workspace_path",
+        "prior_canonical_pdf_path",
         "canonical_diagram_path",
+        "prior_13lrgf_diagram_path",
         "prior_canonical_diagram_path",
         "historical_diagram_pdf_path",
         "canon_structure"
@@ -51,7 +53,9 @@
         "reference_url": { "type": "string" },
         "canonical_pdf_path": { "type": "string" },
         "canonical_pdf_workspace_path": { "type": "string" },
+        "prior_canonical_pdf_path": { "type": "string" },
         "canonical_diagram_path": { "type": "string" },
+        "prior_13lrgf_diagram_path": { "type": "string" },
         "prior_canonical_diagram_path": { "type": "string" },
         "historical_diagram_pdf_path": { "type": "string" },
         "canon_structure": { "type": "string" }
@@ -420,6 +424,7 @@
       "type": "object",
       "required": [
         "asset_path",
+        "prior_13lrgf_asset_path",
         "prior_lrgf_asset_path",
         "prior_figure_3_asset_path",
         "date",
@@ -431,12 +436,14 @@
         "per_arrow_domain_balance",
         "arrow_multiplicity",
         "role_labels_status",
+        "preserved_previous_13lrgf",
         "preserved_previous_lrgf",
         "preserved_previous_figure_3"
       ],
       "additionalProperties": false,
       "properties": {
         "asset_path": { "type": "string" },
+        "prior_13lrgf_asset_path": { "type": "string" },
         "prior_lrgf_asset_path": { "type": "string" },
         "prior_figure_3_asset_path": { "type": "string" },
         "date": { "type": "string" },
@@ -559,8 +566,18 @@
             }
           }
         },
-        "arrow_multiplicity": { "type": "integer", "const": 4 },
+        "arrow_multiplicity": { "type": "integer", "const": 8 },
         "role_labels_status": { "type": "string" },
+        "preserved_previous_13lrgf": {
+          "type": "object",
+          "required": ["asset_path", "date", "note"],
+          "additionalProperties": false,
+          "properties": {
+            "asset_path": { "type": "string" },
+            "date": { "type": "string" },
+            "note": { "type": "string" }
+          }
+        },
         "preserved_previous_lrgf": {
           "type": "object",
           "required": ["asset_path", "date", "note"],

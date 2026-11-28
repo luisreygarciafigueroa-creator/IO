@@ -531,9 +531,9 @@ export const TesseractFlowchart: React.FC<TesseractFlowchartProps> = ({
         x: meanX,
         label: isCleanMode
           ? tier === 0
-            ? 'POLO A'
+            ? 'POLO ORIGEN'
             : tier === 2
-            ? 'POLO B'
+            ? 'POLO DESTINO'
             : 'EJES DEL SISTEMA'
           : isTwoCol
           ? tier === 0
@@ -813,7 +813,7 @@ export const TesseractFlowchart: React.FC<TesseractFlowchartProps> = ({
           <h3 className="text-base font-semibold text-white flex items-center gap-2">
             <GitCommitHorizontal className="w-4 h-4 text-sky-400" />
             {isCleanMode
-              ? 'Diagrama de Flujo D3: Forma Definitiva (28 nov 2026) · Real/Virtual & Materia/Vacío + Bucle'
+              ? 'Diagrama de Flujo D3: Forma Definitiva (LRGF13 · 28 nov 2026) · Real/Virtual & Materia/Vacío + Flujo Unidireccional'
               : activeColoring
               ? `Diagrama de Flujo D3: ${activeColoring.title} · Transiciones Real (›) / Virtual (‹)`
               : 'Diagrama de Flujo D3: Clausura Especular y Transiciones Real (›) / Virtual (‹)'}

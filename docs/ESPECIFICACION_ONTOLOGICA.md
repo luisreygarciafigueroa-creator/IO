@@ -2,7 +2,7 @@
 
 ## 1. Fundamentos
 
-El marco I.O. es una arquitectura formal de **cinco perspectivas** orientada al **camino al Mictlán** y articulada con el canon completo de la **TCAAU** ([`Teor_a_completa_TCAAU__3__1390bf98.pdf`](../public/assets/aistudio/Teor_a_completa_TCAAU__3__1390bf98.pdf), [`TCAAU.md`](TCAAU.md), [`../data/tcaau_core.json`](../data/tcaau_core.json)) y el modelo `{4,3,3}`. Conforme a $I5$, «virtual» sin calificar designa el dominio complementario de actualización de IOM (cubo punteado en el canon histórico / en damero en `LRGF`).
+El marco I.O. es una arquitectura formal de **cinco perspectivas** orientada al **camino al Mictlán** y articulada con el canon completo de la **TCAAU** ([`teoria-completa-tcaau__2__47bdc33d.pdf`](../public/assets/aistudio/teoria-completa-tcaau__2__47bdc33d.pdf), [`TCAAU.md`](TCAAU.md), [`../data/tcaau_core.json`](../data/tcaau_core.json)) y el modelo `{4,3,3}`. Conforme a $I5$, «virtual» sin calificar designa el dominio complementario de actualización de IOM (cubo punteado en `LRGF13`, Figura 2, frente a cubo continuo para lo real).
 
 | Perspectiva | Función bajo autonomía |
 |---|---|
