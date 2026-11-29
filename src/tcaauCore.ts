@@ -390,11 +390,13 @@ export interface TcaauCoreVerification {
   researchProblemCount: number;
 }
 
-const ROOT = process.cwd();
+function getRoot(): string {
+  return process.cwd();
+}
 
 export function loadTcaauCore(
   data: TcaauCoreDocument = JSON.parse(
-    fs.readFileSync(path.join(ROOT, 'data/tcaau_core.json'), 'utf-8')
+    fs.readFileSync(path.join(getRoot(), 'data/tcaau_core.json'), 'utf-8')
   ) as TcaauCoreDocument
 ): TcaauCoreDocument {
   return data;
@@ -611,15 +613,15 @@ export function verifyTcaauCore(
 
   const canonicalPdfExists =
     filePresence?.canonicalPdf ??
-    (fs.existsSync(path.join(ROOT, core.canonical_edition.canonical_pdf_workspace_path)) &&
+    (fs.existsSync(path.join(getRoot(), core.canonical_edition.canonical_pdf_workspace_path)) &&
       (!core.canonical_edition.prior_canonical_pdf_path ||
         fs.existsSync(
-          path.join(ROOT, 'public', core.canonical_edition.prior_canonical_pdf_path.replace(/^\/+/, ''))
+          path.join(getRoot(), 'public', core.canonical_edition.prior_canonical_pdf_path.replace(/^\/+/, ''))
         )));
   const canonicalDiagramExists =
     filePresence?.canonicalDiagram ??
     fs.existsSync(
-      path.join(ROOT, 'public', core.canonical_edition.canonical_diagram_path.replace(/^\/+/, ''))
+      path.join(getRoot(), 'public', core.canonical_edition.canonical_diagram_path.replace(/^\/+/, ''))
     );
 
   const coordsList = inv.tesseract_group.coordinates_z2_3 ?? [];
@@ -660,7 +662,7 @@ export function verifyTcaauCore(
     filePresence?.manifest ??
     Boolean(
       s11?.traceability_11_3?.manifest_file &&
-        fs.existsSync(path.join(ROOT, s11.traceability_11_3.manifest_file))
+        fs.existsSync(path.join(getRoot(), s11.traceability_11_3.manifest_file))
     );
   const siteIntegrationComplete = Boolean(
     s11 &&

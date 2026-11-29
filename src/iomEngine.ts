@@ -149,10 +149,12 @@ export interface GeneratedArtifacts {
   };
 }
 
-const ROOT = process.cwd();
+function getRoot(): string {
+  return process.cwd();
+}
 
 function readJsonFile<T>(relPath: string): T {
-  const fullPath = path.join(ROOT, relPath);
+  const fullPath = path.join(getRoot(), relPath);
   return JSON.parse(fs.readFileSync(fullPath, 'utf-8')) as T;
 }
 
@@ -543,7 +545,7 @@ export function loadIndependentEvalData(data: IndependentEvalSourceData = {
     'datasets/independent_eval/rule_reference.json'
   ),
   pairsCsv: fs.readFileSync(
-    path.join(ROOT, 'datasets/independent_eval/instrument/pairs.csv'),
+    path.join(getRoot(), 'datasets/independent_eval/instrument/pairs.csv'),
     'utf-8'
   ),
 }) {
