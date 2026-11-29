@@ -324,25 +324,78 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
               </p>
             </div>
 
-            <div className="bg-slate-950/75 border border-slate-800 rounded-lg p-3.5 space-y-2">
+            <div className="bg-slate-950/75 border border-slate-800 rounded-lg p-3.5 space-y-2.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="font-semibold text-white flex items-center gap-1.5">
                   <Compass className="w-3.5 h-3.5 text-amber-400" />
                   Diagrama 2×4 ({core.tesseract_and_projections.diagram_2x4_definitive.date}), §7.7 y materia = vacío
                 </div>
-                <a
-                  href={core.canonical_edition.canonical_diagram_path}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-[10.5px] font-mono text-amber-300 hover:underline"
-                >
-                  Lámina 28 nov (LR · Fig. 2)
-                </a>
+                <div className="flex flex-wrap items-center gap-2 text-[10.5px] font-mono">
+                  <a
+                    href={core.canonical_edition.canonical_diagram_path}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-emerald-300 hover:underline"
+                  >
+                    Fig. 2 (LR · 16:57)
+                  </a>
+                  {core.tesseract_and_projections.diagram_2x4_definitive.prior_figure_3_asset_path && (
+                    <a
+                      href={core.tesseract_and_projections.diagram_2x4_definitive.prior_figure_3_asset_path}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-amber-300 hover:underline"
+                    >
+                      Fig. 3 (21:17)
+                    </a>
+                  )}
+                </div>
               </div>
               <p className="text-slate-300 text-[11px] leading-relaxed">
                 {core.tesseract_and_projections.diagram_2x4_definitive.checkerboard_domain.rule}{' '}
                 {core.tesseract_and_projections.diagram_2x4_definitive.loop_reading_rule.epistemic_note}
               </p>
+              <div
+                data-testid="inventory-diagrams-preview"
+                className="grid grid-cols-1 sm:grid-cols-2 gap-2.5"
+              >
+                <a
+                  href={core.canonical_edition.canonical_diagram_path}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="block bg-slate-900/90 border border-slate-800 hover:border-emerald-400/60 rounded-lg p-2 space-y-1.5 transition"
+                >
+                  <div className="bg-white rounded p-1.5 overflow-hidden">
+                    <img
+                      src={core.canonical_edition.canonical_diagram_path}
+                      alt="Figura 2 — Diagrama 2×4 definitivo restituido (LR, 28 nov 16:57)"
+                      className="w-full h-auto max-h-40 object-contain mx-auto"
+                    />
+                  </div>
+                  <div className="font-mono text-[10px] text-emerald-300">
+                    Figura 2 (p. 13 · LR 16:57) — forma definitiva
+                  </div>
+                </a>
+                {core.tesseract_and_projections.diagram_2x4_definitive.prior_figure_3_asset_path && (
+                  <a
+                    href={core.tesseract_and_projections.diagram_2x4_definitive.prior_figure_3_asset_path}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="block bg-slate-900/90 border border-slate-800 hover:border-amber-400/60 rounded-lg p-2 space-y-1.5 transition"
+                  >
+                    <div className="bg-white rounded p-1.5 overflow-hidden">
+                      <img
+                        src={core.tesseract_and_projections.diagram_2x4_definitive.prior_figure_3_asset_path}
+                        alt="Figura 3 — Imagen del 28 de noviembre, 21:17 preservada en §7.6.5"
+                        className="w-full h-auto max-h-40 object-contain mx-auto"
+                      />
+                    </div>
+                    <div className="font-mono text-[10px] text-amber-300">
+                      Figura 3 (p. 15 · 21:17 · §7.6.5) — damero por columnas
+                    </div>
+                  </a>
+                )}
+              </div>
               <p className="text-slate-200 leading-relaxed">
                 {core.tesseract_and_projections.final_analysis_matter_vacuum.thesis}
               </p>

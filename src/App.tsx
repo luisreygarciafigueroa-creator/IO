@@ -1540,6 +1540,80 @@ export default function App() {
                 )}
               </div>
 
+              {(tesseractData.instruction.cleanAssetPath ||
+                tesseractData.instruction.cleanFigura3AssetPath) && (
+                <div
+                  data-testid="canonical-diagrams-gallery"
+                  className="grid grid-cols-1 lg:grid-cols-2 gap-4"
+                >
+                  {tesseractData.instruction.cleanAssetPath && (
+                    <figure className="bg-slate-950/75 border border-slate-800 rounded-xl p-3 space-y-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <span className="font-mono font-semibold text-emerald-300">
+                          Figura 2 (p. 13) · Forma definitiva restituida (LR · 16:57)
+                        </span>
+                        <a
+                          href={tesseractData.instruction.cleanAssetPath}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="font-mono text-[11px] text-sky-300 hover:underline"
+                        >
+                          Abrir lámina ↗
+                        </a>
+                      </div>
+                      <a
+                        href={tesseractData.instruction.cleanAssetPath}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="block bg-white rounded-lg p-2 border border-slate-300/80 hover:border-sky-400 transition overflow-hidden"
+                      >
+                        <img
+                          src={tesseractData.instruction.cleanAssetPath}
+                          alt="Figura 2 — Diagrama 2×4 definitivo restituido del teseracto (LR, 28 de noviembre de 2026, 16:57)"
+                          className="w-full h-auto max-h-72 object-contain mx-auto rounded"
+                        />
+                      </a>
+                      <figcaption className="text-[11px] text-slate-400 leading-relaxed">
+                        Juegos directo (T1, T4, T6, T7) e inverso (T2, T3, T5, T8) en damero con una identidad fija por flecha (4× cada una: 2 rectas + 2 bucles).
+                      </figcaption>
+                    </figure>
+                  )}
+
+                  {tesseractData.instruction.cleanFigura3AssetPath && (
+                    <figure className="bg-slate-950/75 border border-slate-800 rounded-xl p-3 space-y-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <span className="font-mono font-semibold text-amber-300">
+                          Figura 3 (p. 15) · Imagen del 28 de noviembre (21:17 · §7.6.5)
+                        </span>
+                        <a
+                          href={tesseractData.instruction.cleanFigura3AssetPath}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="font-mono text-[11px] text-sky-300 hover:underline"
+                        >
+                          Abrir lámina ↗
+                        </a>
+                      </div>
+                      <a
+                        href={tesseractData.instruction.cleanFigura3AssetPath}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="block bg-white rounded-lg p-2 border border-slate-300/80 hover:border-amber-400 transition overflow-hidden"
+                      >
+                        <img
+                          src={tesseractData.instruction.cleanFigura3AssetPath}
+                          alt="Figura 3 — Diagrama 2×4 del 28 de noviembre de 2026 a las 21:17 preservado en §7.6.5"
+                          className="w-full h-auto max-h-72 object-contain mx-auto rounded"
+                        />
+                      </a>
+                      <figcaption className="text-[11px] text-slate-400 leading-relaxed">
+                        Damero por columnas (directo, inverso, directo, inverso) con frecuencias 5, 3, 4 y 4 preservado en §7.6.5 previo a restituir la Figura 2 (16:57).
+                      </figcaption>
+                    </figure>
+                  )}
+                </div>
+              )}
+
               <ol className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-slate-300">
                 {tesseractData.instruction.rules.map((rule, idx) => (
                   <li
