@@ -61,7 +61,7 @@ El protocolo y las anotaciones se **conservan como archivo** de una fase en la q
 # 1) Autonomía formal y reconteo ejecutable (eje)
 npm install
 npm run lint
-npx tsx --test src/iomEngine.test.ts src/tcaauCore.test.ts src/tesseractFlowGraph.test.ts src/evalAuditExport.test.ts src/specJsonSyntax.test.ts src/formalRules.test.ts src/assetPaths.test.ts
+npx tsx --test src/iomEngine.test.ts src/tcaauCore.test.ts src/tesseractFlowGraph.test.ts src/evalAuditExport.test.ts src/specJsonSyntax.test.ts src/formalRules.test.ts src/assetPaths.test.ts src/sha256.test.ts
 npm run build
 
 # 2) Servidor e inspección interactiva (EXP-B, EXP-C, TCAAU Core, EXP-E y residuo EXP-A)

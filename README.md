@@ -52,7 +52,7 @@ Las trece tríadas no constituyen una mera taxonomía, sino **modos de composici
 ```bash
 npm install
 npm run lint                                                # Verificación estricta TypeScript (tsc --noEmit)
-npx tsx --test src/iomEngine.test.ts src/tcaauCore.test.ts src/tesseractFlowGraph.test.ts src/evalAuditExport.test.ts src/specJsonSyntax.test.ts src/formalRules.test.ts src/assetPaths.test.ts
+npx tsx --test src/iomEngine.test.ts src/tcaauCore.test.ts src/tesseractFlowGraph.test.ts src/evalAuditExport.test.ts src/specJsonSyntax.test.ts src/formalRules.test.ts src/assetPaths.test.ts src/sha256.test.ts
 npm run build                                               # Compilación de producción (Vite -> dist/)
 npm run dev                                                 # Servidor Express + UI interactiva en http://0.0.0.0:3000
 ```
@@ -60,12 +60,24 @@ npm run dev                                                 # Servidor Express +
 | Prioridad | Criterio                          | Verificación activa |
 |:---------:|-----------------------------------|---------------------|
 | 1         | Punto fijo ($S_{n+1}=S_n$) y núcleo TCAAU | `GET /api/spec` · `GET /api/tcaau-core` · `POST /api/invariance` |
-| 1b        | Reglas formales, `mirrorOf`/`creates` e invariantes `{4,3,3}` / `§7.7` | `npx tsx --test src/iomEngine.test.ts src/tcaauCore.test.ts src/tesseractFlowGraph.test.ts src/evalAuditExport.test.ts src/specJsonSyntax.test.ts src/formalRules.test.ts src/assetPaths.test.ts` |
+| 1b        | Reglas formales, `mirrorOf`/`creates` e invariantes `{4,3,3}` / `§7.7` | `npx tsx --test src/iomEngine.test.ts src/tcaauCore.test.ts src/tesseractFlowGraph.test.ts src/evalAuditExport.test.ts src/specJsonSyntax.test.ts src/formalRules.test.ts src/assetPaths.test.ts src/sha256.test.ts` |
 | 2         | Invariancia no trivial (+ control negativo) | `POST /api/invariance` |
 | 3         | Destino Mictlán (encuentro)       | `GET /api/domain-mapping` (EXP-E — opcional) |
 | 4         | Resonancia κ (encuentro)          | `GET /api/independent-eval` · `POST /api/independent-eval/score` (EXP-A — opcional) |
 
 Detalle: [`REPRODUCCION.md`](REPRODUCCION.md) · [`EXPERIMENTOS.md`](EXPERIMENTOS.md) · [`docs/DELIMITACION_EPISTEMOLOGICA.md`](docs/DELIMITACION_EPISTEMOLOGICA.md)
+
+## Despliegue estático (Hugging Face Spaces y cualquier hosting de archivos)
+
+La aplicación interactiva corre íntegramente en el navegador: los datos del núcleo (`data/iom_spec.json`, `data/tcaau_core.json`, datasets y `MANIFEST.sha256`) se embeben en el bundle (`src/appData.ts`), el hashing SHA-256 es implementación pura en TypeScript (`src/sha256.ts`) y todas las verificaciones (punto fijo, invariancia 390/390, κ de Fleiss, reglas `mirrorOf`/`creates`) se ejecutan localmente en la máquina del visitante — reconteo interno verificable por terceros sin servidor que medie (I6/P3, §11.3).
+
+```bash
+npm run build      # genera dist/
+# Subir el contenido de dist/ a un Hugging Face Space estático (SDK "Static")
+# o servirlo desde cualquier hosting de archivos estáticos
+```
+
+El servidor Express (`server.ts`) se conserva como capa opcional de API (`/api/*`) para consumo externo; la UI ya no depende de él.
 
 ## Núcleo formal y aplicación interactiva
 
@@ -78,9 +90,11 @@ Detalle: [`REPRODUCCION.md`](REPRODUCCION.md) · [`EXPERIMENTOS.md`](EXPERIMENTO
 | `src/iomEngine.ts` | Motor determinista: 78 nodos, 390 candidatos, reglas `mirrorOf`/`creates`, invariancia, EXP-E, EXP-A, forma definitiva `2 × 4` y 12 ayudas cromáticas |
 | `src/tesseractFlowGraph.ts` | Extracción dinámica del grafo dirigido real/virtual y polaridades de cuadrante sobre los 6 conceptos desde `tesseractData` (modo limpio por defecto + 12 capas cromáticas) |
 | `src/TesseractFlowchart.tsx` | Visualización interactiva en **D3** (`d3.zoom`, `d3.drag`, filtrado `real _ / virtual ...`) y proyección de Schlegel interior/exterior |
+| `src/appData.ts` | Capa de datos del navegador: embebe `iom_spec.json`, `tcaau_core.json`, datasets y `MANIFEST.sha256` vía Vite y expone los mismos payloads que la API — despliegue 100% estático |
+| `src/sha256.ts` | Implementación SHA-256 pura en TypeScript (vectores FIPS 180-4 verificados), compartida por navegador y servidor |
 | `src/evalAuditExport.ts` | Generación determinista de paquetes `.json` (`liveReport` + `editedAnnotations`) para auditoría externa en EXP-A |
 | `src/specJsonSyntax.ts` & `src/SpecMetadataSidePanel.tsx` | Tokenizador JSON y panel lateral colapsable de auditoría técnica para `specData` en la pestaña **Núcleo** |
-| `server.ts`, `src/App.tsx` & `src/TcaauCoreSection.tsx` | Servidor Express (`/api/*`) y aplicación web React + Tailwind CSS en puerto `3000` |
+| `server.ts`, `src/App.tsx` & `src/TcaauCoreSection.tsx` | Servidor Express (`/api/*`, opcional para consumo externo) y aplicación web React + Tailwind CSS que ejecuta todo el núcleo en el navegador |
 | `src/*.test.ts` | Pruebas unitarias deterministas (`node:test`) de reglas formales, núcleo TCAAU, teseracto `{4,3,3}`, grafo D3, exportación `.json` y auditoría `specData` |
 
 ## Documentación de sentido y cosmología

@@ -317,7 +317,7 @@ La verificación combinatoria de las reglas formales, las invariantes de punto f
 ```bash
 npm install
 npm run lint                                                                                   # Verificación estricta de tipos (tsc --noEmit)
-npx tsx --test src/iomEngine.test.ts src/tcaauCore.test.ts src/tesseractFlowGraph.test.ts src/evalAuditExport.test.ts src/specJsonSyntax.test.ts src/formalRules.test.ts src/assetPaths.test.ts
+npx tsx --test src/iomEngine.test.ts src/tcaauCore.test.ts src/tesseractFlowGraph.test.ts src/evalAuditExport.test.ts src/specJsonSyntax.test.ts src/formalRules.test.ts src/assetPaths.test.ts src/sha256.test.ts
 npm run build                                                                                  # Compilación de producción
 ```
 

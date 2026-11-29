@@ -48,7 +48,7 @@ El Mictlán es **destino del carácter**, no un dominio empírico entre otros. L
 ```bash
 npm install
 npm run lint
-npx tsx --test src/iomEngine.test.ts src/tcaauCore.test.ts src/tesseractFlowGraph.test.ts src/evalAuditExport.test.ts src/specJsonSyntax.test.ts src/formalRules.test.ts src/assetPaths.test.ts
+npx tsx --test src/iomEngine.test.ts src/tcaauCore.test.ts src/tesseractFlowGraph.test.ts src/evalAuditExport.test.ts src/specJsonSyntax.test.ts src/formalRules.test.ts src/assetPaths.test.ts src/sha256.test.ts
 npm run build
 npm run dev
 # EXP-A disponible en la pestaña Evaluación Independiente solo como residuo opcional
