@@ -1,5 +1,7 @@
 # IOM — construcción formal de la unidad informativa
 
+[![DOI](https://zenodo.org/badge/github/1463701547.svg)](https://doi.org/10.5281/zenodo.24664550)
+
 IOM constituye un marco formal destinado a la **constitución y verificación de unidades informativas autocontenidas** como sistema operacionalmente cerrado y sin contenedor exterior. Su arquitectura se articula en torno a cinco perspectivas, trece tríadas, un par de relaciones de transformación —`mirrorOf` y `creates`— y las ocho proyecciones (`2 × 4`) de un único teseracto tetradimensional (`{4,3,3}`).
 
 > **Definición canónica.** La unidad informativa es la mínima estructura autocontenida capaz de conservar una distinción, relacionarla con su opuesto, integrarla en un sistema y transformarse sin perder la trazabilidad de su identidad.

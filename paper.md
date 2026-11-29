@@ -7,7 +7,7 @@ Este documento sintetiza el repositorio **IOM** como **construcción formal de l
 La **autonomía** opera como **criterio estructural** ($D11$, $R7$) —no como un objeto que pueda ser alcanzado, protegido o destruido—, cuyo único control legítimo sin exterior es el reconteo ejecutable desde dentro ($I6$). Los anotadores externos, la alineación con dominios culturales y los algoritmos de recuperación de reglas pertenecen al orden del **encuentro**, no al del fundamento.
 
 Referencias principales:
-- **DOI (Zenodo):** [10.5281/zenodo.24664551](https://doi.org/10.5281/zenodo.24664551)
+- **DOI (Zenodo, versión v1.10.0):** [10.5281/zenodo.24664551](https://doi.org/10.5281/zenodo.24664551) · **DOI de todas las versiones:** [10.5281/zenodo.24664550](https://doi.org/10.5281/zenodo.24664550)
 - **Texto canónico completo (PDF restituido, 28 nov 2026, 41 pp.):** [`public/assets/aistudio/PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf`](public/assets/aistudio/PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf) (ediciones previas conservadas en `§7.6.5`: [`Teor_a_completa_TCAAU_416a7cc5.pdf`](public/assets/aistudio/Teor_a_completa_TCAAU_416a7cc5.pdf), [`teoria-completa-tcaau__2__47bdc33d.pdf`](public/assets/aistudio/teoria-completa-tcaau__2__47bdc33d.pdf) y [`Teor_a_completa_TCAAU__3__1390bf98.pdf`](public/assets/aistudio/Teor_a_completa_TCAAU__3__1390bf98.pdf))
 - **Núcleo formal legible por máquina:** [`data/tcaau_core.json`](data/tcaau_core.json) (`data/tcaau_core.schema.json`) · [`src/tcaauCore.ts`](src/tcaauCore.ts) (`GET /api/tcaau-core`)
 - **Tratado y reconstrucción:** [`docs/TCAAU.md`](docs/TCAAU.md) · [`docs/TCAAU_RECONSTRUCCION_ACADEMICA.md`](docs/TCAAU_RECONSTRUCCION_ACADEMICA.md)

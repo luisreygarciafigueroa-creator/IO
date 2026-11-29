@@ -67,7 +67,7 @@ La aplicación interactiva (todo corre en el navegador del visitante): [Simple7u
 
 ## Citación
 
-**DOI:** [10.5281/zenodo.24664551](https://doi.org/10.5281/zenodo.24664551)
+**DOI (v1.10.0):** [10.5281/zenodo.24664551](https://doi.org/10.5281/zenodo.24664551) · **DOI de todas las versiones (Zenodo):** [10.5281/zenodo.24664550](https://doi.org/10.5281/zenodo.24664550)
 
 ```bibtex
 @misc{iomtcaau2026,
