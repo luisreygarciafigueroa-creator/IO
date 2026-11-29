@@ -1,7 +1,7 @@
 # Auditoría IOM — reconteo desde dentro y encuentros ($I6$)
 
 **Jerarquía canónica:** [`EXPERIMENTOS.md`](EXPERIMENTOS.md) · [`REPRODUCCION.md`](REPRODUCCION.md)  
-**Texto canónico TCAAU (PDF):** [`public/assets/aistudio/teoria-completa-tcaau__2__47bdc33d.pdf`](public/assets/aistudio/teoria-completa-tcaau__2__47bdc33d.pdf)  
+**Texto canónico TCAAU (PDF):** [`public/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo_0c337dfc.pdf`](public/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo_0c337dfc.pdf)  
 **Núcleo legible por máquina:** [`data/tcaau_core.json`](data/tcaau_core.json) (`src/tcaauCore.ts`)  
 **Delimitación:** [`docs/DELIMITACION_EPISTEMOLOGICA.md`](docs/DELIMITACION_EPISTEMOLOGICA.md) · **Cosmología:** [`docs/COSMOLOGIA_DEL_MICTLAN.md`](docs/COSMOLOGIA_DEL_MICTLAN.md)
 
@@ -40,7 +40,7 @@ Muestran que la regla ya se halla embebida en las *features*; se conservan como 
 
 ## 5. Referencias
 
-- Texto canónico PDF (28 nov 2026, 41 pp.): [`public/assets/aistudio/teoria-completa-tcaau__2__47bdc33d.pdf`](public/assets/aistudio/teoria-completa-tcaau__2__47bdc33d.pdf) (versión intermedia 28 nov AM conservada en `§7.6.5`: [`Teor_a_completa_TCAAU__3__1390bf98.pdf`](public/assets/aistudio/Teor_a_completa_TCAAU__3__1390bf98.pdf))
+- Texto canónico PDF (28 nov 2026, 41 pp.): [`public/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo_0c337dfc.pdf`](public/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo_0c337dfc.pdf) (versión intermedia 28 nov AM conservada en `§7.6.5`: [`Teor_a_completa_TCAAU__3__1390bf98.pdf`](public/assets/aistudio/Teor_a_completa_TCAAU__3__1390bf98.pdf))
 - Núcleo legible por máquina: [`data/tcaau_core.json`](data/tcaau_core.json) (`src/tcaauCore.ts`)
 - Técnica y métricas sintéticas: [`docs/AUDITORIA_TECNICA.md`](docs/AUDITORIA_TECNICA.md) · [`docs/AUDITORIA_METRICAS.md`](docs/AUDITORIA_METRICAS.md)
 - Tratado y reconstrucción TCAAU: [`docs/TCAAU.md`](docs/TCAAU.md) · [`docs/TCAAU_RECONSTRUCCION_ACADEMICA.md`](docs/TCAAU_RECONSTRUCCION_ACADEMICA.md)

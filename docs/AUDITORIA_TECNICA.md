@@ -1,6 +1,6 @@
 # Informe de evaluación técnica: autonomía formal, coherencia estructural y residuo interanotador del marco I.O.
 
-> Documento de auditoría alineado al canon **TCAAU** ([`teoria-completa-tcaau__2__47bdc33d.pdf`](../public/assets/aistudio/teoria-completa-tcaau__2__47bdc33d.pdf) —28 nov 2026, 41 pp.; edición previa preservada: [`Teor_a_completa_TCAAU__3__1390bf98.pdf`](../public/assets/aistudio/Teor_a_completa_TCAAU__3__1390bf98.pdf)—): **autonomía como criterio ($D11$, $R7$)**, trazabilidad verificable (`Corolario D11/P11`, `§11.3`), criterio de clausura (`§11.4`) y reconteo ejecutable desde dentro ($I6$).  
+> Documento de auditoría alineado al canon **TCAAU** ([`Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo_0c337dfc.pdf`](../public/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo_0c337dfc.pdf) —28 nov 2026, 41 pp.; edición previa preservada: [`Teor_a_completa_TCAAU__3__1390bf98.pdf`](../public/assets/aistudio/Teor_a_completa_TCAAU__3__1390bf98.pdf)—): **autonomía como criterio ($D11$, $R7$)**, trazabilidad verificable (`Corolario D11/P11`, `§11.3`), criterio de clausura (`§11.4`) y reconteo ejecutable desde dentro ($I6$).  
 > La validez por consenso de conciencias separadas **no** es el fundamento.  
 > Especificaciones: `data/iom_spec.json` y `data/tcaau_core.json` · Metodología: [`VALIDACION_INDEPENDIENTE.md`](VALIDACION_INDEPENDIENTE.md) · Delimitación: [`DELIMITACION_EPISTEMOLOGICA.md`](DELIMITACION_EPISTEMOLOGICA.md)
 
@@ -95,7 +95,7 @@ npm run dev
 
 Documentada en [`CATALOGO_DOMINIOS.md`](CATALOGO_DOMINIOS.md) (cosmología náhuatl). Arquitectura documental de apoyo:
 
-- [`../public/assets/aistudio/teoria-completa-tcaau__2__47bdc33d.pdf`](../public/assets/aistudio/teoria-completa-tcaau__2__47bdc33d.pdf) (previo: [`Teor_a_completa_TCAAU__3__1390bf98.pdf`](../public/assets/aistudio/Teor_a_completa_TCAAU__3__1390bf98.pdf)) · [`../data/tcaau_core.json`](../data/tcaau_core.json)
+- [`../public/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo_0c337dfc.pdf`](../public/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo_0c337dfc.pdf) (previo: [`Teor_a_completa_TCAAU__3__1390bf98.pdf`](../public/assets/aistudio/Teor_a_completa_TCAAU__3__1390bf98.pdf)) · [`../data/tcaau_core.json`](../data/tcaau_core.json)
 - [`TCAAU.md`](TCAAU.md) · [`TCAAU_RECONSTRUCCION_ACADEMICA.md`](TCAAU_RECONSTRUCCION_ACADEMICA.md)
 - [`VALIDACION_INDEPENDIENTE.md`](VALIDACION_INDEPENDIENTE.md) · [`DELIMITACION_EPISTEMOLOGICA.md`](DELIMITACION_EPISTEMOLOGICA.md)
 - [`PREMISAS_Y_TEOREMAS.md`](PREMISAS_Y_TEOREMAS.md) · [`RELACIONES_OPERATIVAS.md`](RELACIONES_OPERATIVAS.md)

@@ -13,7 +13,7 @@ import {
 test('tcaauCore extracts complete canonical formal core (A1–A8, D10–D13, Corolario D11/P11, R1–R8, T1–T12, I1–I8, P1–P7)', () => {
   const core = loadTcaauCore();
 
-  assert.equal(core.canonical_edition.canonical_pdf_path, '/assets/aistudio/teoria-completa-tcaau__2__47bdc33d.pdf');
+  assert.equal(core.canonical_edition.canonical_pdf_path, '/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo_0c337dfc.pdf');
   assert.equal(
     core.canonical_edition.prior_canonical_pdf_path,
     '/assets/aistudio/Teor_a_completa_TCAAU__3__1390bf98.pdf'
