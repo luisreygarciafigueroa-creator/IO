@@ -7,7 +7,9 @@
     "dev": "tsx server.ts",
     "build": "vite build",
     "start": "node server.ts",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "manifest": "tsx scripts/generateManifest.ts",
+    "hf:dataset": "tsx scripts/prepareHfDataset.ts"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
