@@ -12,7 +12,11 @@ npx tsx --test src/iomEngine.test.ts src/tcaauCore.test.ts src/tesseractFlowGrap
 npm run build                                                                                  # Compila el cliente React/Vite en dist/
 npm run dev                                                                                    # Inicia servidor Express + Vite en http://0.0.0.0:3000
 npm start                                                                                      # Sirve la aplicación compilada en producción (node server.ts)
+npm run manifest                                                                               # Regenera MANIFEST.sha256 (tras cualquier cambio de archivos)
+sha256sum --check MANIFEST.sha256                                                              # Verifica la trazabilidad §11.3 (también en CI)
 ```
+
+**Trazabilidad (§11.3):** todo cambio de archivos del repositorio exige regenerar `MANIFEST.sha256` (`npm run manifest`) antes de hacer commit; el CI lo verifica en cada push y PR (`sha256sum --check`), de modo que cambiar una arista, un par o una regla sin actualizar la huella rompe la clausura del inventario (A5 y D11 aplicados al propio documento).
 
 **Despliegue estático:** la UI no depende del servidor — `src/appData.ts` embebe los datos del núcleo y `src/sha256.ts` implementa SHA-256 en TypeScript puro, de modo que `npm run build` produce en `dist/` una aplicación autocontenida publicable tal cual en un Hugging Face Space estático (SDK "Static") o cualquier hosting de archivos. El punto fijo, la invariancia 390/390 y el κ de Fleiss se recomputan en el navegador del visitante (reconteo interno verificable, I6/P3 y §11.3).
 
