@@ -104,6 +104,8 @@ export interface FlowchartCleanForm {
   prior13LrgfAssetPath?: string;
   priorLrgfAssetPath?: string;
   figura3AssetPath?: string;
+  priorLrgf13AssetPath?: string;
+  prior6dr1AssetPath?: string;
   priorAssetPath?: string;
   tsst13AssetPath?: string;
   legacyAssetPath?: string;

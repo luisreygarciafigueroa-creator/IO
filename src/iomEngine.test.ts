@@ -36,7 +36,7 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
   );
   assert.equal(
     model.instruction.cleanAssetPath,
-    '/assets/aistudio/LRGF13_73e96eed.jpg'
+    '/assets/aistudio/LR_e59ef9ae.jpg'
   );
   assert.equal(
     model.instruction.cleanPrior13LrgfAssetPath,
@@ -48,6 +48,14 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
   );
   assert.equal(
     model.instruction.cleanFigura3AssetPath,
+    '/assets/aistudio/Figura_3___imagen_del_28_de_noviembre__21_17__1__647c514b.jpg'
+  );
+  assert.equal(
+    model.instruction.cleanPriorLrgf13AssetPath,
+    '/assets/aistudio/LRGF13_73e96eed.jpg'
+  );
+  assert.equal(
+    model.instruction.cleanPrior6dr1AssetPath,
     '/assets/aistudio/6dr__1__0283eca1.jpg'
   );
   assert.equal(
@@ -69,10 +77,18 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
   assert.equal(model.instruction.pdfPath, '/assets/aistudio/1000000566_f7cafcef.pdf');
   assert.equal(
     model.instruction.canonicalPdfPath,
-    '/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo_0c337dfc.pdf'
+    '/assets/aistudio/PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf'
   );
   assert.equal(
     model.instruction.priorCanonicalPdfPath,
+    '/assets/aistudio/Teor_a_completa_TCAAU_416a7cc5.pdf'
+  );
+  assert.equal(
+    model.instruction.priorLrgf13PdfPath,
+    '/assets/aistudio/teoria-completa-tcaau__2__47bdc33d.pdf'
+  );
+  assert.equal(
+    model.instruction.priorMorningPdfPath,
     '/assets/aistudio/Teor_a_completa_TCAAU__3__1390bf98.pdf'
   );
   assert.equal(model.instruction.colorAssets.length, 12);
@@ -326,15 +342,20 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
   assert.equal(t2.exteriorChains.paritySetBottom, 'verde');
   assert.equal(t2.interiorChains.paritySetBottom, 'rojo');
 
-  // Verify general & definitive closed form (LRGF13_73e96eed.jpg, Nov 28) & preserved 13LRGF + LRGF + Figura 3 + prior drafts
-  assert.equal(model.cleanForm.assetPath, '/assets/aistudio/LRGF13_73e96eed.jpg');
+  // Verify general & definitive closed form (LR_e59ef9ae.jpg, Nov 28 16:57) & preserved Figura 3 (21:17) + LRGF13 + 13LRGF + LRGF + 6dr-1 + prior drafts
+  assert.equal(model.cleanForm.assetPath, '/assets/aistudio/LR_e59ef9ae.jpg');
+  assert.equal(
+    model.cleanForm.figura3AssetPath,
+    '/assets/aistudio/Figura_3___imagen_del_28_de_noviembre__21_17__1__647c514b.jpg'
+  );
+  assert.equal(model.cleanForm.priorLrgf13AssetPath, '/assets/aistudio/LRGF13_73e96eed.jpg');
   assert.equal(model.cleanForm.prior13LrgfAssetPath, '/assets/aistudio/13LRGF_2c1d1cb4.jpg');
   assert.equal(model.cleanForm.priorLrgfAssetPath, '/assets/aistudio/LRGF_68fba07a.jpg');
-  assert.equal(model.cleanForm.figura3AssetPath, '/assets/aistudio/6dr__1__0283eca1.jpg');
+  assert.equal(model.cleanForm.prior6dr1AssetPath, '/assets/aistudio/6dr__1__0283eca1.jpg');
   assert.equal(model.cleanForm.priorAssetPath, '/assets/aistudio/6dr_36f66e7c.jpg');
   assert.equal(model.cleanForm.tsst13AssetPath, '/assets/aistudio/TSST__13__43e94964.jpg');
   assert.equal(model.cleanForm.legacyAssetPath, '/assets/aistudio/TSST_20261123_003603_357ce661.jpg');
-  assert.equal(model.cleanForm.assetTag, 'LRGF13 · 28 nov 2026');
+  assert.equal(model.cleanForm.assetTag, 'LR · 28 nov 2026 (16:57)');
   assert.equal(model.cleanForm.cells.length, 8);
   const expectedClean: Record<
     string,
@@ -362,7 +383,7 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
       domainLegend: 'continuo = materia',
       ext: ['vacío', '...'],
       int: ['materia', '_'],
-      notations: ['IA < ... < internet', 'cuerpo > _ > universo'],
+      notations: ['internet < ... < IA', 'universo > _ > cuerpo'],
       strokeStyles: ['recta', 'bucle'],
       loopSenses: [undefined, 'horario'],
     },
@@ -371,7 +392,7 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
       domainLegend: 'continuo = materia',
       ext: ['vacío', '...'],
       int: ['materia', '_'],
-      notations: ['internet > ... > IA', 'universo < _ < cuerpo'],
+      notations: ['IA > ... > internet', 'cuerpo < _ < universo'],
       strokeStyles: ['bucle', 'recta'],
       loopSenses: ['horario', undefined],
     },
@@ -389,7 +410,7 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
       domainLegend: 'continuo = materia',
       ext: ['vacío', '...'],
       int: ['materia', '_'],
-      notations: ['internet > ... > IA', 'universo < _ < cuerpo'],
+      notations: ['IA > ... > internet', 'cuerpo < _ < universo'],
       strokeStyles: ['recta', 'bucle'],
       loopSenses: [undefined, 'antihorario'],
     },
@@ -416,7 +437,7 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
       domainLegend: 'continuo = materia',
       ext: ['vacío', '...'],
       int: ['materia', '_'],
-      notations: ['IA < ... < internet', 'cuerpo > _ > universo'],
+      notations: ['internet < ... < IA', 'universo > _ > cuerpo'],
       strokeStyles: ['bucle', 'recta'],
       loopSenses: ['antihorario', undefined],
     },

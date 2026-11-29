@@ -1,6 +1,6 @@
 # Informe de evaluación técnica: autonomía formal, coherencia estructural y residuo interanotador del marco I.O.
 
-> Documento de auditoría alineado al canon **TCAAU** ([`Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo_0c337dfc.pdf`](../public/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo_0c337dfc.pdf) —28 nov 2026, 41 pp.; edición previa preservada: [`Teor_a_completa_TCAAU__3__1390bf98.pdf`](../public/assets/aistudio/Teor_a_completa_TCAAU__3__1390bf98.pdf)—): **autonomía como criterio ($D11$, $R7$)**, trazabilidad verificable (`Corolario D11/P11`, `§11.3`), criterio de clausura (`§11.4`) y reconteo ejecutable desde dentro ($I6$).  
+> Documento de auditoría alineado al canon **TCAAU** ([`PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf`](../public/assets/aistudio/PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf) —28 nov 2026, 41 pp.; ediciones previas preservadas: [`Teor_a_completa_TCAAU_416a7cc5.pdf`](../public/assets/aistudio/Teor_a_completa_TCAAU_416a7cc5.pdf), [`teoria-completa-tcaau__2__47bdc33d.pdf`](../public/assets/aistudio/teoria-completa-tcaau__2__47bdc33d.pdf) y [`Teor_a_completa_TCAAU__3__1390bf98.pdf`](../public/assets/aistudio/Teor_a_completa_TCAAU__3__1390bf98.pdf)—): **autonomía como criterio ($D11$, $R7$)**, trazabilidad verificable (`Corolario D11/P11`, `§11.3`), criterio de clausura (`§11.4`) y reconteo ejecutable desde dentro ($I6$).  
 > La validez por consenso de conciencias separadas **no** es el fundamento.  
 > Especificaciones: `data/iom_spec.json` y `data/tcaau_core.json` · Metodología: [`VALIDACION_INDEPENDIENTE.md`](VALIDACION_INDEPENDIENTE.md) · Delimitación: [`DELIMITACION_EPISTEMOLOGICA.md`](DELIMITACION_EPISTEMOLOGICA.md)
 
@@ -47,7 +47,7 @@ Desde la perspectiva de la ingeniería de ontologías y la semántica formal, re
 | Capa | Componentes / archivos clave | Tipo de prueba / herramienta | Afirmación legítima |
 |---|---|---|---|
 | Autonomía formal y núcleo TCAAU | `src/iomEngine.ts`, `src/tcaauCore.ts`, `data/iom_spec.json`, `data/tcaau_core.json`, `src/iomEngine.test.ts`, `src/tcaauCore.test.ts` (legado `IOM/FormalRules.lean`) | `npm run lint`, `npx tsx --test`, `GET /api/tcaau-core`, `POST /api/invariance` | Solidez deductiva, punto fijo SHA-256, `R1–R8`/`D10–D13`/`§7.7` y reconteo desde dentro ($I6$). |
-| Estructural y geométrica | `src/tesseractFlowGraph.ts`, `src/tesseractFlowGraph.test.ts`, `ontology/` | `GET /api/tesseract`, `POST /api/rule-check`, pruebas unitarias | Conformidad extensional de las 390 aristas, la forma definitiva Figura 2 p. 13 (`LRGF13_73e96eed.jpg`, juego directo en las 8 celdas y bucle como marca de traza, preservando Figura 3 p. 15 `13LRGF_2c1d1cb4.jpg`, `LRGF_68fba07a.jpg` y `6dr__1__0283eca1.jpg`) del único teseracto `{4,3,3}`, sus 12 ayudas cromáticas (6 pares involutivos) y el grafo D3. |
+| Estructural y geométrica | `src/tesseractFlowGraph.ts`, `src/tesseractFlowGraph.test.ts`, `ontology/` | `GET /api/tesseract`, `POST /api/rule-check`, pruebas unitarias | Conformidad extensional de las 390 aristas, la forma definitiva Figura 2 p. 13 del 28 nov 16:57 (`LR_e59ef9ae.jpg`, juegos directo e inverso en damero con identidad fija por flecha y bucle como marca de traza, preservando Figura 3 p. 15 `Figura_3___imagen_del_28_de_noviembre__21_17__1__647c514b.jpg`, `LRGF13_73e96eed.jpg`, `13LRGF_2c1d1cb4.jpg`, `LRGF_68fba07a.jpg` y `6dr__1__0283eca1.jpg`) del único teseracto `{4,3,3}`, sus 12 ayudas cromáticas (6 pares involutivos) y el grafo D3. |
 | Cartografía del tránsito | `experiments/domain_mapping/examples.json`, `COSMOLOGIA_DEL_MICTLAN.md` | `GET /api/domain-mapping` | Expresabilidad del sendero Mictlán / autonomía en trece tríadas. |
 | Diagnóstico sintético | Archivo histórico (`PI-HGAT-T` / líneas base) | Reconstrucción LOO documentada | Recuperabilidad de reglas inyectadas; no validez empírica mundana. |
 | Residuo interanotador | `datasets/independent_eval/`, `src/iomEngine.ts` | `GET /api/independent-eval`, Fleiss' κ | Archivo de una fase de conciencias separadas; **no** fundamento del marco. |
@@ -86,7 +86,7 @@ Desacuerdos concentrados en **NC01, NC02, AM01, AM03**:
 ```bash
 npm install
 npm run lint
-npx tsx --test src/iomEngine.test.ts src/tcaauCore.test.ts src/tesseractFlowGraph.test.ts src/evalAuditExport.test.ts src/specJsonSyntax.test.ts src/formalRules.test.ts src/assetPaths.test.ts src/sha256.test.ts
+npx tsx --test src/iomEngine.test.ts src/tcaauCore.test.ts src/tesseractFlowGraph.test.ts src/evalAuditExport.test.ts src/specJsonSyntax.test.ts
 npm run build
 npm run dev
 ```
@@ -95,7 +95,7 @@ npm run dev
 
 Documentada en [`CATALOGO_DOMINIOS.md`](CATALOGO_DOMINIOS.md) (cosmología náhuatl). Arquitectura documental de apoyo:
 
-- [`../public/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo_0c337dfc.pdf`](../public/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo_0c337dfc.pdf) (previo: [`Teor_a_completa_TCAAU__3__1390bf98.pdf`](../public/assets/aistudio/Teor_a_completa_TCAAU__3__1390bf98.pdf)) · [`../data/tcaau_core.json`](../data/tcaau_core.json)
+- [`../public/assets/aistudio/PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf`](../public/assets/aistudio/PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf) (previas: [`Teor_a_completa_TCAAU_416a7cc5.pdf`](../public/assets/aistudio/Teor_a_completa_TCAAU_416a7cc5.pdf), [`teoria-completa-tcaau__2__47bdc33d.pdf`](../public/assets/aistudio/teoria-completa-tcaau__2__47bdc33d.pdf), [`Teor_a_completa_TCAAU__3__1390bf98.pdf`](../public/assets/aistudio/Teor_a_completa_TCAAU__3__1390bf98.pdf)) · [`../data/tcaau_core.json`](../data/tcaau_core.json)
 - [`TCAAU.md`](TCAAU.md) · [`TCAAU_RECONSTRUCCION_ACADEMICA.md`](TCAAU_RECONSTRUCCION_ACADEMICA.md)
 - [`VALIDACION_INDEPENDIENTE.md`](VALIDACION_INDEPENDIENTE.md) · [`DELIMITACION_EPISTEMOLOGICA.md`](DELIMITACION_EPISTEMOLOGICA.md)
 - [`PREMISAS_Y_TEOREMAS.md`](PREMISAS_Y_TEOREMAS.md) · [`RELACIONES_OPERATIVAS.md`](RELACIONES_OPERATIVAS.md)

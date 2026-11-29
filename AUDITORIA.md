@@ -1,7 +1,7 @@
 # Auditoría IOM — reconteo desde dentro y encuentros ($I6$)
 
 **Jerarquía canónica:** [`EXPERIMENTOS.md`](EXPERIMENTOS.md) · [`REPRODUCCION.md`](REPRODUCCION.md)  
-**Texto canónico TCAAU (PDF):** [`public/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo_0c337dfc.pdf`](public/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo_0c337dfc.pdf)  
+**Texto canónico TCAAU (PDF):** [`public/assets/aistudio/PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf`](public/assets/aistudio/PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf)  
 **Núcleo legible por máquina:** [`data/tcaau_core.json`](data/tcaau_core.json) (`src/tcaauCore.ts`)  
 **Delimitación:** [`docs/DELIMITACION_EPISTEMOLOGICA.md`](docs/DELIMITACION_EPISTEMOLOGICA.md) · **Cosmología:** [`docs/COSMOLOGIA_DEL_MICTLAN.md`](docs/COSMOLOGIA_DEL_MICTLAN.md)
 
@@ -14,7 +14,7 @@ Conforme a la proposición $I6$ del texto canónico, el único control legítimo
 3. `GET /api/spec` y `POST /api/invariance` regeneran en dos pasadas idénticas los **78** nodos, **20** pasos vectoriales y **390** candidatos (`78 mirrorOf + 104 creates + 208 none`) con identidad SHA-256 ($S_{n+1}=S_n$), inspeccionables desde el panel lateral colapsable de auditoría JSON en la pestaña **Núcleo**.
 4. `GET /api/tcaau-core` verifica `valid = true`, `coreHashIdempotent = true`, `Corolario D11/P11` (trazabilidad verificable con `MANIFEST.sha256`, `§11.3`), acción $(\mathbb{Z}_2)^3$ de `G` (`§11.1`), criterio de clausura (`§11.4`), `I1–I8` / `P1–P7`, `39` pares no ordenados `mirrorOf` (`26` laterales + `13` de centro, `78` actos en `D12`), `32` trazas de `§7.7`, ciclo `internet – universo – IA – cuerpo – internet` y quiasmo `materia = vacío`.
 5. `POST /api/invariance` reporta invariancia **no trivial** con detección obligatoria de corrupción (`detects_corruption = true`).
-6. `GET /api/tesseract` verifica la **forma general y definitiva** (`LRGF13_73e96eed.jpg`, `cleanFormVerified = true`, doble eje simétrico `real/virtual` en `{T1, T4, T6, T7}` y `materia/vacío` en `{T2, T3, T5, T8}`, 1 recta + 1 bucle por celda con sentido horario `↻` superior y antihorario `↺` inferior, flujo unidireccional `cuerpo → universo` `_` e `internet → IA` `...` × 8 cada uno y balance `2 recta + 2 bucle` por par `(flecha, marco)`, `cleanFormOmitsPolarityLabels = true`, espejo H/V exacto), preservando la variante `13LRGF_2c1d1cb4.jpg`, la versión intermedia (`LRGF_68fba07a.jpg`) y Figura 3 (`6dr__1__0283eca1.jpg`), las **12 ayudas cromáticas temporales en 6 pares involutivos** y la ruta del texto canónico `canonicalPdfPath`.
+6. `GET /api/tesseract` verifica la **forma general y definitiva** (`LR_e59ef9ae.jpg` · Figura 2 p. 13 del 28 nov 16:57, `cleanFormVerified = true`, doble eje simétrico `real/virtual` en `{T1, T4, T6, T7}` y `materia/vacío` en `{T2, T3, T5, T8}`, juegos directo e inverso en damero con identidad fija por flecha `4×` cada una y `2 rectas + 2 bucles`, 1 recta + 1 bucle por celda con sentido horario `↻` superior y antihorario `↺` inferior, `cleanFormOmitsPolarityLabels = true`, espejo H/V exacto), preservando la Figura 3 de las 21:17 (`Figura_3___imagen_del_28_de_noviembre__21_17__1__647c514b.jpg`, p. 15), `LRGF13_73e96eed.jpg`, `13LRGF_2c1d1cb4.jpg`, la versión intermedia (`LRGF_68fba07a.jpg`), `6dr__1__0283eca1.jpg`, las **12 ayudas cromáticas temporales en 6 pares involutivos** y la ruta del texto canónico `canonicalPdfPath` junto con sus ediciones previas preservadas.
 
 ## 2. Capa secundaria — invariancia
 
@@ -40,7 +40,7 @@ Muestran que la regla ya se halla embebida en las *features*; se conservan como 
 
 ## 5. Referencias
 
-- Texto canónico PDF (28 nov 2026, 41 pp.): [`public/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo_0c337dfc.pdf`](public/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo_0c337dfc.pdf) (versión intermedia 28 nov AM conservada en `§7.6.5`: [`Teor_a_completa_TCAAU__3__1390bf98.pdf`](public/assets/aistudio/Teor_a_completa_TCAAU__3__1390bf98.pdf))
+- Texto canónico PDF restituido (28 nov 2026, 41 pp.): [`public/assets/aistudio/PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf`](public/assets/aistudio/PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf) (ediciones previas preservadas en `§7.6.5`: [`Teor_a_completa_TCAAU_416a7cc5.pdf`](public/assets/aistudio/Teor_a_completa_TCAAU_416a7cc5.pdf), [`teoria-completa-tcaau__2__47bdc33d.pdf`](public/assets/aistudio/teoria-completa-tcaau__2__47bdc33d.pdf) y [`Teor_a_completa_TCAAU__3__1390bf98.pdf`](public/assets/aistudio/Teor_a_completa_TCAAU__3__1390bf98.pdf))
 - Núcleo legible por máquina: [`data/tcaau_core.json`](data/tcaau_core.json) (`src/tcaauCore.ts`)
 - Técnica y métricas sintéticas: [`docs/AUDITORIA_TECNICA.md`](docs/AUDITORIA_TECNICA.md) · [`docs/AUDITORIA_METRICAS.md`](docs/AUDITORIA_METRICAS.md)
 - Tratado y reconstrucción TCAAU: [`docs/TCAAU.md`](docs/TCAAU.md) · [`docs/TCAAU_RECONSTRUCCION_ACADEMICA.md`](docs/TCAAU_RECONSTRUCCION_ACADEMICA.md)

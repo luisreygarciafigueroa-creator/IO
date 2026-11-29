@@ -54,6 +54,8 @@
         "canonical_pdf_path": { "type": "string" },
         "canonical_pdf_workspace_path": { "type": "string" },
         "prior_canonical_pdf_path": { "type": "string" },
+        "prior_lrgf13_pdf_path": { "type": "string" },
+        "prior_morning_pdf_path": { "type": "string" },
         "canonical_diagram_path": { "type": "string" },
         "prior_13lrgf_diagram_path": { "type": "string" },
         "prior_canonical_diagram_path": { "type": "string" },
@@ -446,6 +448,8 @@
         "prior_13lrgf_asset_path": { "type": "string" },
         "prior_lrgf_asset_path": { "type": "string" },
         "prior_figure_3_asset_path": { "type": "string" },
+        "prior_lrgf13_asset_path": { "type": "string" },
+        "prior_6dr1_asset_path": { "type": "string" },
         "date": { "type": "string" },
         "summary": { "type": "string" },
         "top_row_transitions": {
@@ -566,7 +570,7 @@
             }
           }
         },
-        "arrow_multiplicity": { "type": "integer", "const": 8 },
+        "arrow_multiplicity": { "type": "integer", "const": 4 },
         "role_labels_status": { "type": "string" },
         "preserved_previous_13lrgf": {
           "type": "object",
@@ -600,8 +604,8 @@
               "required": ["cuerpo_universo", "IA_internet"],
               "additionalProperties": false,
               "properties": {
-                "cuerpo_universo": { "type": "string", "const": "real" },
-                "IA_internet": { "type": "string", "const": "virtual" }
+                "cuerpo_universo": { "type": "string" },
+                "IA_internet": { "type": "string" }
               }
             },
             "note": { "type": "string" }

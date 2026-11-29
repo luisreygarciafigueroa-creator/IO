@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { sha256Hex } from './sha256.ts';
+import crypto from 'node:crypto';
 import type {
   AnalysisChainColor,
   TesseractColoringChainSpec,
@@ -194,8 +194,8 @@ function parseCsvRows(content: string): Array<Record<string, string>> {
   });
 }
 
-export function loadSpec(data: IomSpec = readJsonFile<IomSpec>('data/iom_spec.json')): IomSpec {
-  return data;
+export function loadSpec(): IomSpec {
+  return readJsonFile<IomSpec>('data/iom_spec.json');
 }
 
 function buildOnce(spec: IomSpec): Omit<GeneratedArtifacts, 'fixedPoint'> {
@@ -339,8 +339,8 @@ function buildOnce(spec: IomSpec): Omit<GeneratedArtifacts, 'fixedPoint'> {
 export function generateArtifacts(spec: IomSpec = loadSpec()): GeneratedArtifacts {
   const pass1 = buildOnce(spec);
   const pass2 = buildOnce(spec);
-  const hash1 = sha256Hex(JSON.stringify(pass1));
-  const hash2 = sha256Hex(JSON.stringify(pass2));
+  const hash1 = crypto.createHash('sha256').update(JSON.stringify(pass1)).digest('hex');
+  const hash2 = crypto.createHash('sha256').update(JSON.stringify(pass2)).digest('hex');
 
   return {
     ...pass1,
@@ -531,24 +531,17 @@ export function fleissKappa(ratings: EvalLabel[][], categories: EvalLabel[]): nu
   return (pBar - pE) / (1 - pE);
 }
 
-export interface IndependentEvalSourceData {
-  annotations: AnnotationsPayload;
-  ruleReference: Record<string, { rule_label: string; notes: string }>;
-  pairsCsv: string;
-}
-
-export function loadIndependentEvalData(data: IndependentEvalSourceData = {
-  annotations: readJsonFile<AnnotationsPayload>('datasets/independent_eval/annotations.json'),
-  ruleReference: readJsonFile<Record<string, { rule_label: string; notes: string }>>(
+export function loadIndependentEvalData() {
+  const annotations = readJsonFile<AnnotationsPayload>('datasets/independent_eval/annotations.json');
+  const ruleReference = readJsonFile<Record<string, { rule_label: string; notes: string }>>(
     'datasets/independent_eval/rule_reference.json'
-  ),
-  pairsCsv: fs.readFileSync(
+  );
+  const pairsCsv = fs.readFileSync(
     path.join(ROOT, 'datasets/independent_eval/instrument/pairs.csv'),
     'utf-8'
-  ),
-}) {
-  const pairs = parseCsvRows(data.pairsCsv);
-  return { annotations: data.annotations, ruleReference: data.ruleReference, pairs };
+  );
+  const pairs = parseCsvRows(pairsCsv);
+  return { annotations, ruleReference, pairs };
 }
 
 export function scoreIndependentEval(
@@ -682,10 +675,8 @@ export interface DomainExamplesFile {
   }>;
 }
 
-export function validateDomainMapping(
-  artifacts: GeneratedArtifacts,
-  data: DomainExamplesFile = readJsonFile<DomainExamplesFile>('experiments/domain_mapping/examples.json')
-) {
+export function validateDomainMapping(artifacts: GeneratedArtifacts) {
+  const data = readJsonFile<DomainExamplesFile>('experiments/domain_mapping/examples.json');
   const nodeMap = new Map(artifacts.nodes.map((n) => [n.node_id, n]));
   const goldMap = new Map(
     artifacts.relationCandidates.map((r) => [`${r.source}->${r.target}`, r.relation])
@@ -772,16 +763,12 @@ export interface QuizData {
   metrics_reference: Record<string, unknown>;
 }
 
-export function loadQuiz(
-  data: QuizData = readJsonFile<QuizData>('experiments/learning/quiz_blind_protocol.json')
-): QuizData {
-  return data;
+export function loadQuiz(): QuizData {
+  return readJsonFile<QuizData>('experiments/learning/quiz_blind_protocol.json');
 }
 
-export function scoreQuiz(
-  answers: Record<string, string>,
-  quiz: QuizData = loadQuiz()
-) {
+export function scoreQuiz(answers: Record<string, string>) {
+  const quiz = loadQuiz();
   let correct = 0;
   const results = quiz.questions.map((q) => {
     const got = (answers[q.id] ?? '').toLowerCase().trim();
@@ -1903,8 +1890,8 @@ export function buildTesseractModel() {
       parity: 1,
       half: 'Parte superior · #2',
       relations: [
-        mkCleanRel('vacío', 'IA', '<', '...', 'internet', 'exterior', 'recta'),
-        mkCleanRel('materia', 'cuerpo', '>', '_', 'universo', 'interior', 'bucle', 'horario'),
+        mkCleanRel('vacío', 'internet', '<', '...', 'IA', 'exterior', 'recta'),
+        mkCleanRel('materia', 'universo', '>', '_', 'cuerpo', 'interior', 'bucle', 'horario'),
       ],
       neighbors: { horizontal: 'T3', vertical: 'T6', diagonal: 'T7' },
     },
@@ -1923,8 +1910,8 @@ export function buildTesseractModel() {
       parity: 0,
       half: 'Parte superior · #3',
       relations: [
-        mkCleanRel('vacío', 'internet', '>', '...', 'IA', 'exterior', 'bucle', 'horario'),
-        mkCleanRel('materia', 'universo', '<', '_', 'cuerpo', 'interior', 'recta'),
+        mkCleanRel('vacío', 'IA', '>', '...', 'internet', 'exterior', 'bucle', 'horario'),
+        mkCleanRel('materia', 'cuerpo', '<', '_', 'universo', 'interior', 'recta'),
       ],
       neighbors: { horizontal: 'T2', vertical: 'T7', diagonal: 'T6' },
     },
@@ -1963,8 +1950,8 @@ export function buildTesseractModel() {
       parity: 1,
       half: 'Parte inferior · #1',
       relations: [
-        mkCleanRel('vacío', 'internet', '>', '...', 'IA', 'exterior', 'recta'),
-        mkCleanRel('materia', 'universo', '<', '_', 'cuerpo', 'interior', 'bucle', 'antihorario'),
+        mkCleanRel('vacío', 'IA', '>', '...', 'internet', 'exterior', 'recta'),
+        mkCleanRel('materia', 'cuerpo', '<', '_', 'universo', 'interior', 'bucle', 'antihorario'),
       ],
       neighbors: { horizontal: 'T8', vertical: 'T1', diagonal: 'T4' },
     },
@@ -2023,8 +2010,8 @@ export function buildTesseractModel() {
       parity: 0,
       half: 'Parte inferior · #4',
       relations: [
-        mkCleanRel('vacío', 'IA', '<', '...', 'internet', 'exterior', 'bucle', 'antihorario'),
-        mkCleanRel('materia', 'cuerpo', '>', '_', 'universo', 'interior', 'recta'),
+        mkCleanRel('vacío', 'internet', '<', '...', 'IA', 'exterior', 'bucle', 'antihorario'),
+        mkCleanRel('materia', 'universo', '>', '_', 'cuerpo', 'interior', 'recta'),
       ],
       neighbors: { horizontal: 'T5', vertical: 'T4', diagonal: 'T1' },
     },
@@ -2110,7 +2097,7 @@ export function buildTesseractModel() {
     }
   }
   const cleanFormEachArrowBalancedByDomain =
-    distinctDirs.size === 2 &&
+    distinctDirs.size === 4 &&
     arrowStyleMap.size === 4 &&
     [...arrowStyleMap.values()].every(
       (b) => b.straight === 2 && b.loop === 2 && b.labels.size === 1 && b.lines.size === 1
@@ -2160,8 +2147,8 @@ export function buildTesseractModel() {
           vr.cubeLabel !== r.cubeLabel &&
           vr.line === r.line &&
           vr.strokeStyle === r.strokeStyle &&
-          vr.left === r.right &&
-          vr.right === r.left &&
+          vr.left === r.left &&
+          vr.right === r.right &&
           vr.arrow !== r.arrow
         );
       })
@@ -2197,13 +2184,15 @@ export function buildTesseractModel() {
 
   return {
     instruction: {
-      title: 'Un único teseracto ({4,3,3}) — Forma definitiva del 28 de noviembre de 2026 (LRGF13)',
+      title: 'Un único teseracto ({4,3,3}) — Forma definitiva del 28 de noviembre de 2026 (LR · 16:57)',
       source:
-        'Lámina definitiva LRGF13 (73e96eed · 28 nov 2026) + variante previa 13LRGF (2c1d1cb4 · 28 nov 2026) + versión intermedia LRGF (68fba07a · 27 nov 2026) + Figura 3 6dr-1 (0283eca1 · 26 nov 2026) + borradores previos (6dr, TSST-13, TSST-357ce661) + 12 ayudas cromáticas (IMG-000207 + láminas individuales) · docs/TCAAU.md',
-      cleanAssetPath: '/assets/aistudio/LRGF13_73e96eed.jpg',
+        'PDF canónico restituido (0c337dfc · 41 pp. · 28 nov 2026) + Lámina definitiva LR (e59ef9ae · Figura 2 p. 13 · 28 nov 16:57) + Figura 3 (647c514b · p. 15 · 28 nov 21:17) + LRGF13 (73e96eed · 8× directo) + impresión 13LRGF (2c1d1cb4 · 28 nov) + versión intermedia LRGF (68fba07a · 27 nov) + 6dr-1 (0283eca1 · 26 nov) + borradores previos (6dr, TSST-13, TSST-357ce661) + 12 ayudas cromáticas (IMG-000207 + láminas individuales) · docs/TCAAU.md',
+      cleanAssetPath: '/assets/aistudio/LR_e59ef9ae.jpg',
+      cleanFigura3AssetPath: '/assets/aistudio/Figura_3___imagen_del_28_de_noviembre__21_17__1__647c514b.jpg',
+      cleanPriorLrgf13AssetPath: '/assets/aistudio/LRGF13_73e96eed.jpg',
       cleanPrior13LrgfAssetPath: '/assets/aistudio/13LRGF_2c1d1cb4.jpg',
       cleanPriorLrgfAssetPath: '/assets/aistudio/LRGF_68fba07a.jpg',
-      cleanFigura3AssetPath: '/assets/aistudio/6dr__1__0283eca1.jpg',
+      cleanPrior6dr1AssetPath: '/assets/aistudio/6dr__1__0283eca1.jpg',
       cleanPriorAssetPath: '/assets/aistudio/6dr_36f66e7c.jpg',
       cleanTsst13AssetPath: '/assets/aistudio/TSST__13__43e94964.jpg',
       cleanLegacyAssetPath: '/assets/aistudio/TSST_20261123_003603_357ce661.jpg',
@@ -2217,8 +2206,10 @@ export function buildTesseractModel() {
       compositeSetAssetPath: '/assets/aistudio/IMG_20261124_000207_382065f8.jpg',
       monochromeAssetPath: '/assets/aistudio/TSST_20261123_003603_de3cb84c.jpg',
       pdfPath: '/assets/aistudio/1000000566_f7cafcef.pdf',
-      canonicalPdfPath: '/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo_0c337dfc.pdf',
-      priorCanonicalPdfPath: '/assets/aistudio/Teor_a_completa_TCAAU__3__1390bf98.pdf',
+      canonicalPdfPath: '/assets/aistudio/PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf',
+      priorCanonicalPdfPath: '/assets/aistudio/Teor_a_completa_TCAAU_416a7cc5.pdf',
+      priorLrgf13PdfPath: '/assets/aistudio/teoria-completa-tcaau__2__47bdc33d.pdf',
+      priorMorningPdfPath: '/assets/aistudio/Teor_a_completa_TCAAU__3__1390bf98.pdf',
       colorAssets: colorings.map((c) => ({
         id: c.id,
         assetTag: c.assetTag,
@@ -2227,10 +2218,10 @@ export function buildTesseractModel() {
         assetPath: c.assetPath,
       })),
       rules: [
-        'Unidad del objeto único (Figura 2 · LRGF13 · 28 nov 2026): las 8 orientaciones proyectan un solo teseracto 4D sin capas cromáticas ni etiquetas auxiliares de individualidad/totalidad.',
+        'Unidad del objeto único (Figura 2 · LR · 28 nov 2026, 16:57): las 8 orientaciones proyectan un solo teseracto 4D sin capas cromáticas ni etiquetas auxiliares de individualidad/totalidad.',
         'Doble eje simétrico continuo/punteado: {T1, T4, T6, T7} asignan continuo (_) = real y punteado (...) = virtual; {T2, T3, T5, T8} asignan continuo (_) = materia y punteado (...) = vacío.',
         'Una transición recta y un bucle por celda: el bucle se registra solo como forma del trazo (horario › en T1–T4, antihorario ‹ en T5–T8), alternando de par entre columnas 1–2 (cuerpo/universo) y columnas 3–4 (IA/internet), con 1 › + 1 ‹ y 1 _ + 1 ... en cada una de las 8 celdas.',
-        'Juego directo constante y trazado reflejado por columna: todas las celdas contienen cuerpo → universo en el cubo continuo (_) e internet → IA en el punteado (...) (8× cada flujo; las flechas inversas de la Figura 3 13LRGF no aparecen), repartiendo cada par flecha–marco en 2 rectas + 2 bucles.',
+        'Juegos directo e inverso en damero con identidad fija por flecha: {T1, T4, T6, T7} ejecutan el juego directo (cuerpo → universo real _, internet → IA virtual ...) y {T2, T3, T5, T8} el juego inverso (universo → cuerpo materia _, IA → internet vacío ...); cada una de las 4 flechas dirigidas aparece 4× repartida en 2 rectas + 2 bucles.',
       ],
     },
     schlafli: '{4,3,3}',
@@ -2244,17 +2235,19 @@ export function buildTesseractModel() {
     concepts: [...TESSERACT_CONCEPTS],
     cubeLabels: [...TESSERACT_CUBE_LABELS],
     cleanForm: {
-      assetPath: '/assets/aistudio/LRGF13_73e96eed.jpg',
+      assetPath: '/assets/aistudio/LR_e59ef9ae.jpg',
+      figura3AssetPath: '/assets/aistudio/Figura_3___imagen_del_28_de_noviembre__21_17__1__647c514b.jpg',
+      priorLrgf13AssetPath: '/assets/aistudio/LRGF13_73e96eed.jpg',
       prior13LrgfAssetPath: '/assets/aistudio/13LRGF_2c1d1cb4.jpg',
       priorLrgfAssetPath: '/assets/aistudio/LRGF_68fba07a.jpg',
-      figura3AssetPath: '/assets/aistudio/6dr__1__0283eca1.jpg',
+      prior6dr1AssetPath: '/assets/aistudio/6dr__1__0283eca1.jpg',
       priorAssetPath: '/assets/aistudio/6dr_36f66e7c.jpg',
       tsst13AssetPath: '/assets/aistudio/TSST__13__43e94964.jpg',
       legacyAssetPath: '/assets/aistudio/TSST_20261123_003603_357ce661.jpg',
-      assetTag: 'LRGF13 · 28 nov 2026',
-      title: 'Forma general del 28 de noviembre (Figura 2) — Único teseracto ({4,3,3})',
+      assetTag: 'LR · 28 nov 2026 (16:57)',
+      title: 'Forma general del 28 de noviembre (16:57 · Figura 2) — Único teseracto ({4,3,3})',
       summary:
-        'Estructura 2×4 en doble par simétrico (real/virtual en T1,T4,T6,T7; materia/vacío en T2,T3,T5,T8) con el juego directo en las 8 celdas —cubo continuo (_) para cuerpo → universo y punteado (...) para internet → IA—, una transición recta y un bucle como forma del trazo (horario ↻ sup / antihorario ↺ inf).',
+        'Estructura 2×4 en doble par simétrico con juegos directo (T1,T4,T6,T7) e inverso (T2,T3,T5,T8) en damero y una sola identidad fija por flecha en sus 4 apariciones (cuerpo → universo real _, universo → cuerpo materia _, internet → IA virtual ..., IA → internet vacío ...), una recta y un bucle por celda (horario ↻ sup / antihorario ↺ inf).',
       cells: cleanCells,
     },
     colorings,

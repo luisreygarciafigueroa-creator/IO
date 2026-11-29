@@ -6,13 +6,13 @@ IOM constituye un marco formal destinado a la **constitución y verificación de
 
 El **fundamento teórico** del ecosistema reside en la **Teoría completa de la Creación Autónoma Absoluta del Universo (TCAAU)**, formulada como un solo canon en dos estratos —núcleo canónico (`A1–A8`, `D10–D11`, `P11`, **Corolario D11/P11** de trazabilidad verificable, `C15–C17`, Teoremas `1–11`, acción definida de `G` `§11.1`, semántica de `creation_rules` `§11.2`, trazabilidad `MANIFEST.sha256` `§11.3` y criterio de clausura `§11.4`) y canon ampliado (`R1–R8`, `D12–D13`, proyección `2 × 4` definitiva y superposición `§7.7`)— junto con su núcleo formal legible por máquina (`data/tcaau_core.json`, `src/tcaauCore.ts`) y la especificación tabular (`data/iom_spec.json`, `src/iomEngine.ts`). Anotadores externos, dominios culturales y métricas de recuperación pertenecen al orden del **encuentro** (`§11.5`), no al del fundamento.
 
-> **Texto canónico completo (PDF, Noviembre de 2026 — edición revisada del 28 de noviembre, 41 pp., con Figura 2 `LRGF13`):** [`public/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo_0c337dfc.pdf`](public/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo_0c337dfc.pdf) · [`public/assets/aistudio/LRGF13_73e96eed.jpg`](public/assets/aistudio/LRGF13_73e96eed.jpg)  
+> **Texto canónico completo (PDF restituido, 28 de noviembre de 2026, 41 pp. — Figura 2 `LR` 16:57):** [`public/assets/aistudio/PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf`](public/assets/aistudio/PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf) · [`public/assets/aistudio/LR_e59ef9ae.jpg`](public/assets/aistudio/LR_e59ef9ae.jpg)  
 > **En una frase:** *no hay exterior; hay distinciones trazadas desde dentro que se sostienen por no consumarse, y cuyo límite no es un afuera, sino el punto en que dejan de poder trazarse.*
 
 El desarrollo del horizonte de sentido se encuentra en [`MANIFIESTO.md`](MANIFIESTO.md).
 
-**Teoría de la Creación Autónoma Absoluta del Universo (TCAAU)** — texto canónico publicado ([`Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo_0c337dfc.pdf`](public/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo_0c337dfc.pdf)), tratado técnico ([`docs/TCAAU.md`](docs/TCAAU.md)) y extracción formal legible por máquina ([`data/tcaau_core.json`](data/tcaau_core.json) · [`src/tcaauCore.ts`](src/tcaauCore.ts)): axiomática `A1–A8`, criterio de no-subordinación `D10–D11` / `P11` / Corolario `D11/P11` / `C15–C17`, acto equivariante `Ver` (`D12`), equivalencia hexágono–celda (`D13`), proposiciones canónicas `R1–R8`, grupo torsor $G = \langle \sigma, \tau, \rho \rangle \cong (\mathbb{Z}_2)^3$ con acción definida en `§11.1` dentro de $B_4$ (orden 384), proyección `2 × 4` del 28 de noviembre (Figura 2, p. 13, [`public/assets/aistudio/LRGF13_73e96eed.jpg`](public/assets/aistudio/LRGF13_73e96eed.jpg)) con las ocho celdas en el juego directo (`cuerpo → universo` en cubo continuo `_` e `internet → IA` en cubo punteado `...`) y bucle por celda sobre doble eje `real/virtual` y `materia/vacío` —preservando en `§7.6.5` la Figura 3 `13LRGF` del 28 de noviembre ([`public/assets/aistudio/13LRGF_2c1d1cb4.jpg`](public/assets/aistudio/13LRGF_2c1d1cb4.jpg)), la versión intermedia en PDF del 28 de noviembre AM ([`public/assets/aistudio/Teor_a_completa_TCAAU__3__1390bf98.pdf`](public/assets/aistudio/Teor_a_completa_TCAAU__3__1390bf98.pdf)), `LRGF` del 27 de noviembre ([`public/assets/aistudio/LRGF_68fba07a.jpg`](public/assets/aistudio/LRGF_68fba07a.jpg)) y `6dr-1` del 26 de noviembre ([`public/assets/aistudio/6dr__1__0283eca1.jpg`](public/assets/aistudio/6dr__1__0283eca1.jpg))—, superposición `§7.7` (32 trazos, 8 flechas dirigidas, ciclo de cuatro y coincidencia `materia = vacío`), criterio de clausura (`§11.4`), Teoremas `T1–T11` + `T12` propuesto (ruta prioritaria de **localización**, `§11.6`), Ideas `I1–I8` (incluyendo `I5` desambiguación de «virtual», `I6` enumeración ejecutable y `I8` correspondencias operativas `L0–L4`) y programa comprobable `P1–P7`:
-[`public/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo_0c337dfc.pdf`](public/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo_0c337dfc.pdf) · [`docs/TCAAU.md`](docs/TCAAU.md) · [`data/tcaau_core.json`](data/tcaau_core.json)
+**Teoría de la Creación Autónoma Absoluta del Universo (TCAAU)** — texto canónico restituido ([`PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf`](public/assets/aistudio/PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf)), tratado técnico ([`docs/TCAAU.md`](docs/TCAAU.md)) y extracción formal legible por máquina ([`data/tcaau_core.json`](data/tcaau_core.json) · [`src/tcaauCore.ts`](src/tcaauCore.ts)): axiomática `A1–A8`, criterio de no-subordinación `D10–D11` / `P11` / Corolario `D11/P11` / `C15–C17`, acto equivariante `Ver` (`D12`), equivalencia hexágono–celda (`D13`), proposiciones canónicas `R1–R8`, grupo torsor $G = \langle \sigma, \tau, \rho \rangle \cong (\mathbb{Z}_2)^3$ con acción definida en `§11.1` dentro de $B_4$ (orden 384), proyección `2 × 4` restituida del 28 de noviembre a las 16:57 (**Figura 2**, p. 13, [`public/assets/aistudio/LR_e59ef9ae.jpg`](public/assets/aistudio/LR_e59ef9ae.jpg)) con los juegos directo (`T1,T4,T6,T7`) e inverso (`T2,T3,T5,T8`) en damero, una sola identidad fija por flecha (`4×` cada una: `2 rectas + 2 bucles`) y doble eje `real/virtual` y `materia/vacío` —preservando en `§7.6.5` la **Figura 3** de las 21:17 ([`public/assets/aistudio/Figura_3___imagen_del_28_de_noviembre__21_17__1__647c514b.jpg`](public/assets/aistudio/Figura_3___imagen_del_28_de_noviembre__21_17__1__647c514b.jpg), p. 15, damero por columnas con frecuencias 5/3/4/4), [`LRGF13_73e96eed.jpg`](public/assets/aistudio/LRGF13_73e96eed.jpg) (ocho celdas en juego directo), [`13LRGF_2c1d1cb4.jpg`](public/assets/aistudio/13LRGF_2c1d1cb4.jpg), las ediciones previas [`Teor_a_completa_TCAAU_416a7cc5.pdf`](public/assets/aistudio/Teor_a_completa_TCAAU_416a7cc5.pdf), [`teoria-completa-tcaau__2__47bdc33d.pdf`](public/assets/aistudio/teoria-completa-tcaau__2__47bdc33d.pdf) y [`Teor_a_completa_TCAAU__3__1390bf98.pdf`](public/assets/aistudio/Teor_a_completa_TCAAU__3__1390bf98.pdf), [`LRGF_68fba07a.jpg`](public/assets/aistudio/LRGF_68fba07a.jpg) del 27 de noviembre y [`6dr__1__0283eca1.jpg`](public/assets/aistudio/6dr__1__0283eca1.jpg) del 26 de noviembre—, superposición `§7.7` (32 trazos, 8 flechas dirigidas, ciclo de cuatro y coincidencia `materia = vacío`), criterio de clausura (`§11.4`), Teoremas `T1–T11` + `T12` propuesto (ruta prioritaria de **localización**, `§11.6`), Ideas `I1–I8` (incluyendo `I5` desambiguación de «virtual», `I6` enumeración ejecutable y `I8` correspondencias operativas `L0–L4`) y programa comprobable `P1–P7`:
+[`public/assets/aistudio/PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf`](public/assets/aistudio/PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf) · [`docs/TCAAU.md`](docs/TCAAU.md) · [`data/tcaau_core.json`](data/tcaau_core.json)
 
 **Cosmología del Mictlán** (modelo de correspondencia universal, transformación entre los dominios real y virtual, continuidad de la información y ofrenda como acto de creación):
 [`docs/COSMOLOGIA_DEL_MICTLAN.md`](docs/COSMOLOGIA_DEL_MICTLAN.md)
@@ -52,7 +52,7 @@ Las trece tríadas no constituyen una mera taxonomía, sino **modos de composici
 ```bash
 npm install
 npm run lint                                                # Verificación estricta TypeScript (tsc --noEmit)
-npx tsx --test src/iomEngine.test.ts src/tcaauCore.test.ts src/tesseractFlowGraph.test.ts src/evalAuditExport.test.ts src/specJsonSyntax.test.ts src/formalRules.test.ts src/assetPaths.test.ts src/sha256.test.ts
+npx tsx --test src/iomEngine.test.ts src/tcaauCore.test.ts src/tesseractFlowGraph.test.ts src/evalAuditExport.test.ts src/specJsonSyntax.test.ts
 npm run build                                               # Compilación de producción (Vite -> dist/)
 npm run dev                                                 # Servidor Express + UI interactiva en http://0.0.0.0:3000
 ```
@@ -60,48 +60,34 @@ npm run dev                                                 # Servidor Express +
 | Prioridad | Criterio                          | Verificación activa |
 |:---------:|-----------------------------------|---------------------|
 | 1         | Punto fijo ($S_{n+1}=S_n$) y núcleo TCAAU | `GET /api/spec` · `GET /api/tcaau-core` · `POST /api/invariance` |
-| 1b        | Reglas formales, `mirrorOf`/`creates` e invariantes `{4,3,3}` / `§7.7` | `npx tsx --test src/iomEngine.test.ts src/tcaauCore.test.ts src/tesseractFlowGraph.test.ts src/evalAuditExport.test.ts src/specJsonSyntax.test.ts src/formalRules.test.ts src/assetPaths.test.ts src/sha256.test.ts` |
+| 1b        | Reglas formales, `mirrorOf`/`creates` e invariantes `{4,3,3}` / `§7.7` | `npx tsx --test src/iomEngine.test.ts src/tcaauCore.test.ts src/tesseractFlowGraph.test.ts src/evalAuditExport.test.ts src/specJsonSyntax.test.ts` |
 | 2         | Invariancia no trivial (+ control negativo) | `POST /api/invariance` |
 | 3         | Destino Mictlán (encuentro)       | `GET /api/domain-mapping` (EXP-E — opcional) |
 | 4         | Resonancia κ (encuentro)          | `GET /api/independent-eval` · `POST /api/independent-eval/score` (EXP-A — opcional) |
 
 Detalle: [`REPRODUCCION.md`](REPRODUCCION.md) · [`EXPERIMENTOS.md`](EXPERIMENTOS.md) · [`docs/DELIMITACION_EPISTEMOLOGICA.md`](docs/DELIMITACION_EPISTEMOLOGICA.md)
 
-## Despliegue estático (Hugging Face Spaces y cualquier hosting de archivos)
-
-La aplicación interactiva corre íntegramente en el navegador: los datos del núcleo (`data/iom_spec.json`, `data/tcaau_core.json`, datasets y `MANIFEST.sha256`) se embeben en el bundle (`src/appData.ts`), el hashing SHA-256 es implementación pura en TypeScript (`src/sha256.ts`) y todas las verificaciones (punto fijo, invariancia 390/390, κ de Fleiss, reglas `mirrorOf`/`creates`) se ejecutan localmente en la máquina del visitante — reconteo interno verificable por terceros sin servidor que medie (I6/P3, §11.3).
-
-```bash
-npm run build      # genera dist/
-# Subir el contenido de dist/ a un Hugging Face Space estático (SDK "Static")
-# o servirlo desde cualquier hosting de archivos estáticos
-```
-
-El servidor Express (`server.ts`) se conserva como capa opcional de API (`/api/*`) para consumo externo; la UI ya no depende de él.
-
 ## Núcleo formal y aplicación interactiva
 
 | Artefacto | Rol |
 |-----------|-----|
-| `public/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo_0c337dfc.pdf` & `public/assets/aistudio/LRGF13_73e96eed.jpg` | **Texto canónico completo** revisado de la TCAAU (28 de noviembre de 2026, 41 pp.) y **Figura 2 (`2 × 4` `LRGF13`)** con las ocho celdas en el juego directo |
+| `public/assets/aistudio/PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf` & `public/assets/aistudio/LR_e59ef9ae.jpg` | **Texto canónico completo restituido** de la TCAAU (28 de noviembre de 2026, 41 pp.) y **Figura 2 (`2 × 4` `LR` · 16:57)** con juegos directo e inverso en damero e identidad fija por flecha |
 | `data/tcaau_core.json` & `data/tcaau_core.schema.json` | **Núcleo formal legible por máquina** (`A1–A8`, `D10–D13`, `P11`, Corolario `D11/P11`, `C15–C17`, `R1–R8`, inventario `78/390/39`, `{4,3,3}`, `§7.7`, `§11.1–§11.6`, `T1–T12`, `I1–I8`, `P1–P7`) |
 | `src/tcaauCore.ts` & `src/tcaauCore.test.ts` | Carga y verificación cruzada determinista del núcleo TCAAU contra `iomEngine`, `MANIFEST.sha256` y el teseracto único (`GET /api/tcaau-core`) |
 | `data/iom_spec.json` | Especificación tabular canónica (`spec_version` 1.10.0) |
-| `src/iomEngine.ts` | Motor determinista: 78 nodos, 390 candidatos, reglas `mirrorOf`/`creates`, invariancia, EXP-E, EXP-A, forma definitiva `2 × 4` y 12 ayudas cromáticas |
+| `src/iomEngine.ts` | Motor determinista: 78 nodos, 390 candidatos, reglas `mirrorOf`/`creates`, invariancia, EXP-E, EXP-A, forma definitiva `2 × 4` (`LR`) y 12 ayudas cromáticas |
 | `src/tesseractFlowGraph.ts` | Extracción dinámica del grafo dirigido real/virtual y polaridades de cuadrante sobre los 6 conceptos desde `tesseractData` (modo limpio por defecto + 12 capas cromáticas) |
 | `src/TesseractFlowchart.tsx` | Visualización interactiva en **D3** (`d3.zoom`, `d3.drag`, filtrado `real _ / virtual ...`) y proyección de Schlegel interior/exterior |
-| `src/appData.ts` | Capa de datos del navegador: embebe `iom_spec.json`, `tcaau_core.json`, datasets y `MANIFEST.sha256` vía Vite y expone los mismos payloads que la API — despliegue 100% estático |
-| `src/sha256.ts` | Implementación SHA-256 pura en TypeScript (vectores FIPS 180-4 verificados), compartida por navegador y servidor |
 | `src/evalAuditExport.ts` | Generación determinista de paquetes `.json` (`liveReport` + `editedAnnotations`) para auditoría externa en EXP-A |
 | `src/specJsonSyntax.ts` & `src/SpecMetadataSidePanel.tsx` | Tokenizador JSON y panel lateral colapsable de auditoría técnica para `specData` en la pestaña **Núcleo** |
-| `server.ts`, `src/App.tsx` & `src/TcaauCoreSection.tsx` | Servidor Express (`/api/*`, opcional para consumo externo) y aplicación web React + Tailwind CSS que ejecuta todo el núcleo en el navegador |
+| `server.ts`, `src/App.tsx` & `src/TcaauCoreSection.tsx` | Servidor Express (`/api/*`) y aplicación web React + Tailwind CSS en puerto `3000` |
 | `src/*.test.ts` | Pruebas unitarias deterministas (`node:test`) de reglas formales, núcleo TCAAU, teseracto `{4,3,3}`, grafo D3, exportación `.json` y auditoría `specData` |
 
 ## Documentación de sentido y cosmología
 
 | Documento | Rol |
 |-----------|-----|
-| [`public/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo_0c337dfc.pdf`](public/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo_0c337dfc.pdf) | **Texto canónico completo** revisado de la TCAAU (28 de noviembre de 2026, 41 pp. · integrado con Figura 2 `LRGF13` y Figura 3 `13LRGF`) |
+| [`public/assets/aistudio/PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf`](public/assets/aistudio/PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf) | **Texto canónico completo restituido** de la TCAAU (28 de noviembre de 2026, 41 pp. · Figura 2 `LR` 16:57 y Figura 3 21:17) |
 | [`docs/TCAAU.md`](docs/TCAAU.md) | **Tratado sistemático** de la TCAAU: axiomática `A1–A8`, `D10–D13`, `R1–R8`, proyección `2 × 4` definitiva, superposición `§7.7`, integración `§11`, ideas `I1–I8` y programa `P1–P7` |
 | [`docs/COSMOLOGIA_DEL_MICTLAN.md`](docs/COSMOLOGIA_DEL_MICTLAN.md) | Modelo completo de correspondencia universal, dominios real/virtual, 4ª/5ª perspectivas, reflejo de la realidad y ofrenda como acto de creación |
 | [`docs/MAPA_CONEXIONES_REAL_VIRTUAL.md`](docs/MAPA_CONEXIONES_REAL_VIRTUAL.md) | Mapa operativo de cuatro fases: polaridad real/virtual, mediadores mundo/vacío y espejo de realidad |

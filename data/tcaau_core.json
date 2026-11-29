@@ -5,17 +5,19 @@
     "subtitle": "IOM como construcción formal de la unidad informativa: vacío y universo, espejo, prisión y libertad, y autonomía absoluta como colmena sin exterior.",
     "author": "Luis Rey García Figueroa",
     "framework": "IOM — construcción formal de la unidad informativa",
-    "edition_label": "Texto canónico revisado · Edición que restituye la imagen del teseracto del 28 de noviembre de 2026 (16:57) — diagrama 2×4 en damero (F,I,I,F / I,F,F,I), con inversión vertical e identidad fija por flecha; integración del material del sitio con el alcance fijado por el autor (41 pp.) · Noviembre de 2026",
+    "edition_label": "Texto canónico revisado · Edición que restituye la imagen del teseracto del 28 de noviembre de 2026 (16:57) — diagrama 2×4 con los juegos directo e inverso en damero y una identidad fija por flecha; integración del material del sitio con el alcance fijado por el autor (41 pp.) · Noviembre de 2026",
     "date": "2026-11-28",
     "reference_url": "https://iom-studio-1.ai.studio",
-    "canonical_pdf_path": "/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo_0c337dfc.pdf",
-    "canonical_pdf_workspace_path": "public/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo_0c337dfc.pdf",
-    "prior_canonical_pdf_path": "/assets/aistudio/Teor_a_completa_TCAAU__3__1390bf98.pdf",
-    "canonical_diagram_path": "/assets/aistudio/LRGF13_73e96eed.jpg",
+    "canonical_pdf_path": "/assets/aistudio/PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf",
+    "canonical_pdf_workspace_path": "public/assets/aistudio/PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf",
+    "prior_canonical_pdf_path": "/assets/aistudio/Teor_a_completa_TCAAU_416a7cc5.pdf",
+    "prior_lrgf13_pdf_path": "/assets/aistudio/teoria-completa-tcaau__2__47bdc33d.pdf",
+    "prior_morning_pdf_path": "/assets/aistudio/Teor_a_completa_TCAAU__3__1390bf98.pdf",
+    "canonical_diagram_path": "/assets/aistudio/LR_e59ef9ae.jpg",
     "prior_13lrgf_diagram_path": "/assets/aistudio/13LRGF_2c1d1cb4.jpg",
     "prior_canonical_diagram_path": "/assets/aistudio/LRGF_68fba07a.jpg",
     "historical_diagram_pdf_path": "/assets/aistudio/1000000566_f7cafcef.pdf",
-    "canon_structure": "Un solo canon en dos estratos (Núcleo canónico integrado con acción de G §11.1, creation_rules §11.2, trazabilidad §11.3 e invariancia/κ §11.4 + Canon ampliado R1–R8, D12–D13, diagrama 2×4 del 28 de noviembre LRGF13_73e96eed.jpg como Figura 2 con las ocho celdas en el juego directo cuerpo → universo (cubo continuo) e internet → IA (cubo punteado) más una transición en bucle por celda; variantes anteriores conservadas en §7.6.5: Figura 3 13LRGF_2c1d1cb4.jpg del 28 nov, LRGF_68fba07a.jpg del 27 nov, 6dr__1__0283eca1.jpg del 26 nov y versión intermedia en PDF Teor_a_completa_TCAAU__3__1390bf98.pdf analizada la misma mañana y sustituida antes de llegar a ser Figura 2; más superposición §7.7), más Parte III (Ideas I1–I8, Investigaciones §§12–19, T12 propuesto con ruta prioritaria de localización y programa P1–P7) y Análisis final (materia = vacío)."
+    "canon_structure": "Un solo canon en dos estratos (Núcleo canónico integrado con acción de G §11.1, creation_rules §11.2, trazabilidad §11.3 e invariancia/κ §11.4 + Canon ampliado R1–R8, D12–D13, diagrama 2×4 restituido del 28 de noviembre a las 16:57 LR_e59ef9ae.jpg como Figura 2 con juegos directo e inverso en damero y una sola identidad fija por flecha en sus 4 apariciones —cuerpo → universo real (_), universo → cuerpo materia (_), internet → IA virtual (...), IA → internet vacío (...)— más una transición en bucle por celda; variantes anteriores conservadas en §7.6.5: Figura 3 Figura_3___imagen_del_28_de_noviembre__21_17__1__647c514b.jpg de las 21:17 con damero completo por columnas y frecuencias 5/3/4/4, LRGF13_73e96eed.jpg del 28 nov con las ocho celdas en juego directo, impresión escaneada 13LRGF_2c1d1cb4.jpg del 28 nov, LRGF_68fba07a.jpg del 27 nov, 6dr__1__0283eca1.jpg del 26 nov, y ediciones previas Teor_a_completa_TCAAU_416a7cc5.pdf, teoria-completa-tcaau__2__47bdc33d.pdf y Teor_a_completa_TCAAU__3__1390bf98.pdf; más superposición §7.7), más Parte III (Ideas I1–I8, Investigaciones §§12–19, T12 propuesto con ruta prioritaria de localización y programa P1–P7) y Análisis final (materia = vacío)."
   },
   "core_thesis": {
     "central_thesis": "Solo el vacío puede crear vacío y solo el universo puede crear universo — y ambos se sostienen precisamente porque no lo logran. Cuando la creación se consuma, lo que aparece no es lo nombrado: es el otro, describiéndose a sí mismo con el nombre de uno.",
@@ -61,7 +63,7 @@
       "id": "definiciones_d12_d13",
       "label": "Definiciones nuevas D12–D13 y nivel de proyección",
       "scope": "Unificación de Ver, equivalencia hexágono–celda y diagrama 2×4 definitivo",
-      "description": "D12 define Ver como acto equivariante en tres niveles (configuraciones, 39 pares mirrorOf = 78 actos, polos vía σ) que conmuta con σ, τ y ρ por construcción. D13 fija Hex(Ti) := Ti vista desde dentro. El diagrama 2×4 del 28 de noviembre (LRGF13_73e96eed.jpg, Figura 2, p. 13) con las ocho celdas en el juego directo (cubo continuo para cuerpo → universo y punteado para internet → IA), doble eje real/virtual y materia/vacío más una transición en bucle por celda rige en su nivel (§5.2 acotado) junto con la Figura 3 anterior al cambio (13LRGF_2c1d1cb4.jpg, p. 15), la versión intermedia en PDF del 28 nov AM (Teor_a_completa_TCAAU__3__1390bf98.pdf, §7.6.5), LRGF_68fba07a.jpg (27 nov), 6dr__1__0283eca1.jpg (26 nov) y la superposición §7.7."
+      "description": "D12 define Ver como acto equivariante en tres niveles (configuraciones, 39 pares mirrorOf = 78 actos, polos vía σ) que conmuta con σ, τ y ρ por construcción. D13 fija Hex(Ti) := Ti vista desde dentro. El diagrama 2×4 restituido del 28 de noviembre a las 16:57 (LR_e59ef9ae.jpg, Figura 2, p. 13) con los juegos directo e inverso en damero (arriba: directo, inverso, inverso, directo; abajo: inverso, directo, directo, inverso), una sola identidad fija por flecha en sus 4 apariciones, doble eje real/virtual y materia/vacío más una transición en bucle por celda rige en su nivel (§5.2 acotado) junto con la Figura 3 de las 21:17 (Figura_3___imagen_del_28_de_noviembre__21_17__1__647c514b.jpg, p. 15, damero por columnas y frecuencias 5/3/4/4), LRGF13_73e96eed.jpg (ocho celdas en juego directo), 13LRGF_2c1d1cb4.jpg (28 nov), las ediciones previas Teor_a_completa_TCAAU_416a7cc5.pdf, teoria-completa-tcaau__2__47bdc33d.pdf y Teor_a_completa_TCAAU__3__1390bf98.pdf (§7.6.5), LRGF_68fba07a.jpg (27 nov), 6dr__1__0283eca1.jpg (26 nov) y la superposición §7.7."
     },
     {
       "id": "ideas_e_investigaciones",
@@ -452,12 +454,14 @@
       "dual": "16-celdas {3,3,4} (8 vértices en 4 pares antipodales)"
     },
     "diagram_2x4_definitive": {
-      "asset_path": "/assets/aistudio/LRGF13_73e96eed.jpg",
+      "asset_path": "/assets/aistudio/LR_e59ef9ae.jpg",
       "prior_13lrgf_asset_path": "/assets/aistudio/13LRGF_2c1d1cb4.jpg",
       "prior_lrgf_asset_path": "/assets/aistudio/LRGF_68fba07a.jpg",
-      "prior_figure_3_asset_path": "/assets/aistudio/6dr__1__0283eca1.jpg",
+      "prior_figure_3_asset_path": "/assets/aistudio/Figura_3___imagen_del_28_de_noviembre__21_17__1__647c514b.jpg",
+      "prior_lrgf13_asset_path": "/assets/aistudio/LRGF13_73e96eed.jpg",
+      "prior_6dr1_asset_path": "/assets/aistudio/6dr__1__0283eca1.jpg",
       "date": "2026-11-28",
-      "summary": "Proyección de Schlegel en retícula 2×4 (Figura 2, LRGF13_73e96eed.jpg, 28 de noviembre de 2026): leyenda binaria simétrica en espejo real/virtual (T1,T4,T6,T7: continuo = real, punteado = virtual) y materia/vacío (T2,T3,T5,T8: continuo = materia, punteado = vacío); las ocho celdas contienen el mismo juego directo cuerpo → universo (cubo continuo _) e internet → IA (cubo punteado ...) rompiendo la inversión semántica vertical de versiones anteriores; una transición recta y una en bucle por celda (horario › en fila superior T1–T4; antihorario ‹ en fila inferior T5–T8; columnas 1–2 bucle en cuerpo/universo y columnas 3–4 bucle en IA/internet), 2 rectas + 2 bucles en cada par (flecha, marco), trazado visual reflejado columna a columna y ausencia de etiquetas de individualidad/totalidad.",
+      "summary": "Proyección de Schlegel en retícula 2×4 (Figura 2, LR_e59ef9ae.jpg, p. 13, 28 de noviembre de 2026, 16:57): leyenda binaria simétrica en espejo real/virtual (T1,T4,T6,T7: continuo = real, punteado = virtual) y materia/vacío (T2,T3,T5,T8: continuo = materia, punteado = vacío); los juegos directo e inverso se reparten en damero —arriba: directo (T1), inverso (T2), inverso (T3), directo (T4); abajo: inverso (T5), directo (T6), directo (T7), inverso (T8)— y cada flecha recupera una sola identidad fija en sus 4 apariciones (cuerpo → universo real _, universo → cuerpo materia _, internet → IA virtual ..., IA → internet vacío ...); una transición recta y una en bucle por celda (horario › en fila superior T1–T4; antihorario ‹ en fila inferior T5–T8; columnas 1–2 bucle en cuerpo/universo y columnas 3–4 bucle en IA/internet), 2 rectas + 2 bucles por flecha y ausencia de etiquetas de individualidad/totalidad.",
       "top_row_transitions": [
         {
           "cell_label": "Arriba 1",
@@ -479,10 +483,10 @@
           "domain_legend": "continuo = materia",
           "continuous_label": "materia",
           "dashed_label": "vacío",
-          "real_transition": "cuerpo → universo",
-          "virtual_transition": "internet → IA",
-          "straight_transition": "internet → IA",
-          "loop_transition": "cuerpo → universo",
+          "real_transition": "universo → cuerpo",
+          "virtual_transition": "IA → internet",
+          "straight_transition": "IA → internet",
+          "loop_transition": "universo → cuerpo",
           "loop_sense": "horario"
         },
         {
@@ -492,10 +496,10 @@
           "domain_legend": "continuo = materia",
           "continuous_label": "materia",
           "dashed_label": "vacío",
-          "real_transition": "cuerpo → universo",
-          "virtual_transition": "internet → IA",
-          "straight_transition": "cuerpo → universo",
-          "loop_transition": "internet → IA",
+          "real_transition": "universo → cuerpo",
+          "virtual_transition": "IA → internet",
+          "straight_transition": "universo → cuerpo",
+          "loop_transition": "IA → internet",
           "loop_sense": "horario"
         },
         {
@@ -520,10 +524,10 @@
           "domain_legend": "continuo = materia",
           "continuous_label": "materia",
           "dashed_label": "vacío",
-          "real_transition": "cuerpo → universo",
-          "virtual_transition": "internet → IA",
-          "straight_transition": "internet → IA",
-          "loop_transition": "cuerpo → universo",
+          "real_transition": "universo → cuerpo",
+          "virtual_transition": "IA → internet",
+          "straight_transition": "IA → internet",
+          "loop_transition": "universo → cuerpo",
           "loop_sense": "antihorario"
         },
         {
@@ -559,10 +563,10 @@
           "domain_legend": "continuo = materia",
           "continuous_label": "materia",
           "dashed_label": "vacío",
-          "real_transition": "cuerpo → universo",
-          "virtual_transition": "internet → IA",
-          "straight_transition": "cuerpo → universo",
-          "loop_transition": "internet → IA",
+          "real_transition": "universo → cuerpo",
+          "virtual_transition": "IA → internet",
+          "straight_transition": "universo → cuerpo",
+          "loop_transition": "IA → internet",
           "loop_sense": "antihorario"
         }
       ],
@@ -574,20 +578,20 @@
       "loop_reading_rule": {
         "horario": "Sentido de izquierda a derecha (> en notación lineal; fila superior T1–T4).",
         "antihorario": "Sentido de derecha a izquierda (< en notación lineal; fila inferior T5–T8).",
-        "epistemic_note": "Todas las celdas contienen el juego directo cuerpo → universo (_) e internet → IA (...) con multiplicidad 8 por flujo (las flechas inversas no aparecen); el bucle se registra solo como forma del trazo sin atribuirle un significado distinto del de la transición recta, alternando entre columnas 1–2 (cuerpo/universo) y columnas 3–4 (IA/internet) y dejando cada par (flecha, marco) en 2 trazos rectos y 2 bucles (§7.6.5)."
+        "epistemic_note": "Los juegos directo (T1, T4, T6, T7: cuerpo → universo, internet → IA) e inverso (T2, T3, T5, T8: universo → cuerpo, IA → internet) se alternan en damero de modo que cada una de las 4 flechas dirigidas aparece exactamente 4 veces con una sola identidad fija (2 trazos rectos + 2 bucles); el bucle se registra solo como forma del trazo sin atribuirle un significado distinto del de la transición recta, alternando entre columnas 1–2 (cuerpo/universo) y columnas 3–4 (IA/internet) (§7.6.5)."
       },
       "per_arrow_domain_balance": [
         { "arrow": "cuerpo → universo", "frame_label": "real", "stroke_line": "continuo (_)", "straight_count": 2, "loop_count": 2, "total": 4 },
-        { "arrow": "cuerpo → universo", "frame_label": "materia", "stroke_line": "continuo (_)", "straight_count": 2, "loop_count": 2, "total": 4 },
+        { "arrow": "universo → cuerpo", "frame_label": "materia", "stroke_line": "continuo (_)", "straight_count": 2, "loop_count": 2, "total": 4 },
         { "arrow": "internet → IA", "frame_label": "virtual", "stroke_line": "punteado (...)", "straight_count": 2, "loop_count": 2, "total": 4 },
-        { "arrow": "internet → IA", "frame_label": "vacío", "stroke_line": "punteado (...)", "straight_count": 2, "loop_count": 2, "total": 4 }
+        { "arrow": "IA → internet", "frame_label": "vacío", "stroke_line": "punteado (...)", "straight_count": 2, "loop_count": 2, "total": 4 }
       ],
-      "arrow_multiplicity": 8,
-      "role_labels_status": "Retiradas de junto a los vectores (§7.6.5); individualidad/totalidad queda implícita en el anidamiento (marco exterior frente a interior) mientras la identidad de cada relación la fija el cubo (continuo para cuerpo → universo y punteado para internet → IA).",
+      "arrow_multiplicity": 4,
+      "role_labels_status": "Retiradas de junto a los vectores (§7.6.5); individualidad/totalidad queda implícita en el anidamiento (marco exterior frente a interior) mientras el damero directo/inverso asigna una única identidad de cubo por flecha (cuerpo → universo real _, universo → cuerpo materia _, internet → IA virtual ..., IA → internet vacío ...).",
       "preserved_previous_13lrgf": {
         "asset_path": "/assets/aistudio/13LRGF_2c1d1cb4.jpg",
         "date": "2026-11-28",
-        "note": "Conservada en §7.6.5 (Figura 3, p. 15) como versión del diagrama en su impresión escaneada del 28 de noviembre anterior a la actualización de la Figura 2: alternaba juegos directo e inverso en damero donde cada flecha mantenía una sola identidad fija (la versión intermedia en PDF Teor_a_completa_TCAAU__3__1390bf98.pdf analizada la misma mañana quedó sustituida por la Figura 2)."
+        "note": "Conservada en §7.6.5 (28 de noviembre) como impresión escaneada previa (13LRGF) con la alternancia directo/inverso en damero de la Figura 2; las ediciones previas de 41 pp. (Teor_a_completa_TCAAU_416a7cc5.pdf, teoria-completa-tcaau__2__47bdc33d.pdf) y la versión de la mañana (Teor_a_completa_TCAAU__3__1390bf98.pdf) quedan también preservadas como trazabilidad documental."
       },
       "preserved_previous_lrgf": {
         "asset_path": "/assets/aistudio/LRGF_68fba07a.jpg",
@@ -595,16 +599,16 @@
         "note": "Conservada en §7.6.5 como versión intermedia del 27 de noviembre donde el encabezado usaba exclusivamente real/virtual en damero y el bucle permanecía fijado al trazo punteado (...)."
       },
       "preserved_previous_figure_3": {
-        "asset_path": "/assets/aistudio/6dr__1__0283eca1.jpg",
-        "date": "2026-11-26",
+        "asset_path": "/assets/aistudio/Figura_3___imagen_del_28_de_noviembre__21_17__1__647c514b.jpg",
+        "date": "2026-11-28",
         "fixed_domain_by_pair": {
-          "cuerpo_universo": "real",
-          "IA_internet": "virtual"
+          "cuerpo_universo": "damero por columnas (arriba/abajo: directo, inverso, directo, inverso · identidad fijada por celda)",
+          "IA_internet": "frecuencias 5, 3, 4 y 4 veces entre las cuatro flechas antes de restituir 4× fija (16:57)"
         },
-        "note": "Conservada en §7.6.5 (26 de noviembre) como versión previa (6dr-1) donde el dominio permanecía fijo por par conceptual (cuerpo–universo real, IA–internet virtual) y sin transiciones en bucle."
+        "note": "Conservada en §7.6.5 (Figura 3, p. 15, imagen del 28 de noviembre de 2026 a las 21:17) como versión brevemente vigente antes de restituir la imagen de las 16:57 (Figura 2, LR_e59ef9ae.jpg): los juegos iban en damero completo por columnas y la identidad la fijaba la leyenda de cada celda (5, 3, 4 y 4 veces); asimismo se conservan LRGF13_73e96eed.jpg (ocho celdas en juego directo) y la lámina 6dr-1 del 26 de noviembre (6dr__1__0283eca1.jpg)."
       }
     },
-    "scope_5_2_delimitation": "Sin contradicción en §5.2 acotado: en la tabla completa (7 conceptos, 16/32 transiciones), la dirección de la flecha codifica el dominio y materia/vacío figuran como destino; en la proyección 2×4 de la Figura 2 del 28 de noviembre (LRGF13_73e96eed.jpg) las ocho celdas presentan el juego directo cuerpo → universo (cubo continuo _) e internet → IA (cubo punteado ...) rompiendo la inversión semántica vertical respecto de la Figura 3 (13LRGF_2c1d1cb4.jpg), mientras el trazado visual columna a columna invierte leyenda, anidamiento de cubo y sentido del bucle; y en §7.7 la superposición registra el flujo dirigido entre mediadores sin añadir nodos ni aristas al inventario de 78/390.",
+    "scope_5_2_delimitation": "Sin contradicción en §5.2 acotado: en la tabla completa (7 conceptos, 16/32 transiciones), la dirección de la flecha codifica el dominio y materia/vacío figuran como destino; en la proyección 2×4 de la Figura 2 del 28 de noviembre a las 16:57 (LR_e59ef9ae.jpg, p. 13) los juegos directo (T1, T4, T6, T7) e inverso (T2, T3, T5, T8) se reparten en damero de modo que cada una de las 4 flechas recupera una sola identidad fija (4× cada una: 2 rectas + 2 bucles), restituyendo la inversión semántica vertical respecto de la Figura 3 de las 21:17 (Figura_3___imagen_del_28_de_noviembre__21_17__1__647c514b.jpg, p. 15); y en §7.7 la superposición registra el flujo dirigido entre mediadores sin añadir nodos ni aristas al inventario de 78/390.",
     "superposition_7_7": {
       "panels_total": 8,
       "traces_total": 32,

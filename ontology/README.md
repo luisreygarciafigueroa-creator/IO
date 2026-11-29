@@ -1,6 +1,6 @@
 # ontology/
 
-> **Fundamento teórico:** **Teoría completa de la Creación Autónoma Absoluta del Universo (TCAAU)** — [`public/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo_0c337dfc.pdf`](../public/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo_0c337dfc.pdf) · [`docs/TCAAU.md`](../docs/TCAAU.md) · Núcleo legible por máquina: [`data/tcaau_core.json`](../data/tcaau_core.json) (`src/tcaauCore.ts`). Las restricciones OWL/SHACL materializan la signatura de 78 nodos y las relaciones `mirrorOf` / `creates` sin alterar el núcleo combinatorio.
+> **Fundamento teórico:** **Teoría completa de la Creación Autónoma Absoluta del Universo (TCAAU)** — [`public/assets/aistudio/PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf`](../public/assets/aistudio/PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf) · [`docs/TCAAU.md`](../docs/TCAAU.md) · Núcleo legible por máquina: [`data/tcaau_core.json`](../data/tcaau_core.json) (`src/tcaauCore.ts`). Las restricciones OWL/SHACL materializan la signatura de 78 nodos y las relaciones `mirrorOf` / `creates` sin alterar el núcleo combinatorio.
 
 | Archivo | Rol |
 |---------|-----|

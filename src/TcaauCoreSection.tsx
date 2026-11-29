@@ -336,7 +336,7 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                   rel="noreferrer"
                   className="text-[10.5px] font-mono text-amber-300 hover:underline"
                 >
-                  Lámina 28 nov (LRGF13)
+                  Lámina 28 nov (LR · Fig. 2)
                 </a>
               </div>
               <p className="text-slate-300 text-[11px] leading-relaxed">

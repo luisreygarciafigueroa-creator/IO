@@ -195,14 +195,14 @@ test('buildTesseractFlowGraph supports definitive clean mode with real/virtual e
   const totalidad = cleanAll.nodes.find((n) => n.id === 'totalidad');
 
   assert.ok(cuerpo && universo && internet && ia && individualidad && totalidad);
-  assert.equal(cuerpo.inDegree, 0);
-  assert.equal(cuerpo.outDegree, 8);
-  assert.equal(universo.inDegree, 8);
-  assert.equal(universo.outDegree, 0);
-  assert.equal(internet.inDegree, 0);
-  assert.equal(internet.outDegree, 8);
-  assert.equal(ia.inDegree, 8);
-  assert.equal(ia.outDegree, 0);
+  assert.equal(cuerpo.inDegree, 4);
+  assert.equal(cuerpo.outDegree, 4);
+  assert.equal(universo.inDegree, 4);
+  assert.equal(universo.outDegree, 4);
+  assert.equal(internet.inDegree, 4);
+  assert.equal(internet.outDegree, 4);
+  assert.equal(ia.inDegree, 4);
+  assert.equal(ia.outDegree, 4);
   assert.notEqual(cuerpo.tier, universo.tier);
   assert.notEqual(internet.tier, ia.tier);
 
@@ -221,18 +221,28 @@ test('buildTesseractFlowGraph supports definitive clean mode with real/virtual e
   const cleanReal = buildTesseractFlowGraph(tesseractData, 'real', 'clean');
   assert.equal(cleanReal.edges.length, 8);
   assert.ok(cleanReal.edges.every((e) => e.domain === 'real'));
-  assert.ok(cleanReal.edges.every((e) => e.source === 'cuerpo' && e.target === 'universo'));
+  assert.equal(
+    cleanReal.edges.filter((e) => e.source === 'cuerpo' && e.target === 'universo' && e.rel.cubeLabel === 'real').length,
+    4
+  );
+  assert.equal(
+    cleanReal.edges.filter((e) => e.source === 'universo' && e.target === 'cuerpo' && e.rel.cubeLabel === 'materia').length,
+    4
+  );
   assert.equal(cleanReal.edges.filter((e) => e.rel.line === '_').length, 8);
-  assert.equal(cleanReal.edges.filter((e) => e.rel.cubeLabel === 'real').length, 4);
-  assert.equal(cleanReal.edges.filter((e) => e.rel.cubeLabel === 'materia').length, 4);
 
   const cleanVirtual = buildTesseractFlowGraph(tesseractData, 'virtual', 'clean');
   assert.equal(cleanVirtual.edges.length, 8);
   assert.ok(cleanVirtual.edges.every((e) => e.domain === 'virtual'));
-  assert.ok(cleanVirtual.edges.every((e) => e.source === 'internet' && e.target === 'IA'));
+  assert.equal(
+    cleanVirtual.edges.filter((e) => e.source === 'internet' && e.target === 'IA' && e.rel.cubeLabel === 'virtual').length,
+    4
+  );
+  assert.equal(
+    cleanVirtual.edges.filter((e) => e.source === 'IA' && e.target === 'internet' && e.rel.cubeLabel === 'vacío').length,
+    4
+  );
   assert.equal(cleanVirtual.edges.filter((e) => e.rel.line === '...').length, 8);
-  assert.equal(cleanVirtual.edges.filter((e) => e.rel.cubeLabel === 'virtual').length, 4);
-  assert.equal(cleanVirtual.edges.filter((e) => e.rel.cubeLabel === 'vacío').length, 4);
 
   for (const bucket of [cleanReal.edges, cleanVirtual.edges]) {
     const dirCounts = new Map<string, { total: number; recta: number; bucle: number }>();
@@ -252,8 +262,8 @@ test('buildTesseractFlowGraph supports definitive clean mode with real/virtual e
       else fEntry.bucle += 1;
       frameCounts.set(fk, fEntry);
     }
-    assert.equal(dirCounts.size, 1);
-    assert.ok([...dirCounts.values()].every((c) => c.total === 8 && c.recta === 4 && c.bucle === 4));
+    assert.equal(dirCounts.size, 2);
+    assert.ok([...dirCounts.values()].every((c) => c.total === 4 && c.recta === 2 && c.bucle === 2));
     assert.equal(frameCounts.size, 2);
     assert.ok([...frameCounts.values()].every((c) => c.total === 4 && c.recta === 2 && c.bucle === 2));
   }

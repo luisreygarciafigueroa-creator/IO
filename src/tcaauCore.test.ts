@@ -13,19 +13,42 @@ import {
 test('tcaauCore extracts complete canonical formal core (A1–A8, D10–D13, Corolario D11/P11, R1–R8, T1–T12, I1–I8, P1–P7)', () => {
   const core = loadTcaauCore();
 
-  assert.equal(core.canonical_edition.canonical_pdf_path, '/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo_0c337dfc.pdf');
+  assert.equal(
+    core.canonical_edition.canonical_pdf_path,
+    '/assets/aistudio/PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf'
+  );
   assert.equal(
     core.canonical_edition.prior_canonical_pdf_path,
+    '/assets/aistudio/Teor_a_completa_TCAAU_416a7cc5.pdf'
+  );
+  assert.equal(
+    core.canonical_edition.prior_lrgf13_pdf_path,
+    '/assets/aistudio/teoria-completa-tcaau__2__47bdc33d.pdf'
+  );
+  assert.equal(
+    core.canonical_edition.prior_morning_pdf_path,
     '/assets/aistudio/Teor_a_completa_TCAAU__3__1390bf98.pdf'
   );
   assert.equal(
-    fs.existsSync(path.join(process.cwd(), 'public', core.canonical_edition.prior_canonical_pdf_path.replace(/^\/+/, ''))),
+    fs.existsSync(path.join(process.cwd(), 'public', core.canonical_edition.prior_canonical_pdf_path!.replace(/^\/+/, ''))),
     true
   );
-  assert.equal(core.canonical_edition.canonical_diagram_path, '/assets/aistudio/LRGF13_73e96eed.jpg');
+  assert.equal(
+    fs.existsSync(path.join(process.cwd(), 'public', core.canonical_edition.prior_lrgf13_pdf_path!.replace(/^\/+/, ''))),
+    true
+  );
+  assert.equal(core.canonical_edition.canonical_diagram_path, '/assets/aistudio/LR_e59ef9ae.jpg');
   assert.equal(core.canonical_edition.prior_13lrgf_diagram_path, '/assets/aistudio/13LRGF_2c1d1cb4.jpg');
   assert.equal(core.canonical_edition.prior_canonical_diagram_path, '/assets/aistudio/LRGF_68fba07a.jpg');
-  assert.equal(core.tesseract_and_projections.diagram_2x4_definitive.prior_figure_3_asset_path, '/assets/aistudio/6dr__1__0283eca1.jpg');
+  assert.equal(
+    core.tesseract_and_projections.diagram_2x4_definitive.prior_figure_3_asset_path,
+    '/assets/aistudio/Figura_3___imagen_del_28_de_noviembre__21_17__1__647c514b.jpg'
+  );
+  assert.equal(
+    core.tesseract_and_projections.diagram_2x4_definitive.prior_lrgf13_asset_path,
+    '/assets/aistudio/LRGF13_73e96eed.jpg'
+  );
+  assert.equal(core.tesseract_and_projections.diagram_2x4_definitive.prior_6dr1_asset_path, '/assets/aistudio/6dr__1__0283eca1.jpg');
 
   assert.deepEqual(
     core.axioms.map((a) => a.id),

@@ -29,18 +29,6 @@ import {
   type TesseractColoringSpec,
   type TesseractColorMode,
 } from './TesseractFlowchart.tsx';
-import {
-  loadDomainMappingPayload,
-  loadIndependentEvalPayload,
-  loadQuizPayload,
-  loadSpecPayload,
-  loadTcaauCorePayload,
-  loadTesseractPayload,
-  loadTriadsPayload,
-  runInvariancePayload,
-  scoreIndependentEvalPayload,
-  scoreQuizPayload,
-} from './appData';
 import { buildEvalAuditFilename, serializeEvalAuditPayload } from './evalAuditExport';
 import { SpecMetadataSidePanel } from './SpecMetadataSidePanel';
 import { TcaauCoreSection, type TcaauCorePayload } from './TcaauCoreSection';
@@ -276,6 +264,8 @@ interface TesseractResponse {
     cleanPrior13LrgfAssetPath?: string;
     cleanPriorLrgfAssetPath?: string;
     cleanFigura3AssetPath?: string;
+    cleanPriorLrgf13AssetPath?: string;
+    cleanPrior6dr1AssetPath?: string;
     cleanPriorAssetPath?: string;
     cleanTsst13AssetPath?: string;
     cleanLegacyAssetPath?: string;
@@ -291,6 +281,8 @@ interface TesseractResponse {
     pdfPath?: string;
     canonicalPdfPath?: string;
     priorCanonicalPdfPath?: string;
+    priorLrgf13PdfPath?: string;
+    priorMorningPdfPath?: string;
     colorAssets?: Array<{
       id: TesseractColorMode;
       assetTag: string;
@@ -316,6 +308,8 @@ interface TesseractResponse {
     prior13LrgfAssetPath?: string;
     priorLrgfAssetPath?: string;
     figura3AssetPath?: string;
+    priorLrgf13AssetPath?: string;
+    prior6dr1AssetPath?: string;
     priorAssetPath?: string;
     tsst13AssetPath?: string;
     legacyAssetPath?: string;
@@ -479,22 +473,26 @@ export default function App() {
       try {
         setLoading(true);
         const [specRes, triadsRes, invRes, evalRes, domRes, quizRes, tessRes, tcaauRes] = await Promise.all([
-          Promise.resolve(loadSpecPayload()),
-          Promise.resolve(loadTriadsPayload()),
-          Promise.resolve(runInvariancePayload()),
-          Promise.resolve(loadIndependentEvalPayload()),
-          Promise.resolve(loadDomainMappingPayload()),
-          Promise.resolve(loadQuizPayload()),
-          Promise.resolve(loadTesseractPayload()),
-          loadTcaauCorePayload(),
+          fetch('/api/spec').then((r) => r.json()),
+          fetch('/api/triads').then((r) => r.json()),
+          fetch('/api/invariance', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({}),
+          }).then((r) => r.json()),
+          fetch('/api/independent-eval').then((r) => r.json()),
+          fetch('/api/domain-mapping').then((r) => r.json()),
+          fetch('/api/quiz').then((r) => r.json()),
+          fetch('/api/tesseract').then((r) => r.json()),
+          fetch('/api/tcaau-core').then((r) => r.json()),
         ]);
 
         setSpecData(specRes);
         setNodes(triadsRes.nodes);
         setCandidates(triadsRes.relationCandidates);
         setInvarianceData(invRes);
-        setEvalData(evalRes as unknown as IndependentEvalResponse);
-        setEditedAnnotations((evalRes as unknown as IndependentEvalResponse).annotations);
+        setEvalData(evalRes);
+        setEditedAnnotations(evalRes.annotations);
         setLiveReport(evalRes.report);
         setDomainData(domRes);
         setQuizData(quizRes);
@@ -515,11 +513,27 @@ export default function App() {
   }, [ruleSource, ruleTarget]);
 
   useEffect(() => {
-    if (!ruleSource || !ruleTarget) {
-      setRuleResult(null);
-      return;
+    if (!ruleSource || !ruleTarget) return;
+    const controller = new AbortController();
+    async function checkRule() {
+      try {
+        const res = await fetch('/api/rule-check', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ source: ruleSource, target: ruleTarget }),
+          signal: controller.signal,
+        });
+        if (!res.ok) return;
+        const data = (await res.json()) as RuleCheckResult;
+        if (!controller.signal.aborted && data && typeof data.relation === 'string') {
+          setRuleResult(data);
+        }
+      } catch {
+        // Fallback already computed synchronously by syncRuleResult
+      }
     }
-    setRuleResult(evaluatePairRule(ruleSource, ruleTarget));
+    checkRule();
+    return () => controller.abort();
   }, [ruleSource, ruleTarget]);
 
   const activeRuleResult =
@@ -555,9 +569,14 @@ export default function App() {
     return m;
   }, [nodes]);
 
-  function runInvarianceWithCorruption(idx: number) {
+  async function runInvarianceWithCorruption(idx: number) {
     setCorruptIdx(idx);
-    setInvarianceData(runInvariancePayload(idx));
+    const res = await fetch('/api/invariance', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ corruptCandidateIndex: idx }),
+    }).then((r) => r.json());
+    setInvarianceData(res);
   }
 
   async function updateEvalAnnotation(
@@ -580,7 +599,11 @@ export default function App() {
       }),
     };
     setEditedAnnotations(next);
-    const res = scoreIndependentEvalPayload(next, 3);
+    const res = await fetch('/api/independent-eval/score', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ annotations: next, minAnnotators: 3 }),
+    }).then((r) => r.json());
     if (res.report) setLiveReport(res.report);
   }
 
@@ -605,8 +628,13 @@ export default function App() {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
-  function submitQuiz() {
-    setQuizScore(scoreQuizPayload(quizAnswers));
+  async function submitQuiz() {
+    const res = await fetch('/api/quiz/score', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ answers: quizAnswers }),
+    }).then((r) => r.json());
+    setQuizScore(res);
   }
 
   if (loading) {
@@ -655,11 +683,11 @@ export default function App() {
                 <a
                   href={
                     tesseractData?.instruction.canonicalPdfPath ??
-                    '/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo_0c337dfc.pdf'
+                    '/assets/aistudio/PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf'
                   }
                   target="_blank"
                   rel="noreferrer"
-                  title="Teoría completa de la Creación Autónoma Absoluta del Universo — Edición revisada del 28 de noviembre de 2026 (41 pp., PDF)"
+                  title="Teoría completa de la Creación Autónoma Absoluta del Universo — Edición que restituye la imagen del teseracto del 28 de noviembre de 2026 (16:57) (41 pp., PDF)"
                   className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-mono rounded bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 border border-amber-400/40 transition"
                 >
                   <FileText className="w-3 h-3" />
@@ -1300,20 +1328,20 @@ export default function App() {
                     1 teseracto · {tesseractData.geometry.cubicCells} proyecciones (2 × 4)
                   </span>
                   <span className="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-                    forma definitiva (LRGF13 · 28 nov) · {allColorings.length} ayudas cromáticas · {tesseractData.verification.totalRelations} transiciones
+                    forma definitiva (LR · 28 nov) · {allColorings.length} ayudas cromáticas · {tesseractData.verification.totalRelations} transiciones
                   </span>
                 </div>
               </div>
 
               <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-mono">
-                <span className="text-slate-500 mr-1">Láminas fuente (19):</span>
+                <span className="text-slate-500 mr-1">Láminas fuente (23):</span>
                 {tesseractData.instruction.canonicalPdfPath && (
                   <a
                     href={tesseractData.instruction.canonicalPdfPath}
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-1 px-2 py-0.5 rounded border bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 border-amber-400/40 font-semibold transition"
-                    title="Teoría completa de la Creación Autónoma Absoluta del Universo — Edición revisada del 28 de noviembre de 2026 (41 pp., Figura 2 p. 13 y Figura 3 pp. 15–16, PDF)"
+                    title="Teoría completa de la Creación Autónoma Absoluta del Universo — Edición que restituye la imagen del teseracto del 28 de noviembre de 2026 (16:57) (41 pp., Figura 2 p. 13 LR y Figura 3 p. 15 imagen de las 21:17, PDF)"
                   >
                     <FileText className="w-3 h-3" />
                     Texto canónico TCAAU (PDF)
@@ -1325,10 +1353,34 @@ export default function App() {
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-1 px-2 py-0.5 rounded border bg-slate-800/80 hover:bg-slate-700 text-slate-300 border-slate-700 transition"
-                    title="Versión intermedia en PDF del 28 de noviembre AM conservada en §7.6.5 (p. 16), sustituida antes de que LRGF13 pasara a ser Figura 2"
+                    title="Edición previa del 28 de noviembre (41 pp., 416a7cc5) con Figura 2 LR (16:57) y Figura 3 LRGF13"
                   >
                     <FileText className="w-3 h-3" />
-                    PDF previo (28 nov AM)
+                    PDF previo (41 pp.)
+                  </a>
+                )}
+                {tesseractData.instruction.priorLrgf13PdfPath && (
+                  <a
+                    href={tesseractData.instruction.priorLrgf13PdfPath}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded border bg-slate-800/80 hover:bg-slate-700 text-slate-300 border-slate-700 transition"
+                    title="Edición anterior del 28 de noviembre (41 pp., 47bdc33d) donde LRGF13 figuraba como Figura 2"
+                  >
+                    <FileText className="w-3 h-3" />
+                    PDF LRGF13 (41 pp.)
+                  </a>
+                )}
+                {tesseractData.instruction.priorMorningPdfPath && (
+                  <a
+                    href={tesseractData.instruction.priorMorningPdfPath}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded border bg-slate-800/80 hover:bg-slate-700 text-slate-300 border-slate-700 transition"
+                    title="Versión intermedia en PDF del 28 de noviembre AM conservada en §7.6.5"
+                  >
+                    <FileText className="w-3 h-3" />
+                    PDF 28 nov AM
                   </a>
                 )}
                 {tesseractData.instruction.cleanAssetPath && (
@@ -1341,9 +1393,31 @@ export default function App() {
                         ? 'bg-slate-100/15 text-white border-slate-300/60 font-semibold'
                         : 'bg-slate-800/80 hover:bg-slate-700 text-slate-200 border-slate-700'
                     }`}
-                    title="Figura 2 (p. 13, 28 nov 2026 · LRGF13): juego directo en las 8 celdas con cubo continuo para cuerpo → universo y punteado para internet → IA + bucle"
+                    title="Figura 2 (p. 13, 28 nov 2026 · 16:57 · LR): juegos directo (T1,T4,T6,T7) e inverso (T2,T3,T5,T8) en damero con una identidad fija por flecha (4× cada una)"
                   >
-                    Forma definitiva (LRGF13 · 28 nov)
+                    Forma definitiva (LR 16:57 · Fig. 2)
+                  </a>
+                )}
+                {tesseractData.instruction.cleanFigura3AssetPath && (
+                  <a
+                    href={tesseractData.instruction.cleanFigura3AssetPath}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="px-2 py-0.5 rounded bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700 transition"
+                    title="Figura 3 (p. 15, 28 nov 2026 · 21:17): damero por columnas con frecuencias 5, 3, 4 y 4 veces previo a restituir la Figura 2 (16:57)"
+                  >
+                    Figura 3 (21:17 · 28 nov)
+                  </a>
+                )}
+                {tesseractData.instruction.cleanPriorLrgf13AssetPath && (
+                  <a
+                    href={tesseractData.instruction.cleanPriorLrgf13AssetPath}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="px-2 py-0.5 rounded bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700 transition"
+                    title="Lámina previa (28 nov 2026 · LRGF13) con las 8 celdas en el juego directo"
+                  >
+                    LRGF13 (8× directo)
                   </a>
                 )}
                 {tesseractData.instruction.cleanPrior13LrgfAssetPath && (
@@ -1352,7 +1426,7 @@ export default function App() {
                     target="_blank"
                     rel="noreferrer"
                     className="px-2 py-0.5 rounded bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700 transition"
-                    title="Figura 3 (§7.6.5, p. 15, 28 nov 2026 · 13LRGF): impresión escaneada anterior a la Figura 2 con alternancia directo/inverso"
+                    title="Impresión escaneada previa (28 nov 2026 · 13LRGF) con alternancia directo/inverso en damero"
                   >
                     13LRGF previa (28 nov)
                   </a>
@@ -1368,15 +1442,15 @@ export default function App() {
                     LRGF intermedia (27 nov)
                   </a>
                 )}
-                {tesseractData.instruction.cleanFigura3AssetPath && (
+                {tesseractData.instruction.cleanPrior6dr1AssetPath && (
                   <a
-                    href={tesseractData.instruction.cleanFigura3AssetPath}
+                    href={tesseractData.instruction.cleanPrior6dr1AssetPath}
                     target="_blank"
                     rel="noreferrer"
                     className="px-2 py-0.5 rounded bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700 transition"
-                    title="Figura 3 (26 nov 2026, §7.6.5): versión 6dr-1 con dominio fijo por par conceptual"
+                    title="Lámina del 26 de noviembre de 2026 (§7.6.5 · 6dr-1) con dominio fijo por par conceptual"
                   >
-                    Figura 3 (6dr-1 · 26 nov)
+                    Lámina 6dr-1 (26 nov)
                   </a>
                 )}
                 {tesseractData.instruction.cleanPriorAssetPath && (
@@ -1538,9 +1612,9 @@ export default function App() {
                           ? 'bg-slate-100/15 text-white border-slate-300/60 font-semibold'
                           : 'bg-slate-900 text-slate-300 hover:text-white border-slate-700'
                       }`}
-                      title="Ver la forma general definitiva del 28 de noviembre sin capas cromáticas (LRGF13)"
+                      title="Ver la forma general definitiva del 28 de noviembre sin capas cromáticas (LR · Fig. 2)"
                     >
-                      Forma definitiva (Sin color · LRGF13 28 nov)
+                      Forma definitiva (Sin color · LR 28 nov)
                     </button>
                     <span className="text-slate-500 text-[10px]">
                       Ayudas cromáticas temporales ({allColorings.length} coloraciones · 6 pares):
@@ -1610,7 +1684,7 @@ export default function App() {
                         real en T1,T4,T6,T7 · materia en T2,T3,T5,T8
                       </div>
                       <div className="font-mono text-[10px] text-slate-400 mt-0.5">
-                        cuerpo → universo · 4 real + 4 materia = 8 total
+                        cuerpo → universo (4 real) · universo → cuerpo (4 materia)
                       </div>
                     </button>
 
@@ -1634,7 +1708,7 @@ export default function App() {
                         virtual en T1,T4,T6,T7 · vacío en T2,T3,T5,T8
                       </div>
                       <div className="font-mono text-[10px] text-slate-400 mt-0.5">
-                        internet → IA · 4 virtual + 4 vacío = 8 total
+                        internet → IA (4 virtual) · IA → internet (4 vacío)
                       </div>
                     </button>
 
@@ -1651,7 +1725,7 @@ export default function App() {
                         recta · bucle: horario ↻ sup / antihorario ↺ inf
                       </div>
                       <div className="font-mono text-[10px] text-slate-400 mt-0.5">
-                        Abajo i invierte real/virtual ↔ materia/vacío, cubo y flecha
+                        Abajo i invierte real/virtual ↔ materia/vacío, cubo y juego
                       </div>
                     </button>
                   </div>
@@ -1710,7 +1784,7 @@ export default function App() {
 
             <section className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
               <div className="bg-slate-900/70 border border-slate-800 rounded-xl p-3.5">
-                <div className="text-slate-400">Forma definitiva (LRGF13)</div>
+                <div className="text-slate-400">Forma definitiva (LR · Fig. 2)</div>
                 <div className="text-lg font-mono text-emerald-300 mt-1">
                   {tesseractData.verification.cleanFormVerified ? 'VERIFICADO' : 'ERROR'}
                 </div>
@@ -1728,7 +1802,7 @@ export default function App() {
                     ? 'VERIFICADO'
                     : 'ERROR'}
                 </div>
-                <div className="text-[11px] text-slate-500">1 recta + 1 bucle · 2 recta + 2 bucle por flecha</div>
+                <div className="text-[11px] text-slate-500">1 recta + 1 bucle · 2 rectas + 2 bucles por flecha</div>
               </div>
               <div className="bg-slate-900/70 border border-slate-800 rounded-xl p-3.5">
                 <div className="text-slate-400">
@@ -1795,7 +1869,7 @@ export default function App() {
                   <div className="flex-1 border-t-2 border-dashed border-slate-700" />
                   <span className="px-2.5 py-0.5 rounded bg-slate-950 border border-slate-800 font-mono text-[10px] text-slate-400 text-center max-w-[calc(100%-2rem)]">
                     {isCleanMode
-                      ? 'plano de inversión vertical · invierte real/virtual ↔ materia/vacío, cubo y flecha (↻ ↔ ↺)'
+                      ? 'plano de inversión vertical · invierte real/virtual ↔ materia/vacío, cubo y juego (↻ ↔ ↺)'
                       : 'plano de inversión horizontal · real/virtual ↔ individualidad/totalidad · materia/vacío ↔ evolución/involución'}
                   </span>
                   <div className="flex-1 border-t-2 border-dashed border-slate-700" />

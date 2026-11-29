@@ -1,6 +1,6 @@
 # Propuesta de integración metodológica: mapeo de dominios al marco I.O.
 
-> Guía operativa para alinear dominios (cosmología náhuatl y otros) a las cinco perspectivas y trece tríadas, con fundamento en la **TCAAU** ([`Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo_0c337dfc.pdf`](../public/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo_0c337dfc.pdf), [`TCAAU.md`](TCAAU.md), [`../data/tcaau_core.json`](../data/tcaau_core.json)), manteniendo separados el núcleo demostrado, las ideas (`I8`/`P7`, `21` categorías `L0–L4`) y el registro de encuentro (`§11.5`).  
+> Guía operativa para alinear dominios (cosmología náhuatl y otros) a las cinco perspectivas y trece tríadas, con fundamento en la **TCAAU** ([`PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf`](../public/assets/aistudio/PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf), [`TCAAU.md`](TCAAU.md), [`../data/tcaau_core.json`](../data/tcaau_core.json)), manteniendo separados el núcleo demostrado, las ideas (`I8`/`P7`, `21` categorías `L0–L4`) y el registro de encuentro (`§11.5`).  
 > Bajo el criterio de no-subordinación ($D11$, $R7$) y el Corolario `D11/P11` (`§11.3–§11.4`), el control sin exterior exige reconteo ejecutable desde dentro ($I6$) y criterio de clausura; la anotación ciega interanotador no funda el marco por sí sola.  
 > Catálogo: [`CATALOGO_DOMINIOS.md`](CATALOGO_DOMINIOS.md) · Relaciones: [`RELACIONES_OPERATIVAS.md`](RELACIONES_OPERATIVAS.md) · Protocolo: [`PROTOCOLO_DE_MAPEO.md`](PROTOCOLO_DE_MAPEO.md)
 
@@ -96,9 +96,9 @@ Metodología: [`VALIDACION_INDEPENDIENTE.md`](VALIDACION_INDEPENDIENTE.md). Dato
 ```bash
 npm install
 npm run lint
-npx tsx --test src/iomEngine.test.ts src/tcaauCore.test.ts src/tesseractFlowGraph.test.ts src/evalAuditExport.test.ts src/specJsonSyntax.test.ts src/formalRules.test.ts src/assetPaths.test.ts src/sha256.test.ts
+npx tsx --test src/iomEngine.test.ts src/tcaauCore.test.ts src/tesseractFlowGraph.test.ts src/evalAuditExport.test.ts src/specJsonSyntax.test.ts
 npm run build
 npm run dev
 ```
 
-Este flujo vincula la comprobación estática de tipos y el reconteo determinista ($I6$) del núcleo formal TCAAU (`src/tcaauCore.ts`, `data/tcaau_core.json`) con el único teseracto `{4,3,3}` en su forma definitiva del 28 de noviembre (`LRGF13_73e96eed.jpg`, preservando `13LRGF_2c1d1cb4.jpg` del 28 nov, `LRGF_68fba07a.jpg` del 27 nov y Figura 3 `6dr__1__0283eca1.jpg`), sus 12 ayudas cromáticas (6 pares involutivos) en D3 y la cartografía del tránsito sin contenedor exógeno ($A1$).
+Este flujo vincula la comprobación estática de tipos y el reconteo determinista ($I6$) del núcleo formal TCAAU (`src/tcaauCore.ts`, `data/tcaau_core.json`) con el único teseracto `{4,3,3}` en su forma definitiva del 28 de noviembre a las 16:57 (`LR_e59ef9ae.jpg`, preservando Figura 3 de las 21:17 `Figura_3___imagen_del_28_de_noviembre__21_17__1__647c514b.jpg`, `LRGF13_73e96eed.jpg`, `13LRGF_2c1d1cb4.jpg`, `LRGF_68fba07a.jpg` y `6dr__1__0283eca1.jpg`), sus 12 ayudas cromáticas (6 pares involutivos) en D3 y la cartografía del tránsito sin contenedor exógeno ($A1$).

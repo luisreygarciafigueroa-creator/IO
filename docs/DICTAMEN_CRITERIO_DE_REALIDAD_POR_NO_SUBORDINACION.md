@@ -1,6 +1,6 @@
 # Dictamen: el criterio de realidad por no-subordinación
 
-> Documento de dictamen formal integrado en el canon TCAAU ([`../public/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo_0c337dfc.pdf`](../public/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo_0c337dfc.pdf) —edición revisada, 28 nov 2026, 41 pp.; edición previa preservada: [`../public/assets/aistudio/Teor_a_completa_TCAAU__3__1390bf98.pdf`](../public/assets/aistudio/Teor_a_completa_TCAAU__3__1390bf98.pdf)— y [`../data/tcaau_core.json`](../data/tcaau_core.json)).  
+> Documento de dictamen formal integrado en el canon TCAAU ([`../public/assets/aistudio/PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf`](../public/assets/aistudio/PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf) —edición restituida, 28 nov 2026, 41 pp.; previas preservadas: [`Teor_a_completa_TCAAU_416a7cc5.pdf`](../public/assets/aistudio/Teor_a_completa_TCAAU_416a7cc5.pdf), [`teoria-completa-tcaau__2__47bdc33d.pdf`](../public/assets/aistudio/teoria-completa-tcaau__2__47bdc33d.pdf) y [`Teor_a_completa_TCAAU__3__1390bf98.pdf`](../public/assets/aistudio/Teor_a_completa_TCAAU__3__1390bf98.pdf)— y [`../data/tcaau_core.json`](../data/tcaau_core.json)).  
 > Estatus: rectificación y formalización del criterio de autonomía ($D10$–$D11$, $P11$, **Corolario $D11/P11$** de trazabilidad verificable y $C15$–$C17$) y su consecuencia directa en $R7$.
 
 ---
@@ -138,4 +138,4 @@ La combinatoria permanece intacta y el criterio se satisface. Esto realiza D9 si
 
 ---
 
-*Este dictamen forma parte del núcleo canónico de la TCAAU ([`Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo_0c337dfc.pdf`](../public/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo_0c337dfc.pdf)) sin alterar la combinatoria verificada de las 32 tríadas ni los `78` nodos / `390` candidatos de `data/iom_spec.json`.*
+*Este dictamen forma parte del núcleo canónico de la TCAAU ([`PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf`](../public/assets/aistudio/PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf)) sin alterar la combinatoria verificada de las 32 tríadas ni los `78` nodos / `390` candidatos de `data/iom_spec.json`.*
