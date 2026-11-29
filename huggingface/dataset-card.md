@@ -67,7 +67,7 @@ La aplicación interactiva (todo corre en el navegador del visitante): [Simple7u
 
 ## Citación
 
-**DOI (v1.10.0):** [10.5281/zenodo.24664551](https://doi.org/10.5281/zenodo.24664551) · **DOI de todas las versiones (Zenodo):** [10.5281/zenodo.24664550](https://doi.org/10.5281/zenodo.24664550)
+**DOI del dataset (Hugging Face):** [10.57967/hf/11986](https://doi.org/10.57967/hf/11986) · **DOI del texto canónico (Zenodo, v1.10.0):** [10.5281/zenodo.24664551](https://doi.org/10.5281/zenodo.24664551) · **DOI de todas las versiones del texto (Zenodo):** [10.5281/zenodo.24664550](https://doi.org/10.5281/zenodo.24664550)
 
 ```bibtex
 @misc{iomtcaau2026,
@@ -75,9 +75,9 @@ La aplicación interactiva (todo corre en el navegador del visitante): [Simple7u
   title        = {Teor{\'i}a completa de la Creaci{\'o}n Aut{\'o}noma Absoluta del Universo (IOM v1.10.0)},
   year         = {2026},
   month        = {11},
+  doi          = {10.57967/hf/11986},
   howpublished = {\url{https://huggingface.co/datasets/Simple7up/iom-tcaau-core}},
-  doi          = {10.5281/zenodo.24664551},
-  note         = {Texto can{\'o}nico: edici{\'o}n restituida del 28 de noviembre de 2026}
+  note         = {Texto can{\'o}nico: edici{\'o}n restituida del 28 de noviembre de 2026 (DOI del release v1.10.0: 10.5281/zenodo.24664551)}
 }
 ```
 

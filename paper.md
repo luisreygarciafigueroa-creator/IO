@@ -57,3 +57,21 @@ La validez del sistema como arquitectura formal se comprueba de manera determini
 Los modelos sintéticos de referencia (`PI-HGAT-T` y perceptrones multicapa) alcanzan exactitud `1.0000` bajo partición *leave-one-triad-out* porque `mirrorOf` y `creates` son funciones deterministas ya codificadas en `(fase, posición)`. Dicha recuperabilidad constituye una tautología informacional y **no** demuestra validez empírica en el mundo externo.
 
 El repositorio **implementa y verifica** una construcción formal de unidad informativa y su articulación con la ontología combinatoria de la TCAAU. No formula predicciones físicas empíricamente falsables ni deriva verdades de consenso estadístico; su validez interna se mide estrictamente por derivabilidad, invariancia y trazabilidad determinista desde las especificaciones canónicas.
+
+---
+
+## Citación
+
+```bibtex
+@misc{iomtcaau2026,
+  author       = {Rey Garc{\'i}a Figueroa, Luis},
+  title        = {Teor{\'i}a completa de la Creaci{\'o}n Aut{\'o}noma Absoluta del Universo (IOM v1.10.0)},
+  year         = {2026},
+  month        = {11},
+  doi          = {10.57967/hf/11986},
+  howpublished = {\url{https://huggingface.co/datasets/Simple7up/iom-tcaau-core}},
+  note         = {Texto can{\'o}nico: edici{\'o}n restituida del 28 de noviembre de 2026 (DOI del release v1.10.0: 10.5281/zenodo.24664551)}
+}
+```
+
+DOI del dataset (Hugging Face): [10.57967/hf/11986](https://doi.org/10.57967/hf/11986). DOI de la versión citada del texto (release v1.10.0, Zenodo): [10.5281/zenodo.24664551](https://doi.org/10.5281/zenodo.24664551). DOI conceptual del texto (todas las versiones): [10.5281/zenodo.24664550](https://doi.org/10.5281/zenodo.24664550).

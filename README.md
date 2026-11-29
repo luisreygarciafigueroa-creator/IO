@@ -103,3 +103,19 @@ Detalle: [`REPRODUCCION.md`](REPRODUCCION.md) · [`EXPERIMENTOS.md`](EXPERIMENTO
 ## Afirmación rigurosa
 
 El repositorio **implementa una construcción formal y verificable de la unidad informativa** fundamentada en la **TCAAU** sobre Node.js 22 y TypeScript. La validez interna se mide por derivabilidad y reconteo determinista desde `data/iom_spec.json`, `data/tcaau_core.json` y la especificación canónica del teseracto único `{4,3,3}` en su proyección `2 × 4` y superposición `§7.7`. La autonomía absoluta no designa un estado alcanzable o destruible ni una pretensión física empíricamente falsable: es el hecho estructural de que toda distinción se traza siempre desde dentro del sistema, sin contenedor exógeno (`A1`, `D11`, `R7`).
+
+## Citación
+
+```bibtex
+@misc{iomtcaau2026,
+  author       = {Rey Garc{\'i}a Figueroa, Luis},
+  title        = {Teor{\'i}a completa de la Creaci{\'o}n Aut{\'o}noma Absoluta del Universo (IOM v1.10.0)},
+  year         = {2026},
+  month        = {11},
+  doi          = {10.57967/hf/11986},
+  howpublished = {\url{https://huggingface.co/datasets/Simple7up/iom-tcaau-core}},
+  note         = {Texto can{\'o}nico: edici{\'o}n restituida del 28 de noviembre de 2026 (DOI del release v1.10.0: 10.5281/zenodo.24664551)}
+}
+```
+
+DOI del dataset (Hugging Face): [10.57967/hf/11986](https://doi.org/10.57967/hf/11986). DOI de la versión citada del texto (release v1.10.0, Zenodo): [10.5281/zenodo.24664551](https://doi.org/10.5281/zenodo.24664551). DOI conceptual del texto (todas las versiones): [10.5281/zenodo.24664550](https://doi.org/10.5281/zenodo.24664550).
