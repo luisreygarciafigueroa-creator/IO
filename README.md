@@ -52,7 +52,7 @@ Las trece tríadas no constituyen una mera taxonomía, sino **modos de composici
 ```bash
 npm install
 npm run lint                                                # Verificación estricta TypeScript (tsc --noEmit)
-npx tsx --test src/iomEngine.test.ts src/tcaauCore.test.ts src/tesseractFlowGraph.test.ts src/evalAuditExport.test.ts src/specJsonSyntax.test.ts
+npx tsx --test src/iomEngine.test.ts src/tcaauCore.test.ts src/tesseractFlowGraph.test.ts src/evalAuditExport.test.ts src/specJsonSyntax.test.ts src/formalRules.test.ts src/assetPaths.test.ts
 npm run build                                               # Compilación de producción (Vite -> dist/)
 npm run dev                                                 # Servidor Express + UI interactiva en http://0.0.0.0:3000
 ```
@@ -60,7 +60,7 @@ npm run dev                                                 # Servidor Express +
 | Prioridad | Criterio                          | Verificación activa |
 |:---------:|-----------------------------------|---------------------|
 | 1         | Punto fijo ($S_{n+1}=S_n$) y núcleo TCAAU | `GET /api/spec` · `GET /api/tcaau-core` · `POST /api/invariance` |
-| 1b        | Reglas formales, `mirrorOf`/`creates` e invariantes `{4,3,3}` / `§7.7` | `npx tsx --test src/iomEngine.test.ts src/tcaauCore.test.ts src/tesseractFlowGraph.test.ts src/evalAuditExport.test.ts src/specJsonSyntax.test.ts` |
+| 1b        | Reglas formales, `mirrorOf`/`creates` e invariantes `{4,3,3}` / `§7.7` | `npx tsx --test src/iomEngine.test.ts src/tcaauCore.test.ts src/tesseractFlowGraph.test.ts src/evalAuditExport.test.ts src/specJsonSyntax.test.ts src/formalRules.test.ts src/assetPaths.test.ts` |
 | 2         | Invariancia no trivial (+ control negativo) | `POST /api/invariance` |
 | 3         | Destino Mictlán (encuentro)       | `GET /api/domain-mapping` (EXP-E — opcional) |
 | 4         | Resonancia κ (encuentro)          | `GET /api/independent-eval` · `POST /api/independent-eval/score` (EXP-A — opcional) |

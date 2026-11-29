@@ -8,7 +8,7 @@
 ```bash
 npm install
 npm run lint                                                                                   # Verificación estricta de tipos TypeScript (tsc --noEmit)
-npx tsx --test src/iomEngine.test.ts src/tcaauCore.test.ts src/tesseractFlowGraph.test.ts src/evalAuditExport.test.ts src/specJsonSyntax.test.ts    # Pruebas unitarias deterministas (reglas, núcleo TCAAU, teseractos, D3, exportación y specData)
+npx tsx --test src/iomEngine.test.ts src/tcaauCore.test.ts src/tesseractFlowGraph.test.ts src/evalAuditExport.test.ts src/specJsonSyntax.test.ts src/formalRules.test.ts src/assetPaths.test.ts    # Pruebas unitarias deterministas (reglas, núcleo TCAAU, teseractos, D3, exportación y specData)
 npm run build                                                                                  # Compila el cliente React/Vite en dist/
 npm run dev                                                                                    # Inicia servidor Express + Vite en http://0.0.0.0:3000
 npm start                                                                                      # Sirve la aplicación compilada en producción (node server.ts)

@@ -1,5 +1,7 @@
 export type RelationLabel = 'none' | 'mirrorOf' | 'creates';
 
+const NODE_ID_PATTERN = /^T\d{2}_(adv|ret)_P[0-2]$/;
+
 export interface EvaluatedPairRule {
   source: string;
   target: string;
@@ -11,7 +13,16 @@ export interface EvaluatedPairRule {
   explanation: string;
 }
 
+export function isValidNodeId(nodeId: string): boolean {
+  return NODE_ID_PATTERN.test(nodeId);
+}
+
 export function parseNodeId(nodeId: string): { triad: number; phase: string; pos: number } {
+  if (!isValidNodeId(nodeId)) {
+    throw new Error(
+      `Identificador de nodo invalido: "${nodeId}". Formato esperado: T##_(adv|ret)_P[0-2].`
+    );
+  }
   const parts = nodeId.split('_');
   return {
     triad: Number(parts[0].slice(1)),
