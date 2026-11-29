@@ -1,7 +1,6 @@
-import fs from 'node:fs';
-import path from 'node:path';
-import crypto from 'node:crypto';
-import { buildTesseractModel, generateArtifacts } from './iomEngine.ts';
+import { sha256Hex } from './sha256.ts';
+import { nodeFileExists, readNodeJsonFile } from './nodeRuntime.ts';
+import { buildTesseractModel, generateArtifacts, type GeneratedArtifacts } from './iomEngine.ts';
 
 export interface TcaauPerspective {
   id: string;
@@ -390,15 +389,24 @@ export interface TcaauCoreVerification {
   researchProblemCount: number;
 }
 
-const ROOT = process.cwd();
-
-export function loadTcaauCore(): TcaauCoreDocument {
-  const fullPath = path.join(ROOT, 'data/tcaau_core.json');
-  return JSON.parse(fs.readFileSync(fullPath, 'utf-8')) as TcaauCoreDocument;
+export interface TcaauCoreFilePresence {
+  canonicalPdf: boolean;
+  canonicalDiagram: boolean;
+  manifest: boolean;
 }
 
-export function extractUnorderedMirrorPairs(): TcaauMirrorPairRecord[] {
-  const artifacts = generateArtifacts();
+export interface TcaauCoreVerifyOptions {
+  artifacts?: GeneratedArtifacts;
+  filePresence?: TcaauCoreFilePresence;
+}
+
+export function loadTcaauCore(): TcaauCoreDocument {
+  return readNodeJsonFile<TcaauCoreDocument>('data/tcaau_core.json');
+}
+
+export function extractUnorderedMirrorPairs(
+  artifacts: GeneratedArtifacts = generateArtifacts()
+): TcaauMirrorPairRecord[] {
   const nodeById = new Map(artifacts.nodes.map((n) => [n.node_id, n]));
   const seenPairs = new Set<string>();
   const pairs: TcaauMirrorPairRecord[] = [];
@@ -460,10 +468,13 @@ export function verifyFourCycleFromSuperposition(core: TcaauCoreDocument): {
   return { closedCycle: derived, isValidFourCycle };
 }
 
-export function verifyTcaauCore(core: TcaauCoreDocument = loadTcaauCore()): TcaauCoreVerification {
-  const artifacts = generateArtifacts();
+export function verifyTcaauCore(
+  core: TcaauCoreDocument = loadTcaauCore(),
+  options?: TcaauCoreVerifyOptions
+): TcaauCoreVerification {
+  const artifacts = options?.artifacts ?? generateArtifacts();
   const tesseract = buildTesseractModel();
-  const mirrorPairs = extractUnorderedMirrorPairs();
+  const mirrorPairs = extractUnorderedMirrorPairs(artifacts);
   const mirrorDirected = artifacts.relationCandidates.filter((c) => c.relation === 'mirrorOf');
   const candidateLookup = new Map(
     artifacts.relationCandidates.map((c) => [`${c.source}->${c.target}`, c.relation])
@@ -598,32 +609,30 @@ export function verifyTcaauCore(core: TcaauCoreDocument = loadTcaauCore()): Tcaa
       mat.mediates_between.join(',') === vac.coincides_with_in_superposition.join(',')
   );
 
-  const canonicalPdfExists =
-    fs.existsSync(path.join(ROOT, core.canonical_edition.canonical_pdf_workspace_path)) &&
-    (!core.canonical_edition.prior_canonical_pdf_path ||
-      fs.existsSync(
-        path.join(ROOT, 'public', core.canonical_edition.prior_canonical_pdf_path.replace(/^\/+/, ''))
-      )) &&
-    (!core.canonical_edition.prior_lrgf13_pdf_path ||
-      fs.existsSync(
-        path.join(ROOT, 'public', core.canonical_edition.prior_lrgf13_pdf_path.replace(/^\/+/, ''))
-      )) &&
-    (!core.canonical_edition.prior_morning_pdf_path ||
-      fs.existsSync(
-        path.join(ROOT, 'public', core.canonical_edition.prior_morning_pdf_path.replace(/^\/+/, ''))
-      ));
-  const canonicalDiagramExists =
-    fs.existsSync(
-      path.join(ROOT, 'public', core.canonical_edition.canonical_diagram_path.replace(/^\/+/, ''))
-    ) &&
-    (!diag.prior_figure_3_asset_path ||
-      fs.existsSync(
-        path.join(ROOT, 'public', diag.prior_figure_3_asset_path.replace(/^\/+/, ''))
-      )) &&
-    (!diag.prior_lrgf13_asset_path ||
-      fs.existsSync(
-        path.join(ROOT, 'public', diag.prior_lrgf13_asset_path.replace(/^\/+/, ''))
-      ));
+  const canonicalPdfExists = options?.filePresence
+    ? Boolean(options.filePresence.canonicalPdf)
+    : nodeFileExists(core.canonical_edition.canonical_pdf_workspace_path) &&
+      (!core.canonical_edition.prior_canonical_pdf_path ||
+        nodeFileExists(
+          `public/${core.canonical_edition.prior_canonical_pdf_path.replace(/^\/+/, '')}`
+        )) &&
+      (!core.canonical_edition.prior_lrgf13_pdf_path ||
+        nodeFileExists(
+          `public/${core.canonical_edition.prior_lrgf13_pdf_path.replace(/^\/+/, '')}`
+        )) &&
+      (!core.canonical_edition.prior_morning_pdf_path ||
+        nodeFileExists(
+          `public/${core.canonical_edition.prior_morning_pdf_path.replace(/^\/+/, '')}`
+        ));
+  const canonicalDiagramExists = options?.filePresence
+    ? Boolean(options.filePresence.canonicalDiagram)
+    : nodeFileExists(
+        `public/${core.canonical_edition.canonical_diagram_path.replace(/^\/+/, '')}`
+      ) &&
+      (!diag.prior_figure_3_asset_path ||
+        nodeFileExists(`public/${diag.prior_figure_3_asset_path.replace(/^\/+/, '')}`)) &&
+      (!diag.prior_lrgf13_asset_path ||
+        nodeFileExists(`public/${diag.prior_lrgf13_asset_path.replace(/^\/+/, '')}`));
 
   const coordsList = inv.tesseract_group.coordinates_z2_3 ?? [];
   const coordMap = new Map(coordsList.map((entry) => [entry.cell, entry.coordinates]));
@@ -659,10 +668,12 @@ export function verifyTcaauCore(core: TcaauCoreDocument = loadTcaauCore()): Tcaa
   );
 
   const s11 = core.site_integration_11;
-  const manifestFilePresent = Boolean(
-    s11?.traceability_11_3?.manifest_file &&
-      fs.existsSync(path.join(ROOT, s11.traceability_11_3.manifest_file))
-  );
+  const manifestFilePresent = options?.filePresence
+    ? Boolean(options.filePresence.manifest)
+    : Boolean(
+        s11?.traceability_11_3?.manifest_file &&
+          nodeFileExists(s11.traceability_11_3.manifest_file)
+      );
   const siteIntegrationComplete = Boolean(
     s11 &&
       s11.integration_table.length === 7 &&
@@ -680,8 +691,8 @@ export function verifyTcaauCore(core: TcaauCoreDocument = loadTcaauCore()): Tcaa
     fixedPointHash: artifacts.fixedPoint.pass1Hash,
     cleanAssetPath: tesseract.cleanForm.assetPath,
   });
-  const corePass1Hash = crypto.createHash('sha256').update(digestPayload).digest('hex');
-  const corePass2Hash = crypto.createHash('sha256').update(digestPayload).digest('hex');
+  const corePass1Hash = sha256Hex(digestPayload);
+  const corePass2Hash = sha256Hex(digestPayload);
 
   const valid =
     corePass1Hash === corePass2Hash &&
@@ -764,10 +775,12 @@ export function verifyTcaauCore(core: TcaauCoreDocument = loadTcaauCore()): Tcaa
   };
 }
 
-export function buildTcaauCoreSnapshot() {
-  const core = loadTcaauCore();
-  const verification = verifyTcaauCore(core);
-  const mirrorPairs = extractUnorderedMirrorPairs();
+export function buildTcaauCoreSnapshot(
+  core: TcaauCoreDocument = loadTcaauCore(),
+  options?: TcaauCoreVerifyOptions
+) {
+  const verification = verifyTcaauCore(core, options);
+  const mirrorPairs = extractUnorderedMirrorPairs(options?.artifacts);
   return {
     core,
     mirrorPairs,

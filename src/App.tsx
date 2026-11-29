@@ -33,6 +33,18 @@ import { buildEvalAuditFilename, serializeEvalAuditPayload } from './evalAuditEx
 import { SpecMetadataSidePanel } from './SpecMetadataSidePanel';
 import { TcaauCoreSection, type TcaauCorePayload } from './TcaauCoreSection';
 import { evaluatePairRule } from './formalRules';
+import {
+  loadDomainMappingPayload,
+  loadIndependentEvalPayload,
+  loadQuizPayload,
+  loadSpecPayload,
+  loadTcaauCorePayload,
+  loadTesseractPayload,
+  loadTriadsPayload,
+  runInvariancePayload,
+  scoreIndependentEvalPayload,
+  scoreQuizPayload,
+} from './appData';
 
 type TabId = 'core' | 'tesseracts' | 'invariance' | 'eval' | 'domain';
 type RelationLabel = 'none' | 'mirrorOf' | 'creates';
@@ -468,23 +480,58 @@ export default function App() {
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
+  async function fetchJsonOrFallback<T>(
+    request: () => Promise<Response>,
+    fallback: () => T | Promise<T>
+  ): Promise<T> {
+    try {
+      const res = await request();
+      const contentType = res.headers.get('content-type') ?? '';
+      if (res.ok && contentType.includes('application/json')) {
+        return (await res.json()) as T;
+      }
+    } catch {
+      // Static/offline mode: fall back to bundled canonical artifacts.
+    }
+    return await fallback();
+  }
+
   useEffect(() => {
     async function loadInitial() {
       try {
         setLoading(true);
         const [specRes, triadsRes, invRes, evalRes, domRes, quizRes, tessRes, tcaauRes] = await Promise.all([
-          fetch('/api/spec').then((r) => r.json()),
-          fetch('/api/triads').then((r) => r.json()),
-          fetch('/api/invariance', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({}),
-          }).then((r) => r.json()),
-          fetch('/api/independent-eval').then((r) => r.json()),
-          fetch('/api/domain-mapping').then((r) => r.json()),
-          fetch('/api/quiz').then((r) => r.json()),
-          fetch('/api/tesseract').then((r) => r.json()),
-          fetch('/api/tcaau-core').then((r) => r.json()),
+          fetchJsonOrFallback<SpecResponse>(() => fetch('/api/spec'), loadSpecPayload),
+          fetchJsonOrFallback<{ nodes: TriadNode[]; relationCandidates: RelationCandidate[] }>(
+            () => fetch('/api/triads'),
+            loadTriadsPayload
+          ),
+          fetchJsonOrFallback<InvarianceResponse>(
+            () =>
+              fetch('/api/invariance', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({}),
+              }),
+            () => runInvariancePayload()
+          ),
+          fetchJsonOrFallback<IndependentEvalResponse>(
+            () => fetch('/api/independent-eval'),
+            () => loadIndependentEvalPayload() as unknown as IndependentEvalResponse
+          ),
+          fetchJsonOrFallback<DomainMappingResponse>(
+            () => fetch('/api/domain-mapping'),
+            () => loadDomainMappingPayload() as unknown as DomainMappingResponse
+          ),
+          fetchJsonOrFallback<QuizResponse>(() => fetch('/api/quiz'), loadQuizPayload),
+          fetchJsonOrFallback<TesseractResponse>(
+            () => fetch('/api/tesseract'),
+            () => loadTesseractPayload() as unknown as TesseractResponse
+          ),
+          fetchJsonOrFallback<TcaauCorePayload>(
+            () => fetch('/api/tcaau-core'),
+            () => loadTcaauCorePayload() as unknown as TcaauCorePayload
+          ),
         ]);
 
         setSpecData(specRes);
@@ -571,11 +618,15 @@ export default function App() {
 
   async function runInvarianceWithCorruption(idx: number) {
     setCorruptIdx(idx);
-    const res = await fetch('/api/invariance', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ corruptCandidateIndex: idx }),
-    }).then((r) => r.json());
+    const res = await fetchJsonOrFallback<InvarianceResponse>(
+      () =>
+        fetch('/api/invariance', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ corruptCandidateIndex: idx }),
+        }),
+      () => runInvariancePayload(idx)
+    );
     setInvarianceData(res);
   }
 
@@ -599,11 +650,15 @@ export default function App() {
       }),
     };
     setEditedAnnotations(next);
-    const res = await fetch('/api/independent-eval/score', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ annotations: next, minAnnotators: 3 }),
-    }).then((r) => r.json());
+    const res = await fetchJsonOrFallback<{ report?: EvalReport }>(
+      () =>
+        fetch('/api/independent-eval/score', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ annotations: next, minAnnotators: 3 }),
+        }),
+      () => scoreIndependentEvalPayload(next, 3) as { report?: EvalReport }
+    );
     if (res.report) setLiveReport(res.report);
   }
 
@@ -629,11 +684,15 @@ export default function App() {
   }
 
   async function submitQuiz() {
-    const res = await fetch('/api/quiz/score', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ answers: quizAnswers }),
-    }).then((r) => r.json());
+    const res = await fetchJsonOrFallback<QuizScoreResponse>(
+      () =>
+        fetch('/api/quiz/score', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ answers: quizAnswers }),
+        }),
+      () => scoreQuizPayload(quizAnswers)
+    );
     setQuizScore(res);
   }
 

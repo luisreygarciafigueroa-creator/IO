@@ -1,6 +1,5 @@
-import fs from 'node:fs';
-import path from 'node:path';
-import crypto from 'node:crypto';
+import { sha256Hex } from './sha256.ts';
+import { readNodeJsonFile, readNodeTextFile } from './nodeRuntime.ts';
 import type {
   AnalysisChainColor,
   TesseractColoringChainSpec,
@@ -149,14 +148,11 @@ export interface GeneratedArtifacts {
   };
 }
 
-const ROOT = process.cwd();
-
 function readJsonFile<T>(relPath: string): T {
-  const fullPath = path.join(ROOT, relPath);
-  return JSON.parse(fs.readFileSync(fullPath, 'utf-8')) as T;
+  return readNodeJsonFile<T>(relPath);
 }
 
-function parseCsvRows(content: string): Array<Record<string, string>> {
+export function parseCsvRows(content: string): Array<Record<string, string>> {
   const lines = content.trim().split(/\r?\n/);
   if (lines.length === 0) return [];
   const parseLine = (line: string): string[] => {
@@ -339,8 +335,8 @@ function buildOnce(spec: IomSpec): Omit<GeneratedArtifacts, 'fixedPoint'> {
 export function generateArtifacts(spec: IomSpec = loadSpec()): GeneratedArtifacts {
   const pass1 = buildOnce(spec);
   const pass2 = buildOnce(spec);
-  const hash1 = crypto.createHash('sha256').update(JSON.stringify(pass1)).digest('hex');
-  const hash2 = crypto.createHash('sha256').update(JSON.stringify(pass2)).digest('hex');
+  const hash1 = sha256Hex(JSON.stringify(pass1));
+  const hash2 = sha256Hex(JSON.stringify(pass2));
 
   return {
     ...pass1,
@@ -536,10 +532,7 @@ export function loadIndependentEvalData() {
   const ruleReference = readJsonFile<Record<string, { rule_label: string; notes: string }>>(
     'datasets/independent_eval/rule_reference.json'
   );
-  const pairsCsv = fs.readFileSync(
-    path.join(ROOT, 'datasets/independent_eval/instrument/pairs.csv'),
-    'utf-8'
-  );
+  const pairsCsv = readNodeTextFile('datasets/independent_eval/instrument/pairs.csv');
   const pairs = parseCsvRows(pairsCsv);
   return { annotations, ruleReference, pairs };
 }
@@ -675,8 +668,12 @@ export interface DomainExamplesFile {
   }>;
 }
 
-export function validateDomainMapping(artifacts: GeneratedArtifacts) {
-  const data = readJsonFile<DomainExamplesFile>('experiments/domain_mapping/examples.json');
+export function validateDomainMapping(
+  artifacts: GeneratedArtifacts,
+  domainData?: DomainExamplesFile
+) {
+  const data =
+    domainData ?? readJsonFile<DomainExamplesFile>('experiments/domain_mapping/examples.json');
   const nodeMap = new Map(artifacts.nodes.map((n) => [n.node_id, n]));
   const goldMap = new Map(
     artifacts.relationCandidates.map((r) => [`${r.source}->${r.target}`, r.relation])
@@ -767,8 +764,7 @@ export function loadQuiz(): QuizData {
   return readJsonFile<QuizData>('experiments/learning/quiz_blind_protocol.json');
 }
 
-export function scoreQuiz(answers: Record<string, string>) {
-  const quiz = loadQuiz();
+export function scoreQuiz(answers: Record<string, string>, quiz: QuizData = loadQuiz()) {
   let correct = 0;
   const results = quiz.questions.map((q) => {
     const got = (answers[q.id] ?? '').toLowerCase().trim();

@@ -181,7 +181,19 @@ async function startServer() {
   });
 
   const coreJsonPath = path.join(process.cwd(), 'data', 'tcaau_core.json');
-  const sendCoreJson = (_req: express.Request, res: express.Response) => {
+  const sendCoreJson = (
+    req: express.Request,
+    res: express.Response,
+    next: express.NextFunction
+  ) => {
+    if (
+      'import' in req.query ||
+      'raw' in req.query ||
+      'url' in req.query ||
+      req.headers['sec-fetch-dest'] === 'script'
+    ) {
+      return next();
+    }
     if (!fs.existsSync(coreJsonPath)) {
       return res.status(404).json({ error: 'tcaau_core.json not found' });
     }

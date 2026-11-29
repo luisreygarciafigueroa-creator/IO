@@ -9,9 +9,7 @@ import manifestRaw from '../MANIFEST.sha256?raw';
 import {
   buildTesseractModel,
   generateArtifacts,
-  loadIndependentEvalData,
-  loadQuiz,
-  loadSpec,
+  parseCsvRows,
   runInvarianceAudit,
   scoreIndependentEval,
   scoreQuiz,
@@ -21,13 +19,13 @@ import {
   type IomSpec,
   type QuizData,
 } from './iomEngine.ts';
-import { buildTcaauCoreSnapshot, type TcaauCoreDocument } from './tcaauCore.ts';
+import {
+  buildTcaauCoreSnapshot,
+  type TcaauCoreDocument,
+  type TcaauCoreFilePresence,
+} from './tcaauCore.ts';
 
-export interface TcaauCoreFilePresence {
-  canonicalPdf: boolean;
-  canonicalDiagram: boolean;
-  manifest: boolean;
-}
+export type { TcaauCoreFilePresence };
 
 export const embeddedSpec = specJson as unknown as IomSpec;
 export const embeddedCore = coreJson as unknown as TcaauCoreDocument;
@@ -63,10 +61,9 @@ export async function resolveFilePresence(): Promise<TcaauCoreFilePresence> {
 }
 
 export function loadSpecPayload() {
-  const spec = loadSpec();
-  const artifacts = generateArtifacts(spec);
+  const artifacts = generateArtifacts(embeddedSpec);
   return {
-    spec,
+    spec: embeddedSpec,
     counts: artifacts.counts,
     fixedPoint: artifacts.fixedPoint,
     vectorSteps: artifacts.vectorSteps,
@@ -94,9 +91,14 @@ export function runInvariancePayload(corruptCandidateIndex?: number) {
 }
 
 export function loadIndependentEvalPayload() {
-  const { annotations, ruleReference, pairs } = loadIndependentEvalData();
-  const report = scoreIndependentEval(annotations, ruleReference);
-  return { annotations, ruleReference, pairs, report };
+  const pairs = parseCsvRows(embeddedPairsCsv);
+  const report = scoreIndependentEval(embeddedAnnotations, embeddedRuleReference);
+  return {
+    annotations: embeddedAnnotations,
+    ruleReference: embeddedRuleReference,
+    pairs,
+    report,
+  };
 }
 
 export function scoreIndependentEvalPayload(
@@ -109,15 +111,15 @@ export function scoreIndependentEvalPayload(
 
 export function loadDomainMappingPayload() {
   const artifacts = generateArtifacts(embeddedSpec);
-  return validateDomainMapping(artifacts);
+  return validateDomainMapping(artifacts, embeddedDomainExamples);
 }
 
 export function loadQuizPayload(): QuizData {
-  return loadQuiz();
+  return embeddedQuiz;
 }
 
 export function scoreQuizPayload(answers: Record<string, string>) {
-  return scoreQuiz(answers);
+  return scoreQuiz(answers, embeddedQuiz);
 }
 
 export function loadTesseractPayload() {
@@ -125,6 +127,7 @@ export function loadTesseractPayload() {
 }
 
 export async function loadTcaauCorePayload() {
-  await resolveFilePresence();
-  return buildTcaauCoreSnapshot();
+  const filePresence = await resolveFilePresence();
+  const artifacts = generateArtifacts(embeddedSpec);
+  return buildTcaauCoreSnapshot(embeddedCore, { artifacts, filePresence });
 }
