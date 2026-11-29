@@ -69,7 +69,7 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
   assert.equal(model.instruction.pdfPath, '/assets/aistudio/1000000566_f7cafcef.pdf');
   assert.equal(
     model.instruction.canonicalPdfPath,
-    '/assets/aistudio/teoria-completa-tcaau__2__47bdc33d.pdf'
+    '/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo_0c337dfc.pdf'
   );
   assert.equal(
     model.instruction.priorCanonicalPdfPath,

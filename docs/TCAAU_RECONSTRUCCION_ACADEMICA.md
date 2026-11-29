@@ -3,7 +3,7 @@
 **Ontología formal, núcleo combinatorio verificado, canon ampliado ($R1$–$R8$, $D12$–$D13$), integración `§11` y programa comprobable ($P1$–$P7$)**
 
 > **En una frase:** *"No hay exterior; hay distinciones trazadas desde dentro que se sostienen por no consumarse, y cuyo límite no es un afuera, sino el punto en que dejan de poder trazarse."*  
-> **Texto canónico completo (PDF, ed. revisada 28 de noviembre de 2026, 41 pp.):** [`../public/assets/aistudio/teoria-completa-tcaau__2__47bdc33d.pdf`](../public/assets/aistudio/teoria-completa-tcaau__2__47bdc33d.pdf) (edición previa 28 nov AM preservada: [`../public/assets/aistudio/Teor_a_completa_TCAAU__3__1390bf98.pdf`](../public/assets/aistudio/Teor_a_completa_TCAAU__3__1390bf98.pdf))  
+> **Texto canónico completo (PDF, ed. revisada 28 de noviembre de 2026, 41 pp.):** [`../public/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo_0c337dfc.pdf`](../public/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo_0c337dfc.pdf) (edición previa 28 nov AM preservada: [`../public/assets/aistudio/Teor_a_completa_TCAAU__3__1390bf98.pdf`](../public/assets/aistudio/Teor_a_completa_TCAAU__3__1390bf98.pdf))  
 > **Módulo legible por máquina:** [`../data/tcaau_core.json`](../data/tcaau_core.json) (`data/tcaau_core.schema.json`, `src/tcaauCore.ts`, `GET /api/tcaau-core`)  
 > **Estatus:** Un solo canon en dos estratos (**Núcleo canónico** `A1–A8`, `D10–D11`, `P11`, **Corolario `D11/P11`**, `C15–C17`, Teoremas `1–11`, integración `§§11.1–11.4` + **Canon ampliado** `R1–R8`, `D12–D13`, forma definitiva Figura 2 p. 13 [`LRGF13_73e96eed.jpg`](../public/assets/aistudio/LRGF13_73e96eed.jpg) con doble eje alternante `real/virtual` y `materia/vacío`, juego directo `cuerpo → universo` e `internet → IA` en las 8 celdas, bucle solo como marca de traza e inversión vertical —preservando como Figura 3 p. 15 [`13LRGF_2c1d1cb4.jpg`](../public/assets/aistudio/13LRGF_2c1d1cb4.jpg), así como [`LRGF_68fba07a.jpg`](../public/assets/aistudio/LRGF_68fba07a.jpg) del 27 nov y [`6dr__1__0283eca1.jpg`](../public/assets/aistudio/6dr__1__0283eca1.jpg) en `§7.6.5`—, superposición `§7.7` y análisis final `materia = vacío`) más Parte III (`I1–I8`, `T12` propuesto con ruta prioritaria de localización `§11.6`, `P1–P7`).
 
@@ -347,7 +347,7 @@ npx tsx -e "
 
 ## Referencias internas del dictamen de no-subordinación
 
-- **Texto canónico completo (PDF):** [`../public/assets/aistudio/teoria-completa-tcaau__2__47bdc33d.pdf`](../public/assets/aistudio/teoria-completa-tcaau__2__47bdc33d.pdf) (ed. previa preservada: [`../public/assets/aistudio/Teor_a_completa_TCAAU__3__1390bf98.pdf`](../public/assets/aistudio/Teor_a_completa_TCAAU__3__1390bf98.pdf))
+- **Texto canónico completo (PDF):** [`../public/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo_0c337dfc.pdf`](../public/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo_0c337dfc.pdf) (ed. previa preservada: [`../public/assets/aistudio/Teor_a_completa_TCAAU__3__1390bf98.pdf`](../public/assets/aistudio/Teor_a_completa_TCAAU__3__1390bf98.pdf))
 - **Módulo legible por máquina:** [`../data/tcaau_core.json`](../data/tcaau_core.json) (`src/tcaauCore.ts`)
 - Tratado completo unificado: [`docs/TCAAU.md`](TCAAU.md)
 - Dictamen completo: [`docs/DICTAMEN_CRITERIO_DE_REALIDAD_POR_NO_SUBORDINACION.md`](DICTAMEN_CRITERIO_DE_REALIDAD_POR_NO_SUBORDINACION.md)

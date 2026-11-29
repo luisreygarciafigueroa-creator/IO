@@ -2204,7 +2204,7 @@ export function buildTesseractModel() {
       compositeSetAssetPath: '/assets/aistudio/IMG_20261124_000207_382065f8.jpg',
       monochromeAssetPath: '/assets/aistudio/TSST_20261123_003603_de3cb84c.jpg',
       pdfPath: '/assets/aistudio/1000000566_f7cafcef.pdf',
-      canonicalPdfPath: '/assets/aistudio/teoria-completa-tcaau__2__47bdc33d.pdf',
+      canonicalPdfPath: '/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo_0c337dfc.pdf',
       priorCanonicalPdfPath: '/assets/aistudio/Teor_a_completa_TCAAU__3__1390bf98.pdf',
       colorAssets: colorings.map((c) => ({
         id: c.id,

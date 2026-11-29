@@ -1,6 +1,6 @@
 # Experimentos del marco I.O. — unidad informativa y núcleo TCAAU
 
-> Propósito: construcción formal de **unidad informativa** fundamentada en la **TCAAU** (`public/assets/aistudio/teoria-completa-tcaau__2__47bdc33d.pdf`). La verificación ejecutable desde dentro ($I6$, `§11.3–§11.4`) constituye el único control legítimo de una teoría sin exterior.
+> Propósito: construcción formal de **unidad informativa** fundamentada en la **TCAAU** (`public/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo_0c337dfc.pdf`). La verificación ejecutable desde dentro ($I6$, `§11.3–§11.4`) constituye el único control legítimo de una teoría sin exterior.
 
 > Manifiesto: [`MANIFIESTO.md`](MANIFIESTO.md) · Reproducción: [`REPRODUCCION.md`](REPRODUCCION.md) · Núcleo legible por máquina: [`data/tcaau_core.json`](data/tcaau_core.json) (`src/tcaauCore.ts`)
 

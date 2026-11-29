@@ -677,7 +677,7 @@ export default function App() {
                 <a
                   href={
                     tesseractData?.instruction.canonicalPdfPath ??
-                    '/assets/aistudio/teoria-completa-tcaau__2__47bdc33d.pdf'
+                    '/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo_0c337dfc.pdf'
                   }
                   target="_blank"
                   rel="noreferrer"

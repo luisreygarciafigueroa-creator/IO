@@ -1,6 +1,6 @@
 # Ingesta guiada de dominios externos
 
-> **Fundamento teórico:** **TCAAU** — [`teoria-completa-tcaau__2__47bdc33d.pdf`](../../public/assets/aistudio/teoria-completa-tcaau__2__47bdc33d.pdf) · [`docs/TCAAU.md`](../../docs/TCAAU.md) · [`data/tcaau_core.json`](../../data/tcaau_core.json). Esta carpeta pertenece al orden del **encuentro** (alineación hacia la ontología canónica de 78 nodos) y no reescribe las definiciones canónicas (`I5` / `§12–§17`).
+> **Fundamento teórico:** **TCAAU** — [`Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo_0c337dfc.pdf`](../../public/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo_0c337dfc.pdf) · [`docs/TCAAU.md`](../../docs/TCAAU.md) · [`data/tcaau_core.json`](../../data/tcaau_core.json). Esta carpeta pertenece al orden del **encuentro** (alineación hacia la ontología canónica de 78 nodos) y no reescribe las definiciones canónicas (`I5` / `§12–§17`).
 
 Esta carpeta permite a investigadores de otras disciplinas **alinear conceptos nuevos** a la ontología canónica de 78 nodos **sin modificar** `data/iom_spec.json`, `data/tcaau_core.json`, RDF/OWL ni SHACL.
 
