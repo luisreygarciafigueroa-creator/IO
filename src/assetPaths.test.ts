@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
-import { resolveStaticAsset } from './assetPaths';
+import { resolveExistingStaticAsset, resolveStaticAsset } from './assetPaths';
 
 const ROOTS = ['/srv/iom/public', '/srv/iom/dist'];
 
@@ -33,4 +33,23 @@ test('resolveStaticAsset rechaza bytes nulos y entradas vacías', () => {
 test('resolveStaticAsset nunca devuelve la raíz ni rutas fuera de ella', () => {
   assert.equal(resolveStaticAsset(ROOTS, '/'), null);
   assert.equal(resolveStaticAsset(ROOTS, '/assets'), path.resolve('/srv/iom/public/assets'));
+});
+
+test('resolveExistingStaticAsset busca en dist cuando el bundle compilado no existe en public', () => {
+  const existingFiles = new Set([
+    path.resolve('/srv/iom/public/assets/aistudio/LR_e59ef9ae.jpg'),
+    path.resolve('/srv/iom/dist/assets/index-CqiHzlD5.js'),
+  ]);
+  const isFile = (candidate: string) => existingFiles.has(candidate);
+
+  assert.equal(
+    resolveExistingStaticAsset(ROOTS, '/assets/index-CqiHzlD5.js', isFile),
+    path.resolve('/srv/iom/dist/assets/index-CqiHzlD5.js')
+  );
+  assert.equal(
+    resolveExistingStaticAsset(ROOTS, '/assets/aistudio/LR_e59ef9ae.jpg', isFile),
+    path.resolve('/srv/iom/public/assets/aistudio/LR_e59ef9ae.jpg')
+  );
+  assert.equal(resolveExistingStaticAsset(ROOTS, '/assets/../server.ts', isFile), null);
+  assert.equal(resolveExistingStaticAsset(ROOTS, '/assets/missing.js', isFile), null);
 });

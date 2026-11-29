@@ -16,7 +16,7 @@ import {
 import type { AnnotationsPayload, GeneratedArtifacts } from './src/iomEngine.ts';
 import { buildTcaauCoreSnapshot } from './src/tcaauCore.ts';
 import { isValidNodeId } from './src/formalRules.ts';
-import { resolveStaticAsset } from './src/assetPaths.ts';
+import { resolveExistingStaticAsset } from './src/assetPaths.ts';
 
 let cachedArtifacts: GeneratedArtifacts | null = null;
 
@@ -192,11 +192,11 @@ async function startServer() {
   app.get('/data/tcaau_core.json', sendCoreJson);
 
   app.get('/assets/{*splat}', (req, res, next) => {
-    const assetPath = resolveStaticAsset(
+    const assetPath = resolveExistingStaticAsset(
       [path.join(process.cwd(), 'public'), path.join(process.cwd(), 'dist')],
       req.path
     );
-    if (assetPath && fs.existsSync(assetPath) && fs.statSync(assetPath).isFile()) {
+    if (assetPath) {
       return next();
     }
     return res.status(404).json({ error: `Asset not found: ${req.path}` });
@@ -204,6 +204,7 @@ async function startServer() {
 
   const isProd = process.env.NODE_ENV === 'production';
   const distDir = path.join(process.cwd(), 'dist');
+  const publicDir = path.join(process.cwd(), 'public');
 
   if (!isProd) {
     const { createServer: createViteServer } = await import('vite');
@@ -214,6 +215,9 @@ async function startServer() {
     app.use(vite.middlewares);
   } else if (fs.existsSync(distDir)) {
     app.use(express.static(distDir));
+    if (fs.existsSync(publicDir)) {
+      app.use(express.static(publicDir));
+    }
     app.get('/{*splat}', (req, res) => {
       if (req.path.startsWith('/api/')) {
         return res.status(404).json({ error: 'API route not found' });
