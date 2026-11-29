@@ -29,6 +29,18 @@ import {
   type TesseractColoringSpec,
   type TesseractColorMode,
 } from './TesseractFlowchart.tsx';
+import {
+  loadDomainMappingPayload,
+  loadIndependentEvalPayload,
+  loadQuizPayload,
+  loadSpecPayload,
+  loadTcaauCorePayload,
+  loadTesseractPayload,
+  loadTriadsPayload,
+  runInvariancePayload,
+  scoreIndependentEvalPayload,
+  scoreQuizPayload,
+} from './appData';
 import { buildEvalAuditFilename, serializeEvalAuditPayload } from './evalAuditExport';
 import { SpecMetadataSidePanel } from './SpecMetadataSidePanel';
 import { TcaauCoreSection, type TcaauCorePayload } from './TcaauCoreSection';
@@ -467,26 +479,22 @@ export default function App() {
       try {
         setLoading(true);
         const [specRes, triadsRes, invRes, evalRes, domRes, quizRes, tessRes, tcaauRes] = await Promise.all([
-          fetch('/api/spec').then((r) => r.json()),
-          fetch('/api/triads').then((r) => r.json()),
-          fetch('/api/invariance', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({}),
-          }).then((r) => r.json()),
-          fetch('/api/independent-eval').then((r) => r.json()),
-          fetch('/api/domain-mapping').then((r) => r.json()),
-          fetch('/api/quiz').then((r) => r.json()),
-          fetch('/api/tesseract').then((r) => r.json()),
-          fetch('/api/tcaau-core').then((r) => r.json()),
+          Promise.resolve(loadSpecPayload()),
+          Promise.resolve(loadTriadsPayload()),
+          Promise.resolve(runInvariancePayload()),
+          Promise.resolve(loadIndependentEvalPayload()),
+          Promise.resolve(loadDomainMappingPayload()),
+          Promise.resolve(loadQuizPayload()),
+          Promise.resolve(loadTesseractPayload()),
+          loadTcaauCorePayload(),
         ]);
 
         setSpecData(specRes);
         setNodes(triadsRes.nodes);
         setCandidates(triadsRes.relationCandidates);
         setInvarianceData(invRes);
-        setEvalData(evalRes);
-        setEditedAnnotations(evalRes.annotations);
+        setEvalData(evalRes as unknown as IndependentEvalResponse);
+        setEditedAnnotations((evalRes as unknown as IndependentEvalResponse).annotations);
         setLiveReport(evalRes.report);
         setDomainData(domRes);
         setQuizData(quizRes);
@@ -507,27 +515,11 @@ export default function App() {
   }, [ruleSource, ruleTarget]);
 
   useEffect(() => {
-    if (!ruleSource || !ruleTarget) return;
-    const controller = new AbortController();
-    async function checkRule() {
-      try {
-        const res = await fetch('/api/rule-check', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ source: ruleSource, target: ruleTarget }),
-          signal: controller.signal,
-        });
-        if (!res.ok) return;
-        const data = (await res.json()) as RuleCheckResult;
-        if (!controller.signal.aborted && data && typeof data.relation === 'string') {
-          setRuleResult(data);
-        }
-      } catch {
-        // Fallback already computed synchronously by syncRuleResult
-      }
+    if (!ruleSource || !ruleTarget) {
+      setRuleResult(null);
+      return;
     }
-    checkRule();
-    return () => controller.abort();
+    setRuleResult(evaluatePairRule(ruleSource, ruleTarget));
   }, [ruleSource, ruleTarget]);
 
   const activeRuleResult =
@@ -563,14 +555,9 @@ export default function App() {
     return m;
   }, [nodes]);
 
-  async function runInvarianceWithCorruption(idx: number) {
+  function runInvarianceWithCorruption(idx: number) {
     setCorruptIdx(idx);
-    const res = await fetch('/api/invariance', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ corruptCandidateIndex: idx }),
-    }).then((r) => r.json());
-    setInvarianceData(res);
+    setInvarianceData(runInvariancePayload(idx));
   }
 
   async function updateEvalAnnotation(
@@ -593,11 +580,7 @@ export default function App() {
       }),
     };
     setEditedAnnotations(next);
-    const res = await fetch('/api/independent-eval/score', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ annotations: next, minAnnotators: 3 }),
-    }).then((r) => r.json());
+    const res = scoreIndependentEvalPayload(next, 3);
     if (res.report) setLiveReport(res.report);
   }
 
@@ -622,13 +605,8 @@ export default function App() {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
-  async function submitQuiz() {
-    const res = await fetch('/api/quiz/score', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ answers: quizAnswers }),
-    }).then((r) => r.json());
-    setQuizScore(res);
+  function submitQuiz() {
+    setQuizScore(scoreQuizPayload(quizAnswers));
   }
 
   if (loading) {
