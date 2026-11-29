@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import crypto from 'node:crypto';
+import { sha256Hex } from './sha256.ts';
 import type {
   AnalysisChainColor,
   TesseractColoringChainSpec,
@@ -194,8 +194,8 @@ function parseCsvRows(content: string): Array<Record<string, string>> {
   });
 }
 
-export function loadSpec(): IomSpec {
-  return readJsonFile<IomSpec>('data/iom_spec.json');
+export function loadSpec(data: IomSpec = readJsonFile<IomSpec>('data/iom_spec.json')): IomSpec {
+  return data;
 }
 
 function buildOnce(spec: IomSpec): Omit<GeneratedArtifacts, 'fixedPoint'> {
@@ -339,8 +339,8 @@ function buildOnce(spec: IomSpec): Omit<GeneratedArtifacts, 'fixedPoint'> {
 export function generateArtifacts(spec: IomSpec = loadSpec()): GeneratedArtifacts {
   const pass1 = buildOnce(spec);
   const pass2 = buildOnce(spec);
-  const hash1 = crypto.createHash('sha256').update(JSON.stringify(pass1)).digest('hex');
-  const hash2 = crypto.createHash('sha256').update(JSON.stringify(pass2)).digest('hex');
+  const hash1 = sha256Hex(JSON.stringify(pass1));
+  const hash2 = sha256Hex(JSON.stringify(pass2));
 
   return {
     ...pass1,
@@ -531,17 +531,24 @@ export function fleissKappa(ratings: EvalLabel[][], categories: EvalLabel[]): nu
   return (pBar - pE) / (1 - pE);
 }
 
-export function loadIndependentEvalData() {
-  const annotations = readJsonFile<AnnotationsPayload>('datasets/independent_eval/annotations.json');
-  const ruleReference = readJsonFile<Record<string, { rule_label: string; notes: string }>>(
+export interface IndependentEvalSourceData {
+  annotations: AnnotationsPayload;
+  ruleReference: Record<string, { rule_label: string; notes: string }>;
+  pairsCsv: string;
+}
+
+export function loadIndependentEvalData(data: IndependentEvalSourceData = {
+  annotations: readJsonFile<AnnotationsPayload>('datasets/independent_eval/annotations.json'),
+  ruleReference: readJsonFile<Record<string, { rule_label: string; notes: string }>>(
     'datasets/independent_eval/rule_reference.json'
-  );
-  const pairsCsv = fs.readFileSync(
+  ),
+  pairsCsv: fs.readFileSync(
     path.join(ROOT, 'datasets/independent_eval/instrument/pairs.csv'),
     'utf-8'
-  );
-  const pairs = parseCsvRows(pairsCsv);
-  return { annotations, ruleReference, pairs };
+  ),
+}) {
+  const pairs = parseCsvRows(data.pairsCsv);
+  return { annotations: data.annotations, ruleReference: data.ruleReference, pairs };
 }
 
 export function scoreIndependentEval(
@@ -675,8 +682,10 @@ export interface DomainExamplesFile {
   }>;
 }
 
-export function validateDomainMapping(artifacts: GeneratedArtifacts) {
-  const data = readJsonFile<DomainExamplesFile>('experiments/domain_mapping/examples.json');
+export function validateDomainMapping(
+  artifacts: GeneratedArtifacts,
+  data: DomainExamplesFile = readJsonFile<DomainExamplesFile>('experiments/domain_mapping/examples.json')
+) {
   const nodeMap = new Map(artifacts.nodes.map((n) => [n.node_id, n]));
   const goldMap = new Map(
     artifacts.relationCandidates.map((r) => [`${r.source}->${r.target}`, r.relation])
@@ -763,12 +772,16 @@ export interface QuizData {
   metrics_reference: Record<string, unknown>;
 }
 
-export function loadQuiz(): QuizData {
-  return readJsonFile<QuizData>('experiments/learning/quiz_blind_protocol.json');
+export function loadQuiz(
+  data: QuizData = readJsonFile<QuizData>('experiments/learning/quiz_blind_protocol.json')
+): QuizData {
+  return data;
 }
 
-export function scoreQuiz(answers: Record<string, string>) {
-  const quiz = loadQuiz();
+export function scoreQuiz(
+  answers: Record<string, string>,
+  quiz: QuizData = loadQuiz()
+) {
   let correct = 0;
   const results = quiz.questions.map((q) => {
     const got = (answers[q.id] ?? '').toLowerCase().trim();

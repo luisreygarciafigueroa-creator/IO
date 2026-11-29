@@ -8,11 +8,13 @@
 ```bash
 npm install
 npm run lint                                                                                   # Verificación estricta de tipos TypeScript (tsc --noEmit)
-npx tsx --test src/iomEngine.test.ts src/tcaauCore.test.ts src/tesseractFlowGraph.test.ts src/evalAuditExport.test.ts src/specJsonSyntax.test.ts src/formalRules.test.ts src/assetPaths.test.ts    # Pruebas unitarias deterministas (reglas, núcleo TCAAU, teseractos, D3, exportación y specData)
+npx tsx --test src/iomEngine.test.ts src/tcaauCore.test.ts src/tesseractFlowGraph.test.ts src/evalAuditExport.test.ts src/specJsonSyntax.test.ts src/formalRules.test.ts src/assetPaths.test.ts src/sha256.test.ts    # Pruebas unitarias deterministas (reglas, núcleo TCAAU, teseractos, D3, exportación y specData)
 npm run build                                                                                  # Compila el cliente React/Vite en dist/
 npm run dev                                                                                    # Inicia servidor Express + Vite en http://0.0.0.0:3000
 npm start                                                                                      # Sirve la aplicación compilada en producción (node server.ts)
 ```
+
+**Despliegue estático:** la UI no depende del servidor — `src/appData.ts` embebe los datos del núcleo y `src/sha256.ts` implementa SHA-256 en TypeScript puro, de modo que `npm run build` produce en `dist/` una aplicación autocontenida publicable tal cual en un Hugging Face Space estático (SDK "Static") o cualquier hosting de archivos. El punto fijo, la invariancia 390/390 y el κ de Fleiss se recomputan en el navegador del visitante (reconteo interno verificable, I6/P3 y §11.3).
 
 ## Núcleo verificado en TypeScript (`src/iomEngine.ts`, `src/tcaauCore.ts` y `src/tesseractFlowGraph.ts`)
 
