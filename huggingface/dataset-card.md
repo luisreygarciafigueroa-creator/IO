@@ -67,6 +67,8 @@ La aplicación interactiva (todo corre en el navegador del visitante): [Simple7u
 
 ## Citación
 
+**DOI:** [10.5281/zenodo.24664551](https://doi.org/10.5281/zenodo.24664551)
+
 ```bibtex
 @misc{iomtcaau2026,
   author       = {Rey Garc{\'i}a Figueroa, Luis},
@@ -74,6 +76,7 @@ La aplicación interactiva (todo corre en el navegador del visitante): [Simple7u
   year         = {2026},
   month        = {11},
   howpublished = {\url{https://huggingface.co/datasets/Simple7up/iom-tcaau-core}},
+  doi          = {10.5281/zenodo.24664551},
   note         = {Texto can{\'o}nico: edici{\'o}n restituida del 28 de noviembre de 2026}
 }
 ```
