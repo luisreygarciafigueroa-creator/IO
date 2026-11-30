@@ -20,6 +20,8 @@ jobs:
         with:
           node-version: '22'
           cache: 'npm'
+      - name: Verify traceability manifest (§11.3)
+        run: sha256sum --check MANIFEST.sha256
       - name: Install dependencies
         run: npm install
       - name: Strict TypeScript check

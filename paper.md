@@ -7,6 +7,7 @@ Este documento sintetiza el repositorio **IOM** como **construcción formal de l
 La **autonomía** opera como **criterio estructural** ($D11$, $R7$) —no como un objeto que pueda ser alcanzado, protegido o destruido—, cuyo único control legítimo sin exterior es el reconteo ejecutable desde dentro ($I6$). Los anotadores externos, la alineación con dominios culturales y los algoritmos de recuperación de reglas pertenecen al orden del **encuentro**, no al del fundamento.
 
 Referencias principales:
+- **DOI (Zenodo, versión v1.10.0):** [10.5281/zenodo.24664551](https://doi.org/10.5281/zenodo.24664551) · **DOI de todas las versiones:** [10.5281/zenodo.24664550](https://doi.org/10.5281/zenodo.24664550)
 - **Texto canónico completo (PDF restituido, 28 nov 2026, 41 pp.):** [`public/assets/aistudio/PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf`](public/assets/aistudio/PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf) (ediciones previas conservadas en `§7.6.5`: [`Teor_a_completa_TCAAU_416a7cc5.pdf`](public/assets/aistudio/Teor_a_completa_TCAAU_416a7cc5.pdf), [`teoria-completa-tcaau__2__47bdc33d.pdf`](public/assets/aistudio/teoria-completa-tcaau__2__47bdc33d.pdf) y [`Teor_a_completa_TCAAU__3__1390bf98.pdf`](public/assets/aistudio/Teor_a_completa_TCAAU__3__1390bf98.pdf))
 - **Núcleo formal legible por máquina:** [`data/tcaau_core.json`](data/tcaau_core.json) (`data/tcaau_core.schema.json`) · [`src/tcaauCore.ts`](src/tcaauCore.ts) (`GET /api/tcaau-core`)
 - **Tratado y reconstrucción:** [`docs/TCAAU.md`](docs/TCAAU.md) · [`docs/TCAAU_RECONSTRUCCION_ACADEMICA.md`](docs/TCAAU_RECONSTRUCCION_ACADEMICA.md)
@@ -56,3 +57,21 @@ La validez del sistema como arquitectura formal se comprueba de manera determini
 Los modelos sintéticos de referencia (`PI-HGAT-T` y perceptrones multicapa) alcanzan exactitud `1.0000` bajo partición *leave-one-triad-out* porque `mirrorOf` y `creates` son funciones deterministas ya codificadas en `(fase, posición)`. Dicha recuperabilidad constituye una tautología informacional y **no** demuestra validez empírica en el mundo externo.
 
 El repositorio **implementa y verifica** una construcción formal de unidad informativa y su articulación con la ontología combinatoria de la TCAAU. No formula predicciones físicas empíricamente falsables ni deriva verdades de consenso estadístico; su validez interna se mide estrictamente por derivabilidad, invariancia y trazabilidad determinista desde las especificaciones canónicas.
+
+---
+
+## Citación
+
+```bibtex
+@misc{iomtcaau2026,
+  author       = {Rey Garc{\'i}a Figueroa, Luis},
+  title        = {Teor{\'i}a completa de la Creaci{\'o}n Aut{\'o}noma Absoluta del Universo (IOM v1.10.0)},
+  year         = {2026},
+  month        = {11},
+  doi          = {10.57967/hf/11986},
+  howpublished = {\url{https://huggingface.co/datasets/Simple7up/iom-tcaau-core}},
+  note         = {Texto can{\'o}nico: edici{\'o}n restituida del 28 de noviembre de 2026 (DOI del release v1.10.0: 10.5281/zenodo.24664551)}
+}
+```
+
+DOI del dataset (Hugging Face): [10.57967/hf/11986](https://doi.org/10.57967/hf/11986). DOI de la versión citada del texto (release v1.10.0, Zenodo): [10.5281/zenodo.24664551](https://doi.org/10.5281/zenodo.24664551). DOI conceptual del texto (todas las versiones): [10.5281/zenodo.24664550](https://doi.org/10.5281/zenodo.24664550).
