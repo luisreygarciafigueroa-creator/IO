@@ -2,7 +2,7 @@
 
 Este documento distingue con rigor **afirmaciones asumidas** (premisas del marco) de **resultados demostrados** en Lean o comprobados de forma determinista sobre las especificaciones estructuradas (`data/iom_spec.json` y `data/tcaau_core.json`), manteniendo la separación de estratos entre lo demostrado en IOM, lo conjeturado (`T12` propuesto, `P1–P7`) y la analogía estructural.
 
-Texto canónico completo (PDF restituido, 28 nov 2026, 41 pp.): [`../public/assets/aistudio/PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf`](../public/assets/aistudio/PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf).  
+Texto canónico completo (Edición de las dos líneas, 1 dic 2026, 41 pp.): [`../public/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf`](../public/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf) (ed. 28 nov restituida: [`PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf`](../public/assets/aistudio/PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf)).  
 Sentido cosmológico (no formal): [`COSMOLOGIA_DEL_MICTLAN.md`](COSMOLOGIA_DEL_MICTLAN.md).  
 Criterio de autonomía y término de la creación: [`DICTAMEN_CRITERIO_DE_REALIDAD_POR_NO_SUBORDINACION.md`](DICTAMEN_CRITERIO_DE_REALIDAD_POR_NO_SUBORDINACION.md).  
 Núcleo combinatorio ampliado (`T1–T11`, `R1–R8`, `D12–D13`): [`TCAAU.md`](TCAAU.md) · [`TCAAU_RECONSTRUCCION_ACADEMICA.md`](TCAAU_RECONSTRUCCION_ACADEMICA.md).
@@ -110,11 +110,11 @@ Teoremas del núcleo combinatorio TCAAU (`data/tcaau_core.json`, verificados en 
 
 | Concepto | Artefacto |
 |---|---|
-| Texto canónico TCAAU (PDF restituido, 28 nov 2026) | `public/assets/aistudio/PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf` (eds. previas preservadas en `§7.6.5`: `Teor_a_completa_TCAAU_416a7cc5.pdf`, `teoria-completa-tcaau__2__47bdc33d.pdf`, `Teor_a_completa_TCAAU__3__1390bf98.pdf`) |
+| Texto canónico TCAAU (Edición de las dos líneas, 1 dic 2026) | `public/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf` (eds. previas preservadas en `§7.6.5`: `PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf`, `Teor_a_completa_TCAAU_416a7cc5.pdf`, `teoria-completa-tcaau__2__47bdc33d.pdf`, `Teor_a_completa_TCAAU__3__1390bf98.pdf`) |
 | Premisas tabuladas IOM | `data/iom_spec.json` |
 | Núcleo formal TCAAU legible por máquina | `data/tcaau_core.json`, `data/tcaau_core.schema.json`, `src/tcaauCore.ts`, `src/tcaauCore.test.ts` |
 | Motor determinista e invariancia | `src/iomEngine.ts`, `server.ts` |
-| Reglas `mirrorOf` / `creates` y `{4,3,3}` (`2 × 4`) | `src/iomEngine.ts`, `src/iomEngine.test.ts`, Figura 2 `LR_e59ef9ae.jpg` (16:57; previas en `§7.6.5`: Figura 3 `Figura_3___imagen_del_28_de_noviembre__21_17__1__647c514b.jpg`, `LRGF13_73e96eed.jpg`, `13LRGF_2c1d1cb4.jpg`, `LRGF_68fba07a.jpg`, `6dr__1__0283eca1.jpg`) |
+| Reglas `mirrorOf` / `creates` y `{4,3,3}` (`2 × 4` y dos líneas) | `src/iomEngine.ts`, `src/iomEngine.test.ts`, Figura 2 `Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png` (1 dic 2026; Figura 3 p. 15 `LR_e59ef9ae.jpg`; previas en `§7.6.5`: `Figura_3___imagen_del_28_de_noviembre__21_17__1__647c514b.jpg`, `LRGF13_73e96eed.jpg`, `13LRGF_2c1d1cb4.jpg`, `LRGF_68fba07a.jpg`, `6dr__1__0283eca1.jpg`) |
 | Grafo dinámico D3 y panel TCAAU | `src/tesseractFlowGraph.ts`, `src/TesseractFlowchart.tsx`, `src/TcaauCoreSection.tsx` |
 | Validez semántica (mundo real, residuo) | `datasets/independent_eval/` |
 | Sentido cosmológico y no-subordinación | [`COSMOLOGIA_DEL_MICTLAN.md`](COSMOLOGIA_DEL_MICTLAN.md), [`DICTAMEN_CRITERIO_DE_REALIDAD_POR_NO_SUBORDINACION.md`](DICTAMEN_CRITERIO_DE_REALIDAD_POR_NO_SUBORDINACION.md) |

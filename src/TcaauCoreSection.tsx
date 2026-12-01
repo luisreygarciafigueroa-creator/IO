@@ -62,6 +62,18 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
             <FileText className="w-3.5 h-3.5" />
             Texto canónico TCAAU (PDF)
           </a>
+          {core.canonical_edition.prior_restored_pdf_path && (
+            <a
+              href={core.canonical_edition.prior_restored_pdf_path}
+              target="_blank"
+              rel="noreferrer"
+              title="Edición previa del 28 de noviembre (PDF canónico restituido, 41 pp.)"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs font-mono transition"
+            >
+              <FileText className="w-3.5 h-3.5" />
+              PDF 28 nov
+            </a>
+          )}
           <a
             href="/tcaau_core.json"
             download="tcaau_core.json"
@@ -104,9 +116,11 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
           </div>
         </div>
         <div className="bg-slate-950/70 border border-slate-800 rounded-lg p-2.5">
-          <div className="text-[11px] text-slate-400">Superposición §7.7</div>
+          <div className="text-[11px] text-slate-400">Fig. 2 (1 dic) &amp; §7.7</div>
           <div className="font-mono text-amber-300 font-semibold mt-0.5">
-            {core.tesseract_and_projections.superposition_7_7.traces_total} trazos · ciclo 4
+            {verification.twoLinesDiagramVerified.cellsCount} celdas ·{' '}
+            {verification.twoLinesDiagramVerified.mixedCellsCount} A–H ·{' '}
+            {core.tesseract_and_projections.superposition_7_7.traces_total} trazos
           </div>
           <div className="text-[10.5px] text-slate-500">
             {verification.valid ? 'verificado vs motor vivo' : 'revisar'}
@@ -328,17 +342,27 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="font-semibold text-white flex items-center gap-1.5">
                   <Compass className="w-3.5 h-3.5 text-amber-400" />
-                  Diagrama 2×4 ({core.tesseract_and_projections.diagram_2x4_definitive.date}), §7.7 y materia = vacío
+                  Fig. 2 ({core.tesseract_and_projections.two_lines_diagram_16.date}), Fig. 3 (LR · {core.tesseract_and_projections.diagram_2x4_definitive.date}) y §7.7
                 </div>
                 <div className="flex flex-wrap items-center gap-2 text-[10.5px] font-mono">
                   <a
                     href={core.canonical_edition.canonical_diagram_path}
                     target="_blank"
                     rel="noreferrer"
-                    className="text-emerald-300 hover:underline"
+                    className="text-sky-300 hover:underline"
                   >
-                    Fig. 2 (LR · 16:57)
+                    Fig. 2 (1 dic · A–H)
                   </a>
+                  {core.canonical_edition.figure_3_diagram_path && (
+                    <a
+                      href={core.canonical_edition.figure_3_diagram_path}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-emerald-300 hover:underline"
+                    >
+                      Fig. 3 (LR · 16:57)
+                    </a>
+                  )}
                   {core.tesseract_and_projections.diagram_2x4_definitive.prior_figure_3_asset_path && (
                     <a
                       href={core.tesseract_and_projections.diagram_2x4_definitive.prior_figure_3_asset_path}
@@ -346,36 +370,68 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                       rel="noreferrer"
                       className="text-amber-300 hover:underline"
                     >
-                      Fig. 3 (21:17)
+                      §7.6.5 (21:17)
                     </a>
                   )}
                 </div>
               </div>
               <p className="text-slate-300 text-[11px] leading-relaxed">
-                {core.tesseract_and_projections.diagram_2x4_definitive.checkerboard_domain.rule}{' '}
-                {core.tesseract_and_projections.diagram_2x4_definitive.loop_reading_rule.epistemic_note}
+                {core.tesseract_and_projections.two_lines_diagram_16.reading_rules.recta}{' '}
+                {core.tesseract_and_projections.two_lines_diagram_16.reading_rules.bucle}{' '}
+                {core.tesseract_and_projections.two_lines_diagram_16.reading_rules.punteadas}
               </p>
+              <div className="flex flex-wrap gap-1.5 text-[10.5px] font-mono">
+                <span className="px-2 py-0.5 rounded bg-sky-500/15 border border-sky-500/30 text-sky-200">
+                  {verification.twoLinesDiagramVerified.cellsCount} celdas · {verification.twoLinesDiagramVerified.linesCount} líneas
+                </span>
+                <span className="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-200">
+                  Reflejo / Espejo / 180°:{' '}
+                  {verification.twoLinesDiagramVerified.verified ? 'exactos' : 'revisar'}
+                </span>
+                <span className="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-slate-300">
+                  Mictlán: {verification.twoLinesDiagramVerified.mictlanAbsent ? 'ausente (canónico)' : 'presente'}
+                </span>
+              </div>
               <div
                 data-testid="inventory-diagrams-preview"
-                className="grid grid-cols-1 sm:grid-cols-2 gap-2.5"
+                className="grid grid-cols-1 sm:grid-cols-3 gap-2.5"
               >
                 <a
                   href={core.canonical_edition.canonical_diagram_path}
                   target="_blank"
                   rel="noreferrer"
-                  className="block bg-slate-900/90 border border-slate-800 hover:border-emerald-400/60 rounded-lg p-2 space-y-1.5 transition"
+                  className="block bg-slate-900/90 border border-slate-800 hover:border-sky-400/60 rounded-lg p-2 space-y-1.5 transition"
                 >
                   <div className="bg-white rounded p-1.5 overflow-hidden">
                     <img
                       src={core.canonical_edition.canonical_diagram_path}
-                      alt="Figura 2 — Diagrama 2×4 definitivo restituido (LR, 28 nov 16:57)"
-                      className="w-full h-auto max-h-40 object-contain mx-auto"
+                      alt="Figura 2 — Teseracto 2×4 espejo y reflejo (Celdas A–H, edición de las dos líneas, 1 dic 2026)"
+                      className="w-full h-auto max-h-36 object-contain mx-auto"
                     />
                   </div>
-                  <div className="font-mono text-[10px] text-emerald-300">
-                    Figura 2 (p. 13 · LR 16:57) — forma definitiva
+                  <div className="font-mono text-[10px] text-sky-300">
+                    Figura 2 (1 dic 2026 · mixto A–H)
                   </div>
                 </a>
+                {core.canonical_edition.figure_3_diagram_path && (
+                  <a
+                    href={core.canonical_edition.figure_3_diagram_path}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="block bg-slate-900/90 border border-slate-800 hover:border-emerald-400/60 rounded-lg p-2 space-y-1.5 transition"
+                  >
+                    <div className="bg-white rounded p-1.5 overflow-hidden">
+                      <img
+                        src={core.canonical_edition.figure_3_diagram_path}
+                        alt="Figura 3 — Diagrama 2×4 (p. 15 · LR, 28 nov 16:57)"
+                        className="w-full h-auto max-h-36 object-contain mx-auto"
+                      />
+                    </div>
+                    <div className="font-mono text-[10px] text-emerald-300">
+                      Figura 3 (p. 15 · LR 16:57)
+                    </div>
+                  </a>
+                )}
                 {core.tesseract_and_projections.diagram_2x4_definitive.prior_figure_3_asset_path && (
                   <a
                     href={core.tesseract_and_projections.diagram_2x4_definitive.prior_figure_3_asset_path}
@@ -386,12 +442,12 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                     <div className="bg-white rounded p-1.5 overflow-hidden">
                       <img
                         src={core.tesseract_and_projections.diagram_2x4_definitive.prior_figure_3_asset_path}
-                        alt="Figura 3 — Imagen del 28 de noviembre, 21:17 preservada en §7.6.5"
-                        className="w-full h-auto max-h-40 object-contain mx-auto"
+                        alt="Archivo §7.6.5 — Imagen del 28 de noviembre, 21:17 preservada"
+                        className="w-full h-auto max-h-36 object-contain mx-auto"
                       />
                     </div>
                     <div className="font-mono text-[10px] text-amber-300">
-                      Figura 3 (p. 15 · 21:17 · §7.6.5) — damero por columnas
+                      Archivo §7.6.5 (28 nov 21:17)
                     </div>
                   </a>
                 )}

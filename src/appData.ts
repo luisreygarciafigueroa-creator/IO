@@ -49,13 +49,16 @@ async function assetExists(urlPath: string): Promise<boolean> {
 }
 
 export async function resolveFilePresence(): Promise<TcaauCoreFilePresence> {
-  const [canonicalPdf, canonicalDiagram] = await Promise.all([
-    assetExists('/assets/aistudio/PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf'),
+  const [canonicalPdf, canonicalDiagram, figure3Diagram] = await Promise.all([
+    assetExists(
+      '/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf'
+    ),
+    assetExists('/assets/aistudio/Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png'),
     assetExists('/assets/aistudio/LR_e59ef9ae.jpg'),
   ]);
   return {
     canonicalPdf,
-    canonicalDiagram,
+    canonicalDiagram: canonicalDiagram && figure3Diagram,
     manifest: embeddedManifest.trim().length > 0,
   };
 }

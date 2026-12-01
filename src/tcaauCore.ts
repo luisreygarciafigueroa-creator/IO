@@ -88,10 +88,12 @@ export interface TcaauCoreDocument {
     reference_url: string;
     canonical_pdf_path: string;
     canonical_pdf_workspace_path: string;
+    prior_restored_pdf_path?: string;
     prior_canonical_pdf_path?: string;
     prior_lrgf13_pdf_path?: string;
     prior_morning_pdf_path?: string;
     canonical_diagram_path: string;
+    figure_3_diagram_path: string;
     prior_13lrgf_diagram_path: string;
     prior_canonical_diagram_path: string;
     historical_diagram_pdf_path: string;
@@ -182,6 +184,62 @@ export interface TcaauCoreDocument {
       cells: number;
       euler_characteristic_4d: number;
       dual: string;
+    };
+    two_lines_diagram_16: {
+      date: string;
+      figure_label: string;
+      asset_path: string;
+      summary: string;
+      forms: {
+        forma_1: string[];
+        forma_2: string[];
+      };
+      reading_rules: {
+        recta: string;
+        bucle: string;
+        punteadas: string;
+        open_questions: string;
+      };
+      reflejo_label_bijection: Record<string, string>;
+      cells: Array<{
+        id: number;
+        row: number;
+        col: number;
+        block: string;
+        form: 'forma 1' | 'forma 2';
+        mixed_cell_id: 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H';
+        straight_arrow: '⇾' | '⇽';
+        straight_label: string;
+        loop_arrow: '⟳' | '⟲';
+        loop_label: string;
+        style: 'continua' | 'punteada';
+      }>;
+      mixed_cells_2x4: Array<{
+        id: 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H';
+        half: 'izquierda' | 'derecha';
+        panel_row: 'superior' | 'inferior';
+        cube_stroke: 'continuo' | 'punteado';
+        form: 'forma 1' | 'forma 2';
+        cell_ids: [number, number];
+        mirror_partners: {
+          reflejo: 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H';
+          espejo: 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H';
+          compuesta_180: 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H';
+        };
+      }>;
+      operations: {
+        reflejo: string;
+        espejo: string;
+        compuesta_180: string;
+      };
+      invariants: {
+        cells_count: number;
+        lines_count: number;
+        per_label_occurrences: number;
+        continua_count: number;
+        punteada_count: number;
+        mictlan_present: boolean;
+      };
     };
     diagram_2x4_definitive: {
       asset_path: string;
@@ -356,6 +414,18 @@ export interface TcaauCoreVerification {
     symmetricWithoutSelfLoops: boolean;
     zeroInterTriadCrossings: boolean;
     actsForVerD12: number;
+  };
+  twoLinesDiagramVerified: {
+    assetPathMatches: boolean;
+    cellsCount: number;
+    mixedCellsCount: number;
+    linesCount: number;
+    allLabelsExactlyFourTimes: boolean;
+    reflejoExact: boolean;
+    espejoExact: boolean;
+    compuesta180PreservesLabels: boolean;
+    mictlanAbsent: boolean;
+    verified: boolean;
   };
   diagram2x4Verified: {
     assetPathMatches: boolean;
@@ -576,7 +646,7 @@ export function verifyTcaauCore(
     diag.bottom_row_transitions.every((r) => r.loop_sense === 'antihorario');
 
   const assetPathMatches =
-    diag.asset_path === core.canonical_edition.canonical_diagram_path &&
+    diag.asset_path === core.canonical_edition.figure_3_diagram_path &&
     diag.asset_path === tesseract.cleanForm.assetPath &&
     diag.prior_13lrgf_asset_path === core.canonical_edition.prior_13lrgf_diagram_path &&
     diag.prior_13lrgf_asset_path === tesseract.cleanForm.prior13LrgfAssetPath &&
@@ -585,6 +655,71 @@ export function verifyTcaauCore(
     diag.prior_figure_3_asset_path === tesseract.cleanForm.figura3AssetPath &&
     (!diag.prior_lrgf13_asset_path ||
       diag.prior_lrgf13_asset_path === tesseract.cleanForm.priorLrgf13AssetPath);
+
+  const twoLines = core.tesseract_and_projections.two_lines_diagram_16;
+  const twoLinesAssetPathMatches =
+    twoLines.asset_path === core.canonical_edition.canonical_diagram_path &&
+    twoLines.asset_path === tesseract.twoLinesDiagram.assetPath;
+  const twoLinesCellsMatchEngine =
+    twoLines.cells.length === tesseract.twoLinesDiagram.cells.length &&
+    twoLines.cells.every((cell, idx) => {
+      const live = tesseract.twoLinesDiagram.cells[idx];
+      return Boolean(
+        live &&
+          cell.id === live.id &&
+          cell.row === live.row &&
+          cell.col === live.col &&
+          cell.form === live.form &&
+          cell.mixed_cell_id === live.mixedCellId &&
+          cell.straight_arrow === live.straightArrow &&
+          cell.straight_label === live.straightLabel &&
+          cell.loop_arrow === live.loopArrow &&
+          cell.loop_label === live.loopLabel &&
+          cell.style === live.style
+      );
+    });
+  const twoLinesMixedMatchEngine =
+    twoLines.mixed_cells_2x4.length === tesseract.twoLinesDiagram.mixedCells.length &&
+    twoLines.mixed_cells_2x4.every((mc, idx) => {
+      const live = tesseract.twoLinesDiagram.mixedCells[idx];
+      return Boolean(
+        live &&
+          mc.id === live.id &&
+          mc.half === live.half &&
+          mc.panel_row === live.panelRow &&
+          mc.cube_stroke === live.cubeStroke &&
+          mc.form === live.form &&
+          mc.cell_ids[0] === live.cellIds[0] &&
+          mc.cell_ids[1] === live.cellIds[1] &&
+          mc.mirror_partners.reflejo === live.mirrorPartners.reflejo &&
+          mc.mirror_partners.espejo === live.mirrorPartners.espejo &&
+          mc.mirror_partners.compuesta_180 === live.mirrorPartners.compuesta180
+      );
+    });
+  const twoLinesV = tesseract.twoLinesDiagram.verification;
+  const twoLinesDiagramVerified = {
+    assetPathMatches: twoLinesAssetPathMatches,
+    cellsCount: twoLines.cells.length,
+    mixedCellsCount: twoLines.mixed_cells_2x4.length,
+    linesCount: twoLines.invariants.lines_count,
+    allLabelsExactlyFourTimes:
+      twoLinesV.allLabelsExactlyFourTimes && twoLinesV.allLabelsHaveOneOfEachArrow,
+    reflejoExact: twoLinesV.reflejoExact,
+    espejoExact: twoLinesV.espejoExact,
+    compuesta180PreservesLabels: twoLinesV.compuesta180PreservesLabels,
+    mictlanAbsent: !twoLines.invariants.mictlan_present && !twoLinesV.mictlanPresent,
+    verified:
+      twoLinesAssetPathMatches &&
+      twoLinesCellsMatchEngine &&
+      twoLinesMixedMatchEngine &&
+      twoLines.invariants.cells_count === 16 &&
+      twoLines.invariants.lines_count === 32 &&
+      twoLines.invariants.per_label_occurrences === 4 &&
+      twoLines.invariants.continua_count === 8 &&
+      twoLines.invariants.punteada_count === 8 &&
+      !twoLines.invariants.mictlan_present &&
+      twoLinesV.verified,
+  };
 
   const sup = core.tesseract_and_projections.superposition_7_7;
   const { isValidFourCycle } = verifyFourCycleFromSuperposition(core);
@@ -612,6 +747,10 @@ export function verifyTcaauCore(
   const canonicalPdfExists = options?.filePresence
     ? Boolean(options.filePresence.canonicalPdf)
     : nodeFileExists(core.canonical_edition.canonical_pdf_workspace_path) &&
+      (!core.canonical_edition.prior_restored_pdf_path ||
+        nodeFileExists(
+          `public/${core.canonical_edition.prior_restored_pdf_path.replace(/^\/+/, '')}`
+        )) &&
       (!core.canonical_edition.prior_canonical_pdf_path ||
         nodeFileExists(
           `public/${core.canonical_edition.prior_canonical_pdf_path.replace(/^\/+/, '')}`
@@ -628,6 +767,9 @@ export function verifyTcaauCore(
     ? Boolean(options.filePresence.canonicalDiagram)
     : nodeFileExists(
         `public/${core.canonical_edition.canonical_diagram_path.replace(/^\/+/, '')}`
+      ) &&
+      nodeFileExists(
+        `public/${core.canonical_edition.figure_3_diagram_path.replace(/^\/+/, '')}`
       ) &&
       (!diag.prior_figure_3_asset_path ||
         nodeFileExists(`public/${diag.prior_figure_3_asset_path.replace(/^\/+/, '')}`)) &&
@@ -690,6 +832,7 @@ export function verifyTcaauCore(
     mirrorPairs,
     fixedPointHash: artifacts.fixedPoint.pass1Hash,
     cleanAssetPath: tesseract.cleanForm.assetPath,
+    twoLinesAssetPath: tesseract.twoLinesDiagram.assetPath,
   });
   const corePass1Hash = sha256Hex(digestPayload);
   const corePass2Hash = sha256Hex(digestPayload);
@@ -702,6 +845,7 @@ export function verifyTcaauCore(
     centerSameLabelOppositePhase &&
     symmetricWithoutSelfLoops &&
     zeroInterTriadCrossings &&
+    twoLinesDiagramVerified.verified &&
     assetPathMatches &&
     eachArrowOccursFourTimes &&
     eachArrowBalancedByDomain &&
@@ -742,6 +886,7 @@ export function verifyTcaauCore(
       zeroInterTriadCrossings,
       actsForVerD12: mirrorPairs.length * 2,
     },
+    twoLinesDiagramVerified,
     diagram2x4Verified: {
       assetPathMatches,
       cellCount: diag.top_row_transitions.length + diag.bottom_row_transitions.length,

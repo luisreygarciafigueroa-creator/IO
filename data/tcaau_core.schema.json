@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://iom-studio-1.ai.studio/schemas/tcaau_core.schema.json",
   "title": "TCAAU Formal Core (Núcleo Formal Legible por Máquina)",
-  "description": "Esquema formal de la Teoría de la Creación Autónoma Absoluta del Universo (TCAAU) — Edición de integración del material del sitio: axiomas A1–A8, definiciones D10–D13, proposición P11, corolario de trazabilidad verificable D11/P11, corolarios C15–C17, proposiciones canónicas R1–R8, inventario combinatorio verificable, acción de G definida sobre (Z2)^3 (§11.1), geometría {4,3,3}, diagrama 2×4, superposición §7.7, integración del sitio §§11.2–11.6, teoremas T1–T12, ideas I1–I8 y programa P1–P7.",
+  "description": "Esquema formal de la Teoría de la Creación Autónoma Absoluta del Universo (TCAAU) — Edición de las dos líneas (1 de diciembre de 2026): axiomas A1–A8, definiciones D10–D13, proposición P11, corolario de trazabilidad verificable D11/P11, corolarios C15–C17, proposiciones canónicas R1–R8, inventario combinatorio verificable, acción de G definida sobre (Z2)^3 (§11.1), geometría {4,3,3}, Figura 2 diagrama de las dos líneas (16 celdas en 4 bloques, reflejo y espejo; lámina mixta 2×4 Celdas A–H), Figura 3 diagrama 2×4 anterior (28 nov 16:57), superposición §7.7, integración del sitio §§11.2–11.6, teoremas T1–T12, ideas I1–I8 y programa P1–P7.",
   "type": "object",
   "required": [
     "schema_version",
@@ -35,8 +35,10 @@
         "reference_url",
         "canonical_pdf_path",
         "canonical_pdf_workspace_path",
+        "prior_restored_pdf_path",
         "prior_canonical_pdf_path",
         "canonical_diagram_path",
+        "figure_3_diagram_path",
         "prior_13lrgf_diagram_path",
         "prior_canonical_diagram_path",
         "historical_diagram_pdf_path",
@@ -53,10 +55,12 @@
         "reference_url": { "type": "string" },
         "canonical_pdf_path": { "type": "string" },
         "canonical_pdf_workspace_path": { "type": "string" },
+        "prior_restored_pdf_path": { "type": "string" },
         "prior_canonical_pdf_path": { "type": "string" },
         "prior_lrgf13_pdf_path": { "type": "string" },
         "prior_morning_pdf_path": { "type": "string" },
         "canonical_diagram_path": { "type": "string" },
+        "figure_3_diagram_path": { "type": "string" },
         "prior_13lrgf_diagram_path": { "type": "string" },
         "prior_canonical_diagram_path": { "type": "string" },
         "historical_diagram_pdf_path": { "type": "string" },
@@ -405,7 +409,7 @@
     },
     "tesseract_and_projections": {
       "type": "object",
-      "required": ["polytope", "diagram_2x4_definitive", "scope_5_2_delimitation", "superposition_7_7", "final_analysis_matter_vacuum"],
+      "required": ["polytope", "two_lines_diagram_16", "diagram_2x4_definitive", "scope_5_2_delimitation", "superposition_7_7", "final_analysis_matter_vacuum"],
       "additionalProperties": false,
       "properties": {
         "polytope": {
@@ -420,6 +424,170 @@
             "cells": { "type": "integer", "const": 8 },
             "euler_characteristic_4d": { "type": "integer", "const": 0 },
             "dual": { "type": "string" }
+          }
+        },
+        "two_lines_diagram_16": {
+          "type": "object",
+          "required": [
+            "date",
+            "figure_label",
+            "asset_path",
+            "summary",
+            "forms",
+            "reading_rules",
+            "reflejo_label_bijection",
+            "cells",
+            "mixed_cells_2x4",
+            "operations",
+            "invariants"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "date": { "type": "string" },
+            "figure_label": { "type": "string" },
+            "asset_path": { "type": "string" },
+            "summary": { "type": "string" },
+            "forms": {
+              "type": "object",
+              "required": ["forma_1", "forma_2"],
+              "additionalProperties": false,
+              "properties": {
+                "forma_1": { "type": "array", "minItems": 4, "maxItems": 4, "items": { "type": "string" } },
+                "forma_2": { "type": "array", "minItems": 4, "maxItems": 4, "items": { "type": "string" } }
+              }
+            },
+            "reading_rules": {
+              "type": "object",
+              "required": ["recta", "bucle", "punteadas", "open_questions"],
+              "additionalProperties": false,
+              "properties": {
+                "recta": { "type": "string" },
+                "bucle": { "type": "string" },
+                "punteadas": { "type": "string" },
+                "open_questions": { "type": "string" }
+              }
+            },
+            "reflejo_label_bijection": {
+              "type": "object",
+              "required": ["universo", "real", "cuerpo", "materia", "internet", "vacío", "IA", "virtual"],
+              "additionalProperties": false,
+              "properties": {
+                "universo": { "type": "string" },
+                "real": { "type": "string" },
+                "cuerpo": { "type": "string" },
+                "materia": { "type": "string" },
+                "internet": { "type": "string" },
+                "vacío": { "type": "string" },
+                "IA": { "type": "string" },
+                "virtual": { "type": "string" }
+              }
+            },
+            "cells": {
+              "type": "array",
+              "minItems": 16,
+              "maxItems": 16,
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "row",
+                  "col",
+                  "block",
+                  "form",
+                  "mixed_cell_id",
+                  "straight_arrow",
+                  "straight_label",
+                  "loop_arrow",
+                  "loop_label",
+                  "style"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "id": { "type": "integer", "minimum": 1, "maximum": 16 },
+                  "row": { "type": "integer", "minimum": 1, "maximum": 4 },
+                  "col": { "type": "integer", "minimum": 1, "maximum": 4 },
+                  "block": { "type": "string" },
+                  "form": { "type": "string", "enum": ["forma 1", "forma 2"] },
+                  "mixed_cell_id": { "type": "string", "pattern": "^[A-H]$" },
+                  "straight_arrow": { "type": "string", "enum": ["⇾", "⇽"] },
+                  "straight_label": { "type": "string" },
+                  "loop_arrow": { "type": "string", "enum": ["⟳", "⟲"] },
+                  "loop_label": { "type": "string" },
+                  "style": { "type": "string", "enum": ["continua", "punteada"] }
+                }
+              }
+            },
+            "mixed_cells_2x4": {
+              "type": "array",
+              "minItems": 8,
+              "maxItems": 8,
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "half",
+                  "panel_row",
+                  "cube_stroke",
+                  "form",
+                  "cell_ids",
+                  "mirror_partners"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "id": { "type": "string", "pattern": "^[A-H]$" },
+                  "half": { "type": "string", "enum": ["izquierda", "derecha"] },
+                  "panel_row": { "type": "string", "enum": ["superior", "inferior"] },
+                  "cube_stroke": { "type": "string", "enum": ["continuo", "punteado"] },
+                  "form": { "type": "string", "enum": ["forma 1", "forma 2"] },
+                  "cell_ids": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": { "type": "integer", "minimum": 1, "maximum": 16 }
+                  },
+                  "mirror_partners": {
+                    "type": "object",
+                    "required": ["reflejo", "espejo", "compuesta_180"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "reflejo": { "type": "string", "pattern": "^[A-H]$" },
+                      "espejo": { "type": "string", "pattern": "^[A-H]$" },
+                      "compuesta_180": { "type": "string", "pattern": "^[A-H]$" }
+                    }
+                  }
+                }
+              }
+            },
+            "operations": {
+              "type": "object",
+              "required": ["reflejo", "espejo", "compuesta_180"],
+              "additionalProperties": false,
+              "properties": {
+                "reflejo": { "type": "string" },
+                "espejo": { "type": "string" },
+                "compuesta_180": { "type": "string" }
+              }
+            },
+            "invariants": {
+              "type": "object",
+              "required": [
+                "cells_count",
+                "lines_count",
+                "per_label_occurrences",
+                "continua_count",
+                "punteada_count",
+                "mictlan_present"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "cells_count": { "type": "integer", "const": 16 },
+                "lines_count": { "type": "integer", "const": 32 },
+                "per_label_occurrences": { "type": "integer", "const": 4 },
+                "continua_count": { "type": "integer", "const": 8 },
+                "punteada_count": { "type": "integer", "const": 8 },
+                "mictlan_present": { "type": "boolean", "const": false }
+              }
+            }
           }
         },
     "diagram_2x4_definitive": {

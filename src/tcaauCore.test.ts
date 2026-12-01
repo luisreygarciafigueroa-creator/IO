@@ -15,6 +15,10 @@ test('tcaauCore extracts complete canonical formal core (A1–A8, D10–D13, Cor
 
   assert.equal(
     core.canonical_edition.canonical_pdf_path,
+    '/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf'
+  );
+  assert.equal(
+    core.canonical_edition.prior_restored_pdf_path,
     '/assets/aistudio/PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf'
   );
   assert.equal(
@@ -30,6 +34,14 @@ test('tcaauCore extracts complete canonical formal core (A1–A8, D10–D13, Cor
     '/assets/aistudio/Teor_a_completa_TCAAU__3__1390bf98.pdf'
   );
   assert.equal(
+    fs.existsSync(path.join(process.cwd(), 'public', core.canonical_edition.canonical_pdf_path.replace(/^\/+/, ''))),
+    true
+  );
+  assert.equal(
+    fs.existsSync(path.join(process.cwd(), 'public', core.canonical_edition.prior_restored_pdf_path!.replace(/^\/+/, ''))),
+    true
+  );
+  assert.equal(
     fs.existsSync(path.join(process.cwd(), 'public', core.canonical_edition.prior_canonical_pdf_path!.replace(/^\/+/, ''))),
     true
   );
@@ -37,9 +49,15 @@ test('tcaauCore extracts complete canonical formal core (A1–A8, D10–D13, Cor
     fs.existsSync(path.join(process.cwd(), 'public', core.canonical_edition.prior_lrgf13_pdf_path!.replace(/^\/+/, ''))),
     true
   );
-  assert.equal(core.canonical_edition.canonical_diagram_path, '/assets/aistudio/LR_e59ef9ae.jpg');
+  assert.equal(
+    core.canonical_edition.canonical_diagram_path,
+    '/assets/aistudio/Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png'
+  );
+  assert.equal(core.canonical_edition.figure_3_diagram_path, '/assets/aistudio/LR_e59ef9ae.jpg');
   assert.equal(core.canonical_edition.prior_13lrgf_diagram_path, '/assets/aistudio/13LRGF_2c1d1cb4.jpg');
   assert.equal(core.canonical_edition.prior_canonical_diagram_path, '/assets/aistudio/LRGF_68fba07a.jpg');
+  assert.equal(core.tesseract_and_projections.two_lines_diagram_16.cells.length, 16);
+  assert.equal(core.tesseract_and_projections.two_lines_diagram_16.mixed_cells_2x4.length, 8);
   assert.equal(
     core.tesseract_and_projections.diagram_2x4_definitive.prior_figure_3_asset_path,
     '/assets/aistudio/Figura_3___imagen_del_28_de_noviembre__21_17__1__647c514b.jpg'
@@ -115,6 +133,17 @@ test('verifyTcaauCore confirms live agreement with iomEngine 78/390/39(26+13) an
   assert.equal(v.mirrorPairsVerified.symmetricWithoutSelfLoops, true);
   assert.equal(v.mirrorPairsVerified.zeroInterTriadCrossings, true);
   assert.equal(v.mirrorPairsVerified.actsForVerD12, 78);
+
+  assert.equal(v.twoLinesDiagramVerified.assetPathMatches, true);
+  assert.equal(v.twoLinesDiagramVerified.cellsCount, 16);
+  assert.equal(v.twoLinesDiagramVerified.mixedCellsCount, 8);
+  assert.equal(v.twoLinesDiagramVerified.linesCount, 32);
+  assert.equal(v.twoLinesDiagramVerified.allLabelsExactlyFourTimes, true);
+  assert.equal(v.twoLinesDiagramVerified.reflejoExact, true);
+  assert.equal(v.twoLinesDiagramVerified.espejoExact, true);
+  assert.equal(v.twoLinesDiagramVerified.compuesta180PreservesLabels, true);
+  assert.equal(v.twoLinesDiagramVerified.mictlanAbsent, true);
+  assert.equal(v.twoLinesDiagramVerified.verified, true);
 
   assert.equal(v.diagram2x4Verified.assetPathMatches, true);
   assert.equal(v.diagram2x4Verified.cellCount, 8);

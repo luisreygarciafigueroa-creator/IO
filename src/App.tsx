@@ -33,6 +33,7 @@ import { buildEvalAuditFilename, serializeEvalAuditPayload } from './evalAuditEx
 import { SpecMetadataSidePanel } from './SpecMetadataSidePanel';
 import { TcaauCoreSection, type TcaauCorePayload } from './TcaauCoreSection';
 import { evaluatePairRule } from './formalRules';
+import type { TwoLinesDiagramModel } from './iomEngine';
 import {
   loadDomainMappingPayload,
   loadIndependentEvalPayload,
@@ -272,6 +273,7 @@ interface TesseractResponse {
   instruction: {
     title: string;
     source: string;
+    twoLinesMixedAssetPath?: string;
     cleanAssetPath?: string;
     cleanPrior13LrgfAssetPath?: string;
     cleanPriorLrgfAssetPath?: string;
@@ -292,6 +294,7 @@ interface TesseractResponse {
     monochromeAssetPath?: string;
     pdfPath?: string;
     canonicalPdfPath?: string;
+    priorRestoredPdfPath?: string;
     priorCanonicalPdfPath?: string;
     priorLrgf13PdfPath?: string;
     priorMorningPdfPath?: string;
@@ -314,6 +317,7 @@ interface TesseractResponse {
   };
   concepts: string[];
   cubeLabels: string[];
+  twoLinesDiagram?: TwoLinesDiagramModel;
   colorings?: TesseractColoringSpec[];
   cleanForm?: {
     assetPath: string;
@@ -413,6 +417,9 @@ interface TesseractResponse {
     cleanFormAllHorizontalMirrorsExact?: boolean;
     cleanFormAllVerticalMirrorsExact?: boolean;
     cleanFormVerified?: boolean;
+    twoLinesCellCount?: number;
+    twoLinesMixedCellCount?: number;
+    twoLinesVerified?: boolean;
     allRealUseRightArrow: boolean;
     allHaveOneRealOneVirtual: boolean;
     allHaveOneContinuousOneDashed: boolean;
@@ -475,6 +482,7 @@ export default function App() {
   const [tesseractData, setTesseractData] = useState<TesseractResponse | null>(null);
   const [tcaauCoreData, setTcaauCoreData] = useState<TcaauCorePayload | null>(null);
   const [selectedCellId, setSelectedCellId] = useState<string>('T1');
+  const [selectedTwoLineCellId, setSelectedTwoLineCellId] = useState<number>(1);
   const [flowFilter, setFlowFilter] = useState<FlowFilter>('all');
   const [colorMode, setColorMode] = useState<TesseractColorMode>('clean');
   const [loading, setLoading] = useState(true);
@@ -742,11 +750,11 @@ export default function App() {
                 <a
                   href={
                     tesseractData?.instruction.canonicalPdfPath ??
-                    '/assets/aistudio/PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf'
+                    '/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf'
                   }
                   target="_blank"
                   rel="noreferrer"
-                  title="Teoría completa de la Creación Autónoma Absoluta del Universo — Edición que restituye la imagen del teseracto del 28 de noviembre de 2026 (16:57) (41 pp., PDF)"
+                  title="Teoría completa de la Creación Autónoma Absoluta del Universo — Edición de las dos líneas (1 de diciembre de 2026, Figura 2 pp. 13–14 y Figura 3 p. 15, 41 pp., PDF)"
                   className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-mono rounded bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 border border-amber-400/40 transition"
                 >
                   <FileText className="w-3 h-3" />
@@ -1387,23 +1395,36 @@ export default function App() {
                     1 teseracto · {tesseractData.geometry.cubicCells} proyecciones (2 × 4)
                   </span>
                   <span className="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-                    forma definitiva (LR · 28 nov) · {allColorings.length} ayudas cromáticas · {tesseractData.verification.totalRelations} transiciones
+                    Edición de las dos líneas (1 dic · Fig. 2) · Fig. 3 (LR · 28 nov) · {allColorings.length} ayudas cromáticas ·{' '}
+                    {tesseractData.verification.totalRelations} transiciones
                   </span>
                 </div>
               </div>
 
               <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-mono">
-                <span className="text-slate-500 mr-1">Láminas fuente (23):</span>
+                <span className="text-slate-500 mr-1">Láminas fuente (25):</span>
                 {tesseractData.instruction.canonicalPdfPath && (
                   <a
                     href={tesseractData.instruction.canonicalPdfPath}
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-1 px-2 py-0.5 rounded border bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 border-amber-400/40 font-semibold transition"
-                    title="Teoría completa de la Creación Autónoma Absoluta del Universo — Edición que restituye la imagen del teseracto del 28 de noviembre de 2026 (16:57) (41 pp., Figura 2 p. 13 LR y Figura 3 p. 15 imagen de las 21:17, PDF)"
+                    title="Edición de las dos líneas (1 dic 2026, 41 pp.): Figura 2 (pp. 13–14, 16 celdas en 4 bloques + mixto Celdas A–H) y Figura 3 (p. 15, diagrama 2×4 LR del 28 nov 16:57)"
                   >
                     <FileText className="w-3 h-3" />
-                    Texto canónico TCAAU (PDF)
+                    Texto canónico TCAAU (PDF · 1 dic)
+                  </a>
+                )}
+                {tesseractData.instruction.priorRestoredPdfPath && (
+                  <a
+                    href={tesseractData.instruction.priorRestoredPdfPath}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded border bg-slate-800/80 hover:bg-slate-700 text-slate-300 border-slate-700 transition"
+                    title="Edición previa del 28 de noviembre (PDF canónico restituido, 41 pp., 0c337dfc)"
+                  >
+                    <FileText className="w-3 h-3" />
+                    PDF restituido (28 nov)
                   </a>
                 )}
                 {tesseractData.instruction.priorCanonicalPdfPath && (
@@ -1412,7 +1433,7 @@ export default function App() {
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-1 px-2 py-0.5 rounded border bg-slate-800/80 hover:bg-slate-700 text-slate-300 border-slate-700 transition"
-                    title="Edición previa del 28 de noviembre (41 pp., 416a7cc5) con Figura 2 LR (16:57) y Figura 3 LRGF13"
+                    title="Edición previa del 28 de noviembre (41 pp., 416a7cc5)"
                   >
                     <FileText className="w-3 h-3" />
                     PDF previo (41 pp.)
@@ -1442,6 +1463,17 @@ export default function App() {
                     PDF 28 nov AM
                   </a>
                 )}
+                {tesseractData.instruction.twoLinesMixedAssetPath && (
+                  <a
+                    href={tesseractData.instruction.twoLinesMixedAssetPath}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="px-2 py-0.5 rounded border bg-sky-500/15 hover:bg-sky-500/25 text-sky-200 border-sky-400/40 font-semibold transition"
+                    title="Figura 2 (1 dic 2026): Lámina mixta TESERACTO 2×4 — ESPEJO Y REFLEJO (Celdas A–H)"
+                  >
+                    Fig. 2 Mixto A–H (1 dic)
+                  </a>
+                )}
                 {tesseractData.instruction.cleanAssetPath && (
                   <a
                     href={tesseractData.instruction.cleanAssetPath}
@@ -1452,9 +1484,9 @@ export default function App() {
                         ? 'bg-slate-100/15 text-white border-slate-300/60 font-semibold'
                         : 'bg-slate-800/80 hover:bg-slate-700 text-slate-200 border-slate-700'
                     }`}
-                    title="Figura 2 (p. 13, 28 nov 2026 · 16:57 · LR): juegos directo (T1,T4,T6,T7) e inverso (T2,T3,T5,T8) en damero con una identidad fija por flecha (4× cada una)"
+                    title="Figura 3 (p. 15, 28 nov 2026 · 16:57 · LR): juegos directo (T1,T4,T6,T7) e inverso (T2,T3,T5,T8) en damero con una identidad fija por flecha (4× cada una)"
                   >
-                    Forma definitiva (LR 16:57 · Fig. 2)
+                    Fig. 3 p. 15 (LR 16:57)
                   </a>
                 )}
                 {tesseractData.instruction.cleanFigura3AssetPath && (
@@ -1463,9 +1495,9 @@ export default function App() {
                     target="_blank"
                     rel="noreferrer"
                     className="px-2 py-0.5 rounded bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700 transition"
-                    title="Figura 3 (p. 15, 28 nov 2026 · 21:17): damero por columnas con frecuencias 5, 3, 4 y 4 veces previo a restituir la Figura 2 (16:57)"
+                    title="Archivo §7.6.5 (28 nov 2026 · 21:17): damero por columnas con frecuencias 5, 3, 4 y 4 veces previo a restituir 16:57"
                   >
-                    Figura 3 (21:17 · 28 nov)
+                    §7.6.5 (21:17 · 28 nov)
                   </a>
                 )}
                 {tesseractData.instruction.cleanPriorLrgf13AssetPath && (
@@ -1599,17 +1631,51 @@ export default function App() {
                 )}
               </div>
 
-              {(tesseractData.instruction.cleanAssetPath ||
+              {(tesseractData.instruction.twoLinesMixedAssetPath ||
+                tesseractData.instruction.cleanAssetPath ||
                 tesseractData.instruction.cleanFigura3AssetPath) && (
                 <div
                   data-testid="canonical-diagrams-gallery"
-                  className="grid grid-cols-1 lg:grid-cols-2 gap-4"
+                  className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"
                 >
+                  {tesseractData.instruction.twoLinesMixedAssetPath && (
+                    <figure className="bg-slate-950/75 border border-sky-500/40 rounded-xl p-3 space-y-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <span className="font-mono font-semibold text-sky-300">
+                          Figura 2 (1 dic 2026) · Mixto 2×4 Celdas A–H
+                        </span>
+                        <a
+                          href={tesseractData.instruction.twoLinesMixedAssetPath}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="font-mono text-[11px] text-sky-300 hover:underline"
+                        >
+                          Abrir lámina ↗
+                        </a>
+                      </div>
+                      <a
+                        href={tesseractData.instruction.twoLinesMixedAssetPath}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="block bg-white rounded-lg p-2 border border-slate-300/80 hover:border-sky-400 transition overflow-hidden"
+                      >
+                        <img
+                          src={tesseractData.instruction.twoLinesMixedAssetPath}
+                          alt="Figura 2 — Teseracto 2×4 espejo y reflejo, Celdas A–H (edición de las dos líneas, 1 de diciembre de 2026)"
+                          className="w-full h-auto max-h-64 object-contain mx-auto rounded"
+                        />
+                      </a>
+                      <figcaption className="text-[11px] text-slate-400 leading-relaxed">
+                        Condensa las 16 celdas de las dos líneas (recta = entorno tangible, bucle = cuerpo cíclico) en 8 pares A–H bajo reflejo, espejo y compuesta 180°.
+                      </figcaption>
+                    </figure>
+                  )}
+
                   {tesseractData.instruction.cleanAssetPath && (
                     <figure className="bg-slate-950/75 border border-slate-800 rounded-xl p-3 space-y-2">
                       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                         <span className="font-mono font-semibold text-emerald-300">
-                          Figura 2 (p. 13) · Forma definitiva restituida (LR · 16:57)
+                          Figura 3 (p. 15) · Diagrama 2×4 (LR · 16:57)
                         </span>
                         <a
                           href={tesseractData.instruction.cleanAssetPath}
@@ -1624,12 +1690,12 @@ export default function App() {
                         href={tesseractData.instruction.cleanAssetPath}
                         target="_blank"
                         rel="noreferrer"
-                        className="block bg-white rounded-lg p-2 border border-slate-300/80 hover:border-sky-400 transition overflow-hidden"
+                        className="block bg-white rounded-lg p-2 border border-slate-300/80 hover:border-emerald-400 transition overflow-hidden"
                       >
                         <img
                           src={tesseractData.instruction.cleanAssetPath}
-                          alt="Figura 2 — Diagrama 2×4 definitivo restituido del teseracto (LR, 28 de noviembre de 2026, 16:57)"
-                          className="w-full h-auto max-h-72 object-contain mx-auto rounded"
+                          alt="Figura 3 — Diagrama 2×4 del 28 de noviembre de 2026, 16:57 (p. 15)"
+                          className="w-full h-auto max-h-64 object-contain mx-auto rounded"
                         />
                       </a>
                       <figcaption className="text-[11px] text-slate-400 leading-relaxed">
@@ -1642,7 +1708,7 @@ export default function App() {
                     <figure className="bg-slate-950/75 border border-slate-800 rounded-xl p-3 space-y-2">
                       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                         <span className="font-mono font-semibold text-amber-300">
-                          Figura 3 (p. 15) · Imagen del 28 de noviembre (21:17 · §7.6.5)
+                          Archivo §7.6.5 · Imagen del 28 nov (21:17)
                         </span>
                         <a
                           href={tesseractData.instruction.cleanFigura3AssetPath}
@@ -1661,17 +1727,201 @@ export default function App() {
                       >
                         <img
                           src={tesseractData.instruction.cleanFigura3AssetPath}
-                          alt="Figura 3 — Diagrama 2×4 del 28 de noviembre de 2026 a las 21:17 preservado en §7.6.5"
-                          className="w-full h-auto max-h-72 object-contain mx-auto rounded"
+                          alt="Archivo §7.6.5 — Diagrama 2×4 del 28 de noviembre de 2026 a las 21:17"
+                          className="w-full h-auto max-h-64 object-contain mx-auto rounded"
                         />
                       </a>
                       <figcaption className="text-[11px] text-slate-400 leading-relaxed">
-                        Damero por columnas (directo, inverso, directo, inverso) con frecuencias 5, 3, 4 y 4 preservado en §7.6.5 previo a restituir la Figura 2 (16:57).
+                        Damero por columnas (directo, inverso, directo, inverso) con frecuencias 5, 3, 4 y 4 preservado en §7.6.5.
                       </figcaption>
                     </figure>
                   )}
                 </div>
               )}
+
+              {tesseractData.twoLinesDiagram && (() => {
+                const twoLines = tesseractData.twoLinesDiagram;
+                const activeCell =
+                  twoLines.cells.find((c) => c.id === selectedTwoLineCellId) ?? twoLines.cells[0];
+                const activeMixed = twoLines.mixedCells.find((m) => m.id === activeCell.mixedCellId);
+                const cellById = new Map(twoLines.cells.map((c) => [c.id, c]));
+                return (
+                  <section
+                    data-testid="two-lines-explorer"
+                    aria-label="Explorador de Figura 2 — Edición de las Dos Líneas"
+                    className="bg-slate-950/80 border border-sky-500/35 rounded-xl p-4 space-y-4"
+                  >
+                    <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-3">
+                      <div className="space-y-1 min-w-0">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="font-mono text-xs font-semibold text-sky-300">
+                            {twoLines.figureLabel}
+                          </span>
+                          <span className="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 font-mono text-[10.5px] text-emerald-200">
+                            {twoLines.verification.cellsCount} celdas · {twoLines.verification.linesCount} líneas ·{' '}
+                            {twoLines.mixedCells.length} Celdas A–H
+                          </span>
+                          <span className="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 font-mono text-[10.5px] text-slate-300">
+                            {twoLines.verification.verified ? 'Simetrías verificadas' : 'En revisión'}
+                          </span>
+                        </div>
+                        <p className="text-xs text-slate-300 leading-relaxed max-w-4xl">
+                          {twoLines.summary}
+                        </p>
+                      </div>
+                      <div className="flex flex-wrap gap-1.5 text-[10.5px] font-mono shrink-0">
+                        <span className="px-2 py-1 rounded bg-slate-900 border border-slate-700 text-amber-200">
+                          Forma 1: {twoLines.forms.forma1.join(' · ')}
+                        </span>
+                        <span className="px-2 py-1 rounded bg-slate-900 border border-slate-700 text-sky-200">
+                          Forma 2: {twoLines.forms.forma2.join(' · ')}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-[11px]">
+                      <div className="bg-slate-900/70 border border-slate-800 rounded-lg p-2.5 text-slate-300">
+                        <span className="font-mono font-semibold text-sky-300 block mb-0.5">Recta (⇾ / ⇽)</span>
+                        {twoLines.readingRules.recta}
+                      </div>
+                      <div className="bg-slate-900/70 border border-slate-800 rounded-lg p-2.5 text-slate-300">
+                        <span className="font-mono font-semibold text-emerald-300 block mb-0.5">Bucle (⟳ / ⟲)</span>
+                        {twoLines.readingRules.bucle}
+                      </div>
+                      <div className="bg-slate-900/70 border border-slate-800 rounded-lg p-2.5 text-slate-300">
+                        <span className="font-mono font-semibold text-amber-300 block mb-0.5">Continuo vs Punteado</span>
+                        {twoLines.readingRules.punteadas}
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
+                      <div className="xl:col-span-8 space-y-2 min-w-0">
+                        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-slate-400">
+                          <span>Retícula 4×4 en cuatro bloques (pulsa una celda para trazar Reflejo / Espejo / 180°)</span>
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="text-sky-300">● Seleccionada</span>
+                            <span className="text-emerald-300">● Reflejo H</span>
+                            <span className="text-amber-300">● Espejo V</span>
+                            <span className="text-violet-300">● Compuesta 180°</span>
+                          </div>
+                        </div>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+                          {twoLines.cells.map((cell) => {
+                            const isSelected = cell.id === activeCell.id;
+                            const isReflejo = cell.id === activeCell.partners.reflejo;
+                            const isEspejo = cell.id === activeCell.partners.espejo;
+                            const isComp = cell.id === activeCell.partners.compuesta180;
+                            const borderClass = isSelected
+                              ? 'border-sky-400 bg-sky-500/15 ring-1 ring-sky-400/50'
+                              : isReflejo
+                              ? 'border-emerald-400/70 bg-emerald-500/10'
+                              : isEspejo
+                              ? 'border-amber-400/70 bg-amber-500/10'
+                              : isComp
+                              ? 'border-violet-400/70 bg-violet-500/10'
+                              : 'border-slate-800 bg-slate-900/75 hover:border-slate-600';
+                            const strokeToken = cell.style === 'continua' ? '_' : '...';
+                            const roleTag = isSelected
+                              ? 'Activa'
+                              : isReflejo
+                              ? 'Reflejo'
+                              : isEspejo
+                              ? 'Espejo'
+                              : isComp
+                              ? '180°'
+                              : null;
+                            return (
+                              <button
+                                key={cell.id}
+                                type="button"
+                                onClick={() => setSelectedTwoLineCellId(cell.id)}
+                                className={`text-left rounded-lg border p-2.5 transition cursor-pointer min-w-0 ${borderClass}`}
+                              >
+                                <div className="flex items-center justify-between gap-1 text-[10px] font-mono mb-1">
+                                  <span className="text-slate-300 font-semibold">
+                                    #{cell.id} · Celda {cell.mixedCellId}
+                                  </span>
+                                  <span
+                                    className={`px-1.5 py-0.2 rounded ${
+                                      cell.style === 'continua'
+                                        ? 'bg-slate-800 text-slate-200'
+                                        : 'bg-slate-950 text-sky-300 border border-dashed border-sky-500/40'
+                                    }`}
+                                  >
+                                    {roleTag ?? (cell.style === 'continua' ? 'continua' : 'punteada')}
+                                  </span>
+                                </div>
+                                <div className="font-mono text-[11px] text-white truncate">
+                                  ( {cell.straightArrow} {strokeToken} {cell.straightLabel} )
+                                </div>
+                                <div className="font-mono text-[11px] text-slate-300 truncate">
+                                  ( {cell.loopArrow} {strokeToken} {cell.loopLabel} )
+                                </div>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+
+                      <div className="xl:col-span-4 bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 space-y-3 text-xs min-w-0">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-mono font-semibold text-sky-300">
+                            Celda #{activeCell.id} · Bloque {activeCell.block}
+                          </span>
+                          <span className="px-2 py-0.5 rounded bg-slate-950 border border-slate-700 font-mono text-[10.5px] text-slate-200 shrink-0 whitespace-nowrap">
+                            {activeCell.form}
+                          </span>
+                        </div>
+
+                        <div className="bg-slate-950/90 border border-slate-800 rounded-lg p-2.5 font-mono text-xs space-y-1">
+                          <div className="text-white">
+                            Recta: ( {activeCell.straightArrow} {activeCell.style === 'continua' ? '_' : '...'}{' '}
+                            {activeCell.straightLabel} )
+                          </div>
+                          <div className="text-emerald-300">
+                            Bucle: ( {activeCell.loopArrow} {activeCell.style === 'continua' ? '_' : '...'}{' '}
+                            {activeCell.loopLabel} )
+                          </div>
+                          <div className="text-[11px] text-slate-400 pt-1">
+                            Lámina mixta: <span className="text-sky-300 font-semibold">Celda {activeCell.mixedCellId}</span>{' '}
+                            (cubo {activeMixed?.cubeStroke ?? activeCell.style}, estilo {activeCell.style})
+                          </div>
+                        </div>
+
+                        <div className="space-y-1.5 text-[11px]">
+                          {(
+                            [
+                              { label: 'Reflejo H', targetId: activeCell.partners.reflejo, cls: 'text-emerald-300 border-emerald-500/35 bg-emerald-500/10' },
+                              { label: 'Espejo V', targetId: activeCell.partners.espejo, cls: 'text-amber-300 border-amber-500/35 bg-amber-500/10' },
+                              { label: 'Compuesta 180°', targetId: activeCell.partners.compuesta180, cls: 'text-violet-300 border-violet-500/35 bg-violet-500/10' },
+                            ] as const
+                          ).map((rel) => {
+                            const target = cellById.get(rel.targetId);
+                            if (!target) return null;
+                            return (
+                              <button
+                                key={rel.label}
+                                type="button"
+                                onClick={() => setSelectedTwoLineCellId(target.id)}
+                                className={`w-full text-left rounded-lg border px-2.5 py-1.5 font-mono transition hover:brightness-110 cursor-pointer ${rel.cls}`}
+                              >
+                                <div className="flex items-center justify-between">
+                                  <span className="font-semibold">{rel.label} → #{target.id} (Celda {target.mixedCellId})</span>
+                                  <span>{target.straightLabel} / {target.loopLabel}</span>
+                                </div>
+                              </button>
+                            );
+                          })}
+                        </div>
+
+                        <div className="text-[10.5px] text-slate-400 leading-relaxed border-t border-slate-800 pt-2">
+                          {twoLines.readingRules.openQuestions}
+                        </div>
+                      </div>
+                    </div>
+                  </section>
+                );
+              })()}
 
               <ol className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-slate-300">
                 {tesseractData.instruction.rules.map((rule, idx) => (
@@ -1745,9 +1995,9 @@ export default function App() {
                           ? 'bg-slate-100/15 text-white border-slate-300/60 font-semibold'
                           : 'bg-slate-900 text-slate-300 hover:text-white border-slate-700'
                       }`}
-                      title="Ver la forma general definitiva del 28 de noviembre sin capas cromáticas (LR · Fig. 2)"
+                      title="Ver la forma 2×4 del 28 de noviembre sin capas cromáticas (LR · Fig. 3 p. 15)"
                     >
-                      Forma definitiva (Sin color · LR 28 nov)
+                      Forma 2×4 (Sin color · LR Fig. 3)
                     </button>
                     <span className="text-slate-500 text-[10px]">
                       Ayudas cromáticas temporales ({allColorings.length} coloraciones · 6 pares):
@@ -1917,7 +2167,7 @@ export default function App() {
 
             <section className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
               <div className="bg-slate-900/70 border border-slate-800 rounded-xl p-3.5">
-                <div className="text-slate-400">Forma definitiva (LR · Fig. 2)</div>
+                <div className="text-slate-400">Forma 2×4 (LR · Fig. 3)</div>
                 <div className="text-lg font-mono text-emerald-300 mt-1">
                   {tesseractData.verification.cleanFormVerified ? 'VERIFICADO' : 'ERROR'}
                 </div>

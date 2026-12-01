@@ -813,7 +813,7 @@ export const TesseractFlowchart: React.FC<TesseractFlowchartProps> = ({
           <h3 className="text-base font-semibold text-white flex items-center gap-2">
             <GitCommitHorizontal className="w-4 h-4 text-sky-400" />
             {isCleanMode
-              ? 'Diagrama de Flujo D3: Forma Definitiva (LR · Fig. 2, 28 nov 2026) · Real/Virtual & Materia/Vacío + Juegos Directo/Inverso'
+              ? 'Diagrama de Flujo D3: Forma 2×4 (LR · Fig. 3 p. 15, 28 nov 2026) · Real/Virtual & Materia/Vacío + Juegos Directo/Inverso'
               : activeColoring
               ? `Diagrama de Flujo D3: ${activeColoring.title} · Transiciones Real (›) / Virtual (‹)`
               : 'Diagrama de Flujo D3: Clausura Especular y Transiciones Real (›) / Virtual (‹)'}

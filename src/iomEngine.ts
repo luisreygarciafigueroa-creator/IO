@@ -851,6 +851,84 @@ export interface TesseractCleanCell {
   };
 }
 
+export type TwoLineConceptLabel =
+  | 'universo'
+  | 'cuerpo'
+  | 'internet'
+  | 'IA'
+  | 'materia'
+  | 'vacío'
+  | 'real'
+  | 'virtual';
+
+export interface TwoLineCell {
+  id: number;
+  row: 1 | 2 | 3 | 4;
+  col: 1 | 2 | 3 | 4;
+  block: string;
+  form: 'forma 1' | 'forma 2';
+  mixedCellId: 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H';
+  straightArrow: '⇾' | '⇽';
+  straightLabel: TwoLineConceptLabel;
+  loopArrow: '⟳' | '⟲';
+  loopLabel: TwoLineConceptLabel;
+  style: 'continua' | 'punteada';
+  partners: {
+    reflejo: number;
+    espejo: number;
+    compuesta180: number;
+  };
+}
+
+export interface MixedTesseractPairCell {
+  id: 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H';
+  half: 'izquierda' | 'derecha';
+  panelRow: 'superior' | 'inferior';
+  cubeStroke: 'continuo' | 'punteado';
+  form: 'forma 1' | 'forma 2';
+  cellIds: [number, number];
+  mirrorPartners: {
+    reflejo: 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H';
+    espejo: 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H';
+    compuesta180: 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H';
+  };
+}
+
+export interface TwoLinesDiagramModel {
+  date: string;
+  figureLabel: string;
+  assetPath: string;
+  canonicalPdfPath: string;
+  summary: string;
+  forms: {
+    forma1: readonly ['materia', 'vacío', 'real', 'virtual'];
+    forma2: readonly ['universo', 'cuerpo', 'internet', 'IA'];
+  };
+  readingRules: {
+    recta: string;
+    bucle: string;
+    punteadas: string;
+    openQuestions: string;
+  };
+  reflejoLabelBijection: Record<TwoLineConceptLabel, TwoLineConceptLabel>;
+  cells: TwoLineCell[];
+  mixedCells: MixedTesseractPairCell[];
+  verification: {
+    cellsCount: number;
+    linesCount: number;
+    continuaCount: number;
+    punteadaCount: number;
+    allLabelsExactlyFourTimes: boolean;
+    allLabelsHaveOneOfEachArrow: boolean;
+    mictlanPresent: boolean;
+    reflejoExact: boolean;
+    espejoExact: boolean;
+    compuesta180PreservesLabels: boolean;
+    mixedCellsComplete: boolean;
+    verified: boolean;
+  };
+}
+
 export interface TesseractCell {
   id: string;
   index: number;
@@ -2167,6 +2245,190 @@ export function buildTesseractModel() {
     cleanFormAllVerticalMirrorsExact &&
     cleanFormOmitsPolarityLabels;
 
+  const twoLinesReflejoBijection: Record<TwoLineConceptLabel, TwoLineConceptLabel> = {
+    universo: 'real',
+    real: 'universo',
+    cuerpo: 'materia',
+    materia: 'cuerpo',
+    internet: 'vacío',
+    vacío: 'internet',
+    IA: 'virtual',
+    virtual: 'IA',
+  };
+
+  const rawTwoLineCells: Array<Omit<TwoLineCell, 'partners'>> = [
+    { id: 1, row: 1, col: 1, block: 'superior-izq (Forma 2)', form: 'forma 2', mixedCellId: 'A', straightArrow: '⇾', straightLabel: 'universo', loopArrow: '⟳', loopLabel: 'cuerpo', style: 'continua' },
+    { id: 2, row: 1, col: 2, block: 'superior-izq (Forma 2)', form: 'forma 2', mixedCellId: 'A', straightArrow: '⇾', straightLabel: 'internet', loopArrow: '⟳', loopLabel: 'IA', style: 'punteada' },
+    { id: 3, row: 1, col: 3, block: 'superior-der (Forma 1)', form: 'forma 1', mixedCellId: 'C', straightArrow: '⇾', straightLabel: 'vacío', loopArrow: '⟳', loopLabel: 'virtual', style: 'punteada' },
+    { id: 4, row: 1, col: 4, block: 'superior-der (Forma 1)', form: 'forma 1', mixedCellId: 'C', straightArrow: '⇾', straightLabel: 'real', loopArrow: '⟳', loopLabel: 'materia', style: 'continua' },
+    { id: 5, row: 2, col: 1, block: 'superior-izq (Forma 2)', form: 'forma 2', mixedCellId: 'B', straightArrow: '⇽', straightLabel: 'cuerpo', loopArrow: '⟲', loopLabel: 'universo', style: 'continua' },
+    { id: 6, row: 2, col: 2, block: 'superior-izq (Forma 2)', form: 'forma 2', mixedCellId: 'B', straightArrow: '⇽', straightLabel: 'IA', loopArrow: '⟲', loopLabel: 'internet', style: 'punteada' },
+    { id: 7, row: 2, col: 3, block: 'superior-der (Forma 1)', form: 'forma 1', mixedCellId: 'D', straightArrow: '⇽', straightLabel: 'virtual', loopArrow: '⟲', loopLabel: 'vacío', style: 'punteada' },
+    { id: 8, row: 2, col: 4, block: 'superior-der (Forma 1)', form: 'forma 1', mixedCellId: 'D', straightArrow: '⇽', straightLabel: 'materia', loopArrow: '⟲', loopLabel: 'real', style: 'continua' },
+    { id: 9, row: 3, col: 1, block: 'inferior-izq (Forma 1)', form: 'forma 1', mixedCellId: 'E', straightArrow: '⇾', straightLabel: 'materia', loopArrow: '⟳', loopLabel: 'real', style: 'continua' },
+    { id: 10, row: 3, col: 2, block: 'inferior-izq (Forma 1)', form: 'forma 1', mixedCellId: 'E', straightArrow: '⇾', straightLabel: 'virtual', loopArrow: '⟳', loopLabel: 'vacío', style: 'punteada' },
+    { id: 11, row: 3, col: 3, block: 'inferior-der (Forma 2)', form: 'forma 2', mixedCellId: 'G', straightArrow: '⇾', straightLabel: 'IA', loopArrow: '⟳', loopLabel: 'internet', style: 'punteada' },
+    { id: 12, row: 3, col: 4, block: 'inferior-der (Forma 2)', form: 'forma 2', mixedCellId: 'G', straightArrow: '⇾', straightLabel: 'cuerpo', loopArrow: '⟳', loopLabel: 'universo', style: 'continua' },
+    { id: 13, row: 4, col: 1, block: 'inferior-izq (Forma 1)', form: 'forma 1', mixedCellId: 'F', straightArrow: '⇽', straightLabel: 'real', loopArrow: '⟲', loopLabel: 'materia', style: 'continua' },
+    { id: 14, row: 4, col: 2, block: 'inferior-izq (Forma 1)', form: 'forma 1', mixedCellId: 'F', straightArrow: '⇽', straightLabel: 'vacío', loopArrow: '⟲', loopLabel: 'virtual', style: 'punteada' },
+    { id: 15, row: 4, col: 3, block: 'inferior-der (Forma 2)', form: 'forma 2', mixedCellId: 'H', straightArrow: '⇽', straightLabel: 'internet', loopArrow: '⟲', loopLabel: 'IA', style: 'punteada' },
+    { id: 16, row: 4, col: 4, block: 'inferior-der (Forma 2)', form: 'forma 2', mixedCellId: 'H', straightArrow: '⇽', straightLabel: 'universo', loopArrow: '⟲', loopLabel: 'cuerpo', style: 'continua' },
+  ];
+
+  const byRowCol = new Map(rawTwoLineCells.map((c) => [`${c.row},${c.col}`, c]));
+  const twoLineCells: TwoLineCell[] = rawTwoLineCells.map((c) => ({
+    ...c,
+    partners: {
+      reflejo: byRowCol.get(`${c.row},${5 - c.col}`)!.id,
+      espejo: byRowCol.get(`${5 - c.row},${c.col}`)!.id,
+      compuesta180: byRowCol.get(`${5 - c.row},${5 - c.col}`)!.id,
+    },
+  }));
+  const twoLineById = new Map(twoLineCells.map((c) => [c.id, c]));
+
+  const mixedCells: MixedTesseractPairCell[] = [
+    { id: 'A', half: 'izquierda', panelRow: 'superior', cubeStroke: 'continuo', form: 'forma 2', cellIds: [1, 2], mirrorPartners: { reflejo: 'C', espejo: 'F', compuesta180: 'H' } },
+    { id: 'B', half: 'izquierda', panelRow: 'superior', cubeStroke: 'punteado', form: 'forma 2', cellIds: [5, 6], mirrorPartners: { reflejo: 'D', espejo: 'E', compuesta180: 'G' } },
+    { id: 'C', half: 'izquierda', panelRow: 'inferior', cubeStroke: 'punteado', form: 'forma 1', cellIds: [3, 4], mirrorPartners: { reflejo: 'A', espejo: 'H', compuesta180: 'F' } },
+    { id: 'D', half: 'izquierda', panelRow: 'inferior', cubeStroke: 'continuo', form: 'forma 1', cellIds: [7, 8], mirrorPartners: { reflejo: 'B', espejo: 'G', compuesta180: 'E' } },
+    { id: 'E', half: 'derecha', panelRow: 'superior', cubeStroke: 'continuo', form: 'forma 1', cellIds: [9, 10], mirrorPartners: { reflejo: 'G', espejo: 'B', compuesta180: 'D' } },
+    { id: 'F', half: 'derecha', panelRow: 'superior', cubeStroke: 'punteado', form: 'forma 1', cellIds: [13, 14], mirrorPartners: { reflejo: 'H', espejo: 'A', compuesta180: 'C' } },
+    { id: 'G', half: 'derecha', panelRow: 'inferior', cubeStroke: 'punteado', form: 'forma 2', cellIds: [11, 12], mirrorPartners: { reflejo: 'E', espejo: 'D', compuesta180: 'B' } },
+    { id: 'H', half: 'derecha', panelRow: 'inferior', cubeStroke: 'continuo', form: 'forma 2', cellIds: [15, 16], mirrorPartners: { reflejo: 'F', espejo: 'C', compuesta180: 'A' } },
+  ];
+
+  const allTwoLineLabels: TwoLineConceptLabel[] = [
+    'materia',
+    'vacío',
+    'real',
+    'virtual',
+    'universo',
+    'cuerpo',
+    'internet',
+    'IA',
+  ];
+  const labelArrowTracker = new Map<TwoLineConceptLabel, Set<string>>();
+  const labelCounts = new Map<TwoLineConceptLabel, number>();
+  for (const lbl of allTwoLineLabels) {
+    labelArrowTracker.set(lbl, new Set());
+    labelCounts.set(lbl, 0);
+  }
+  for (const c of twoLineCells) {
+    labelCounts.set(c.straightLabel, (labelCounts.get(c.straightLabel) ?? 0) + 1);
+    labelCounts.set(c.loopLabel, (labelCounts.get(c.loopLabel) ?? 0) + 1);
+    labelArrowTracker.get(c.straightLabel)?.add(c.straightArrow);
+    labelArrowTracker.get(c.loopLabel)?.add(c.loopArrow);
+  }
+
+  const allLabelsExactlyFourTimes = allTwoLineLabels.every((lbl) => labelCounts.get(lbl) === 4);
+  const allLabelsHaveOneOfEachArrow = allTwoLineLabels.every((lbl) => {
+    const arrows = labelArrowTracker.get(lbl);
+    return (
+      arrows?.size === 4 &&
+      arrows.has('⇾') &&
+      arrows.has('⇽') &&
+      arrows.has('⟳') &&
+      arrows.has('⟲')
+    );
+  });
+  const mictlanPresent = twoLineCells.some(
+    (c) => (c.straightLabel as string) === 'Mictlán' || (c.loopLabel as string) === 'Mictlán'
+  );
+  const reflejoExact = twoLineCells.every((c) => {
+    const r = twoLineById.get(c.partners.reflejo);
+    return Boolean(
+      r &&
+        r.style === c.style &&
+        r.straightArrow === c.straightArrow &&
+        r.loopArrow === c.loopArrow &&
+        r.straightLabel === twoLinesReflejoBijection[c.straightLabel] &&
+        r.loopLabel === twoLinesReflejoBijection[c.loopLabel]
+    );
+  });
+  const espejoExact = twoLineCells.every((c) => {
+    const e = twoLineById.get(c.partners.espejo);
+    return Boolean(
+      e &&
+        e.style === c.style &&
+        e.straightArrow !== c.straightArrow &&
+        e.loopArrow !== c.loopArrow &&
+        e.straightLabel === twoLinesReflejoBijection[c.straightLabel] &&
+        e.loopLabel === twoLinesReflejoBijection[c.loopLabel]
+    );
+  });
+  const compuesta180PreservesLabels = twoLineCells.every((c) => {
+    const rot = twoLineById.get(c.partners.compuesta180);
+    return Boolean(
+      rot &&
+        rot.style === c.style &&
+        rot.straightArrow !== c.straightArrow &&
+        rot.loopArrow !== c.loopArrow &&
+        rot.straightLabel === c.straightLabel &&
+        rot.loopLabel === c.loopLabel
+    );
+  });
+  const mixedCellsComplete =
+    mixedCells.length === 8 &&
+    new Set(mixedCells.flatMap((m) => m.cellIds)).size === 16 &&
+    mixedCells.every(
+      (m) =>
+        twoLineById.get(m.cellIds[0])?.mixedCellId === m.id &&
+        twoLineById.get(m.cellIds[1])?.mixedCellId === m.id
+    );
+  const continuaCount = twoLineCells.filter((c) => c.style === 'continua').length;
+  const punteadaCount = twoLineCells.filter((c) => c.style === 'punteada').length;
+  const twoLinesVerified =
+    twoLineCells.length === 16 &&
+    continuaCount === 8 &&
+    punteadaCount === 8 &&
+    allLabelsExactlyFourTimes &&
+    allLabelsHaveOneOfEachArrow &&
+    !mictlanPresent &&
+    reflejoExact &&
+    espejoExact &&
+    compuesta180PreservesLabels &&
+    mixedCellsComplete;
+
+  const twoLinesDiagram: TwoLinesDiagramModel = {
+    date: '2026-12-01',
+    figureLabel: 'Figura 2 · Edición de las dos líneas (pp. 13–14, 1 de diciembre de 2026)',
+    assetPath: '/assets/aistudio/Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png',
+    canonicalPdfPath:
+      '/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf',
+    summary:
+      'Dieciséis celdas en cuatro bloques 2×2 (dos formas: Forma 1 = {materia, vacío, real, virtual} y Forma 2 = {universo, cuerpo, internet, IA}) acompañadas de la lámina mixta 2×4 (Celdas A–H). Cada celda combina una recta (⇾/⇽: reglas de lo tangible/entorno) y un bucle (⟳/⟲: reglas para existir sobre la línea continua / cuerpo biológico cíclico), compartiendo estilo continuo o punteado; el punteado —internet e IA— codifica el modo espejo.',
+    forms: {
+      forma1: ['materia', 'vacío', 'real', 'virtual'],
+      forma2: ['universo', 'cuerpo', 'internet', 'IA'],
+    },
+    readingRules: {
+      recta: 'La recta es la información que dicta las reglas para que algo sea tangible —el entorno—.',
+      bucle:
+        'El bucle, las reglas para existir sobre la línea continua —el cuerpo biológico cíclico— (deja de registrarse solo como forma desde el 30 de noviembre de 2026).',
+      punteadas:
+        'Una es real y la otra virtual, y también a la inversa. Las dos líneas de una celda comparten el estilo. Las punteadas —internet y la IA— son la información del modo espejo.',
+      openQuestions:
+        'Canónico en su propio nivel (§7.6): no dibuja §5.2 ni etiqueta T1–T8; la identificación con T1–T8 queda abierta; el reflejo empareja celdas sin equivaler a R8; Mictlán no aparece; R1 dibujado.',
+    },
+    reflejoLabelBijection: twoLinesReflejoBijection,
+    cells: twoLineCells,
+    mixedCells,
+    verification: {
+      cellsCount: twoLineCells.length,
+      linesCount: twoLineCells.length * 2,
+      continuaCount,
+      punteadaCount,
+      allLabelsExactlyFourTimes,
+      allLabelsHaveOneOfEachArrow,
+      mictlanPresent,
+      reflejoExact,
+      espejoExact,
+      compuesta180PreservesLabels,
+      mixedCellsComplete,
+      verified: twoLinesVerified,
+    },
+  };
+
   const conceptUsage = new Map<string, number>();
   const cubeLabelUsage = new Map<string, number>();
   for (const c of cells) {
@@ -2180,9 +2442,10 @@ export function buildTesseractModel() {
 
   return {
     instruction: {
-      title: 'Un único teseracto ({4,3,3}) — Forma definitiva del 28 de noviembre de 2026 (LR · 16:57)',
+      title: 'Un único teseracto ({4,3,3}) — Edición de las dos líneas (1 dic 2026) & Forma 2×4 (LR)',
       source:
-        'PDF canónico restituido (0c337dfc · 41 pp. · 28 nov 2026) + Lámina definitiva LR (e59ef9ae · Figura 2 p. 13 · 28 nov 16:57) + Figura 3 (647c514b · p. 15 · 28 nov 21:17) + LRGF13 (73e96eed · 8× directo) + impresión 13LRGF (2c1d1cb4 · 28 nov) + versión intermedia LRGF (68fba07a · 27 nov) + 6dr-1 (0283eca1 · 26 nov) + borradores previos (6dr, TSST-13, TSST-357ce661) + 12 ayudas cromáticas (IMG-000207 + láminas individuales) · docs/TCAAU.md',
+        'Edición de las dos líneas (3d434406 · 41 pp. · 1 dic 2026 · Fig. 2 pp. 13–14) + Lámina mixta 2×4 Celdas A–H (Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png) + PDF restituido (0c337dfc) + Fig. 3 p. 15 LR (e59ef9ae · 28 nov 16:57) + Archivo §7.6.5 (647c514b 21:17, LRGF13, 13LRGF, LRGF, 6dr-1 y borradores) + 12 ayudas cromáticas (IMG-000207 + láminas individuales) · docs/TCAAU.md',
+      twoLinesMixedAssetPath: '/assets/aistudio/Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png',
       cleanAssetPath: '/assets/aistudio/LR_e59ef9ae.jpg',
       cleanFigura3AssetPath: '/assets/aistudio/Figura_3___imagen_del_28_de_noviembre__21_17__1__647c514b.jpg',
       cleanPriorLrgf13AssetPath: '/assets/aistudio/LRGF13_73e96eed.jpg',
@@ -2202,7 +2465,9 @@ export function buildTesseractModel() {
       compositeSetAssetPath: '/assets/aistudio/IMG_20261124_000207_382065f8.jpg',
       monochromeAssetPath: '/assets/aistudio/TSST_20261123_003603_de3cb84c.jpg',
       pdfPath: '/assets/aistudio/1000000566_f7cafcef.pdf',
-      canonicalPdfPath: '/assets/aistudio/PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf',
+      canonicalPdfPath:
+        '/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf',
+      priorRestoredPdfPath: '/assets/aistudio/PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf',
       priorCanonicalPdfPath: '/assets/aistudio/Teor_a_completa_TCAAU_416a7cc5.pdf',
       priorLrgf13PdfPath: '/assets/aistudio/teoria-completa-tcaau__2__47bdc33d.pdf',
       priorMorningPdfPath: '/assets/aistudio/Teor_a_completa_TCAAU__3__1390bf98.pdf',
@@ -2214,10 +2479,10 @@ export function buildTesseractModel() {
         assetPath: c.assetPath,
       })),
       rules: [
-        'Unidad del objeto único (Figura 2 · LR · 28 nov 2026, 16:57): las 8 orientaciones proyectan un solo teseracto 4D sin capas cromáticas ni etiquetas auxiliares de individualidad/totalidad.',
-        'Doble eje simétrico continuo/punteado: {T1, T4, T6, T7} asignan continuo (_) = real y punteado (...) = virtual; {T2, T3, T5, T8} asignan continuo (_) = materia y punteado (...) = vacío.',
-        'Una transición recta y un bucle por celda: el bucle se registra solo como forma del trazo (horario › en T1–T4, antihorario ‹ en T5–T8), alternando de par entre columnas 1–2 (cuerpo/universo) y columnas 3–4 (IA/internet), con 1 › + 1 ‹ y 1 _ + 1 ... en cada una de las 8 celdas.',
-        'Juegos directo e inverso en damero con identidad fija por flecha: {T1, T4, T6, T7} ejecutan el juego directo (cuerpo → universo real _, internet → IA virtual ...) y {T2, T3, T5, T8} el juego inverso (universo → cuerpo materia _, IA → internet vacío ...); cada una de las 4 flechas dirigidas aparece 4× repartida en 2 rectas + 2 bucles.',
+        'Figura 2 · Diagrama de las dos líneas (1 dic 2026, pp. 13–14 y lámina mixta Celdas A–H): 16 celdas en 4 bloques 2×2 (Forma 1 = materia/vacío/real/virtual; Forma 2 = universo/cuerpo/internet/IA) con simetrías exactas de reflejo, espejo y compuesta 180°.',
+        'Regla de recta y bucle: la recta (⇾/⇽) dicta las reglas de lo tangible —el entorno—; el bucle (⟳/⟲) dicta las reglas para existir sobre la línea continua —el cuerpo biológico cíclico—; las líneas punteadas (internet e IA) son la información del modo espejo.',
+        'Figura 3 · Diagrama 2×4 anterior (p. 15, LR · 28 nov 16:57): doble eje simétrico continuo/punteado ({T1,T4,T6,T7} real/virtual; {T2,T3,T5,T8} materia/vacío) y damero directo/inverso con una sola identidad fija por flecha en sus 4 apariciones (2 rectas + 2 bucles).',
+        'Delimitación (§7.6): la Figura 2 de las dos líneas es canónica en su propio nivel; no dibuja §5.2 ni etiqueta T1–T8, y su identificación con T1–T8 y con R8 queda abierta como problema del canon.',
       ],
     },
     schlafli: '{4,3,3}',
@@ -2230,6 +2495,7 @@ export function buildTesseractModel() {
     },
     concepts: [...TESSERACT_CONCEPTS],
     cubeLabels: [...TESSERACT_CUBE_LABELS],
+    twoLinesDiagram,
     cleanForm: {
       assetPath: '/assets/aistudio/LR_e59ef9ae.jpg',
       figura3AssetPath: '/assets/aistudio/Figura_3___imagen_del_28_de_noviembre__21_17__1__647c514b.jpg',
@@ -2240,10 +2506,10 @@ export function buildTesseractModel() {
       priorAssetPath: '/assets/aistudio/6dr_36f66e7c.jpg',
       tsst13AssetPath: '/assets/aistudio/TSST__13__43e94964.jpg',
       legacyAssetPath: '/assets/aistudio/TSST_20261123_003603_357ce661.jpg',
-      assetTag: 'LR · 28 nov 2026 (16:57)',
-      title: 'Forma general del 28 de noviembre (16:57 · Figura 2) — Único teseracto ({4,3,3})',
+      assetTag: 'LR · 28 nov 2026 (16:57 · Fig. 3 p. 15)',
+      title: 'Diagrama 2×4 del 28 de noviembre (16:57 · Figura 3 p. 15) — Único teseracto ({4,3,3})',
       summary:
-        'Estructura 2×4 en doble par simétrico con juegos directo (T1,T4,T6,T7) e inverso (T2,T3,T5,T8) en damero y una sola identidad fija por flecha en sus 4 apariciones (cuerpo → universo real _, universo → cuerpo materia _, internet → IA virtual ..., IA → internet vacío ...), una recta y un bucle por celda (horario ↻ sup / antihorario ↺ inf).',
+        'Estructura 2×4 en doble par simétrico (Figura 3, p. 15 en la edición del 1 de diciembre) con juegos directo (T1,T4,T6,T7) e inverso (T2,T3,T5,T8) en damero y una sola identidad fija por flecha en sus 4 apariciones (cuerpo → universo real _, universo → cuerpo materia _, internet → IA virtual ..., IA → internet vacío ...), una recta y un bucle por celda (horario ↻ sup / antihorario ↺ inf).',
       cells: cleanCells,
     },
     colorings,
@@ -2269,6 +2535,9 @@ export function buildTesseractModel() {
       cleanFormAllVerticalMirrorsExact,
       cleanFormOmitsPolarityLabels,
       cleanFormVerified,
+      twoLinesCellCount: twoLineCells.length,
+      twoLinesMixedCellCount: mixedCells.length,
+      twoLinesVerified,
       allRealUseRightArrow,
       allHaveOneRealOneVirtual,
       allHaveOneContinuousOneDashed,

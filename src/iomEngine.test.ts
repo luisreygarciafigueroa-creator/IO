@@ -74,9 +74,17 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
     model.instruction.monochromeAssetPath,
     '/assets/aistudio/TSST_20261123_003603_de3cb84c.jpg'
   );
+  assert.equal(
+    model.instruction.twoLinesMixedAssetPath,
+    '/assets/aistudio/Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png'
+  );
   assert.equal(model.instruction.pdfPath, '/assets/aistudio/1000000566_f7cafcef.pdf');
   assert.equal(
     model.instruction.canonicalPdfPath,
+    '/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf'
+  );
+  assert.equal(
+    model.instruction.priorRestoredPdfPath,
     '/assets/aistudio/PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf'
   );
   assert.equal(
@@ -126,6 +134,27 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
   assert.equal(model.verification.cleanFormAllHorizontalMirrorsExact, true);
   assert.equal(model.verification.cleanFormAllVerticalMirrorsExact, true);
   assert.equal(model.verification.cleanFormVerified, true);
+  assert.equal(model.verification.twoLinesCellCount, 16);
+  assert.equal(model.verification.twoLinesMixedCellCount, 8);
+  assert.equal(model.verification.twoLinesVerified, true);
+
+  assert.equal(
+    model.twoLinesDiagram.assetPath,
+    '/assets/aistudio/Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png'
+  );
+  assert.equal(model.twoLinesDiagram.cells.length, 16);
+  assert.equal(model.twoLinesDiagram.mixedCells.length, 8);
+  assert.equal(model.twoLinesDiagram.verification.linesCount, 32);
+  assert.equal(model.twoLinesDiagram.verification.continuaCount, 8);
+  assert.equal(model.twoLinesDiagram.verification.punteadaCount, 8);
+  assert.equal(model.twoLinesDiagram.verification.allLabelsExactlyFourTimes, true);
+  assert.equal(model.twoLinesDiagram.verification.allLabelsHaveOneOfEachArrow, true);
+  assert.equal(model.twoLinesDiagram.verification.mictlanPresent, false);
+  assert.equal(model.twoLinesDiagram.verification.reflejoExact, true);
+  assert.equal(model.twoLinesDiagram.verification.espejoExact, true);
+  assert.equal(model.twoLinesDiagram.verification.compuesta180PreservesLabels, true);
+  assert.equal(model.twoLinesDiagram.verification.mixedCellsComplete, true);
+  assert.equal(model.twoLinesDiagram.verification.verified, true);
 
   const expectedByCell: Record<
     string,
@@ -355,7 +384,7 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
   assert.equal(model.cleanForm.priorAssetPath, '/assets/aistudio/6dr_36f66e7c.jpg');
   assert.equal(model.cleanForm.tsst13AssetPath, '/assets/aistudio/TSST__13__43e94964.jpg');
   assert.equal(model.cleanForm.legacyAssetPath, '/assets/aistudio/TSST_20261123_003603_357ce661.jpg');
-  assert.equal(model.cleanForm.assetTag, 'LR · 28 nov 2026 (16:57)');
+  assert.equal(model.cleanForm.assetTag, 'LR · 28 nov 2026 (16:57 · Fig. 3 p. 15)');
   assert.equal(model.cleanForm.cells.length, 8);
   const expectedClean: Record<
     string,
