@@ -296,6 +296,7 @@ interface TesseractResponse {
     canonicalPdfPath?: string;
     technicalSpecPdfPath?: string;
     positionPaperPdfPath?: string;
+    ontologicalDictamenPdfPath?: string;
     priorRestoredPdfPath?: string;
     priorCanonicalPdfPath?: string;
     priorLrgf13PdfPath?: string;
@@ -1404,7 +1405,7 @@ export default function App() {
               </div>
 
               <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-mono">
-                <span className="text-slate-500 mr-1">Láminas fuente (27):</span>
+                <span className="text-slate-500 mr-1">Láminas fuente (28):</span>
                 {tesseractData.instruction.canonicalPdfPath && (
                   <a
                     href={tesseractData.instruction.canonicalPdfPath}
@@ -1439,6 +1440,18 @@ export default function App() {
                   >
                     <FileText className="w-3 h-3" />
                     Resonancias y Fronteras TCD (PDF)
+                  </a>
+                )}
+                {tesseractData.instruction.ontologicalDictamenPdfPath && (
+                  <a
+                    href={tesseractData.instruction.ontologicalDictamenPdfPath}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded border bg-violet-500/15 hover:bg-violet-500/25 text-violet-200 border-violet-400/40 font-semibold transition"
+                    title="Dictamen de Verificación Ontológica: Evaluación de Formalización, Invariancia y Trazabilidad Ejecutable del Sistema TCD/TCAAU"
+                  >
+                    <FileText className="w-3 h-3" />
+                    Dictamen Ontológico (PDF)
                   </a>
                 )}
                 {tesseractData.instruction.priorRestoredPdfPath && (

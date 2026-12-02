@@ -3,6 +3,7 @@
 > **Documentos fuente canónicos:**
 > - **Especificación Técnica (`IOM v1.10.0 / TCD`):** [`../public/assets/aistudio/ESPECIFICACI_N_T_CNICA-_VERIFICABILIDAD_COMPUTACIONAL_Y_L_GICA_DEL_N_CLEO_INFORMACIONAL_IOM_v1.10.0_-_TCD_410d3133.pdf`](../public/assets/aistudio/ESPECIFICACI_N_T_CNICA-_VERIFICABILIDAD_COMPUTACIONAL_Y_L_GICA_DEL_N_CLEO_INFORMACIONAL_IOM_v1.10.0_-_TCD_410d3133.pdf)
 > - **Documento de Posición (Resonancias Ontológicas, Isomorfismos y Fronteras Inmanentes):** [`../public/assets/aistudio/Documento_de_Posici_n-_Resonancias_Ontol_gicas__Isomorfismos_y_Fronteras_Inmanentes_de_la_TCD_frente_a_Marcos_Te_ricos_Externos_85f99240.pdf`](../public/assets/aistudio/Documento_de_Posici_n-_Resonancias_Ontol_gicas__Isomorfismos_y_Fronteras_Inmanentes_de_la_TCD_frente_a_Marcos_Te_ricos_Externos_85f99240.pdf)
+> - **Dictamen de Verificación Ontológica (TCD/TCAAU):** [`../public/assets/aistudio/DICTAMEN_DE_VERIFICACI_N_ONTOL_GICA-_EVALUACI_N_DE_FORMALIZACI_N__INVARIANCIA_Y_TRAZABILIDAD_EJECUTABLE_DEL_SISTEMA_TCD-TCAAU_77b9be4e.pdf`](../public/assets/aistudio/DICTAMEN_DE_VERIFICACI_N_ONTOL_GICA-_EVALUACI_N_DE_FORMALIZACI_N__INVARIANCIA_Y_TRAZABILIDAD_EJECUTABLE_DEL_SISTEMA_TCD-TCAAU_77b9be4e.pdf)
 > - **Módulo legible por máquina:** [`../data/tcaau_core.json`](../data/tcaau_core.json) (`external_resonances_and_borders`, `src/tcaauCore.ts`)
 
 ---
@@ -80,3 +81,22 @@ Al no existir ninguna celda portadora inmóvil, la estructura carece de centro u
 - **Estrato 1 — Núcleo Canónico:** `A1–A8`, `D10–D13`, `P11`, `C15–C17`, `R1–R8`, `T1–T11`, `creation_rules` y torsor `G ≅ (Z2)³` (`78` nodos / `390` candidatos cerrados).
 - **Estrato 2 — Ideas Incorporadas (`I1–I8`):** incluye `I8` (`21` categorías `L0–L4`: `1+4+6+6+4 = 21`) fuera del canon mientras `P7` no demuestre proyección exhaustiva (`D15`).
 - **Estrato 3 — Encuentro e Ilustración (`EXP-E`):** cinco ejemplos nahuas auditados fuera del núcleo: `EXP-E1` (*Miquiztli*, Involución, **OK**) y `EXP-E2..E5` (*nueve estratos*, *río Apanohuayan*, *Tepeme Monamictia*, *Itzehecayan*, **WARN** como residuo interpretativo sin adición de aristas).
+
+---
+
+## 6. Dictamen Final de Validación Ontológica (`§1.1`, `§2.2`, `§6`)
+
+- **Identidad intrínseca de tríadas (`§1.1`):** En `IOM v1.10.0`, la identidad de cada tríada reside exclusivamente en el conjunto intrínseco de sus tres etiquetas constitutivas (`T01` `animal|humano|IA` .. `T13` `orientación|cuántico|dirección`) y no en su ordinal de presentación, previniendo la dependencia de contenedores ordinales exógenos.
+- **Tabla de rectificaciones del diagrama de las dos líneas (`§2.2`):**
+
+| Dimensión | Supuesto Superado (Versiones Previas) | Revisión TCD Vigente (Diciembre 2026) |
+|---|---|---|
+| **Polaridad de Términos** | Polaridad variable: dos líneas rectas y dos bucles por término | Polaridad fija: Recta entorno `{universo, internet, vacío, materia}` y Bucle habitante `{cuerpo, IA, virtual, real}` en 4 parejas mínimas fijas |
+| **Acción de Operaciones** | Acción uniforme del grupo de Klein sobre 16 celdas | Operaciones parciales: $d$ global sobre 16 celdas; $s$ parcial exclusivamente sobre las 8 celdas portadoras de los Bloques 1 y 4 |
+| **Estructura de Torsor** | Emparejamiento fijo universal y torsor $(\mathbb{Z}_2)^3$ rederivado de la figura | Dos torsores $\langle d, s\rangle \cong (\mathbb{Z}_2)^2$ de orden 4 en portadores con estabilizador trivial; Bloques 2 y 3 se duplican idénticamente |
+
+- **Criterios de adecuación formal (`§6`):**
+  1. **`DICT-1` Consistencia Lógica e Invariancia Simétrica (`VERIFICADA`):** `78 + 104 + 208 = 390` e invariancia `390/390` bajo `G ≅ (Z2)³` con fallo inmediato en control negativo (`389/390`).
+  2. **`DICT-2` Verificabilidad y Trazabilidad Computable (`VALIDEZ ABSOLUTA`):** Digest SHA-256 de referencia en `MANIFEST.sha256` (`78c241d0fdb92e1891c4e679368cc75c6bf8de0244df979fc8b08fafb68e43d2`) e idempotencia `pass1Hash = pass2Hash`.
+  3. **`DICT-3` Veredicto de Clausura Formal (`SATISFECHO`):** Cumple integralmente consistencia lógica, recontabilidad interna y fidelidad de traducción (acuerdo sustancial Fleiss $\kappa = 0.6871$ sobre 14 ítems y `A1/A2/A3`).
+- **Dictamen final:** *«ONTOLOGÍA OPERACIONAL CERRADA, INMANENTE Y AUTOCONTENIDA, formalizada sin requerir contenedor exógeno alguno.»*

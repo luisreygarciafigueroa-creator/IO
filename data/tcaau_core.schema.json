@@ -40,6 +40,8 @@
         "technical_spec_workspace_path",
         "position_paper_pdf_path",
         "position_paper_workspace_path",
+        "ontological_dictamen_pdf_path",
+        "ontological_dictamen_workspace_path",
         "prior_restored_pdf_path",
         "prior_canonical_pdf_path",
         "canonical_diagram_path",
@@ -64,6 +66,8 @@
         "technical_spec_workspace_path": { "type": "string" },
         "position_paper_pdf_path": { "type": "string" },
         "position_paper_workspace_path": { "type": "string" },
+        "ontological_dictamen_pdf_path": { "type": "string" },
+        "ontological_dictamen_workspace_path": { "type": "string" },
         "prior_restored_pdf_path": { "type": "string" },
         "prior_canonical_pdf_path": { "type": "string" },
         "prior_lrgf13_pdf_path": { "type": "string" },
@@ -1105,13 +1109,14 @@
         "von_foerster_ver_comparison",
         "lexical_disambiguation_rules",
         "stratification_levels",
-        "audit_digests"
+        "audit_digests",
+        "ontological_dictamen"
       ],
       "additionalProperties": false,
       "properties": {
         "source_documents": {
           "type": "array",
-          "minItems": 2,
+          "minItems": 3,
           "items": {
             "type": "object",
             "required": ["id", "title", "pdf_path", "workspace_path"],
@@ -1289,6 +1294,57 @@
             "fleiss_kappa": { "type": "number", "const": 0.6871 },
             "kappa_items": { "type": "integer", "const": 14 },
             "kappa_annotators": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "string" } }
+          }
+        },
+        "ontological_dictamen": {
+          "type": "object",
+          "required": [
+            "title",
+            "pdf_path",
+            "workspace_path",
+            "triad_identity_rule",
+            "two_lines_rectifications_table",
+            "formal_adequacy_criteria",
+            "final_verdict"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "title": { "type": "string" },
+            "pdf_path": { "type": "string" },
+            "workspace_path": { "type": "string" },
+            "triad_identity_rule": { "type": "string" },
+            "two_lines_rectifications_table": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "required": ["dimension", "superseded_assumption", "current_tcd_revision"],
+                "additionalProperties": false,
+                "properties": {
+                  "dimension": { "type": "string" },
+                  "superseded_assumption": { "type": "string" },
+                  "current_tcd_revision": { "type": "string" }
+                }
+              }
+            },
+            "formal_adequacy_criteria": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "required": ["id", "title", "status", "summary"],
+                "additionalProperties": false,
+                "properties": {
+                  "id": { "type": "string" },
+                  "title": { "type": "string" },
+                  "status": { "type": "string" },
+                  "summary": { "type": "string" }
+                }
+              }
+            },
+            "final_verdict": { "type": "string" }
           }
         }
       }

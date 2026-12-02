@@ -92,6 +92,8 @@ export interface TcaauCoreDocument {
     technical_spec_workspace_path: string;
     position_paper_pdf_path: string;
     position_paper_workspace_path: string;
+    ontological_dictamen_pdf_path: string;
+    ontological_dictamen_workspace_path: string;
     prior_restored_pdf_path?: string;
     prior_canonical_pdf_path?: string;
     prior_lrgf13_pdf_path?: string;
@@ -495,6 +497,24 @@ export interface TcaauCoreDocument {
       kappa_items: number;
       kappa_annotators: string[];
     };
+    ontological_dictamen: {
+      title: string;
+      pdf_path: string;
+      workspace_path: string;
+      triad_identity_rule: string;
+      two_lines_rectifications_table: Array<{
+        dimension: string;
+        superseded_assumption: string;
+        current_tcd_revision: string;
+      }>;
+      formal_adequacy_criteria: Array<{
+        id: string;
+        title: string;
+        status: string;
+        summary: string;
+      }>;
+      final_verdict: string;
+    };
   };
 }
 
@@ -568,6 +588,8 @@ export interface TcaauCoreVerification {
     fixedPointHashMatchesEngine: boolean;
     technicalSpecPdfExists: boolean;
     positionPaperPdfExists: boolean;
+    ontologicalDictamenPdfExists: boolean;
+    dictamenVerified: boolean;
     verified: boolean;
   };
   axiomCount: number;
@@ -582,6 +604,7 @@ export interface TcaauCoreFilePresence {
   canonicalPdf: boolean;
   technicalSpecPdf?: boolean;
   positionPaperPdf?: boolean;
+  ontologicalDictamenPdf?: boolean;
   canonicalDiagram: boolean;
   manifest: boolean;
 }
@@ -878,12 +901,19 @@ export function verifyTcaauCore(
   const positionPaperPdfExists = options?.filePresence
     ? (options.filePresence.positionPaperPdf ?? Boolean(options.filePresence.canonicalPdf))
     : nodeFileExists(core.canonical_edition.position_paper_workspace_path);
+  const ontologicalDictamenPdfExists = options?.filePresence
+    ? (options.filePresence.ontologicalDictamenPdf ?? Boolean(options.filePresence.canonicalPdf))
+    : nodeFileExists(core.canonical_edition.ontological_dictamen_workspace_path);
 
   const canonicalPdfExists = options?.filePresence
-    ? Boolean(options.filePresence.canonicalPdf) && technicalSpecPdfExists && positionPaperPdfExists
+    ? Boolean(options.filePresence.canonicalPdf) &&
+      technicalSpecPdfExists &&
+      positionPaperPdfExists &&
+      ontologicalDictamenPdfExists
     : nodeFileExists(core.canonical_edition.canonical_pdf_workspace_path) &&
       technicalSpecPdfExists &&
       positionPaperPdfExists &&
+      ontologicalDictamenPdfExists &&
       (!core.canonical_edition.prior_restored_pdf_path ||
         nodeFileExists(
           `public/${core.canonical_edition.prior_restored_pdf_path.replace(/^\/+/, '')}`
@@ -989,6 +1019,18 @@ export function verifyTcaauCore(
   const vonFoersterRowsCount = erb?.von_foerster_ver_comparison?.length ?? 0;
   const stratificationCount = erb?.stratification_levels?.length ?? 0;
 
+  const dict = erb?.ontological_dictamen;
+  const dictamenVerified = Boolean(
+    dict &&
+      dict.pdf_path === core.canonical_edition.ontological_dictamen_pdf_path &&
+      dict.workspace_path === core.canonical_edition.ontological_dictamen_workspace_path &&
+      Boolean(dict.triad_identity_rule) &&
+      dict.two_lines_rectifications_table?.length === 3 &&
+      dict.formal_adequacy_criteria?.length === 3 &&
+      dict.final_verdict?.includes('ONTOLOGÍA OPERACIONAL CERRADA') &&
+      ontologicalDictamenPdfExists
+  );
+
   const resonancesAndBordersVerified = {
     resonancesCount,
     lexicalRulesCount,
@@ -1002,9 +1044,11 @@ export function verifyTcaauCore(
     fixedPointHashMatchesEngine,
     technicalSpecPdfExists,
     positionPaperPdfExists,
+    ontologicalDictamenPdfExists,
+    dictamenVerified,
     verified: Boolean(
       erb &&
-        erb.source_documents?.length >= 2 &&
+        erb.source_documents?.length >= 3 &&
         firewallPresent &&
         circuitTotalSteps === 20 &&
         trajectoriesCount === 4 &&
@@ -1017,6 +1061,8 @@ export function verifyTcaauCore(
         fixedPointHashMatchesEngine &&
         technicalSpecPdfExists &&
         positionPaperPdfExists &&
+        ontologicalDictamenPdfExists &&
+        dictamenVerified &&
         erb.audit_digests?.g_invariance_nominal === '390/390' &&
         erb.audit_digests?.g_invariance_negative_control === '389/390' &&
         erb.audit_digests?.fleiss_kappa === 0.6871

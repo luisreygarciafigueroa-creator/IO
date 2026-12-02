@@ -26,6 +26,10 @@ test('tcaauCore extracts complete canonical formal core (A1–A8, D10–D13, Cor
     '/assets/aistudio/Documento_de_Posici_n-_Resonancias_Ontol_gicas__Isomorfismos_y_Fronteras_Inmanentes_de_la_TCD_frente_a_Marcos_Te_ricos_Externos_85f99240.pdf'
   );
   assert.equal(
+    core.canonical_edition.ontological_dictamen_pdf_path,
+    '/assets/aistudio/DICTAMEN_DE_VERIFICACI_N_ONTOL_GICA-_EVALUACI_N_DE_FORMALIZACI_N__INVARIANCIA_Y_TRAZABILIDAD_EJECUTABLE_DEL_SISTEMA_TCD-TCAAU_77b9be4e.pdf'
+  );
+  assert.equal(
     core.canonical_edition.prior_restored_pdf_path,
     '/assets/aistudio/PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf'
   );
@@ -51,6 +55,10 @@ test('tcaauCore extracts complete canonical formal core (A1–A8, D10–D13, Cor
   );
   assert.equal(
     fs.existsSync(path.join(process.cwd(), core.canonical_edition.position_paper_workspace_path)),
+    true
+  );
+  assert.equal(
+    fs.existsSync(path.join(process.cwd(), core.canonical_edition.ontological_dictamen_workspace_path)),
     true
   );
   assert.equal(
@@ -197,7 +205,10 @@ test('verifyTcaauCore confirms live agreement with iomEngine 78/390/39(26+13) an
   assert.equal(v.resonancesAndBordersVerified.fixedPointHashMatchesEngine, true);
   assert.equal(v.resonancesAndBordersVerified.technicalSpecPdfExists, true);
   assert.equal(v.resonancesAndBordersVerified.positionPaperPdfExists, true);
+  assert.equal(v.resonancesAndBordersVerified.ontologicalDictamenPdfExists, true);
+  assert.equal(v.resonancesAndBordersVerified.dictamenVerified, true);
   assert.equal(v.resonancesAndBordersVerified.verified, true);
+  assert.equal(snapshot.core.external_resonances_and_borders.source_documents.length, 3);
   assert.equal(v.ideaCount, 8);
   assert.equal(v.researchProblemCount, 7);
 });
@@ -224,7 +235,12 @@ test('extractUnorderedMirrorPairs produces 13 center eigenform pairs (I3) and §
     $schema?: string;
     required?: string[];
     properties?: {
-      external_resonances_and_borders?: { required?: string[] };
+      external_resonances_and_borders?: {
+        required?: string[];
+        properties?: {
+          ontological_dictamen?: { required?: string[] };
+        };
+      };
     };
   };
   assert.ok(schema.$schema?.includes('2020-12'));
@@ -237,6 +253,16 @@ test('extractUnorderedMirrorPairs produces 13 center eigenform pairs (I3) and §
     assert.ok(
       key in core.external_resonances_and_borders,
       `Missing external_resonances_and_borders required key: ${key}`
+    );
+  }
+  assert.ok(
+    schema.properties?.external_resonances_and_borders?.required?.includes('ontological_dictamen')
+  );
+  for (const key of schema.properties?.external_resonances_and_borders?.properties?.ontological_dictamen
+    ?.required ?? []) {
+    assert.ok(
+      key in core.external_resonances_and_borders.ontological_dictamen,
+      `Missing ontological_dictamen required key: ${key}`
     );
   }
 });

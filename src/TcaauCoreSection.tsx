@@ -29,7 +29,7 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
     { id: 'ideas', label: 'Teoremas · Ideas I1–I8 · P1–P7' },
     {
       id: 'resonances',
-      label: `Resonancias & Fronteras (${erb.six_external_resonances.length})`,
+      label: `Resonancias, Dictamen & Fronteras (${erb.six_external_resonances.length})`,
     },
   ];
 
@@ -87,6 +87,16 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
           >
             <FileText className="w-3.5 h-3.5" />
             Documento de Posición (PDF)
+          </a>
+          <a
+            href={core.canonical_edition.ontological_dictamen_pdf_path}
+            target="_blank"
+            rel="noreferrer"
+            title={erb.ontological_dictamen.title}
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-violet-500/15 hover:bg-violet-500/25 border border-violet-400/40 text-violet-200 text-xs font-medium transition"
+          >
+            <FileText className="w-3.5 h-3.5" />
+            Dictamen Ontológico (PDF)
           </a>
           {core.canonical_edition.prior_restored_pdf_path && (
             <a
@@ -584,6 +594,71 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
 
       {subTab === 'resonances' && (
         <div className="space-y-3 text-xs">
+          <div className="bg-violet-500/10 border border-violet-400/35 rounded-lg p-3.5 space-y-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="font-mono font-semibold text-violet-200 flex items-center gap-1.5">
+                <Shield className="w-3.5 h-3.5" />
+                Dictamen Final de Validación Ontológica (§6)
+              </span>
+              <span className="font-mono text-[10.5px] text-emerald-300">
+                {verification.resonancesAndBordersVerified.dictamenVerified
+                  ? 'criterios formales satisfechos'
+                  : 'revisar'}
+              </span>
+            </div>
+            <p className="text-slate-100 font-semibold leading-relaxed">
+              {erb.ontological_dictamen.final_verdict}
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+              {erb.ontological_dictamen.formal_adequacy_criteria.map((c) => (
+                <div
+                  key={c.id}
+                  className="bg-slate-950/75 border border-slate-800 rounded p-2.5 space-y-1"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-1">
+                    <span className="font-mono text-violet-300 font-semibold">
+                      {c.id} · {c.title}
+                    </span>
+                    <span className="px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/35 font-mono text-[10px] text-emerald-300">
+                      {c.status}
+                    </span>
+                  </div>
+                  <p className="text-slate-300 text-[11px] leading-relaxed [overflow-wrap:anywhere]">
+                    {c.summary}
+                  </p>
+                </div>
+              ))}
+            </div>
+            <p className="text-slate-300 text-[11px] leading-relaxed">
+              <span className="font-mono text-violet-300">Identidad de tríada (§1.1):</span>{' '}
+              {erb.ontological_dictamen.triad_identity_rule}
+            </p>
+          </div>
+
+          <div className="bg-slate-950/75 border border-slate-800 rounded-lg p-3.5 overflow-x-auto space-y-2">
+            <div className="font-semibold text-white">
+              Tabla de Rectificaciones TCD §2.2 (Edición revisada de las dos líneas · diciembre 2026)
+            </div>
+            <table className="w-full text-left text-[11px]">
+              <thead>
+                <tr className="border-b border-slate-800 text-slate-400">
+                  <th className="py-1.5 pr-3">Dimensión</th>
+                  <th className="py-1.5 px-3">Supuesto Superado (Versiones Previas)</th>
+                  <th className="py-1.5 pl-3">Revisión TCD Vigente (Diciembre 2026)</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-800/60">
+                {erb.ontological_dictamen.two_lines_rectifications_table.map((row) => (
+                  <tr key={row.dimension}>
+                    <td className="py-1.5 pr-3 font-mono text-amber-300">{row.dimension}</td>
+                    <td className="py-1.5 px-3 text-slate-400">{row.superseded_assumption}</td>
+                    <td className="py-1.5 pl-3 text-emerald-200">{row.current_tcd_revision}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
           <div className="bg-amber-500/10 border border-amber-400/35 rounded-lg p-3.5 space-y-1.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="font-mono font-semibold text-amber-300 flex items-center gap-1.5">

@@ -394,6 +394,10 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
   assert.equal(t2.interiorChains.paritySetBottom, 'rojo');
 
   // Verify general & definitive closed form (LR_e59ef9ae.jpg, Nov 28 16:57) & preserved Figura 3 (21:17) + LRGF13 + 13LRGF + LRGF + 6dr-1 + prior drafts
+  assert.equal(
+    model.instruction.ontologicalDictamenPdfPath,
+    '/assets/aistudio/DICTAMEN_DE_VERIFICACI_N_ONTOL_GICA-_EVALUACI_N_DE_FORMALIZACI_N__INVARIANCIA_Y_TRAZABILIDAD_EJECUTABLE_DEL_SISTEMA_TCD-TCAAU_77b9be4e.pdf'
+  );
   assert.equal(model.cleanForm.assetPath, '/assets/aistudio/LR_e59ef9ae.jpg');
   assert.equal(
     model.cleanForm.figura3AssetPath,

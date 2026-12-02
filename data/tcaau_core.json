@@ -14,6 +14,8 @@
     "technical_spec_workspace_path": "public/assets/aistudio/ESPECIFICACI_N_T_CNICA-_VERIFICABILIDAD_COMPUTACIONAL_Y_L_GICA_DEL_N_CLEO_INFORMACIONAL_IOM_v1.10.0_-_TCD_410d3133.pdf",
     "position_paper_pdf_path": "/assets/aistudio/Documento_de_Posici_n-_Resonancias_Ontol_gicas__Isomorfismos_y_Fronteras_Inmanentes_de_la_TCD_frente_a_Marcos_Te_ricos_Externos_85f99240.pdf",
     "position_paper_workspace_path": "public/assets/aistudio/Documento_de_Posici_n-_Resonancias_Ontol_gicas__Isomorfismos_y_Fronteras_Inmanentes_de_la_TCD_frente_a_Marcos_Te_ricos_Externos_85f99240.pdf",
+    "ontological_dictamen_pdf_path": "/assets/aistudio/DICTAMEN_DE_VERIFICACI_N_ONTOL_GICA-_EVALUACI_N_DE_FORMALIZACI_N__INVARIANCIA_Y_TRAZABILIDAD_EJECUTABLE_DEL_SISTEMA_TCD-TCAAU_77b9be4e.pdf",
+    "ontological_dictamen_workspace_path": "public/assets/aistudio/DICTAMEN_DE_VERIFICACI_N_ONTOL_GICA-_EVALUACI_N_DE_FORMALIZACI_N__INVARIANCIA_Y_TRAZABILIDAD_EJECUTABLE_DEL_SISTEMA_TCD-TCAAU_77b9be4e.pdf",
     "prior_restored_pdf_path": "/assets/aistudio/PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf",
     "prior_canonical_pdf_path": "/assets/aistudio/Teor_a_completa_TCAAU_416a7cc5.pdf",
     "prior_lrgf13_pdf_path": "/assets/aistudio/teoria-completa-tcaau__2__47bdc33d.pdf",
@@ -23,7 +25,7 @@
     "prior_13lrgf_diagram_path": "/assets/aistudio/13LRGF_2c1d1cb4.jpg",
     "prior_canonical_diagram_path": "/assets/aistudio/LRGF_68fba07a.jpg",
     "historical_diagram_pdf_path": "/assets/aistudio/1000000566_f7cafcef.pdf",
-    "canon_structure": "Un solo canon en dos estratos (Núcleo canónico integrado con acción de G §11.1, creation_rules §11.2, trazabilidad §11.3 e invariancia/κ §11.4 + Canon ampliado R1–R8, D12–D13; edición revisada del 1 de diciembre de 2026 conforme al diagrama de las dos líneas y a la Teoría de la Clausura Distincional [TCD, docs/tcd_dos_lineas.tex]: 16 celdas en 4 bloques verticales con polaridad fija recta={universo,internet,vacío,materia}/bucle={cuerpo,IA,virtual,real}, 4 parejas mínimas fijas, modalidad continua ⧠ y superpuesta ⿻, involución global d sobre las 16 celdas, involución parcial s sobre las 8 celdas portadoras como torsores (Z2)² sin origen con estabilizador trivial Stab(c_i)={e} y duplicación exacta Bloques 2=3 bajo espejo, acompañado de la lámina mixta 2×4 Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png, Figura 3 p. 15 LR_e59ef9ae.jpg del 28 nov 16:57, Especificación Técnica IOM v1.10.0/TCD y Documento de Posición de Resonancias y Fronteras Inmanentes; variantes anteriores conservadas en §7.6.5 y §7.7), más Parte III (Ideas I1–I8, Investigaciones §§12–19, T12 propuesto y programa P1–P7) y Análisis final (materia = vacío)."
+    "canon_structure": "Un solo canon en dos estratos (Núcleo canónico integrado con acción de G §11.1, creation_rules §11.2, trazabilidad §11.3 e invariancia/κ §11.4 + Canon ampliado R1–R8, D12–D13; edición revisada del 1 de diciembre de 2026 conforme al diagrama de las dos líneas y a la Teoría de la Clausura Distincional [TCD, docs/tcd_dos_lineas.tex]: 16 celdas en 4 bloques verticales con polaridad fija recta={universo,internet,vacío,materia}/bucle={cuerpo,IA,virtual,real}, 4 parejas mínimas fijas, modalidad continua ⧠ y superpuesta ⿻, involución global d sobre las 16 celdas, involución parcial s sobre las 8 celdas portadoras como torsores (Z2)² sin origen con estabilizador trivial Stab(c_i)={e} y duplicación exacta Bloques 2=3 bajo espejo, acompañado de la lámina mixta 2×4 Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png, Figura 3 p. 15 LR_e59ef9ae.jpg del 28 nov 16:57, Especificación Técnica IOM v1.10.0/TCD, Documento de Posición de Resonancias y Fronteras Inmanentes y Dictamen de Verificación Ontológica; variantes anteriores conservadas en §7.6.5 y §7.7), más Parte III (Ideas I1–I8, Investigaciones §§12–19, T12 propuesto y programa P1–P7) y Análisis final (materia = vacío)."
   },
   "core_thesis": {
     "central_thesis": "Solo el vacío puede crear vacío y solo el universo puede crear universo — y ambos se sostienen precisamente porque no lo logran. Cuando la creación se consuma, lo que aparece no es lo nombrado: es el otro, describiéndose a sí mismo con el nombre de uno.",
@@ -1104,6 +1106,12 @@
         "title": "Documento de Posición: Resonancias Ontológicas, Isomorfismos y Fronteras Inmanentes de la TCD frente a Marcos Teóricos Externos",
         "pdf_path": "/assets/aistudio/Documento_de_Posici_n-_Resonancias_Ontol_gicas__Isomorfismos_y_Fronteras_Inmanentes_de_la_TCD_frente_a_Marcos_Te_ricos_Externos_85f99240.pdf",
         "workspace_path": "public/assets/aistudio/Documento_de_Posici_n-_Resonancias_Ontol_gicas__Isomorfismos_y_Fronteras_Inmanentes_de_la_TCD_frente_a_Marcos_Te_ricos_Externos_85f99240.pdf"
+      },
+      {
+        "id": "DICTAMEN_VERIFICACION_ONTOLOGICA_TCD_TCAAU",
+        "title": "DICTAMEN DE VERIFICACIÓN ONTOLÓGICA: EVALUACIÓN DE FORMALIZACIÓN, INVARIANCIA Y TRAZABILIDAD EJECUTABLE DEL SISTEMA TCD/TCAAU",
+        "pdf_path": "/assets/aistudio/DICTAMEN_DE_VERIFICACI_N_ONTOL_GICA-_EVALUACI_N_DE_FORMALIZACI_N__INVARIANCIA_Y_TRAZABILIDAD_EJECUTABLE_DEL_SISTEMA_TCD-TCAAU_77b9be4e.pdf",
+        "workspace_path": "public/assets/aistudio/DICTAMEN_DE_VERIFICACI_N_ONTOL_GICA-_EVALUACI_N_DE_FORMALIZACI_N__INVARIANCIA_Y_TRAZABILIDAD_EJECUTABLE_DEL_SISTEMA_TCD-TCAAU_77b9be4e.pdf"
       }
     ],
     "epistemic_firewall_rule": {
@@ -1346,6 +1354,50 @@
       "fleiss_kappa": 0.6871,
       "kappa_items": 14,
       "kappa_annotators": ["A1", "A2", "A3"]
+    },
+    "ontological_dictamen": {
+      "title": "DICTAMEN DE VERIFICACIÓN ONTOLÓGICA: EVALUACIÓN DE FORMALIZACIÓN, INVARIANCIA Y TRAZABILIDAD EJECUTABLE DEL SISTEMA TCD/TCAAU",
+      "pdf_path": "/assets/aistudio/DICTAMEN_DE_VERIFICACI_N_ONTOL_GICA-_EVALUACI_N_DE_FORMALIZACI_N__INVARIANCIA_Y_TRAZABILIDAD_EJECUTABLE_DEL_SISTEMA_TCD-TCAAU_77b9be4e.pdf",
+      "workspace_path": "public/assets/aistudio/DICTAMEN_DE_VERIFICACI_N_ONTOL_GICA-_EVALUACI_N_DE_FORMALIZACI_N__INVARIANCIA_Y_TRAZABILIDAD_EJECUTABLE_DEL_SISTEMA_TCD-TCAAU_77b9be4e.pdf",
+      "triad_identity_rule": "En IOM v1.10.0 la identidad de cada tríada reside exclusivamente en el conjunto intrínseco de sus tres etiquetas constitutivas y no en su ordinal de presentación (T01 animal|humano|IA .. T13 orientación|cuántico|dirección), previniendo la dependencia de contenedores ordinales exógenos (§1.1).",
+      "two_lines_rectifications_table": [
+        {
+          "dimension": "Polaridad de Términos",
+          "superseded_assumption": "Polaridad variable: distribución de dos líneas rectas y dos bucles por término.",
+          "current_tcd_revision": "Polaridad fija: cada término aparece 4 veces en un único tipo de línea (Recta entorno = {universo, internet, vacío, materia}; Bucle habitante = {cuerpo, IA, virtual, real}), formando 4 parejas mínimas fijas."
+        },
+        {
+          "dimension": "Acción de Operaciones",
+          "superseded_assumption": "Acción uniforme del grupo de Klein sobre 16 celdas con 4 órbitas de tamaño 4.",
+          "current_tcd_revision": "Operaciones parciales: inversión de dirección d global sobre las 16 celdas; volteo de estilo s parcial exclusivamente sobre las 8 celdas portadoras de los Bloques 1 y 4."
+        },
+        {
+          "dimension": "Estructura de Torsor",
+          "superseded_assumption": "Emparejamiento fijo universal y torsor (Z2)³ rederivado directamente de la figura.",
+          "current_tcd_revision": "Dos torsores <d, s> ≅ (Z2)² de orden 4 en portadores (Bloques 1 y 4) con estabilizador trivial; los dominios fijos (Bloques 2 y 3) son invariantes de estilo y se duplican idénticamente."
+        }
+      ],
+      "formal_adequacy_criteria": [
+        {
+          "id": "DICT-1",
+          "title": "Consistencia Lógica e Invariancia Simétrica",
+          "status": "VERIFICADA",
+          "summary": "creation_rules cumple exactamente 78 + 104 + 208 = 390; G ≅ (Z2)³ mantiene invariancia 390/390 (100%) con detección inmediata en control negativo (389/390)."
+        },
+        {
+          "id": "DICT-2",
+          "title": "Verificabilidad y Trazabilidad Computable",
+          "status": "VALIDEZ ABSOLUTA",
+          "summary": "El hash SHA-256 de referencia en MANIFEST.sha256 (78c241d0fdb92e1891c4e679368cc75c6bf8de0244df979fc8b08fafb68e43d2) y la idempotencia pass1Hash = pass2Hash validan el sistema por reconteo interno sin autoridad exógena."
+        },
+        {
+          "id": "DICT-3",
+          "title": "Veredicto de Clausura Formal",
+          "status": "SATISFECHO",
+          "summary": "Satisface integralmente los tres criterios de adecuación formal: consistencia lógica, recontabilidad interna y fidelidad de traducción (acuerdo sustancial Fleiss κ = 0,6871 sobre 14 ítems y A1/A2/A3)."
+        }
+      ],
+      "final_verdict": "ONTOLOGÍA OPERACIONAL CERRADA, INMANENTE Y AUTOCONTENIDA, formalizada sin requerir contenedor exógeno alguno."
     }
   }
 }
