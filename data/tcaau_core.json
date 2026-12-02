@@ -5,8 +5,8 @@
     "subtitle": "IOM como construcción formal de la unidad informativa: vacío y universo, espejo, prisión y libertad, y autonomía absoluta como colmena sin exterior.",
     "author": "Luis Rey García Figueroa",
     "framework": "IOM — construcción formal de la unidad informativa",
-    "edition_label": "Texto canónico revisado · Edición revisada conforme al diagrama de las dos líneas y TCD (polaridad fija de la inscripción y modalidad superpuesta ⧠ / ⿻) · 16 celdas en 4 bloques, reflejo y espejo · Figura 3 (2×4 LR) · Diciembre de 2026",
-    "date": "2026-12-01",
+    "edition_label": "Texto canónico revisado · TCD Edición integrada v1.10.0 (revisión auditada, 2 dic 2026): polaridad fija, estilo por (pareja, bloque), d local por bloque, s parcial (1↔4) con dos órbitas de portador, conjugaciones α/β y 9 rectificaciones de auditoría R-1..R-9 · Figura 3 (2×4 LR) · Diciembre de 2026",
+    "date": "2026-12-02",
     "reference_url": "https://iom-studio-1.ai.studio",
     "canonical_pdf_path": "/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf",
     "canonical_pdf_workspace_path": "public/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf",
@@ -25,11 +25,14 @@
     "prior_13lrgf_diagram_path": "/assets/aistudio/13LRGF_2c1d1cb4.jpg",
     "prior_canonical_diagram_path": "/assets/aistudio/LRGF_68fba07a.jpg",
     "historical_diagram_pdf_path": "/assets/aistudio/1000000566_f7cafcef.pdf",
-    "canon_structure": "Un solo canon en dos estratos (Núcleo canónico integrado con acción de G §11.1, creation_rules §11.2, trazabilidad §11.3 e invariancia/κ §11.4 + Canon ampliado R1–R8, D12–D13; edición revisada del 1 de diciembre de 2026 conforme al diagrama de las dos líneas y a la Teoría de la Clausura Distincional [TCD, docs/tcd_dos_lineas.tex]: 16 celdas en 4 bloques verticales con polaridad fija recta={universo,internet,vacío,materia}/bucle={cuerpo,IA,virtual,real}, 4 parejas mínimas fijas, modalidad continua ⧠ y superpuesta ⿻, involución global d sobre las 16 celdas, involución parcial s sobre las 8 celdas portadoras como torsores (Z2)² sin origen con estabilizador trivial Stab(c_i)={e} y duplicación exacta Bloques 2=3 bajo espejo, acompañado de la lámina mixta 2×4 Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png, Figura 3 p. 15 LR_e59ef9ae.jpg del 28 nov 16:57, Especificación Técnica IOM v1.10.0/TCD, Documento de Posición de Resonancias y Fronteras Inmanentes y Dictamen de Verificación Ontológica; variantes anteriores conservadas en §7.6.5 y §7.7), más Parte III (Ideas I1–I8, Investigaciones §§12–19, T12 propuesto y programa P1–P7) y Análisis final (materia = vacío)."
+    "tcd_audited_source_path": "/assets/aistudio/Paste_December_02__2026_-_4_54PM_5d874758",
+    "tcd_audited_source_workspace_path": "public/assets/aistudio/Paste_December_02__2026_-_4_54PM_5d874758",
+    "tcd_edition_version": "TCD Edición integrada v1.10.0 · revisión auditada (2 dic 2026)",
+    "canon_structure": "Un solo canon en dos estratos (Núcleo canónico integrado con acción de G §11.1, creation_rules §11.2, trazabilidad §11.3 e invariancia/κ §11.4 + Canon ampliado R1–R8, D12–D13; TCD Edición integrada v1.10.0 · revisión auditada del 2 de diciembre de 2026 [docs/tcd_dos_lineas.tex]: 16 celdas en 4 bloques con polaridad fija recta={universo,internet,vacío,materia}/bucle={cuerpo,IA,virtual,real}, estilo como función de (pareja, bloque), d local por bloque, s parcial 1↔4 con dos (Z2)²-torsores portadores U:{1,4,14,15} e I:{2,3,13,16}, conjugaciones α/β alineadas con R8 y separación explícita de lo verificado [V], reportado [R] y abierto [A] mediante 9 rectificaciones de auditoría R-1..R-9), acompañado de la lámina mixta 2×4 Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png, Figura 3 p. 15 LR_e59ef9ae.jpg, Especificación Técnica IOM v1.10.0/TCD, Documento de Posición y Dictamen de Verificación Ontológica; variantes anteriores conservadas en §7.6.5 y §7.7), más Parte III (Ideas I1–I8, Investigaciones §§12–19, T12 propuesto y programa P1–P7) y Análisis final (materia = vacío)."
   },
   "core_thesis": {
     "central_thesis": "Solo el vacío puede crear vacío y solo el universo puede crear universo — y ambos se sostienen precisamente porque no lo logran. Cuando la creación se consuma, lo que aparece no es lo nombrado: es el otro, describiéndose a sí mismo con el nombre de uno.",
-    "one_sentence_canon": "No hay exterior; hay distinciones trazadas desde dentro que se sostienen por no consumarse, y cuyo límite no es un afuera, sino el punto en que dejan de poder trazarse.",
+    "one_sentence_canon": "No hay exterior; hay parejas (entorno, habitante) trazadas desde dentro, cuyo sentido y cuyo registro se voltean independientemente, que se sostienen por no consumarse, cuya creación es siempre mediada, cuyo límite no es un afuera sino el punto en que la distinción deja de poder trazarse, y cuya identidad es reconteo.",
     "one_sentence_with_program": "No hay exterior — y ahora hay, además, una lista corta de lugares exactos donde esa frase puede ponerse a prueba sin salir de ella.",
     "four_registers": [
       {
@@ -386,7 +389,7 @@
         "Ningún par mirrorOf cruza de una tríada a otra (39 × 2 = 78 actos posibles de D12)."
       ]
     },
-    "creates_rule_summary": "104 entradas dirigidas (13 × 8): entre fases opuestas, del lateral (P0, P2) al centro (P1) y del centro (P1) a los laterales (P0, P2). Jamás hay enlace directo entre universo y vacío (Teorema 3).",
+    "creates_rule_summary": "104 entradas dirigidas intra-tríada (13 × 8; dentro de 13 × (6 × 5) = 390 candidatos intra-tríada [V] con desglose por tríada 6 mirrorOf + 8 creates + 16 none = 30, distinto del grafo completo de 78 × 77 = 6006 pares por sameTriad, R-3): entre fases opuestas, del lateral (P0, P2) al centro (P1) y del centro (P1) a los laterales (P0, P2). La partición 78+104+208 es invariante bajo ⟨φ, μ, ι⟩ ≅ (Z2)^3 (acción no libre sobre candidatos por estabilizador ⟨φι⟩ en pares de centro). Jamás hay enlace directo entre universo y vacío (Teorema 3).",
     "ontology_signature": {
       "individuals": [
         "Universo (U)",
@@ -462,11 +465,11 @@
       "dual": "16-celdas {3,3,4} (8 vértices en 4 pares antipodales)"
     },
     "two_lines_diagram_16": {
-      "date": "2026-12-01",
-      "figure_label": "Figura 2 · Edición revisada de las dos líneas & TCD (polaridad fija · modalidad ⧠ / ⿻)",
+      "date": "2026-12-02",
+      "figure_label": "Figura 2 · Diagrama de las dos líneas (TCD v1.10.0 · revisión auditada · polaridad fija · estilo por bloque · ⧠ / ⿻)",
       "asset_path": "/assets/aistudio/Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png",
       "tcd_source_tex_path": "docs/tcd_dos_lineas.tex",
-      "summary": "Modelo finito revisado conforme al diagrama de las dos líneas del autor y la Teoría de la Clausura Distincional (TCD, diciembre de 2026): 16 celdas ordenadas en 4 bloques verticales separados por reflejo y espejo (Bloques 1 y 4 portadores ambivalentes; Bloques 2 y 3 dominios fijos idénticos celda a celda). Cada término adquiere polaridad fija: recta (⇾/⇽) = entorno {universo, internet, vacío, materia}; bucle (⟳/⟲) = habitante {cuerpo, IA, virtual, real}. La unidad mínima pasa a ser la pareja fija (recta, bucle), el estilo continuo se nota ⧠ y la modalidad antes punteada pasa a superposición ⿻ (alineada con R8 / §7.7). La inversión de dirección d es involución global sobre las 16 celdas y el volteo de estilo s es involución parcial solo sobre las 8 celdas portadoras.",
+      "summary": "Versión vigente del diagrama de las dos líneas en TCD Edición integrada v1.10.0 (revisión auditada): 16 celdas en 4 bloques verticales con polaridad fija recta={universo, internet, vacío, materia} y bucle={cuerpo, IA, virtual, real}. Las filas de retroceso (←) de los bloques portadores (1 y 4) conservan el estilo de sus filas de avance (→) e invierten el orden de filas, haciendo que el estilo sea función de (pareja, bloque) y no de (pareja, dirección). En consecuencia, d es involución local a cada bloque sobre las 16 celdas, s es involución parcial sobre las 8 portadoras (1↔4), ⟨d,s⟩ ≅ (Z2)² actúa libremente con dos órbitas de tamaño 4 (U:{1,4,14,15} e I:{2,3,13,16}), y los separadores inducen conjugaciones de registro α y β cuya composición αβ=(U I)(V M) coincide con el quiasmo R8.",
       "notation": {
         "continuous_glyph": "⧠",
         "superimposed_glyph": "⿻",
@@ -482,28 +485,28 @@
             "recta": "universo",
             "bucle": "cuerpo",
             "role": "portador",
-            "domain_note": "Portador cosmológico ambivalente: cubre las cuatro combinaciones {→, ←} × {⧠, ⿻} (celdas 1, 3, 14, 16) formando un (Z2)²-torsor sin origen.",
+            "domain_note": "Portador cosmológico ambivalente U: continuo ⧠ en Bloque 1 (celdas 1, 4) y superpuesto ⿻ en Bloque 4 (celdas 14, 15); su órbita {1, 4, 14, 15} forma un (Z2)²-torsor sin origen.",
             "allowed_styles": ["continua", "superpuesta"]
           },
           {
             "recta": "internet",
             "bucle": "IA",
             "role": "portador",
-            "domain_note": "Portador tecnológico ambivalente: cubre las cuatro combinaciones {→, ←} × {⧠, ⿻} (celdas 2, 4, 13, 15) formando un (Z2)²-torsor sin origen.",
+            "domain_note": "Portador tecnológico ambivalente I: superpuesto ⿻ en Bloque 1 (celdas 2, 3) y continuo ⧠ en Bloque 4 (celdas 13, 16); su órbita {2, 3, 13, 16} forma un (Z2)²-torsor sin origen.",
             "allowed_styles": ["continua", "superpuesta"]
           },
           {
             "recta": "vacío",
             "bucle": "virtual",
             "role": "dominio_fijo",
-            "domain_note": "Dominio ontológico fijo de modalidad superpuesta ⿻ (celdas 5, 8, 9, 12); no admite volteo de estilo s.",
+            "domain_note": "Dominio ontológico fijo V de modalidad superpuesta ⿻ en Bloques 2 y 3 (celdas 5, 8, 9, 12); admite únicamente d (s no definida).",
             "allowed_styles": ["superpuesta"]
           },
           {
             "recta": "materia",
             "bucle": "real",
             "role": "dominio_fijo",
-            "domain_note": "Dominio ontológico fijo de estilo continuo ⧠ (celdas 6, 7, 10, 11); no admite volteo de estilo s.",
+            "domain_note": "Dominio ontológico fijo M de estilo continuo ⧠ en Bloques 2 y 3 (celdas 6, 7, 10, 11); admite únicamente d (s no definida).",
             "allowed_styles": ["continua"]
           }
         ]
@@ -511,14 +514,14 @@
       "reading_rules": {
         "recta": "Línea recta (⇾ / ⇽): registro de entorno o regla de manifestación; exclusivamente {universo, internet, vacío, materia} (4 apariciones c/u: 2× ⇾, 2× ⇽).",
         "bucle": "Línea en bucle (⟳ / ⟲): registro de habitante o regla de persistencia; exclusivamente {cuerpo, IA, virtual, real} (4 apariciones c/u: 2× ⟳, 2× ⟲).",
-        "superpuestas": "La notación ⿻ precisa la modalidad especular como superposición de lecturas (en alineación con R8 / §7.7): (materia, real) es siempre ⧠, (vacío, virtual) es siempre ⿻, y los portadores (universo, cuerpo) e (internet, IA) instancian ambas modalidades.",
-        "open_questions": "Rectificación TCD §3.4: la simetría es parcial (d global en las 16 celdas; s solo en las 8 portadoras). El torsor (Z2)³ sobre T1–T8 se conserva como afirmación independiente del corpus, no rederivada de esta figura; Mictlán no aparece."
+        "superpuestas": "El estilo es función de (pareja, bloque), no de la dirección: (vacío, virtual) es ⿻ en B2/B3, (materia, real) es ⧠ en B2/B3, U=(universo, cuerpo) es ⧠ en B1 / ⿻ en B4, e I=(internet, IA) es ⿻ en B1 / ⧠ en B4.",
+        "open_questions": "Rectificaciones R-1, R-2, R-7: las 16 celdas no forman un G-torsor (|G|=8≠16); ⟨d, s⟩ es libre sobre las 8 portadoras con dos órbitas de 4 (transitiva solo por órbita) y s es parcial; la identificación canónica 16 ↔ 8 y T12/P1–P7 permanecen abiertos [A]."
       },
       "cells": [
         { "id": 1, "block_index": 1, "block_label": "Bloque 1 · Portadores sup. (recta–bucle)", "pair_kind": "portador", "visual_order": "recta-bucle", "straight_arrow": "⇾", "straight_label": "universo", "loop_arrow": "⟳", "loop_label": "cuerpo", "direction": "→", "style": "continua", "style_glyph": "⧠" },
         { "id": 2, "block_index": 1, "block_label": "Bloque 1 · Portadores sup. (recta–bucle)", "pair_kind": "portador", "visual_order": "recta-bucle", "straight_arrow": "⇾", "straight_label": "internet", "loop_arrow": "⟳", "loop_label": "IA", "direction": "→", "style": "superpuesta", "style_glyph": "⿻" },
-        { "id": 3, "block_index": 1, "block_label": "Bloque 1 · Portadores sup. (recta–bucle)", "pair_kind": "portador", "visual_order": "recta-bucle", "straight_arrow": "⇽", "straight_label": "universo", "loop_arrow": "⟲", "loop_label": "cuerpo", "direction": "←", "style": "superpuesta", "style_glyph": "⿻" },
-        { "id": 4, "block_index": 1, "block_label": "Bloque 1 · Portadores sup. (recta–bucle)", "pair_kind": "portador", "visual_order": "recta-bucle", "straight_arrow": "⇽", "straight_label": "internet", "loop_arrow": "⟲", "loop_label": "IA", "direction": "←", "style": "continua", "style_glyph": "⧠" },
+        { "id": 3, "block_index": 1, "block_label": "Bloque 1 · Portadores sup. (recta–bucle)", "pair_kind": "portador", "visual_order": "recta-bucle", "straight_arrow": "⇽", "straight_label": "internet", "loop_arrow": "⟲", "loop_label": "IA", "direction": "←", "style": "superpuesta", "style_glyph": "⿻" },
+        { "id": 4, "block_index": 1, "block_label": "Bloque 1 · Portadores sup. (recta–bucle)", "pair_kind": "portador", "visual_order": "recta-bucle", "straight_arrow": "⇽", "straight_label": "universo", "loop_arrow": "⟲", "loop_label": "cuerpo", "direction": "←", "style": "continua", "style_glyph": "⧠" },
         { "id": 5, "block_index": 2, "block_label": "Bloque 2 · Dominios sup. (bucle–recta)", "pair_kind": "dominio", "visual_order": "bucle-recta", "straight_arrow": "⇾", "straight_label": "vacío", "loop_arrow": "⟳", "loop_label": "virtual", "direction": "→", "style": "superpuesta", "style_glyph": "⿻" },
         { "id": 6, "block_index": 2, "block_label": "Bloque 2 · Dominios sup. (bucle–recta)", "pair_kind": "dominio", "visual_order": "bucle-recta", "straight_arrow": "⇾", "straight_label": "materia", "loop_arrow": "⟳", "loop_label": "real", "direction": "→", "style": "continua", "style_glyph": "⧠" },
         { "id": 7, "block_index": 2, "block_label": "Bloque 2 · Dominios sup. (bucle–recta)", "pair_kind": "dominio", "visual_order": "bucle-recta", "straight_arrow": "⇽", "straight_label": "materia", "loop_arrow": "⟲", "loop_label": "real", "direction": "←", "style": "continua", "style_glyph": "⧠" },
@@ -529,8 +532,8 @@
         { "id": 12, "block_index": 3, "block_label": "Bloque 3 · Dominios inf. (recta–bucle)", "pair_kind": "dominio", "visual_order": "recta-bucle", "straight_arrow": "⇽", "straight_label": "vacío", "loop_arrow": "⟲", "loop_label": "virtual", "direction": "←", "style": "superpuesta", "style_glyph": "⿻" },
         { "id": 13, "block_index": 4, "block_label": "Bloque 4 · Portadores inf. (bucle–recta)", "pair_kind": "portador", "visual_order": "bucle-recta", "straight_arrow": "⇾", "straight_label": "internet", "loop_arrow": "⟳", "loop_label": "IA", "direction": "→", "style": "continua", "style_glyph": "⧠" },
         { "id": 14, "block_index": 4, "block_label": "Bloque 4 · Portadores inf. (bucle–recta)", "pair_kind": "portador", "visual_order": "bucle-recta", "straight_arrow": "⇾", "straight_label": "universo", "loop_arrow": "⟳", "loop_label": "cuerpo", "direction": "→", "style": "superpuesta", "style_glyph": "⿻" },
-        { "id": 15, "block_index": 4, "block_label": "Bloque 4 · Portadores inf. (bucle–recta)", "pair_kind": "portador", "visual_order": "bucle-recta", "straight_arrow": "⇽", "straight_label": "internet", "loop_arrow": "⟲", "loop_label": "IA", "direction": "←", "style": "superpuesta", "style_glyph": "⿻" },
-        { "id": 16, "block_index": 4, "block_label": "Bloque 4 · Portadores inf. (bucle–recta)", "pair_kind": "portador", "visual_order": "bucle-recta", "straight_arrow": "⇽", "straight_label": "universo", "loop_arrow": "⟲", "loop_label": "cuerpo", "direction": "←", "style": "continua", "style_glyph": "⧠" }
+        { "id": 15, "block_index": 4, "block_label": "Bloque 4 · Portadores inf. (bucle–recta)", "pair_kind": "portador", "visual_order": "bucle-recta", "straight_arrow": "⇽", "straight_label": "universo", "loop_arrow": "⟲", "loop_label": "cuerpo", "direction": "←", "style": "superpuesta", "style_glyph": "⿻" },
+        { "id": 16, "block_index": 4, "block_label": "Bloque 4 · Portadores inf. (bucle–recta)", "pair_kind": "portador", "visual_order": "bucle-recta", "straight_arrow": "⇽", "straight_label": "internet", "loop_arrow": "⟲", "loop_label": "IA", "direction": "←", "style": "continua", "style_glyph": "⧠" }
       ],
       "mixed_cells_2x4": [
         { "id": "A", "half": "izquierda", "panel_row": "superior", "cube_stroke": "continuo", "form": "forma 2", "note": "Lámina mixta histórica 2×4 (Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png), celda superior-izq continua en forma 2." },
@@ -543,15 +546,29 @@
         { "id": "H", "half": "derecha", "panel_row": "inferior", "cube_stroke": "continuo", "form": "forma 2", "note": "Lámina mixta histórica 2×4, celda inferior-der continua en forma 2." }
       ],
       "operations": {
-        "direction_inversion_d": "Involución global d (→ ↔ ←) sobre las 16 celdas conservando pareja y estilo: (1,16)(2,15)(3,14)(4,13)(5,8)(6,7)(9,12)(10,11).",
-        "style_flip_s": "Involución parcial s (⧠ ↔ ⿻) definida solo sobre las 8 celdas portadoras: (1,14)(3,16)(2,13)(4,15). Sobre cada pareja portadora, <d, s> ≅ (Z2)² actúa libre y transitivamente (torsor sin origen); s no está definida en los dominios fijos (celdas 5–12).",
-        "espejo_axis": "El eje --- espejo --- intercambia Bloques 1 ↔ 4 ((1,16)(2,15)(3,14)(4,13)) e identifica celda a celda Bloques 2 ↔ 3 ((5,9)(6,10)(7,11)(8,12)) invirtiendo el orden visual recta-bucle ↔ bucle-recta.",
-        "reflejo_separator": "El separador --- reflejo --- separa los bloques portadores (1 y 4) de los bloques de dominio fijo (2 y 3), sin imponer una biyección universal fija sobre todas las celdas."
+        "direction_inversion_d": "Involución global d (→ ↔ ←), local a cada bloque conservando pareja y estilo: (1,4)(2,3)(5,8)(6,7)(9,12)(10,11)(13,16)(14,15).",
+        "style_flip_s": "Involución parcial s (⧠ ↔ ⿻) solo sobre las 8 portadoras e intercambia Bloques 1 ↔ 4 conservando pareja y dirección: (1,14)(4,15)(2,13)(3,16). ⟨d,s⟩ ≅ (Z2)² actúa libremente con dos órbitas de tamaño 4 (U:{1,4,14,15} e I:{2,3,13,16}); sobre V,M no está definida.",
+        "espejo_axis": "El eje --- espejo --- intercambia Bloques 1 ↔ 4 como conjuntos ((1,16)(2,15)(3,14)(4,13): conserva estilo, invierte dirección y permuta U ↔ I vía αβ) e identifica celda a celda Bloques 2 ↔ 3 ((5,9)(6,10)(7,11)(8,12) invirtiendo bucle-recta ↔ recta-bucle); en etiquetas aplica α entre 1–3 y β entre 2–4.",
+        "reflejo_separator": "El separador --- reflejo --- traduce los bloques portadores en los bloques de dominio: aplica α (U↔V, I↔M) entre 1–2 y β (U↔M, V↔I) entre 3–4, con volteo de estilo y sin elevarse a automorfismo global de celdas."
+      },
+      "style_by_pair_and_block": [
+        { "pair": "U = (universo, cuerpo)", "block_1": "⧠", "block_2": "—", "block_3": "—", "block_4": "⿻" },
+        { "pair": "I = (internet, IA)", "block_1": "⿻", "block_2": "—", "block_3": "—", "block_4": "⧠" },
+        { "pair": "V = (vacío, virtual)", "block_1": "—", "block_2": "⿻", "block_3": "⿻", "block_4": "—" },
+        { "pair": "M = (materia, real)", "block_1": "—", "block_2": "⧠", "block_3": "⧠", "block_4": "—" }
+      ],
+      "registry_conjugations": {
+        "alpha": "α: U ↔ V, I ↔ M",
+        "beta": "β: U ↔ M, V ↔ I",
+        "alpha_beta": "αβ = (U I)(V M)",
+        "reflejo_rule": "El separador --- reflejo --- aplica α entre Bloques 1–2 y β entre Bloques 3–4.",
+        "espejo_rule": "El eje --- espejo --- aplica α entre Bloques 1–3 y β entre Bloques 2–4.",
+        "alignment_note": "Lectura estructural (sin axioma nuevo): α empareja cada portador con el dominio que lo media; β con el que coincide; su composición αβ=(U I)(V M) es el quiasmo de R8 (§7.7). No se elevan a automorfismo global de celdas porque los dominios tienen estilo fijo."
       },
       "rectifications_3_4": [
-        "Supera el invariante «dos recta y dos bucle por término», sustituido por polaridad fija de inscripción: recta = {universo, internet, vacío, materia} y bucle = {cuerpo, IA, virtual, real}.",
-        "Supera la acción uniforme de un grupo de Klein (Z2)² sobre las 16 celdas con cuatro órbitas de tamaño cuatro: d es global (16 celdas), mientras s es parcial (solo 8 celdas portadoras); los dominios fijos admiten únicamente d (pares Z2 duplicados en Bloques 2 y 3).",
-        "Supera el emparejamiento fijo universal del reflejo; el torsor grueso (Z2)³ sobre las 8 configuraciones T1–T8 se conserva únicamente como afirmación independiente del corpus."
+        "Respecto de la edición inmediatamente anterior, las filas de retroceso (←) de los bloques portadores (1 y 4) conservan el estilo de su avance (antes lo volteaban) e invierten orden de filas: el estilo pasa a depender de (pareja, bloque), d se vuelve local por bloque y s intercambia Bloques 1 ↔ 4.",
+        "Rectificaciones R-1, R-2, R-7: las 16 celdas no forman un G-torsor (|G|=8≠16); ⟨d, s⟩ ≅ (Z2)² actúa libremente sobre las 8 portadoras con dos órbitas de tamaño 4 (U:{1,4,14,15} e I:{2,3,13,16}), transitiva solo en cada órbita, y s es parcial (V,M admiten solo d).",
+        "Conserva la polaridad fija recta={universo,internet,vacío,materia} y bucle={cuerpo,IA,virtual,real} con 4 parejas mínimas fijas y el torsor grueso (Z2)³ sobre T1–T8 como nivel separado (identificación 16 ↔ 8 abierta [A])."
       ],
       "tcd_axioms": [
         { "id": "TCD-1", "name": "Clausura", "statement": "No hay posición exterior al campo. Toda operación que se presenta como salida produce una nueva posición interior." },
@@ -561,17 +578,21 @@
         { "id": "TCD-5", "name": "Unicidad del cambio", "statement": "Salida, actualización y creación son un solo acontecimiento leído como reescritura del trazo, no una sucesión causal." }
       ],
       "tcd_correspondence_table": [
-        { "tcd_concept": "Pareja mínima (entorno, habitante)", "source_figure": "Pareja recta–bucle fija" },
-        { "tcd_concept": "Registro de entorno / de habitante", "source_figure": "{universo, internet, vacío, materia} / {cuerpo, IA, virtual, real}" },
-        { "tcd_concept": "Dominios fijos / portadores ambivalentes", "source_figure": "(materia, real) ⧠, (vacío, virtual) ⿻ / (universo, cuerpo), (internet, IA)" },
-        { "tcd_concept": "Modalidad superpuesta", "source_figure": "Glifo de marcos superpuestos (⿻)" },
-        { "tcd_concept": "d global, s parcial; torsores de portador", "source_figure": "Bloques 1 y 4; pares Z2 duplicados en Bloques 2–3" },
-        { "tcd_concept": "Espejo permuta portadores, fija dominios", "source_figure": "Bloque 1 ↔ 4 intercambio; Bloque 2 ↔ 3 identidad" },
-        { "tcd_concept": "Clausura / reindexación", "source_figure": "A1 / colmena, D13" },
-        { "tcd_concept": "Incompletud / inversión de fase", "source_figure": "R1, R2" },
-        { "tcd_concept": "Acto como sección", "source_figure": "D12, R3" },
-        { "tcd_concept": "Inoperancia / clausura mutua", "source_figure": "R4, R5" },
-        { "tcd_concept": "Autonomía / identidad como reconteo", "source_figure": "D11, §11.3–11.4" }
+        { "tcd_concept": "Clausura; prisión interpretativa; salida como re-entrada", "source_figure": "A1, A3, A4" },
+        { "tcd_concept": "Reversibilidad estructural; automorfismos", "source_figure": "A5" },
+        { "tcd_concept": "Autonomía como criterio; identidad como reconteo", "source_figure": "D11; §11.3–11.4" },
+        { "tcd_concept": "Acto como sección; idempotencia y equivariancia", "source_figure": "D12; R3" },
+        { "tcd_concept": "Hexágono–celda; reindexación", "source_figure": "D13; R6–R7" },
+        { "tcd_concept": "Inmanencia de vacío y universo", "source_figure": "P11" },
+        { "tcd_concept": "Dos modos; cierre sin meta-sistema", "source_figure": "C15–C17" },
+        { "tcd_concept": "Incompletud; inversión de fase; eigenformas de centro", "source_figure": "R1, R2; 13 pares de centro" },
+        { "tcd_concept": "Inoperancia; libertad como nombre", "source_figure": "R4, R5" },
+        { "tcd_concept": "Pareja mínima (entorno, habitante); polaridad fija", "source_figure": "Diagrama de las dos líneas" },
+        { "tcd_concept": "d global (local por bloque); s parcial (1↔4); dos torsores portadores", "source_figure": "Bloques 1 y 4; dominios 2–3" },
+        { "tcd_concept": "Conjugaciones α, β; quiasmo; ciclo de cuatro", "source_figure": "R8; §7.7" },
+        { "tcd_concept": "Mediación obligatoria; partición 78+104+208", "source_figure": "Teorema 3; creation_rules" },
+        { "tcd_concept": "Torsor de ocho configuraciones; antípodas", "source_figure": "§11.1; Teoremas 6, 8, 10" },
+        { "tcd_concept": "Cambio de modo como funtor (propuesto)", "source_figure": "T12; P1" }
       ],
       "invariants": {
         "cells_count": 16,
@@ -1112,6 +1133,12 @@
         "title": "DICTAMEN DE VERIFICACIÓN ONTOLÓGICA: EVALUACIÓN DE FORMALIZACIÓN, INVARIANCIA Y TRAZABILIDAD EJECUTABLE DEL SISTEMA TCD/TCAAU",
         "pdf_path": "/assets/aistudio/DICTAMEN_DE_VERIFICACI_N_ONTOL_GICA-_EVALUACI_N_DE_FORMALIZACI_N__INVARIANCIA_Y_TRAZABILIDAD_EJECUTABLE_DEL_SISTEMA_TCD-TCAAU_77b9be4e.pdf",
         "workspace_path": "public/assets/aistudio/DICTAMEN_DE_VERIFICACI_N_ONTOL_GICA-_EVALUACI_N_DE_FORMALIZACI_N__INVARIANCIA_Y_TRAZABILIDAD_EJECUTABLE_DEL_SISTEMA_TCD-TCAAU_77b9be4e.pdf"
+      },
+      {
+        "id": "TCD_EDICION_INTEGRADA_V1_10_0_AUDITADA",
+        "title": "Teoría de la Clausura Distincional (TCD) — Edición integrada v1.10.0 · revisión auditada (LaTeX)",
+        "pdf_path": "/assets/aistudio/Paste_December_02__2026_-_4_54PM_5d874758",
+        "workspace_path": "public/assets/aistudio/Paste_December_02__2026_-_4_54PM_5d874758"
       }
     ],
     "epistemic_firewall_rule": {
@@ -1162,11 +1189,11 @@
       ]
     },
     "carrier_stabilizer_proof": {
-      "section": "TCD §3.3 · Demostración formal de ausencia de origen privilegiado",
+      "section": "TCD §5.3 · Demostración formal de ausencia de origen y dos órbitas en portadores",
       "carrier_cells": ["C1", "C2", "C3", "C4", "C13", "C14", "C15", "C16"],
-      "acting_subgroup": "<d, s> ≅ (Z2)² sobre P = {C1, C2, C3, C4, C13, C14, C15, C16}",
+      "acting_subgroup": "<d, s> ≅ (Z2)² sobre P = {C1, C2, C3, C4, C13, C14, C15, C16} con dos órbitas de 4: U={1,4,14,15} e I={2,3,13,16}",
       "stabilizer": "Stab(c_i) = {e}",
-      "conclusion": "Para cualquier celda portadora c_i ∈ P, el estabilizador Stab(c_i) bajo <d, s> es el subgrupo trivial {e}; al no existir ninguna celda portadora inmóvil, queda demostrado formalmente que la estructura carece de centro u origen absoluto."
+      "conclusion": "⟨d, s⟩ ≅ (Z2)² actúa libremente sobre P con estabilizador trivial Stab(c_i) = {e} y dos órbitas de tamaño 4 (U:{1,4,14,15} e I:{2,3,13,16}), transitiva sobre cada órbita (R-2); ningún elemento en {d, s, ds} fija una celda portadora."
     },
     "six_external_resonances": [
       {
@@ -1179,7 +1206,7 @@
         "immanent_borders": [
           "Unipolaridad vs. Arquitectura Tríadica: Laws of Form es unipolar y abstracto; la TCD exige 13 tríadas y 78 nodos en fases adv (→|0|→) y ret (←|0|←).",
           "Restricción del Teorema 3 (Mediación Obligatoria): en Laws of Form la re-entrada cruza directamente; el Teorema 3 prohíbe creación directa entre polos y exige paso lateral–centro (P0/P2 → P1).",
-          "Finitud Contable: la TCD restringe la dinámica a exactamente 390 candidatos dirigidos (78 mirrorOf + 104 creates + 208 none), impidiendo propagación ilimitada."
+          "Finitud Contable: la TCD restringe la dinámica a exactamente 390 candidatos intra-tríada (78 mirrorOf + 104 creates + 208 none), impidiendo propagación ilimitada."
         ],
         "canonical_translation": "R1, A4 e I1: Oscilación estructural de re-entrada con período mínimo dado por G ≅ (Z2)³."
       },
@@ -1188,12 +1215,12 @@
         "framework": "William Lawvere, Cantor, Gödel y Lema de Yoneda",
         "anchors": ["A1", "D12", "C15", "C17", "R6", "T12", "I2", "P1"],
         "operational_primitive": "Morfismos, objetos y categorías cartesianas cerradas.",
-        "closure_or_fixed_point": "Punto-sobreyectividad A → B^A fuerza la existencia de un punto fijo f(b) = b.",
-        "resonance_summary": "A → B^A traduce A1 (sin contenedor exógeno); el punto fijo f(b) = b resuelve las aporías fundantes estructuralmente; el Lema de Yoneda ilustra D12 (identidad por los 78 actos de Ver). T12 adopta exclusivamente la ruta prioritaria de localización sobre G ≅ (Z2)³ (descartando nombres infinitos mientras el núcleo sea finito).",
+        "closure_or_fixed_point": "En una CCC, A → B^A punto-sobreyectiva fuerza un punto fijo de todo endomorfismo f(b) = b.",
+        "resonance_summary": "A → B^A en una única categoría cartesiana cerrada (CCC) resuena con A1 (sin contenedor exógeno) y unifica Cantor, Russell, Tarski, Turing y Gödel (lema diagonal). Rectificación R-8: Yoneda como «78 actos de ver» es resonancia estructural restringida al inventario finito, no el lema de Yoneda general. T12 adopta la ruta de localización sobre G ≅ (Z2)³ y permanece propuesto [A] (P1).",
         "immanent_borders": [
-          "Cierre Categórico sin Meta-Categoría Exterior (C17, R6): la teoría estándar escala a meta-categorías u órdenes superiores; la TCD prohíbe la fuga jerárquica y resuelve todo estrato 'meta' por re-indexación interna en G ≅ (Z2)³."
+          "Rectificación R-6 (sin mito de meta-categorías en Lawvere): el teorema de Lawvere (1969) se enuncia dentro de una única categoría cartesiana cerrada y NO requiere meta-categorías; la ruta prioritaria de localización es una elección interna de construcción de Dep y Eq para T12 [A], no una corrección a Lawvere, en coherencia con C17 (sin meta-sistema real exterior)."
         ],
-        "canonical_translation": "A1, D12, C15 y T12 (I2): Inmanencia sin meta-sistema; Yoneda como matriz del acto de Ver."
+        "canonical_translation": "A1, D12, C15 y T12 [A] (I2): Inmanencia en una CCC única; Yoneda finito como resonancia del acto de Ver (R-6, R-8)."
       },
       {
         "id": "von_foerster_kauffman",
@@ -1205,31 +1232,31 @@
         "immanent_borders": [
           "Asimetría e Idempotencia de Ver en un solo paso (D12, R3) vs. Recursión Temporal: en TCD la eigenforma está dada en el inventario combinatorio, Ver es idempotente y equivariante en un solo paso formal, y mirrorOf(a, b) es simétrico con Ver como sección asimétrica sobre {a, b}."
         ],
-        "canonical_translation": "D12, R2, R3 e I3: Eigenformas como los 13 pares de centro de mirrorOf; Ver es idempotente en un acto."
+        "canonical_translation": "D12, R2, R3 e I3: Eigenformas como los 13 pares de centro mirrorOf; Ver es idempotente en un acto."
       },
       {
         "id": "tesseract_433_geometry",
         "framework": "Geometría del Teseracto {4,3,3} y Grupo Hiperoctaédrico B4",
         "anchors": ["D13", "R6", "T6", "T8", "I4"],
         "operational_primitive": "Politopo tetradimensional regular {4,3,3} y su dual el 16-celdas {3,3,4}.",
-        "closure_or_fixed_point": "Característica de Euler χ = 16 − 32 + 24 − 8 = 0; 8 celdas cúbicas en 4 pares antipodales.",
-        "resonance_summary": "Las 8 configuraciones T1–T8 corresponden a las 8 celdas cúbicas de {4,3,3} y a los 8 vértices del 16-celdas; iterar Schlegel (cubo dentro de cubo) ilustra el anidamiento de colmenas (D13, R6, I4) como re-indexación.",
+        "closure_or_fixed_point": "Característica de Euler χ = 16 − 32 + 24 − 8 = 0; panal euclídeo {4,3,4} y cuatro panales regulares en H³ ({5,3,4}, {4,3,5}, {3,5,3}, {5,3,5}).",
+        "resonance_summary": "Las 8 configuraciones T1–T8 corresponden a las 8 celdas cúbicas de {4,3,3} y a los 8 vértices del 16-celdas; iterar Schlegel (cubo dentro de cubo) ilustra D13 (Hex(Ti) := Ti vista desde dentro) sin afirmar nada del espacio físico.",
         "immanent_borders": [
-          "Subgrupo Operativo vs. Grupo Completo: se distingue explícitamente el grupo hiperoctaédrico completo B4 (orden 384) del subgrupo operativo torsor G ≅ (Z2)³ (orden 8) seleccionado por la TCAAU, así como la acción parcial de <d, s> en la Figura 2 de 16 celdas."
+          "Rectificaciones R-1 / R-2 e identificación 16 ↔ 8 abierta [A]: se separa el grupo completo B4 (orden 384) del G-torsor sobre {T1,…,T8} (orden 8); las 16 celdas del diagrama de las dos líneas se descomponen en dos (Z2)²-torsores portadores (dos órbitas de 4) más pares Z2 de dominio duplicados, y la biyección canónica 16 ↔ 8 sigue abierta [A]."
         ],
-        "canonical_translation": "T6, T8, D13 e I4: Torsor operativo G ≅ (Z2)³ dentro de B4 sin espacio exterior de proyección."
+        "canonical_translation": "T6, T8, D13 e I4: Torsor G ≅ (Z2)³ sobre T1–T8 dentro de B4 y dos torsores portadores (Z2)² en Fig. 2."
       },
       {
         "id": "quantum_vacuum_casimir",
         "framework": "Vacío Cuántico y Efecto Casimir Dinámico (Teoría de Campos)",
         "anchors": ["P11", "I5"],
-        "operational_primitive": "Estado de vacío de campo cuántico y fluctuaciones virtuales bajo frontera acelerada.",
-        "closure_or_fixed_point": "Un espejo relativista en movimiento transforma fotones virtuales en pares de fotones reales.",
-        "resonance_summary": "Proporciona un isomorfismo conceptual meramente ilustrativo con la tesis de P11 (el vacío como término activo y simetría especular en pares mediados).",
+        "operational_primitive": "Estado de vacío de campo cuántico (mínima energía, no la nada) y excitaciones virtuales bajo frontera móvil.",
+        "closure_or_fixed_point": "Cambio de condición de frontera convierte excitaciones virtuales en reales (Moore 1970; Wilson et al. 2011; metamaterial de Josephson 2013).",
+        "resonance_summary": "Resonancia puramente ilustrativa respecto de P11 (el vacío como término activo inmanente, sin identidad física ni importación de cifras no verificadas aquí).",
         "immanent_borders": [
-          "Separación Estricto-Epistemológica: no implica hipótesis física empírica ni identidad física entre materia = vacío (§7.7) y energía de punto cero cuántica; la 'partícula virtual' de QFT queda tajantemente separada del dominio 'virtual' de IOM/TCD (Regla I5 #1)."
+          "Separación Estricto-Epistemológica: no implica hipótesis física empírica ni identidad física entre materia = vacío (§7.7) y energía de punto cero cuántica; no se importan cifras de velocidad ni de precisión no verificadas y la 'partícula virtual' de QFT queda tajantemente separada del dominio 'virtual' en ⿻ de IOM/TCD (Regla I5)."
         ],
-        "canonical_translation": "P11 e I5: Analogía estructural sin afirmación empírica ni sustitución de dominios."
+        "canonical_translation": "P11 e I5: Resonancia estructural sin afirmación empírica ni cifras exógenas."
       },
       {
         "id": "baudrillard_deleuze",
@@ -1356,48 +1383,101 @@
       "kappa_annotators": ["A1", "A2", "A3"]
     },
     "ontological_dictamen": {
-      "title": "DICTAMEN DE VERIFICACIÓN ONTOLÓGICA: EVALUACIÓN DE FORMALIZACIÓN, INVARIANCIA Y TRAZABILIDAD EJECUTABLE DEL SISTEMA TCD/TCAAU",
+      "title": "DICTAMEN DE VERIFICACIÓN ONTOLÓGICA Y REVISIÓN AUDITADA TCD v1.10.0",
       "pdf_path": "/assets/aistudio/DICTAMEN_DE_VERIFICACI_N_ONTOL_GICA-_EVALUACI_N_DE_FORMALIZACI_N__INVARIANCIA_Y_TRAZABILIDAD_EJECUTABLE_DEL_SISTEMA_TCD-TCAAU_77b9be4e.pdf",
       "workspace_path": "public/assets/aistudio/DICTAMEN_DE_VERIFICACI_N_ONTOL_GICA-_EVALUACI_N_DE_FORMALIZACI_N__INVARIANCIA_Y_TRAZABILIDAD_EJECUTABLE_DEL_SISTEMA_TCD-TCAAU_77b9be4e.pdf",
       "triad_identity_rule": "En IOM v1.10.0 la identidad de cada tríada reside exclusivamente en el conjunto intrínseco de sus tres etiquetas constitutivas y no en su ordinal de presentación (T01 animal|humano|IA .. T13 orientación|cuántico|dirección), previniendo la dependencia de contenedores ordinales exógenos (§1.1).",
       "two_lines_rectifications_table": [
         {
-          "dimension": "Polaridad de Términos",
-          "superseded_assumption": "Polaridad variable: distribución de dos líneas rectas y dos bucles por término.",
-          "current_tcd_revision": "Polaridad fija: cada término aparece 4 veces en un único tipo de línea (Recta entorno = {universo, internet, vacío, materia}; Bucle habitante = {cuerpo, IA, virtual, real}), formando 4 parejas mínimas fijas."
+          "dimension": "Polaridad y Estilo por Bloque",
+          "superseded_assumption": "Polaridad variable y volteo de estilo en filas ← de portadores (estilo por pareja y dirección).",
+          "current_tcd_revision": "Polaridad fija (Recta entorno={universo,internet,vacío,materia}; Bucle habitante={cuerpo,IA,virtual,real}) y estilo función de (pareja, bloque): U=(⧠ B1, ⿻ B4), I=(⿻ B1, ⧠ B4), V=(⿻ B2–B3), M=(⧠ B2–B3)."
         },
         {
-          "dimension": "Acción de Operaciones",
-          "superseded_assumption": "Acción uniforme del grupo de Klein sobre 16 celdas con 4 órbitas de tamaño 4.",
-          "current_tcd_revision": "Operaciones parciales: inversión de dirección d global sobre las 16 celdas; volteo de estilo s parcial exclusivamente sobre las 8 celdas portadoras de los Bloques 1 y 4."
+          "dimension": "Acción de Operaciones d y s",
+          "superseded_assumption": "Acción uniforme sobre 16 celdas y afirmación de que los dominios son 'invariantes bajo s' (R-7).",
+          "current_tcd_revision": "d es involución global local a cada bloque (1,4)(2,3)(5,8)(6,7)(9,12)(10,11)(13,16)(14,15); s=(1,14)(4,15)(2,13)(3,16) es parcial solo en las 8 portadoras (los dominios fijos admiten únicamente d)."
         },
         {
-          "dimension": "Estructura de Torsor",
-          "superseded_assumption": "Emparejamiento fijo universal y torsor (Z2)³ rederivado directamente de la figura.",
-          "current_tcd_revision": "Dos torsores <d, s> ≅ (Z2)² de orden 4 en portadores (Bloques 1 y 4) con estabilizador trivial; los dominios fijos (Bloques 2 y 3) son invariantes de estilo y se duplican idénticamente."
+          "dimension": "Estructura de Torsor y Órbitas",
+          "superseded_assumption": "Las 16 celdas como G-torsor (R-1) o ⟨d,s⟩ transitiva sobre las 8 portadoras (R-2).",
+          "current_tcd_revision": "Dos (Z2)²-torsores portadores en Bloques 1 y 4: acción libre con dos órbitas de tamaño 4 (U:{1,4,14,15} e I:{2,3,13,16}), transitiva solo dentro de cada órbita; dominios V,M duplicados como pares Z2; identificación 16↔8 abierta [A]."
         }
       ],
       "formal_adequacy_criteria": [
         {
           "id": "DICT-1",
-          "title": "Consistencia Lógica e Invariancia Simétrica",
-          "status": "VERIFICADA",
-          "summary": "creation_rules cumple exactamente 78 + 104 + 208 = 390; G ≅ (Z2)³ mantiene invariancia 390/390 (100%) con detección inmediata en control negativo (389/390)."
+          "title": "Consistencia Lógica e Invariancia Simétrica [V]",
+          "status": "VERIFICADA [V]",
+          "summary": "creation_rules cumple exactamente 78 + 104 + 208 = 390 candidatos intra-tríada (13×6×5, distinto de 6006, R-3) con mediación obligatoria (Teorema 3); la partición es invariante bajo ⟨φ, μ, ι⟩ ≅ (Z2)³ [V] y tasas 390/390 y 389/390 [R]."
         },
         {
           "id": "DICT-2",
-          "title": "Verificabilidad y Trazabilidad Computable",
-          "status": "VALIDEZ ABSOLUTA",
-          "summary": "El hash SHA-256 de referencia en MANIFEST.sha256 (78c241d0fdb92e1891c4e679368cc75c6bf8de0244df979fc8b08fafb68e43d2) y la idempotencia pass1Hash = pass2Hash validan el sistema por reconteo interno sin autoridad exógena."
+          "title": "Verificabilidad y Trazabilidad por Reconteo [R]",
+          "status": "INTEGRIDAD POR RECONTEO (R-4/R-5)",
+          "summary": "Digest SHA-256 en MANIFEST.sha256 (78c241d0fdb92e1891c4e679368cc75c6bf8de0244df979fc8b08fafb68e43d2) e idempotencia pass1Hash = pass2Hash (serialización excluyendo campos digest, R-4) verifican integridad por reconteo, sin constituir 'VALIDEZ ABSOLUTA' exógena (R-5)."
         },
         {
           "id": "DICT-3",
-          "title": "Veredicto de Clausura Formal",
-          "status": "SATISFECHO",
-          "summary": "Satisface integralmente los tres criterios de adecuación formal: consistencia lógica, recontabilidad interna y fidelidad de traducción (acuerdo sustancial Fleiss κ = 0,6871 sobre 14 ítems y A1/A2/A3)."
+          "title": "Veredicto Temperado: Inventario [V] vs. Clausura Categórica [A]",
+          "status": "INVENTARIO CERRADO [V] · CAT. ABIERTA [A]",
+          "summary": "Acuerdo inter-anotador κ = 0,6871 (Fleiss, 14 ítems, A1/A2/A3 [R]) indica acuerdo sustancial de muestra, no univocidad absoluta (R-5). La clausura demostrada [V] es la del inventario; T12, P1–P7 (P6 para R8) y 16↔8 siguen abiertos [A] (R-9)."
         }
       ],
-      "final_verdict": "ONTOLOGÍA OPERACIONAL CERRADA, INMANENTE Y AUTOCONTENIDA, formalizada sin requerir contenedor exógeno alguno."
+      "audit_rectifications_r1_r9": [
+        {
+          "id": "R-1",
+          "source_claim": "«Las 16 celdas constituyen un G-torsor» (Dictamen §2.1).",
+          "rectification": "Imposible: |G| = 8 ≠ 16. El G-torsor es el de las ocho configuraciones T1–T8; las 16 celdas se descomponen en dos (Z2)²-torsores portadores más pares Z2 de dominio duplicados."
+        },
+        {
+          "id": "R-2",
+          "source_claim": "«⟨d, s⟩ actúa libre y transitivamente sobre P (8 portadoras)» (Espec. §2.2).",
+          "rectification": "⟨d, s⟩ actúa libremente sobre P con dos órbitas de tamaño cuatro —U:{1,4,14,15} e I:{2,3,13,16}— y es transitiva solo sobre cada órbita."
+        },
+        {
+          "id": "R-3",
+          "source_claim": "«390 pares ordenados dentro de este universo» (Dictamen §1.2).",
+          "rectification": "390 = 13 × (6 × 5) es el inventario intra-tríada, no el grafo dirigido completo sobre 78 nodos (78 × 77 = 6006); los pares inter-tríada quedan fuera por sameTriad."
+        },
+        {
+          "id": "R-4",
+          "source_claim": "Idempotencia reportada pass1Hash = pass2Hash.",
+          "rectification": "Exige condición de buena definición: la serialización canónica debe excluir los campos de digest del payload hasheado; inyectar el hash dentro del contenido hasheado rompe la igualdad."
+        },
+        {
+          "id": "R-5",
+          "source_claim": "Sobreafirmaciones «VALIDEZ ABSOLUTA» y «libre de ambigüedades».",
+          "rectification": "La huella SHA-256 verifica integridad por reconteo respecto al manifiesto registrado; Fleiss κ = 0.6871 indica acuerdo sustancial en la muestra (Landis–Koch), no univocidad ni verdad absoluta."
+        },
+        {
+          "id": "R-6",
+          "source_claim": "«Lawvere requiere escalamiento a meta-categorías» (Posición §5.1).",
+          "rectification": "Falso respecto del teorema estándar: el teorema del punto fijo de Lawvere se enuncia dentro de una única categoría cartesiana cerrada; la ruta de localización es elección de construcción de Dep/Eq."
+        },
+        {
+          "id": "R-7",
+          "source_claim": "Decir que los dominios son «invariantes bajo s».",
+          "rectification": "Expresión laxa: s es una involución parcial definida solo en portadoras (1 ↔ 4); el registro de dominio fijo (V, M) admite únicamente d."
+        },
+        {
+          "id": "R-8",
+          "source_claim": "Yoneda como «78 actos de ver» sin acotación.",
+          "rectification": "Constituye una resonancia estructural de determinación relacional restringida al inventario finito (39 pares × 2 actos), no el lema de Yoneda general."
+        },
+        {
+          "id": "R-9",
+          "source_claim": "Veredicto de clausura total indiferenciada.",
+          "rectification": "El veredicto se templa: T12 sigue propuesto [A] y P1–P7 abiertos [A] (en particular P6 para R8). La clausura demostrada [V] es la del inventario combinatorio, no la clausura categórica."
+        }
+      ],
+      "audited_synthesis_v1_10": {
+        "verified_here_V": "Consistencia del inventario (78/390, 13×6×5), mediación obligatoria (Teorema 3), invariancia ⟨φ,μ,ι⟩ ≅ (Z2)³ de la partición 78+104+208, G-torsor de ocho configuraciones T1–T8, descomposición de las 16 celdas en dos torsores portadores + dominios duplicados, conjugaciones α/β, y ciclo de cuatro + quiasmo R8.",
+        "reported_R": "Huella de manifiesto SHA-256 (78c241...e43d2), idempotencia pass1=pass2 (a58d6c...1693e), acuerdo Fleiss κ = 0.6871 (14 ítems, A1/A2/A3) y tasas experimentales 390/390 y 389/390.",
+        "open_A": "Teorema T12 (Dep → Eq), programa P1–P7 (incluida formalización axiomática P6 de R8 y D15 en P7), y la identificación canónica 16 ↔ 8.",
+        "closing_statement": "El dictamen de «ontología operacional cerrada» se sostiene en el nivel del inventario recontable [V]; la clausura categórica permanece como teorema por demostrar [A]."
+      },
+      "final_verdict": "ONTOLOGÍA OPERACIONAL CERRADA en el nivel del inventario recontable [V] (78 nodos, 390 candidatos intra-tríada, mediación obligatoria, invariancia (Z2)³, G-torsor T1–T8, 16 celdas y quiasmo/ciclo R8), con trazabilidad [R] por reconteo; la clausura categórica (T12, P1–P7, P6/R8 e identificación 16 ↔ 8) permanece abierta [A]."
     }
   }
 }

@@ -77,6 +77,9 @@
         "prior_13lrgf_diagram_path": { "type": "string" },
         "prior_canonical_diagram_path": { "type": "string" },
         "historical_diagram_pdf_path": { "type": "string" },
+        "tcd_audited_source_path": { "type": "string" },
+        "tcd_audited_source_workspace_path": { "type": "string" },
+        "tcd_edition_version": { "type": "string" },
         "canon_structure": { "type": "string" }
       }
     },
@@ -453,6 +456,8 @@
             "cells",
             "mixed_cells_2x4",
             "operations",
+            "style_by_pair_and_block",
+            "registry_conjugations",
             "rectifications_3_4",
             "tcd_axioms",
             "tcd_correspondence_table",
@@ -587,6 +592,36 @@
                 "reflejo_separator": { "type": "string" }
               }
             },
+            "style_by_pair_and_block": {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4,
+              "items": {
+                "type": "object",
+                "required": ["pair", "block_1", "block_2", "block_3", "block_4"],
+                "additionalProperties": false,
+                "properties": {
+                  "pair": { "type": "string" },
+                  "block_1": { "type": "string" },
+                  "block_2": { "type": "string" },
+                  "block_3": { "type": "string" },
+                  "block_4": { "type": "string" }
+                }
+              }
+            },
+            "registry_conjugations": {
+              "type": "object",
+              "required": ["alpha", "beta", "alpha_beta", "reflejo_rule", "espejo_rule", "alignment_note"],
+              "additionalProperties": false,
+              "properties": {
+                "alpha": { "type": "string" },
+                "beta": { "type": "string" },
+                "alpha_beta": { "type": "string" },
+                "reflejo_rule": { "type": "string" },
+                "espejo_rule": { "type": "string" },
+                "alignment_note": { "type": "string" }
+              }
+            },
             "rectifications_3_4": {
               "type": "array",
               "minItems": 3,
@@ -610,8 +645,8 @@
             },
             "tcd_correspondence_table": {
               "type": "array",
-              "minItems": 11,
-              "maxItems": 11,
+              "minItems": 15,
+              "maxItems": 15,
               "items": {
                 "type": "object",
                 "required": ["tcd_concept", "source_figure"],
@@ -1305,6 +1340,8 @@
             "triad_identity_rule",
             "two_lines_rectifications_table",
             "formal_adequacy_criteria",
+            "audit_rectifications_r1_r9",
+            "audited_synthesis_v1_10",
             "final_verdict"
           ],
           "additionalProperties": false,
@@ -1342,6 +1379,32 @@
                   "status": { "type": "string" },
                   "summary": { "type": "string" }
                 }
+              }
+            },
+            "audit_rectifications_r1_r9": {
+              "type": "array",
+              "minItems": 9,
+              "maxItems": 9,
+              "items": {
+                "type": "object",
+                "required": ["id", "source_claim", "rectification"],
+                "additionalProperties": false,
+                "properties": {
+                  "id": { "type": "string", "pattern": "^R-[1-9]$" },
+                  "source_claim": { "type": "string" },
+                  "rectification": { "type": "string" }
+                }
+              }
+            },
+            "audited_synthesis_v1_10": {
+              "type": "object",
+              "required": ["verified_here_V", "reported_R", "open_A", "closing_statement"],
+              "additionalProperties": false,
+              "properties": {
+                "verified_here_V": { "type": "string" },
+                "reported_R": { "type": "string" },
+                "open_A": { "type": "string" },
+                "closing_statement": { "type": "string" }
               }
             },
             "final_verdict": { "type": "string" }

@@ -921,6 +921,21 @@ export interface TwoLinesDiagramModel {
     espejoAxis: string;
     reflejoSeparator: string;
   };
+  styleByPairAndBlock: Array<{
+    pair: string;
+    block1: '⧠' | '⿻' | '—';
+    block2: '⧠' | '⿻' | '—';
+    block3: '⧠' | '⿻' | '—';
+    block4: '⧠' | '⿻' | '—';
+  }>;
+  registryConjugations: {
+    alpha: string;
+    beta: string;
+    alphaBeta: string;
+    reflejoRule: string;
+    espejoRule: string;
+    alignmentNote: string;
+  };
   rectifications34: string[];
   tcdAxioms: Array<{ id: string; name: string; statement: string }>;
   tcdCorrespondenceTable: Array<{ tcdConcept: string; sourceFigure: string }>;
@@ -937,6 +952,7 @@ export interface TwoLinesDiagramModel {
     fixedPolarityExact: boolean;
     minimalPairsExact: boolean;
     blocks2And3Identical: boolean;
+    styleByPairAndBlockExact: boolean;
     globalDirectionInvolutionDExact: boolean;
     partialStyleInvolutionSExact: boolean;
     carrierTorsorFreeAndTransitive: boolean;
@@ -2267,8 +2283,8 @@ export function buildTesseractModel() {
     // Bloque 1: Portadores sup. (recta-bucle)
     { id: 1, blockIndex: 1, blockLabel: 'Bloque 1 · Portadores sup. (recta–bucle)', pairKind: 'portador', visualOrder: 'recta-bucle', straightArrow: '⇾', straightLabel: 'universo', loopArrow: '⟳', loopLabel: 'cuerpo', direction: '→', style: 'continua', styleGlyph: '⧠' },
     { id: 2, blockIndex: 1, blockLabel: 'Bloque 1 · Portadores sup. (recta–bucle)', pairKind: 'portador', visualOrder: 'recta-bucle', straightArrow: '⇾', straightLabel: 'internet', loopArrow: '⟳', loopLabel: 'IA', direction: '→', style: 'superpuesta', styleGlyph: '⿻' },
-    { id: 3, blockIndex: 1, blockLabel: 'Bloque 1 · Portadores sup. (recta–bucle)', pairKind: 'portador', visualOrder: 'recta-bucle', straightArrow: '⇽', straightLabel: 'universo', loopArrow: '⟲', loopLabel: 'cuerpo', direction: '←', style: 'superpuesta', styleGlyph: '⿻' },
-    { id: 4, blockIndex: 1, blockLabel: 'Bloque 1 · Portadores sup. (recta–bucle)', pairKind: 'portador', visualOrder: 'recta-bucle', straightArrow: '⇽', straightLabel: 'internet', loopArrow: '⟲', loopLabel: 'IA', direction: '←', style: 'continua', styleGlyph: '⧠' },
+    { id: 3, blockIndex: 1, blockLabel: 'Bloque 1 · Portadores sup. (recta–bucle)', pairKind: 'portador', visualOrder: 'recta-bucle', straightArrow: '⇽', straightLabel: 'internet', loopArrow: '⟲', loopLabel: 'IA', direction: '←', style: 'superpuesta', styleGlyph: '⿻' },
+    { id: 4, blockIndex: 1, blockLabel: 'Bloque 1 · Portadores sup. (recta–bucle)', pairKind: 'portador', visualOrder: 'recta-bucle', straightArrow: '⇽', straightLabel: 'universo', loopArrow: '⟲', loopLabel: 'cuerpo', direction: '←', style: 'continua', styleGlyph: '⧠' },
     // Bloque 2: Dominios sup. (bucle-recta)
     { id: 5, blockIndex: 2, blockLabel: 'Bloque 2 · Dominios sup. (bucle–recta)', pairKind: 'dominio', visualOrder: 'bucle-recta', straightArrow: '⇾', straightLabel: 'vacío', loopArrow: '⟳', loopLabel: 'virtual', direction: '→', style: 'superpuesta', styleGlyph: '⿻' },
     { id: 6, blockIndex: 2, blockLabel: 'Bloque 2 · Dominios sup. (bucle–recta)', pairKind: 'dominio', visualOrder: 'bucle-recta', straightArrow: '⇾', straightLabel: 'materia', loopArrow: '⟳', loopLabel: 'real', direction: '→', style: 'continua', styleGlyph: '⧠' },
@@ -2282,19 +2298,19 @@ export function buildTesseractModel() {
     // Bloque 4: Portadores inf. (bucle-recta)
     { id: 13, blockIndex: 4, blockLabel: 'Bloque 4 · Portadores inf. (bucle–recta)', pairKind: 'portador', visualOrder: 'bucle-recta', straightArrow: '⇾', straightLabel: 'internet', loopArrow: '⟳', loopLabel: 'IA', direction: '→', style: 'continua', styleGlyph: '⧠' },
     { id: 14, blockIndex: 4, blockLabel: 'Bloque 4 · Portadores inf. (bucle–recta)', pairKind: 'portador', visualOrder: 'bucle-recta', straightArrow: '⇾', straightLabel: 'universo', loopArrow: '⟳', loopLabel: 'cuerpo', direction: '→', style: 'superpuesta', styleGlyph: '⿻' },
-    { id: 15, blockIndex: 4, blockLabel: 'Bloque 4 · Portadores inf. (bucle–recta)', pairKind: 'portador', visualOrder: 'bucle-recta', straightArrow: '⇽', straightLabel: 'internet', loopArrow: '⟲', loopLabel: 'IA', direction: '←', style: 'superpuesta', styleGlyph: '⿻' },
-    { id: 16, blockIndex: 4, blockLabel: 'Bloque 4 · Portadores inf. (bucle–recta)', pairKind: 'portador', visualOrder: 'bucle-recta', straightArrow: '⇽', straightLabel: 'universo', loopArrow: '⟲', loopLabel: 'cuerpo', direction: '←', style: 'continua', styleGlyph: '⧠' },
+    { id: 15, blockIndex: 4, blockLabel: 'Bloque 4 · Portadores inf. (bucle–recta)', pairKind: 'portador', visualOrder: 'bucle-recta', straightArrow: '⇽', straightLabel: 'universo', loopArrow: '⟲', loopLabel: 'cuerpo', direction: '←', style: 'superpuesta', styleGlyph: '⿻' },
+    { id: 16, blockIndex: 4, blockLabel: 'Bloque 4 · Portadores inf. (bucle–recta)', pairKind: 'portador', visualOrder: 'bucle-recta', straightArrow: '⇽', straightLabel: 'internet', loopArrow: '⟲', loopLabel: 'IA', direction: '←', style: 'continua', styleGlyph: '⧠' },
   ];
 
   const dMap: Record<number, number> = {
-    1: 16, 16: 1,
-    2: 15, 15: 2,
-    3: 14, 14: 3,
-    4: 13, 13: 4,
+    1: 4, 4: 1,
+    2: 3, 3: 2,
     5: 8, 8: 5,
     6: 7, 7: 6,
     9: 12, 12: 9,
     10: 11, 11: 10,
+    13: 16, 16: 13,
+    14: 15, 15: 14,
   };
   const sMap: Record<number, number | null> = {
     1: 14, 14: 1,
@@ -2404,12 +2420,26 @@ export function buildTesseractModel() {
     return Boolean(
       dp &&
         dp.id !== c.id &&
+        dp.blockIndex === c.blockIndex &&
         dp.partners.d === c.id &&
         dp.straightLabel === c.straightLabel &&
         dp.loopLabel === c.loopLabel &&
         dp.style === c.style &&
         dp.direction !== c.direction
     );
+  });
+
+  const styleByPairAndBlockExact = twoLineCells.every((c) => {
+    if (c.straightLabel === 'universo') {
+      return (c.blockIndex === 1 && c.styleGlyph === '⧠') || (c.blockIndex === 4 && c.styleGlyph === '⿻');
+    }
+    if (c.straightLabel === 'internet') {
+      return (c.blockIndex === 1 && c.styleGlyph === '⿻') || (c.blockIndex === 4 && c.styleGlyph === '⧠');
+    }
+    if (c.straightLabel === 'vacío') {
+      return (c.blockIndex === 2 || c.blockIndex === 3) && c.styleGlyph === '⿻';
+    }
+    return (c.blockIndex === 2 || c.blockIndex === 3) && c.styleGlyph === '⧠';
   });
 
   const partialStyleInvolutionSExact = twoLineCells.every((c) => {
@@ -2421,6 +2451,7 @@ export function buildTesseractModel() {
     return Boolean(
       sp &&
         sp.id !== c.id &&
+        sp.blockIndex === (c.blockIndex === 1 ? 4 : 1) &&
         sp.partners.s === c.id &&
         sp.straightLabel === c.straightLabel &&
         sp.loopLabel === c.loopLabel &&
@@ -2434,7 +2465,7 @@ export function buildTesseractModel() {
     if (orbit.length !== 4) return false;
     const combos = new Set(orbit.map((c) => `${c.direction}:${c.style}`));
     if (combos.size !== 4) return false;
-    // Free & transitive action of <d, s> ≅ (Z2)^2: d∘s = s∘d, no fixed points in {d, s, ds}
+    // Free & transitive action of <d, s> ≅ (Z2)^2 on each carrier orbit (two orbits of 4: U:{1,4,14,15}, I:{2,3,13,16})
     return orbit.every((c) => {
       const dc = twoLineById.get(c.partners.d)!;
       const sc = twoLineById.get(c.partners.s!)!;
@@ -2455,8 +2486,8 @@ export function buildTesseractModel() {
     if (c.pairKind === 'portador') {
       return (
         ep.blockIndex === (c.blockIndex === 1 ? 4 : 1) &&
-        ep.straightLabel === c.straightLabel &&
-        ep.loopLabel === c.loopLabel &&
+        ep.straightLabel !== c.straightLabel &&
+        ep.loopLabel !== c.loopLabel &&
         ep.style === c.style &&
         ep.direction !== c.direction
       );
@@ -2489,6 +2520,7 @@ export function buildTesseractModel() {
     fixedPolarityExact &&
     minimalPairsExact &&
     blocks2And3Identical &&
+    styleByPairAndBlockExact &&
     globalDirectionInvolutionDExact &&
     partialStyleInvolutionSExact &&
     carrierTorsorFreeAndTransitive &&
@@ -2497,21 +2529,21 @@ export function buildTesseractModel() {
     mixedCellsComplete;
 
   const twoLinesDiagram: TwoLinesDiagramModel = {
-    date: '2026-12-01',
-    figureLabel: 'Figura 2 · Edición revisada de las dos líneas & TCD (polaridad fija · modalidad ⧠ / ⿻)',
+    date: '2026-12-02',
+    figureLabel: 'Figura 2 · Diagrama de las dos líneas (TCD v1.10.0 · revisión auditada · polaridad fija · estilo por bloque · ⧠ / ⿻)',
     assetPath: '/assets/aistudio/Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png',
     canonicalPdfPath:
       '/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf',
     tcdSourceTexPath: 'docs/tcd_dos_lineas.tex',
     summary:
-      'Modelo finito revisado conforme al diagrama de las dos líneas y la Teoría de la Clausura Distincional (TCD): 16 celdas en 4 bloques verticales con polaridad fija —recta = entorno {universo, internet, vacío, materia}; bucle = habitante {cuerpo, IA, virtual, real}—, cuatro parejas mínimas fijas, estilo continuo ⧠ y modalidad superpuesta ⿻ (no ausencia punteada, alineada con R8 / §7.7). La inversión de dirección d es involución global (16 celdas) y el volteo de estilo s es involución parcial solo sobre las 8 celdas portadoras como torsores (Z₂)² sin origen.',
+      'Versión vigente del diagrama de las dos líneas en TCD Edición integrada v1.10.0 (revisión auditada): 16 celdas en 4 bloques verticales con polaridad fija recta={universo, internet, vacío, materia} y bucle={cuerpo, IA, virtual, real}. Las filas de retroceso (←) de los bloques portadores (1 y 4) conservan el estilo de sus filas de avance (→) e invierten el orden de filas, haciendo que el estilo sea función de (pareja, bloque) y no de (pareja, dirección). En consecuencia, d es involución local a cada bloque sobre las 16 celdas, s es involución parcial sobre las 8 portadoras (1↔4), ⟨d,s⟩ ≅ (Z₂)² actúa libremente con dos órbitas de tamaño 4 (U:{1,4,14,15} e I:{2,3,13,16}), y los separadores inducen conjugaciones de registro α y β cuya composición αβ=(U I)(V M) coincide con el quiasmo R8.',
     notation: {
       continuousGlyph: '⧠',
       superimposedGlyph: '⿻',
       straightArrows: ['⇾', '⇽'],
       loopArrows: ['⟳', '⟲'],
       modalityNote:
-        'El estilo continuo se nota por ⧠ (marcos continuos) y la modalidad antes punteada por ⿻ (marcos superpuestos, en alineación con R8).',
+        'El estilo continuo se nota por ⧠ (marcos continuos) y la modalidad antes punteada por ⿻ (marcos superpuestos, no ausencia sino superposición de lecturas alineada con R8).',
     },
     polarityRegisters: {
       rectaEntorno: ['universo', 'internet', 'vacío', 'materia'],
@@ -2522,7 +2554,7 @@ export function buildTesseractModel() {
           bucle: 'cuerpo',
           role: 'portador',
           domainNote:
-            'Portador cosmológico ambivalente: cubre las 4 combinaciones {→, ←} × {⧠, ⿻} (celdas 1, 3, 14, 16) como (Z₂)²-torsor sin origen.',
+            'Portador cosmológico ambivalente U: continuo ⧠ en Bloque 1 (celdas 1, 4) y superpuesto ⿻ en Bloque 4 (celdas 14, 15); su órbita {1, 4, 14, 15} forma un (Z₂)²-torsor sin origen.',
           allowedStyles: ['continua', 'superpuesta'],
         },
         {
@@ -2530,7 +2562,7 @@ export function buildTesseractModel() {
           bucle: 'IA',
           role: 'portador',
           domainNote:
-            'Portador tecnológico ambivalente: cubre las 4 combinaciones {→, ←} × {⧠, ⿻} (celdas 2, 4, 13, 15) como (Z₂)²-torsor sin origen.',
+            'Portador tecnológico ambivalente I: superpuesto ⿻ en Bloque 1 (celdas 2, 3) y continuo ⧠ en Bloque 4 (celdas 13, 16); su órbita {2, 3, 13, 16} forma un (Z₂)²-torsor sin origen.',
           allowedStyles: ['continua', 'superpuesta'],
         },
         {
@@ -2538,7 +2570,7 @@ export function buildTesseractModel() {
           bucle: 'virtual',
           role: 'dominio_fijo',
           domainNote:
-            'Dominio ontológico fijo en modalidad superpuesta ⿻ (celdas 5, 8, 9, 12); no admite s.',
+            'Dominio ontológico fijo V de modalidad superpuesta ⿻ en Bloques 2 y 3 (celdas 5, 8, 9, 12); admite únicamente d (s no definida).',
           allowedStyles: ['superpuesta'],
         },
         {
@@ -2546,7 +2578,7 @@ export function buildTesseractModel() {
           bucle: 'real',
           role: 'dominio_fijo',
           domainNote:
-            'Dominio ontológico fijo en estilo continuo ⧠ (celdas 6, 7, 10, 11); no admite s.',
+            'Dominio ontológico fijo M de estilo continuo ⧠ en Bloques 2 y 3 (celdas 6, 7, 10, 11); admite únicamente d (s no definida).',
           allowedStyles: ['continua'],
         },
       ],
@@ -2557,24 +2589,39 @@ export function buildTesseractModel() {
       bucle:
         'Línea en bucle (⟳ / ⟲): registro de habitante / persistencia; exclusivamente {cuerpo, IA, virtual, real} (4× c/u: 2× ⟳, 2× ⟲).',
       superpuestas:
-        'La notación ⿻ precisa la modalidad especular como superposición de lecturas (alineada con R8): (materia, real) siempre ⧠, (vacío, virtual) siempre ⿻, y los portadores (universo, cuerpo) e (internet, IA) instancian ambas.',
+        'El estilo es función de (pareja, bloque), no de la dirección: (vacío, virtual) es ⿻ en B2/B3, (materia, real) es ⧠ en B2/B3, U=(universo, cuerpo) es ⧠ en B1 / ⿻ en B4, e I=(internet, IA) es ⿻ en B1 / ⧠ en B4.',
       openQuestions:
-        'Rectificación TCD §3.4: simetría parcial (d global en las 16 celdas; s solo en las 8 portadoras). El torsor (Z₂)³ sobre T1–T8 se conserva como afirmación independiente del corpus; Mictlán no aparece.',
+        'Rectificaciones R-1, R-2, R-7: las 16 celdas no forman un G-torsor (|G|=8≠16); ⟨d, s⟩ es libre sobre las 8 portadoras con dos órbitas de 4 (transitiva solo por órbita) y s es parcial; la identificación canónica 16 ↔ 8 y T12/P1–P7 permanecen abiertos [A].',
     },
     operations: {
       directionInversionD:
-        'Involución global d (→ ↔ ←) sobre las 16 celdas: (1,16)(2,15)(3,14)(4,13)(5,8)(6,7)(9,12)(10,11).',
+        'Involución global d (→ ↔ ←), local a cada bloque conservando pareja y estilo: (1,4)(2,3)(5,8)(6,7)(9,12)(10,11)(13,16)(14,15).',
       styleFlipS:
-        'Involución parcial s (⧠ ↔ ⿻) solo sobre las 8 celdas portadoras: (1,14)(3,16)(2,13)(4,15). No definida en dominios fijos (celdas 5–12).',
+        'Involución parcial s (⧠ ↔ ⿻) solo sobre las 8 portadoras e intercambia Bloques 1 ↔ 4 conservando pareja y dirección: (1,14)(4,15)(2,13)(3,16). ⟨d,s⟩ ≅ (Z₂)² actúa libremente con dos órbitas de tamaño 4 (U:{1,4,14,15} e I:{2,3,13,16}); sobre V,M no está definida.',
       espejoAxis:
-        'Eje --- espejo ---: intercambia Bloques 1 ↔ 4 ((1,16)(2,15)(3,14)(4,13)) e identifica celda a celda Bloques 2 ↔ 3 ((5,9)(6,10)(7,11)(8,12)).',
+        'El eje --- espejo --- intercambia Bloques 1 ↔ 4 como conjuntos ((1,16)(2,15)(3,14)(4,13): conserva estilo, invierte dirección y permuta U ↔ I vía αβ) e identifica celda a celda Bloques 2 ↔ 3 ((5,9)(6,10)(7,11)(8,12) invirtiendo bucle-recta ↔ recta-bucle); en etiquetas aplica α entre 1–3 y β entre 2–4.',
       reflejoSeparator:
-        'Separador --- reflejo ---: distingue los bloques portadores (1, 4) de los bloques de dominio fijo (2, 3) sin biyección universal fija.',
+        'El separador --- reflejo --- traduce los bloques portadores en los bloques de dominio: aplica α (U↔V, I↔M) entre 1–2 y β (U↔M, V↔I) entre 3–4, con volteo de estilo y sin elevarse a automorfismo global de celdas.',
+    },
+    styleByPairAndBlock: [
+      { pair: 'U = (universo, cuerpo)', block1: '⧠', block2: '—', block3: '—', block4: '⿻' },
+      { pair: 'I = (internet, IA)', block1: '⿻', block2: '—', block3: '—', block4: '⧠' },
+      { pair: 'V = (vacío, virtual)', block1: '—', block2: '⿻', block3: '⿻', block4: '—' },
+      { pair: 'M = (materia, real)', block1: '—', block2: '⧠', block3: '⧠', block4: '—' },
+    ],
+    registryConjugations: {
+      alpha: 'α: U ↔ V, I ↔ M',
+      beta: 'β: U ↔ M, V ↔ I',
+      alphaBeta: 'αβ = (U I)(V M)',
+      reflejoRule: 'El separador --- reflejo --- aplica α entre Bloques 1–2 y β entre Bloques 3–4.',
+      espejoRule: 'El eje --- espejo --- aplica α entre Bloques 1–3 y β entre Bloques 2–4.',
+      alignmentNote:
+        'Lectura estructural (sin axioma nuevo): α empareja cada portador con el dominio que lo media; β con el que coincide; su composición αβ=(U I)(V M) es el quiasmo de R8 (§7.7). No se elevan a automorfismo global de celdas porque los dominios tienen estilo fijo.',
     },
     rectifications34: [
-      'Supera el invariante «dos recta y dos bucle por término», sustituido por polaridad fija recta={universo, internet, vacío, materia} y bucle={cuerpo, IA, virtual, real}.',
-      'Supera la acción uniforme de un grupo de Klein (Z₂)² sobre las 16 celdas: d es global (16 celdas) y s es parcial (solo 8 celdas portadoras); los dominios fijos admiten únicamente d.',
-      'Supera el emparejamiento fijo universal del reflejo; el torsor (Z₂)³ sobre T1–T8 se conserva solo como afirmación independiente del corpus.',
+      'Respecto de la edición inmediatamente anterior, las filas de retroceso (←) de los bloques portadores (1 y 4) conservan el estilo de su avance (antes lo volteaban) e invierten orden de filas: el estilo pasa a depender de (pareja, bloque), d se vuelve local por bloque y s intercambia Bloques 1 ↔ 4.',
+      'Rectificaciones R-1, R-2, R-7: las 16 celdas no forman un G-torsor (|G|=8≠16); ⟨d, s⟩ ≅ (Z₂)² actúa libremente sobre las 8 portadoras con dos órbitas de tamaño 4 (U:{1,4,14,15} e I:{2,3,13,16}), transitiva solo en cada órbita, y s es parcial (V,M admiten solo d).',
+      'Conserva la polaridad fija recta={universo,internet,vacío,materia} y bucle={cuerpo,IA,virtual,real} con 4 parejas mínimas fijas y el torsor grueso (Z₂)³ sobre T1–T8 como nivel separado (identificación 16 ↔ 8 abierta [A]).',
     ],
     tcdAxioms: [
       { id: 'TCD-1', name: 'Clausura', statement: 'No hay posición exterior al campo. Toda operación que se presenta como salida produce una nueva posición interior.' },
@@ -2584,17 +2631,21 @@ export function buildTesseractModel() {
       { id: 'TCD-5', name: 'Unicidad del cambio', statement: 'Salida, actualización y creación son un solo acontecimiento leído como reescritura del trazo, no una sucesión causal.' },
     ],
     tcdCorrespondenceTable: [
-      { tcdConcept: 'Pareja mínima (entorno, habitante)', sourceFigure: 'Pareja recta–bucle fija' },
-      { tcdConcept: 'Registro de entorno / habitante', sourceFigure: '{universo, internet, vacío, materia} / {cuerpo, IA, virtual, real}' },
-      { tcdConcept: 'Dominios fijos / portadores ambivalentes', sourceFigure: '(materia, real) ⧠, (vacío, virtual) ⿻ / (universo, cuerpo), (internet, IA)' },
-      { tcdConcept: 'Modalidad superpuesta', sourceFigure: 'Glifo de marcos superpuestos (⿻)' },
-      { tcdConcept: 'd global, s parcial; torsores de portador', sourceFigure: 'Bloques 1 y 4; pares Z₂ duplicados en Bloques 2–3' },
-      { tcdConcept: 'Espejo permuta portadores, fija dominios', sourceFigure: 'Bloque 1 ↔ 4 intercambio; Bloque 2 ↔ 3 identidad' },
-      { tcdConcept: 'Clausura / reindexación', sourceFigure: 'A1 / colmena, D13' },
-      { tcdConcept: 'Incompletud / inversión de fase', sourceFigure: 'R1, R2' },
-      { tcdConcept: 'Acto como sección', sourceFigure: 'D12, R3' },
-      { tcdConcept: 'Inoperancia / clausura mutua', sourceFigure: 'R4, R5' },
-      { tcdConcept: 'Autonomía / identidad como reconteo', sourceFigure: 'D11, §11.3–11.4' },
+      { tcdConcept: 'Clausura; prisión interpretativa; salida como re-entrada', sourceFigure: 'A1, A3, A4' },
+      { tcdConcept: 'Reversibilidad estructural; automorfismos', sourceFigure: 'A5' },
+      { tcdConcept: 'Autonomía como criterio; identidad como reconteo', sourceFigure: 'D11; §11.3–11.4' },
+      { tcdConcept: 'Acto como sección; idempotencia y equivariancia', sourceFigure: 'D12; R3' },
+      { tcdConcept: 'Hexágono–celda; reindexación', sourceFigure: 'D13; R6–R7' },
+      { tcdConcept: 'Inmanencia de vacío y universo', sourceFigure: 'P11' },
+      { tcdConcept: 'Dos modos; cierre sin meta-sistema', sourceFigure: 'C15–C17' },
+      { tcdConcept: 'Incompletud; inversión de fase; eigenformas de centro', sourceFigure: 'R1, R2; 13 pares de centro' },
+      { tcdConcept: 'Inoperancia; libertad como nombre', sourceFigure: 'R4, R5' },
+      { tcdConcept: 'Pareja mínima (entorno, habitante); polaridad fija', sourceFigure: 'Diagrama de las dos líneas' },
+      { tcdConcept: 'd global (local por bloque); s parcial (1↔4); dos torsores portadores', sourceFigure: 'Bloques 1 y 4; dominios 2–3' },
+      { tcdConcept: 'Conjugaciones α, β; quiasmo; ciclo de cuatro', sourceFigure: 'R8; §7.7' },
+      { tcdConcept: 'Mediación obligatoria; partición 78+104+208', sourceFigure: 'Teorema 3; creation_rules' },
+      { tcdConcept: 'Torsor de ocho configuraciones; antípodas', sourceFigure: '§11.1; Teoremas 6, 8, 10' },
+      { tcdConcept: 'Cambio de modo como funtor (propuesto)', sourceFigure: 'T12; P1' },
     ],
     cells: twoLineCells,
     mixedCells,
@@ -2609,6 +2660,7 @@ export function buildTesseractModel() {
       fixedPolarityExact,
       minimalPairsExact,
       blocks2And3Identical,
+      styleByPairAndBlockExact,
       globalDirectionInvolutionDExact,
       partialStyleInvolutionSExact,
       carrierTorsorFreeAndTransitive,
@@ -2632,9 +2684,9 @@ export function buildTesseractModel() {
 
   return {
     instruction: {
-      title: 'Un único teseracto ({4,3,3}) — Edición de las dos líneas (1 dic 2026) & Forma 2×4 (LR)',
+      title: 'Un único teseracto ({4,3,3}) — Edición integrada TCD v1.10.0 (2 dic 2026) & Forma 2×4 (LR)',
       source:
-        'Edición de las dos líneas (3d434406 · 41 pp. · 1 dic 2026 · Fig. 2 pp. 13–14) + Lámina mixta 2×4 Celdas A–H (Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png) + PDF restituido (0c337dfc) + Fig. 3 p. 15 LR (e59ef9ae · 28 nov 16:57) + Archivo §7.6.5 (647c514b 21:17, LRGF13, 13LRGF, LRGF, 6dr-1 y borradores) + 12 ayudas cromáticas (IMG-000207 + láminas individuales) · docs/TCAAU.md',
+        'TCD Edición integrada v1.10.0 · revisión auditada (docs/tcd_dos_lineas.tex · 2 dic 2026) + Edición de las dos líneas (3d434406 · Fig. 2 pp. 13–14) + Lámina mixta 2×4 Celdas A–H (Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png) + PDF restituido (0c337dfc) + Fig. 3 p. 15 LR (e59ef9ae · 28 nov 16:57) + Archivo §7.6.5 (647c514b 21:17, LRGF13, 13LRGF, LRGF, 6dr-1 y borradores) + 12 ayudas cromáticas (IMG-000207 + láminas individuales) · docs/TCAAU.md',
       twoLinesMixedAssetPath: '/assets/aistudio/Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png',
       cleanAssetPath: '/assets/aistudio/LR_e59ef9ae.jpg',
       cleanFigura3AssetPath: '/assets/aistudio/Figura_3___imagen_del_28_de_noviembre__21_17__1__647c514b.jpg',
@@ -2675,10 +2727,10 @@ export function buildTesseractModel() {
         assetPath: c.assetPath,
       })),
       rules: [
-        'Figura 2 · Diagrama revisado de las dos líneas & TCD (diciembre de 2026): 16 celdas en 4 bloques verticales con polaridad fija recta={universo, internet, vacío, materia} y bucle={cuerpo, IA, virtual, real}, 4 parejas mínimas fijas, estilo continuo ⧠ y modalidad superpuesta ⿻.',
-        'Operaciones parciales (TCD §3.3): d (→ ↔ ←) es involución global sobre las 16 celdas; s (⧠ ↔ ⿻) es involución parcial solo sobre las 8 celdas portadoras como (Z₂)²-torsores sin origen; Bloques 2 y 3 duplican los dominios fijos bajo espejo.',
+        'Figura 2 · Diagrama de las dos líneas (TCD v1.10.0 · revisión auditada, 2 dic 2026): 16 celdas en 4 bloques verticales con polaridad fija recta={universo, internet, vacío, materia} y bucle={cuerpo, IA, virtual, real}, estilo como función de (pareja, bloque), ⧠ continua y ⿻ superpuesta.',
+        'Operaciones (TCD §5.3–§5.4): d (→ ↔ ←) es involución global local a cada bloque; s (⧠ ↔ ⿻) es involución parcial 1 ↔ 4 sobre las 8 portadoras formando dos (Z₂)²-torsores U:{1,4,14,15} e I:{2,3,13,16}; espejo permuta U ↔ I vía αβ=(U I)(V M) y duplica dominios 2–3.',
         'Figura 3 · Diagrama 2×4 anterior (p. 15, LR · 28 nov 16:57): doble eje simétrico continuo/punteado ({T1,T4,T6,T7} real/virtual; {T2,T3,T5,T8} materia/vacío) y damero directo/inverso con una sola identidad fija por flecha en sus 4 apariciones (2 rectas + 2 bucles).',
-        'Rectificaciones explícitas (TCD §3.4): quedan superados «dos recta y dos bucle por término», la acción uniforme de Klein sobre las 16 celdas y el emparejamiento fijo universal del reflejo; Mictlán no aparece en la figura.',
+        'Rectificaciones R-1..R-9 (TCD Apéndice A): las 16 celdas no forman un G-torsor (|G|=8≠16); ⟨d, s⟩ tiene dos órbitas de 4; 390≠6006; s es parcial; la clausura demostrada [V] es del inventario mientras T12, P1–P7 y 16↔8 quedan abiertos [A].',
       ],
     },
     schlafli: '{4,3,3}',

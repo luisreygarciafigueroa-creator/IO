@@ -166,12 +166,25 @@ test('verifyTcaauCore confirms live agreement with iomEngine 78/390/39(26+13) an
   assert.equal(v.twoLinesDiagramVerified.fixedPolarityExact, true);
   assert.equal(v.twoLinesDiagramVerified.minimalPairsExact, true);
   assert.equal(v.twoLinesDiagramVerified.blocks2And3Identical, true);
+  assert.equal(v.twoLinesDiagramVerified.styleByPairAndBlockExact, true);
   assert.equal(v.twoLinesDiagramVerified.globalDirectionInvolutionDExact, true);
   assert.equal(v.twoLinesDiagramVerified.partialStyleInvolutionSExact, true);
   assert.equal(v.twoLinesDiagramVerified.carrierTorsorFreeAndTransitive, true);
   assert.equal(v.twoLinesDiagramVerified.espejoSwapsCarriersFixesDomains, true);
   assert.equal(v.twoLinesDiagramVerified.mictlanAbsent, true);
   assert.equal(v.twoLinesDiagramVerified.verified, true);
+  assert.equal(
+    snapshot.core.canonical_edition.tcd_audited_source_path,
+    '/assets/aistudio/Paste_December_02__2026_-_4_54PM_5d874758'
+  );
+  assert.equal(
+    snapshot.core.tesseract_and_projections.two_lines_diagram_16.tcd_correspondence_table.length,
+    15
+  );
+  assert.equal(
+    snapshot.core.tesseract_and_projections.two_lines_diagram_16.style_by_pair_and_block?.length,
+    4
+  );
 
   assert.equal(v.diagram2x4Verified.assetPathMatches, true);
   assert.equal(v.diagram2x4Verified.cellCount, 8);
@@ -208,7 +221,15 @@ test('verifyTcaauCore confirms live agreement with iomEngine 78/390/39(26+13) an
   assert.equal(v.resonancesAndBordersVerified.ontologicalDictamenPdfExists, true);
   assert.equal(v.resonancesAndBordersVerified.dictamenVerified, true);
   assert.equal(v.resonancesAndBordersVerified.verified, true);
-  assert.equal(snapshot.core.external_resonances_and_borders.source_documents.length, 3);
+  assert.equal(snapshot.core.external_resonances_and_borders.source_documents.length, 4);
+  assert.equal(
+    snapshot.core.external_resonances_and_borders.ontological_dictamen.audit_rectifications_r1_r9?.length,
+    9
+  );
+  assert.ok(
+    snapshot.core.external_resonances_and_borders.ontological_dictamen.audited_synthesis_v1_10
+      ?.closing_statement
+  );
   assert.equal(v.ideaCount, 8);
   assert.equal(v.researchProblemCount, 7);
 });

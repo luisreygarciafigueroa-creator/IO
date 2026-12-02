@@ -98,6 +98,18 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
             <FileText className="w-3.5 h-3.5" />
             Dictamen Ontológico (PDF)
           </a>
+          {core.canonical_edition.tcd_audited_source_path && (
+            <a
+              href={core.canonical_edition.tcd_audited_source_path}
+              target="_blank"
+              rel="noreferrer"
+              title={core.canonical_edition.tcd_edition_version ?? 'TCD Edición integrada v1.10.0 · revisión auditada'}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/40 text-cyan-200 text-xs font-medium transition"
+            >
+              <FileText className="w-3.5 h-3.5" />
+              TCD v1.10.0 Auditada (LaTeX)
+            </a>
+          )}
           {core.canonical_edition.prior_restored_pdf_path && (
             <a
               href={core.canonical_edition.prior_restored_pdf_path}
@@ -152,14 +164,14 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
           </div>
         </div>
         <div className="bg-slate-950/70 border border-slate-800 rounded-lg p-2.5">
-          <div className="text-[11px] text-slate-400">Fig. 2 (1 dic) &amp; §7.7</div>
+          <div className="text-[11px] text-slate-400">Fig. 2 (2 dic) &amp; §7.7</div>
           <div className="font-mono text-amber-300 font-semibold mt-0.5">
             {verification.twoLinesDiagramVerified.cellsCount} celdas ·{' '}
             {verification.twoLinesDiagramVerified.mixedCellsCount} A–H ·{' '}
             {core.tesseract_and_projections.superposition_7_7.traces_total} trazos
           </div>
           <div className="text-[10.5px] text-slate-500">
-            {verification.valid ? 'verificado vs motor vivo' : 'revisar'}
+            {verification.valid ? 'clausura [V] verificada vs motor' : 'revisar'}
           </div>
         </div>
       </div>
@@ -421,8 +433,11 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                   {verification.twoLinesDiagramVerified.cellsCount} celdas · {verification.twoLinesDiagramVerified.linesCount} líneas · 8 ⧠ + 8 ⿻
                 </span>
                 <span className="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-200">
-                  d global · s parcial · Bloques 2=3:{' '}
-                  {verification.twoLinesDiagramVerified.verified ? 'verificados' : 'revisar'}
+                  d local (bloque) · s parcial 1↔4 · estilo (pareja, bloque):{' '}
+                  {verification.twoLinesDiagramVerified.verified &&
+                  verification.twoLinesDiagramVerified.styleByPairAndBlockExact
+                    ? 'verificados'
+                    : 'revisar'}
                 </span>
                 <span className="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-slate-300">
                   Mictlán: {verification.twoLinesDiagramVerified.mictlanAbsent ? 'ausente (canónico)' : 'presente'}
@@ -598,11 +613,11 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="font-mono font-semibold text-violet-200 flex items-center gap-1.5">
                 <Shield className="w-3.5 h-3.5" />
-                Dictamen Final de Validación Ontológica (§6)
+                Dictamen Final de Validación Ontológica (§6 · TCD v1.10.0 [V]/[R]/[A])
               </span>
               <span className="font-mono text-[10.5px] text-emerald-300">
                 {verification.resonancesAndBordersVerified.dictamenVerified
-                  ? 'criterios formales satisfechos'
+                  ? 'inventario [V] verificado · cat. [A] acotada'
                   : 'revisar'}
               </span>
             </div>
@@ -629,6 +644,39 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                 </div>
               ))}
             </div>
+            {erb.ontological_dictamen.audited_synthesis_v1_10 && (
+              <div
+                data-testid="audited-synthesis-v1-10"
+                className="bg-slate-950/80 border border-cyan-500/30 rounded-lg p-3 space-y-2.5"
+              >
+                <div className="font-mono font-semibold text-cyan-300">
+                  Síntesis Auditada TCD v1.10.0 (§13 — Triple estatus epistemológico)
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-[11px]">
+                  <div className="bg-slate-900/75 border border-emerald-500/30 rounded p-2.5 space-y-1">
+                    <div className="font-mono font-semibold text-emerald-300">[V] Establecido aquí</div>
+                    <p className="text-slate-300 leading-relaxed [overflow-wrap:anywhere]">
+                      {erb.ontological_dictamen.audited_synthesis_v1_10.verified_here_V}
+                    </p>
+                  </div>
+                  <div className="bg-slate-900/75 border border-sky-500/30 rounded p-2.5 space-y-1">
+                    <div className="font-mono font-semibold text-sky-300">[R] Reportado por reconteo</div>
+                    <p className="text-slate-300 leading-relaxed [overflow-wrap:anywhere]">
+                      {erb.ontological_dictamen.audited_synthesis_v1_10.reported_R}
+                    </p>
+                  </div>
+                  <div className="bg-slate-900/75 border border-amber-500/30 rounded p-2.5 space-y-1">
+                    <div className="font-mono font-semibold text-amber-300">[A] Abierto / propuesto</div>
+                    <p className="text-slate-300 leading-relaxed [overflow-wrap:anywhere]">
+                      {erb.ontological_dictamen.audited_synthesis_v1_10.open_A}
+                    </p>
+                  </div>
+                </div>
+                <p className="text-cyan-200 font-medium text-[11px] leading-relaxed">
+                  {erb.ontological_dictamen.audited_synthesis_v1_10.closing_statement}
+                </p>
+              </div>
+            )}
             <p className="text-slate-300 text-[11px] leading-relaxed">
               <span className="font-mono text-violet-300">Identidad de tríada (§1.1):</span>{' '}
               {erb.ontological_dictamen.triad_identity_rule}
@@ -637,7 +685,7 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
 
           <div className="bg-slate-950/75 border border-slate-800 rounded-lg p-3.5 overflow-x-auto space-y-2">
             <div className="font-semibold text-white">
-              Tabla de Rectificaciones TCD §2.2 (Edición revisada de las dos líneas · diciembre 2026)
+              Tabla de Rectificaciones del Diagrama (§5.3 · Edición integrada v1.10.0 · diciembre 2026)
             </div>
             <table className="w-full text-left text-[11px]">
               <thead>
@@ -658,6 +706,37 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
               </tbody>
             </table>
           </div>
+
+          {erb.ontological_dictamen.audit_rectifications_r1_r9 && (
+            <div
+              data-testid="audit-rectifications-r1-r9"
+              className="bg-slate-950/75 border border-slate-800 rounded-lg p-3.5 overflow-x-auto space-y-2"
+            >
+              <div className="font-semibold text-white">
+                Apéndice A · Tabla de 9 Rectificaciones de Auditoría (R-1 a R-9 · TCD v1.10.0)
+              </div>
+              <table className="w-full text-left text-[11px]">
+                <thead>
+                  <tr className="border-b border-slate-800 text-slate-400">
+                    <th className="py-1.5 pr-3">ID</th>
+                    <th className="py-1.5 px-3">Afirmación en fuente</th>
+                    <th className="py-1.5 pl-3">Rectificación TCD v1.10.0</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-800/60">
+                  {erb.ontological_dictamen.audit_rectifications_r1_r9.map((item) => (
+                    <tr key={item.id}>
+                      <td className="py-1.5 pr-3 font-mono font-semibold text-cyan-300 whitespace-nowrap">
+                        {item.id}
+                      </td>
+                      <td className="py-1.5 px-3 text-slate-400">{item.source_claim}</td>
+                      <td className="py-1.5 pl-3 text-slate-200">{item.rectification}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
 
           <div className="bg-amber-500/10 border border-amber-400/35 rounded-lg p-3.5 space-y-1.5">
             <div className="flex flex-wrap items-center justify-between gap-2">

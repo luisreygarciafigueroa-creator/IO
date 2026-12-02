@@ -1,6 +1,7 @@
 # Resonancias Ontológicas, Especificación Técnica IOM v1.10.0 y Fronteras Inmanentes de la TCD
 
 > **Documentos fuente canónicos:**
+> - **Tratado formal TCD (Edición integrada v1.10.0 · revisión auditada, 2 dic 2026):** [`docs/tcd_dos_lineas.tex`](tcd_dos_lineas.tex) · fuente auditada [`../public/assets/aistudio/Paste_December_02__2026_-_4_54PM_5d874758`](../public/assets/aistudio/Paste_December_02__2026_-_4_54PM_5d874758)
 > - **Especificación Técnica (`IOM v1.10.0 / TCD`):** [`../public/assets/aistudio/ESPECIFICACI_N_T_CNICA-_VERIFICABILIDAD_COMPUTACIONAL_Y_L_GICA_DEL_N_CLEO_INFORMACIONAL_IOM_v1.10.0_-_TCD_410d3133.pdf`](../public/assets/aistudio/ESPECIFICACI_N_T_CNICA-_VERIFICABILIDAD_COMPUTACIONAL_Y_L_GICA_DEL_N_CLEO_INFORMACIONAL_IOM_v1.10.0_-_TCD_410d3133.pdf)
 > - **Documento de Posición (Resonancias Ontológicas, Isomorfismos y Fronteras Inmanentes):** [`../public/assets/aistudio/Documento_de_Posici_n-_Resonancias_Ontol_gicas__Isomorfismos_y_Fronteras_Inmanentes_de_la_TCD_frente_a_Marcos_Te_ricos_Externos_85f99240.pdf`](../public/assets/aistudio/Documento_de_Posici_n-_Resonancias_Ontol_gicas__Isomorfismos_y_Fronteras_Inmanentes_de_la_TCD_frente_a_Marcos_Te_ricos_Externos_85f99240.pdf)
 > - **Dictamen de Verificación Ontológica (TCD/TCAAU):** [`../public/assets/aistudio/DICTAMEN_DE_VERIFICACI_N_ONTOL_GICA-_EVALUACI_N_DE_FORMALIZACI_N__INVARIANCIA_Y_TRAZABILIDAD_EJECUTABLE_DEL_SISTEMA_TCD-TCAAU_77b9be4e.pdf`](../public/assets/aistudio/DICTAMEN_DE_VERIFICACI_N_ONTOL_GICA-_EVALUACI_N_DE_FORMALIZACI_N__INVARIANCIA_Y_TRAZABILIDAD_EJECUTABLE_DEL_SISTEMA_TCD-TCAAU_77b9be4e.pdf)
@@ -32,13 +33,13 @@ Quedan protegidos sin modificación:
 
 Modalidad de trazo: `-- / ⧠` (continua, completamente trazable) y `/\!/ / ⿻` (superpuesta, reemplaza la notación punteada previa y rige invariablemente en `(vacío, virtual)`).
 
-### 2.2 Demostración formal de ausencia de origen en los portadores (`TCD §3.3`)
+### 2.2 Demostración formal de ausencia de origen en los portadores (`TCD §5.1–§5.4`, `R-1`, `R-2`, `R-7`)
 
-Sobre el conjunto de las 8 celdas portadoras `P = {C1, C2, C3, C4, C13, C14, C15, C16}`, el subgrupo `<d, s> ≅ (Z2)²` (donde `d` invierte dirección `→ ↔ ←` globalmente y `s` alterna modalidad `⧠ ↔ ⿻` únicamente sobre portadores) actúa libre y transitivamente con estabilizador trivial:
+Sobre el conjunto de las 8 celdas portadoras `P = {1, 2, 3, 4, 13, 14, 15, 16}`, el estilo queda determinado por `(pareja, bloque)` (`U: ⧠ B1 / ⿻ B4`; `I: ⿻ B1 / ⧠ B4`; `V: ⿻ B2/B3`; `M: ⧠ B2/B3`). El grupo de Klein `<d, s> ≅ (Z2)²` —donde `d` es involución **local por bloque** que invierte dirección y orden de renglón manteniendo estilo `(1 4)(2 3)(5 8)(6 7)(9 12)(10 11)(13 16)(14 15)`, y `s` es involución **parcial en portadoras** que permuta `B1 ↔ B4` preservando pareja y dirección `(1 14)(4 15)(2 13)(3 16)`— actúa **libremente sobre `P` con dos órbitas de tamaño 4**, siendo transitivo en cada órbita (`(Z2)²`-torsor), no sobre las 8 portadoras a la vez (`R-2`):
 
-$$\mathrm{Stab}(c_i) = \{e\} \qquad (\forall c_i \in P).$$
+$$\mathcal{O}_U = \{1, 4, 14, 15\}, \qquad \mathcal{O}_I = \{2, 3, 13, 16\}, \qquad \mathrm{Stab}(c_i) = \{e\} \quad (\forall c_i \in P).$$
 
-Al no existir ninguna celda portadora inmóvil, la estructura carece de centro u origen absoluto.
+Al no existir ninguna celda portadora fija, la estructura carece de origen privilegiado. Por su parte, la reflexión posicional `espejo` permuta `B1 ↔ B4` preservando estilo e invirtiendo dirección e intercambia `U ↔ I` (`1↔16, 2↔15, 3↔14, 4↔13`), en concordancia con la composición de conjugaciones de registro `αβ = (U I)(V M)` y el quiasmo `R8` (`§5.4`), mientras identifica celda a celda los dominios `B2 ↔ B3` (`5↔9, 6↔10, 7↔11, 8↔12`).
 
 ### 2.3 Criterios de clausura e invariancia verificados
 
@@ -52,7 +53,7 @@ Al no existir ninguna celda portadora inmóvil, la estructura carece de centro u
 ## 3. Las Seis Resonancias Externas y sus Fronteras Inmanentes
 
 1. **Spencer-Brown (*Laws of Form*, 1969 — `A3, A4, R1, I1`):** La oscilación sin valor fijo en re-entradas `f = no-f` traduce `R1` (no-consumación) con período discreto dado por `G ≅ (Z2)³`. **Fronteras:** (i) *Laws of Form* es unipolar, mientras la TCD exige `13` tríadas y `78` nodos bifásicos (`adv`/`ret`); (ii) el **Teorema 3** prohíbe el cruce directo entre polos y exige mediación `P0/P2 → P1`; (iii) la dinámica queda acotada a `390` candidatos.
-2. **William Lawvere, Cantor, Gödel y Lema de Yoneda (`A1, D12, C15, C17, R6, T12, I2, P1`):** La punto-sobreyectividad $A \to B^A$ correlaciona con `A1` y fuerza $f(b) = b$; el Lema de Yoneda ilustra `D12` mediante los `78` actos de `Ver`, y `T12` sigue exclusivamente la ruta prioritaria de **localización** sobre `G ≅ (Z2)³`. **Frontera:** clausura categórica sin fuga jerárquica a meta-categorías (`C17, R6`).
+2. **William Lawvere, Cantor, Gödel y Lema de Yoneda (`A1, D12, C15, C17, R6, T12, I2, P1, R-6, R-8`):** La punto-sobreyectividad $A \to B^A$ correlaciona con `A1` y fuerza $f(b) = b$ dentro de una **única** categoría cartesiana cerrada (`R-6`: no requiere escalamiento jerárquico a meta-categorías; la ruta de localización es elección de construcción de `Dep/Eq`). La referencia a Yoneda es una resonancia relacional acotada al inventario finito de `39 pares × 2 actos = 78` actos de `Ver` (`R-8`), y `T12` sigue la ruta prioritaria de **localización** sobre `G ≅ (Z2)³` (`[A]`, junto con `P6` para `R8`).
 3. **Heinz von Foerster y Louis Kauffman (`D12, R2, R3, R4, R5, I3`):** Las eigenformas corresponden exactamente a los `13` pares `mirrorOf` de centro (`P1 ↔ P1`). **Frontera (`D12 / R3` vs. Recursión Temporal):**
 
 | Parámetro | Cibernética de 2º Orden | Modelo TCD Canónico (`D12 / R3`) |
@@ -61,8 +62,8 @@ Al no existir ninguna celda portadora inmóvil, la estructura carece de centro u
 | **Naturaleza de *Ver*** | Bucle de realimentación recursivo extendido en el tiempo | Acto idempotente, no involutivo y equivariante en un solo paso formal (`D12`) |
 | **Estructura del espejo** | Reflejo como proceso adaptativo de ajuste de fase | `mirrorOf(a, b)` simétrica; *Ver* como sección asimétrica sobre `{a, b}` (`R3`) |
 
-4. **Geometría `{4,3,3}` y Grupo Hiperoctaédrico `B4` (`D13, R6, T6, T8, I4`):** Característica de Euler $\chi = 16 - 32 + 24 - 8 = 0$ y dual 16-celdas `{3,3,4}` con `4` pares antipodales. **Frontera:** se separa explícitamente el grupo completo `B4` (orden `384`) del subgrupo operativo torsor `G ≅ (Z2)³` (orden `8`) y de la acción parcial `<d, s>` en la Figura 2.
-5. **Vacío Cuántico y Efecto Casimir Dinámico (`P11, I5`):** Analogía meramente ilustrativa sobre simetría en pares mediados. **Frontera:** cero afirmación física empírica y separación estricta entre *partícula virtual* (QFT) y el dominio *virtual* de IOM/TCD (`LEX-1 / I5`).
+4. **Geometría `{4,3,3}` y Grupo Hiperoctaédrico `B4` (`D13, R6, T6, T8, I4, R-1`):** Característica de Euler $\chi = 16 - 32 + 24 - 8 = 0$ y dual 16-celdas `{3,3,4}` con `4` pares antipodales. **Frontera (`R-1`):** se separa el grupo completo `B4` (orden `384`) del `G`-torsor operativo de las 8 configuraciones `T1–T8` (`G ≅ (Z2)³`, orden `8`) y de la descomposición de las 16 celdas de la Figura 2 en dos `(Z2)²`-torsores portadores + pares `Z2` de dominio duplicados.
+5. **Vacío Cuántico y Efecto Casimir Dinámico (`P11, I5`):** Referencia de contraste sobre fluctuación en fronteras (Moore 1970, Wilson et al. 2011, Josephson 2013) como analogía meramente ilustrativa, sin introducir cifras empíricas exógenas ni sustituir *partícula virtual* (QFT) por el dominio *virtual* de IOM/TCD (`LEX-1 / I5`).
 6. **Jean Baudrillard y Gilles Deleuze (`R4, R5, I5`):** Referencias de contraste frente a distinciones autorreferenciales. **Frontera:** la TCD mantiene simetría especular entre *real* (`⧠`) y *virtual* (`⿻`), frente a la asimetría genética deleuziana, y prohíbe sustituir acepciones sin apellido.
 
 ---
@@ -84,19 +85,20 @@ Al no existir ninguna celda portadora inmóvil, la estructura carece de centro u
 
 ---
 
-## 6. Dictamen Final de Validación Ontológica (`§1.1`, `§2.2`, `§6`)
+## 6. Dictamen Final Temperado de Validación Ontológica (`§1.1`, `§5.3`, Apéndice A `R-1`..`R-9`, `§13`)
 
-- **Identidad intrínseca de tríadas (`§1.1`):** En `IOM v1.10.0`, la identidad de cada tríada reside exclusivamente en el conjunto intrínseco de sus tres etiquetas constitutivas (`T01` `animal|humano|IA` .. `T13` `orientación|cuántico|dirección`) y no en su ordinal de presentación, previniendo la dependencia de contenedores ordinales exógenos.
-- **Tabla de rectificaciones del diagrama de las dos líneas (`§2.2`):**
+- **Identidad intrínseca de tríadas (`§1.1`):** En `IOM v1.10.0`, la identidad de cada tríada reside exclusivamente en el conjunto intrínseco de sus tres etiquetas constitutivas (`T01` `animal|humano|IA` .. `T13` `orientación|cuántico|dirección`) y no en su ordinal de presentación.
+- **Tabla de rectificaciones del diagrama de las dos líneas (`§5.3`):**
 
-| Dimensión | Supuesto Superado (Versiones Previas) | Revisión TCD Vigente (Diciembre 2026) |
+| Dimensión | Supuesto Superado (Versiones Previas) | Revisión TCD v1.10.0 Auditada (Diciembre 2026) |
 |---|---|---|
 | **Polaridad de Términos** | Polaridad variable: dos líneas rectas y dos bucles por término | Polaridad fija: Recta entorno `{universo, internet, vacío, materia}` y Bucle habitante `{cuerpo, IA, virtual, real}` en 4 parejas mínimas fijas |
-| **Acción de Operaciones** | Acción uniforme del grupo de Klein sobre 16 celdas | Operaciones parciales: $d$ global sobre 16 celdas; $s$ parcial exclusivamente sobre las 8 celdas portadoras de los Bloques 1 y 4 |
-| **Estructura de Torsor** | Emparejamiento fijo universal y torsor $(\mathbb{Z}_2)^3$ rederivado de la figura | Dos torsores $\langle d, s\rangle \cong (\mathbb{Z}_2)^2$ de orden 4 en portadores con estabilizador trivial; Bloques 2 y 3 se duplican idénticamente |
+| **Estilo y Acción de Operaciones** | Acción uniforme de Klein sobre 16 celdas o `s` global | Estilo determinado por `(pareja, bloque)`; `d` local por bloque; `s` parcial solo en portadoras `1 ↔ 4` |
+| **Estructura de Torsor** | «16 celdas como G-torsor» o única órbita transitiva en `P` | `G`-torsor de 8 configuraciones `T1–T8`; en las 16 celdas, dos torsores `⟨d, s⟩ ≅ (Z2)²` de orden 4 en `P` (`U:{1,4,14,15}`, `I:{2,3,13,16}`) + pares `Z2` duplicados en `B2/B3` |
 
-- **Criterios de adecuación formal (`§6`):**
-  1. **`DICT-1` Consistencia Lógica e Invariancia Simétrica (`VERIFICADA`):** `78 + 104 + 208 = 390` e invariancia `390/390` bajo `G ≅ (Z2)³` con fallo inmediato en control negativo (`389/390`).
-  2. **`DICT-2` Verificabilidad y Trazabilidad Computable (`VALIDEZ ABSOLUTA`):** Digest SHA-256 de referencia en `MANIFEST.sha256` (`78c241d0fdb92e1891c4e679368cc75c6bf8de0244df979fc8b08fafb68e43d2`) e idempotencia `pass1Hash = pass2Hash`.
-  3. **`DICT-3` Veredicto de Clausura Formal (`SATISFECHO`):** Cumple integralmente consistencia lógica, recontabilidad interna y fidelidad de traducción (acuerdo sustancial Fleiss $\kappa = 0.6871$ sobre 14 ítems y `A1/A2/A3`).
-- **Dictamen final:** *«ONTOLOGÍA OPERACIONAL CERRADA, INMANENTE Y AUTOCONTENIDA, formalizada sin requerir contenedor exógeno alguno.»*
+- **Criterios de adecuación formal (`§6`, con rectificaciones `R-1`..`R-9`):**
+  1. **`DICT-1` Consistencia Combinatoria del Inventario (`VERIFICADA [V]`):** `78 + 104 + 208 = 390` candidatos intra-tríada (`13 × 6 × 5`, `R-3` excluye pares inter-tríada por `sameTriad`) e invariancia `390/390` bajo `G ≅ (Z2)³` con fallo inmediato en control negativo (`389/390`).
+  2. **`DICT-2` Integridad y Trazabilidad por Reconteo (`TRAZABLE [R]`):** Digest SHA-256 del manifiesto (`78c241d0fdb92e1891c4e679368cc75c6bf8de0244df979fc8b08fafb68e43d2`) e idempotencia `pass1Hash = pass2Hash` bajo serialización canónica sin auto-digest (`R-4`), verificando integridad de registro y no verdad absoluta (`R-5`).
+  3. **`DICT-3` Veredicto Temperado: Inventario `[V]` vs. Clausura Categórica `[A]`:** Fleiss $\kappa = 0.6871$ sobre `14` ítems y `A1/A2/A3` indica acuerdo sustancial de muestra, no univocidad (`R-5`). La clausura demostrada `[V]` es la del inventario combinatorio; `T12`, `P1–P7` (`P6` para `R8`) y `16 ↔ 8` siguen abiertos `[A]` (`R-9`).
+- **Síntesis Final Auditada (`[V]` / `[R]` / `[A]`, TCD §13):** *«El dictamen de «ontología operacional cerrada» se sostiene en el nivel del inventario recontable `[V]`; la clausura categórica (`T12`, `P1–P7`, `16 ↔ 8`) permanece como teorema por demostrar `[A]` (trazabilidad por reconteo `[R]`).»*
+

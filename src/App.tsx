@@ -1856,12 +1856,12 @@ export default function App() {
                     <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
                       <div className="xl:col-span-8 space-y-2.5 min-w-0">
                         <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-slate-400">
-                          <span>4 bloques verticales (pulsa una celda para inspeccionar d global, s parcial y espejo)</span>
+                          <span>4 bloques verticales (pulsa una celda para inspeccionar d local por bloque, s parcial 1↔4 y espejo U↔I)</span>
                           <div className="flex flex-wrap items-center gap-2">
                             <span className="text-sky-300">● Activa</span>
-                            <span className="text-emerald-300">● d (→↔←)</span>
-                            <span className="text-amber-300">● s (⧠↔⿻)</span>
-                            <span className="text-violet-300">● Espejo</span>
+                            <span className="text-emerald-300">● d (bloque →↔←)</span>
+                            <span className="text-amber-300">● s (1↔4 ⧠↔⿻)</span>
+                            <span className="text-violet-300">● Espejo (U↔I)</span>
                           </div>
                         </div>
 
@@ -1875,7 +1875,7 @@ export default function App() {
                                     <span>{blk.title}</span>
                                     <span className="text-slate-500">
                                       {blk.blockIndex === 1 || blk.blockIndex === 4
-                                        ? 'parejas portadoras · (Z₂)²-torsor'
+                                        ? 'parejas portadoras · 2 órbitas (Z₂)²'
                                         : 'dominios fijos · pares Z₂'}
                                     </span>
                                   </div>
@@ -1951,7 +1951,7 @@ export default function App() {
                                 {blk.separatorAfter === 'espejo' && (
                                   <div className="flex items-center gap-3 px-2 py-0.5 text-[11px] font-mono font-semibold text-amber-300">
                                     <div className="h-px flex-1 bg-amber-500/45" />
-                                    <span>--- espejo (Bloques 1↔4 permutan · Bloques 2=3 identidad) ---</span>
+                                    <span>--- espejo (Bloques 1↔4 permutan U↔I vía αβ · Bloques 2=3 identidad) ---</span>
                                     <div className="h-px flex-1 bg-amber-500/45" />
                                   </div>
                                 )}
@@ -1967,7 +1967,7 @@ export default function App() {
                             Celda #{activeCell.id} · Bloque {activeCell.blockIndex}
                           </span>
                           <span className="px-2 py-0.5 rounded bg-slate-950 border border-slate-700 font-mono text-[10.5px] text-slate-200 shrink-0 whitespace-nowrap">
-                            {activeCell.pairKind === 'portador' ? 'portador (Z₂)²' : 'dominio fijo Z₂'}
+                            {activeCell.pairKind === 'portador' ? 'portador (2 órbitas (Z₂)²)' : 'dominio fijo Z₂'}
                           </span>
                         </div>
 
@@ -1989,7 +1989,7 @@ export default function App() {
                               className="w-full text-left rounded-lg border border-emerald-500/35 bg-emerald-500/10 text-emerald-200 px-2.5 py-1.5 font-mono transition hover:brightness-110 cursor-pointer"
                             >
                               <div className="flex items-center justify-between gap-2">
-                                <span className="font-semibold">d (global →↔←) → #{dTarget.id}</span>
+                                <span className="font-semibold">d (bloque →↔←) → #{dTarget.id}</span>
                                 <span>{dTarget.direction} · {dTarget.styleGlyph}</span>
                               </div>
                             </button>
@@ -2002,7 +2002,7 @@ export default function App() {
                               className="w-full text-left rounded-lg border border-amber-500/35 bg-amber-500/10 text-amber-200 px-2.5 py-1.5 font-mono transition hover:brightness-110 cursor-pointer"
                             >
                               <div className="flex items-center justify-between gap-2">
-                                <span className="font-semibold">s (portador ⧠↔⿻) → #{sTarget.id}</span>
+                                <span className="font-semibold">s (1↔4 ⧠↔⿻) → #{sTarget.id}</span>
                                 <span>{sTarget.direction} · {sTarget.styleGlyph}</span>
                               </div>
                             </button>
@@ -2011,7 +2011,7 @@ export default function App() {
                               data-testid="two-line-s-undefined"
                               className="w-full rounded-lg border border-slate-700 bg-slate-950/70 text-slate-400 px-2.5 py-1.5 font-mono"
                             >
-                              s (volteo ⧠↔⿻): No definido en dominio fijo ({activeCell.styleGlyph} constante)
+                              s (volteo ⧠↔⿻): No definido en dominio fijo ({activeCell.styleGlyph} constante · R-7)
                             </div>
                           )}
 
@@ -2023,7 +2023,7 @@ export default function App() {
                             >
                               <div className="flex items-center justify-between gap-2">
                                 <span className="font-semibold">Espejo → #{espejoTarget.id} (Bloque {espejoTarget.blockIndex})</span>
-                                <span>{espejoTarget.straightLabel} / {espejoTarget.loopLabel}</span>
+                                <span>{espejoTarget.straightLabel} / {espejoTarget.loopLabel} ({espejoTarget.direction})</span>
                               </div>
                             </button>
                           )}
@@ -2031,7 +2031,7 @@ export default function App() {
 
                         <div className="border-t border-slate-800 pt-2.5 space-y-1.5">
                           <div className="font-mono text-[10.5px] font-semibold text-amber-300">
-                            Rectificaciones TCD §3.4
+                            Rectificaciones R-1, R-2, R-7 (§5.3 / Ap. A)
                           </div>
                           <ul className="space-y-1 text-[10.5px] text-slate-300 leading-relaxed list-disc pl-4">
                             {twoLines.rectifications34.map((item, idx) => (
@@ -2041,11 +2041,96 @@ export default function App() {
                         </div>
 
                         <div className="border-t border-slate-800 pt-2 text-[10.5px] text-slate-400 leading-relaxed">
-                          <span className="font-mono text-sky-300">5 Axiomas TCD ({twoLines.tcdSourceTexPath}): </span>
+                          <span className="font-mono text-sky-300">
+                            5 Axiomas TCD &amp; {twoLines.tcdCorrespondenceTable.length} Correspondencias ({twoLines.tcdSourceTexPath}):{' '}
+                          </span>
                           {twoLines.tcdAxioms.map((ax) => `${ax.name}`).join(' · ')}
                         </div>
                       </div>
                     </div>
+
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 text-[11px]">
+                      <div
+                        data-testid="two-lines-style-matrix"
+                        className="bg-slate-900/75 border border-slate-800 rounded-xl p-3 space-y-2 overflow-x-auto min-w-0"
+                      >
+                        <div className="font-mono font-semibold text-sky-300">
+                          Estilo por (pareja, bloque) — §5.1 · Tabla TCD v1.10.0
+                        </div>
+                        <table className="w-full text-left font-mono text-[11px]">
+                          <thead>
+                            <tr className="border-b border-slate-800 text-slate-400">
+                              <th className="py-1 pr-2">Pareja</th>
+                              <th className="py-1 px-2 text-center">B1</th>
+                              <th className="py-1 px-2 text-center">B2</th>
+                              <th className="py-1 px-2 text-center">B3</th>
+                              <th className="py-1 pl-2 text-center">B4</th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-slate-800/60">
+                            {twoLines.styleByPairAndBlock.map((row) => (
+                              <tr key={row.pair}>
+                                <td className="py-1 pr-2 text-slate-200">{row.pair}</td>
+                                <td className="py-1 px-2 text-center text-sky-300">{row.block1}</td>
+                                <td className="py-1 px-2 text-center text-emerald-300">{row.block2}</td>
+                                <td className="py-1 px-2 text-center text-emerald-300">{row.block3}</td>
+                                <td className="py-1 pl-2 text-center text-amber-300">{row.block4}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+
+                      <div
+                        data-testid="two-lines-conjugations"
+                        className="bg-slate-900/75 border border-slate-800 rounded-xl p-3 space-y-1.5 min-w-0"
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="font-mono font-semibold text-amber-300">
+                            Conjugaciones de registro (§5.4 · quiasmo R8)
+                          </span>
+                          <span className="px-2 py-0.5 rounded bg-slate-950 border border-slate-700 font-mono text-[10px] text-emerald-300">
+                            {twoLines.registryConjugations.alphaBeta}
+                          </span>
+                        </div>
+                        <div className="font-mono text-slate-200 [overflow-wrap:anywhere]">
+                          {twoLines.registryConjugations.alpha} · {twoLines.registryConjugations.beta}
+                        </div>
+                        <p className="text-slate-300 leading-relaxed [overflow-wrap:anywhere]">
+                          {twoLines.registryConjugations.reflejoRule} {twoLines.registryConjugations.espejoRule}
+                        </p>
+                        <p className="text-slate-400 leading-relaxed [overflow-wrap:anywhere]">
+                          {twoLines.registryConjugations.alignmentNote}
+                        </p>
+                      </div>
+                    </div>
+
+                    <details
+                      data-testid="tcd-correspondence-details"
+                      className="bg-slate-900/60 border border-slate-800 rounded-xl p-3 text-[11px]"
+                    >
+                      <summary className="cursor-pointer font-mono font-semibold text-slate-200 select-none">
+                        Apéndice B · Tabla completa de correspondencias TCD ({twoLines.tcdCorrespondenceTable.length} entradas)
+                      </summary>
+                      <div className="mt-2.5 overflow-x-auto">
+                        <table className="w-full text-left text-[11px]">
+                          <thead>
+                            <tr className="border-b border-slate-800 text-slate-400">
+                              <th className="py-1.5 pr-3">Concepto TCD</th>
+                              <th className="py-1.5 pl-3">Posición / figura en la fuente</th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-slate-800/60">
+                            {twoLines.tcdCorrespondenceTable.map((entry, idx) => (
+                              <tr key={idx}>
+                                <td className="py-1.5 pr-3 font-medium text-sky-200">{entry.tcdConcept}</td>
+                                <td className="py-1.5 pl-3 font-mono text-slate-300">{entry.sourceFigure}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </details>
                   </section>
                 );
               })()}

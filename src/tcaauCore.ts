@@ -103,6 +103,9 @@ export interface TcaauCoreDocument {
     prior_13lrgf_diagram_path: string;
     prior_canonical_diagram_path: string;
     historical_diagram_pdf_path: string;
+    tcd_audited_source_path?: string;
+    tcd_audited_source_workspace_path?: string;
+    tcd_edition_version?: string;
     canon_structure: string;
   };
   core_thesis: {
@@ -248,6 +251,21 @@ export interface TcaauCoreDocument {
         style_flip_s: string;
         espejo_axis: string;
         reflejo_separator: string;
+      };
+      style_by_pair_and_block?: Array<{
+        pair: string;
+        block_1: '⧠' | '⿻' | '—';
+        block_2: '⧠' | '⿻' | '—';
+        block_3: '⧠' | '⿻' | '—';
+        block_4: '⧠' | '⿻' | '—';
+      }>;
+      registry_conjugations?: {
+        alpha: string;
+        beta: string;
+        alpha_beta: string;
+        reflejo_rule: string;
+        espejo_rule: string;
+        alignment_note: string;
       };
       rectifications_3_4: string[];
       tcd_axioms: Array<{ id: string; name: string; statement: string }>;
@@ -513,6 +531,17 @@ export interface TcaauCoreDocument {
         status: string;
         summary: string;
       }>;
+      audit_rectifications_r1_r9?: Array<{
+        id: string;
+        source_claim: string;
+        rectification: string;
+      }>;
+      audited_synthesis_v1_10?: {
+        verified_here_V: string;
+        reported_R: string;
+        open_A: string;
+        closing_statement: string;
+      };
       final_verdict: string;
     };
   };
@@ -544,6 +573,7 @@ export interface TcaauCoreVerification {
     fixedPolarityExact: boolean;
     minimalPairsExact: boolean;
     blocks2And3Identical: boolean;
+    styleByPairAndBlockExact: boolean;
     globalDirectionInvolutionDExact: boolean;
     partialStyleInvolutionSExact: boolean;
     carrierTorsorFreeAndTransitive: boolean;
@@ -605,6 +635,7 @@ export interface TcaauCoreFilePresence {
   technicalSpecPdf?: boolean;
   positionPaperPdf?: boolean;
   ontologicalDictamenPdf?: boolean;
+  tcdAuditedSource?: boolean;
   canonicalDiagram: boolean;
   manifest: boolean;
 }
@@ -846,6 +877,7 @@ export function verifyTcaauCore(
     fixedPolarityExact: twoLinesV.fixedPolarityExact,
     minimalPairsExact: twoLinesV.minimalPairsExact,
     blocks2And3Identical: twoLinesV.blocks2And3Identical,
+    styleByPairAndBlockExact: twoLinesV.styleByPairAndBlockExact,
     globalDirectionInvolutionDExact: twoLinesV.globalDirectionInvolutionDExact,
     partialStyleInvolutionSExact: twoLinesV.partialStyleInvolutionSExact,
     carrierTorsorFreeAndTransitive: twoLinesV.carrierTorsorFreeAndTransitive,
@@ -857,9 +889,11 @@ export function verifyTcaauCore(
       twoLinesMixedMatchEngine &&
       twoLines.notation.continuous_glyph === '⧠' &&
       twoLines.notation.superimposed_glyph === '⿻' &&
+      twoLines.style_by_pair_and_block?.length === 4 &&
+      Boolean(twoLines.registry_conjugations?.alpha_beta) &&
       twoLines.rectifications_3_4.length === 3 &&
       twoLines.tcd_axioms.length === 5 &&
-      twoLines.tcd_correspondence_table.length === 11 &&
+      twoLines.tcd_correspondence_table.length === 15 &&
       twoLines.invariants.cells_count === 16 &&
       twoLines.invariants.lines_count === 32 &&
       twoLines.invariants.per_label_occurrences === 4 &&
@@ -904,16 +938,22 @@ export function verifyTcaauCore(
   const ontologicalDictamenPdfExists = options?.filePresence
     ? (options.filePresence.ontologicalDictamenPdf ?? Boolean(options.filePresence.canonicalPdf))
     : nodeFileExists(core.canonical_edition.ontological_dictamen_workspace_path);
+  const tcdAuditedSourceExists = options?.filePresence
+    ? (options.filePresence.tcdAuditedSource ?? Boolean(options.filePresence.canonicalPdf))
+    : (!core.canonical_edition.tcd_audited_source_workspace_path ||
+        nodeFileExists(core.canonical_edition.tcd_audited_source_workspace_path));
 
   const canonicalPdfExists = options?.filePresence
     ? Boolean(options.filePresence.canonicalPdf) &&
       technicalSpecPdfExists &&
       positionPaperPdfExists &&
-      ontologicalDictamenPdfExists
+      ontologicalDictamenPdfExists &&
+      tcdAuditedSourceExists
     : nodeFileExists(core.canonical_edition.canonical_pdf_workspace_path) &&
       technicalSpecPdfExists &&
       positionPaperPdfExists &&
       ontologicalDictamenPdfExists &&
+      tcdAuditedSourceExists &&
       (!core.canonical_edition.prior_restored_pdf_path ||
         nodeFileExists(
           `public/${core.canonical_edition.prior_restored_pdf_path.replace(/^\/+/, '')}`
@@ -1027,6 +1067,8 @@ export function verifyTcaauCore(
       Boolean(dict.triad_identity_rule) &&
       dict.two_lines_rectifications_table?.length === 3 &&
       dict.formal_adequacy_criteria?.length === 3 &&
+      dict.audit_rectifications_r1_r9?.length === 9 &&
+      Boolean(dict.audited_synthesis_v1_10?.closing_statement) &&
       dict.final_verdict?.includes('ONTOLOGÍA OPERACIONAL CERRADA') &&
       ontologicalDictamenPdfExists
   );

@@ -54,6 +54,7 @@ export async function resolveFilePresence(): Promise<TcaauCoreFilePresence> {
     technicalSpecPdf,
     positionPaperPdf,
     ontologicalDictamenPdf,
+    tcdAuditedSource,
     canonicalDiagram,
     figure3Diagram,
   ] = await Promise.all([
@@ -69,6 +70,7 @@ export async function resolveFilePresence(): Promise<TcaauCoreFilePresence> {
     assetExists(
       '/assets/aistudio/DICTAMEN_DE_VERIFICACI_N_ONTOL_GICA-_EVALUACI_N_DE_FORMALIZACI_N__INVARIANCIA_Y_TRAZABILIDAD_EJECUTABLE_DEL_SISTEMA_TCD-TCAAU_77b9be4e.pdf'
     ),
+    assetExists('/assets/aistudio/Paste_December_02__2026_-_4_54PM_5d874758'),
     assetExists('/assets/aistudio/Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png'),
     assetExists('/assets/aistudio/LR_e59ef9ae.jpg'),
   ]);
@@ -77,6 +79,7 @@ export async function resolveFilePresence(): Promise<TcaauCoreFilePresence> {
     technicalSpecPdf,
     positionPaperPdf,
     ontologicalDictamenPdf,
+    tcdAuditedSource,
     canonicalDiagram: canonicalDiagram && figure3Diagram,
     manifest: embeddedManifest.trim().length > 0,
   };
