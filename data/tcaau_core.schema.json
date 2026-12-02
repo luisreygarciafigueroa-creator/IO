@@ -18,7 +18,8 @@
     "site_integration_11",
     "theorems",
     "ideas",
-    "research_program"
+    "research_program",
+    "external_resonances_and_borders"
   ],
   "additionalProperties": false,
   "properties": {
@@ -35,6 +36,10 @@
         "reference_url",
         "canonical_pdf_path",
         "canonical_pdf_workspace_path",
+        "technical_spec_pdf_path",
+        "technical_spec_workspace_path",
+        "position_paper_pdf_path",
+        "position_paper_workspace_path",
         "prior_restored_pdf_path",
         "prior_canonical_pdf_path",
         "canonical_diagram_path",
@@ -55,6 +60,10 @@
         "reference_url": { "type": "string" },
         "canonical_pdf_path": { "type": "string" },
         "canonical_pdf_workspace_path": { "type": "string" },
+        "technical_spec_pdf_path": { "type": "string" },
+        "technical_spec_workspace_path": { "type": "string" },
+        "position_paper_pdf_path": { "type": "string" },
+        "position_paper_workspace_path": { "type": "string" },
         "prior_restored_pdf_path": { "type": "string" },
         "prior_canonical_pdf_path": { "type": "string" },
         "prior_lrgf13_pdf_path": { "type": "string" },
@@ -1082,6 +1091,205 @@
           "name": { "type": "string" },
           "task": { "type": "string" },
           "success_criterion": { "type": "string" }
+        }
+      }
+    },
+    "external_resonances_and_borders": {
+      "type": "object",
+      "required": [
+        "source_documents",
+        "epistemic_firewall_rule",
+        "twenty_step_circuit",
+        "carrier_stabilizer_proof",
+        "six_external_resonances",
+        "von_foerster_ver_comparison",
+        "lexical_disambiguation_rules",
+        "stratification_levels",
+        "audit_digests"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "source_documents": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "required": ["id", "title", "pdf_path", "workspace_path"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string" },
+              "title": { "type": "string" },
+              "pdf_path": { "type": "string" },
+              "workspace_path": { "type": "string" }
+            }
+          }
+        },
+        "epistemic_firewall_rule": {
+          "type": "object",
+          "required": ["section", "non_contamination_principle", "protected_primitives_and_axioms", "allowed_status"],
+          "additionalProperties": false,
+          "properties": {
+            "section": { "type": "string" },
+            "non_contamination_principle": { "type": "string" },
+            "protected_primitives_and_axioms": { "type": "string" },
+            "allowed_status": { "type": "string" }
+          }
+        },
+        "twenty_step_circuit": {
+          "type": "object",
+          "required": ["total_steps", "trace_modality_notation", "trajectories"],
+          "additionalProperties": false,
+          "properties": {
+            "total_steps": { "type": "integer", "const": 20 },
+            "trace_modality_notation": {
+              "type": "object",
+              "required": ["continuous", "superimposed"],
+              "additionalProperties": false,
+              "properties": {
+                "continuous": { "type": "string" },
+                "superimposed": { "type": "string" }
+              }
+            },
+            "trajectories": {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4,
+              "items": {
+                "type": "object",
+                "required": ["id", "perspective", "phase", "arrow", "axes", "path"],
+                "additionalProperties": false,
+                "properties": {
+                  "id": { "type": "string" },
+                  "perspective": { "type": "string", "enum": ["Evolución", "Involución"] },
+                  "phase": { "type": "string", "enum": ["avance", "retroceso"] },
+                  "arrow": { "type": "string", "enum": ["→", "←"] },
+                  "axes": {
+                    "type": "array",
+                    "minItems": 5,
+                    "maxItems": 5,
+                    "items": { "type": "integer", "minimum": 0, "maximum": 4 }
+                  },
+                  "path": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "carrier_stabilizer_proof": {
+          "type": "object",
+          "required": ["section", "carrier_cells", "acting_subgroup", "stabilizer", "conclusion"],
+          "additionalProperties": false,
+          "properties": {
+            "section": { "type": "string" },
+            "carrier_cells": { "type": "array", "minItems": 8, "maxItems": 8, "items": { "type": "string" } },
+            "acting_subgroup": { "type": "string" },
+            "stabilizer": { "type": "string", "const": "Stab(c_i) = {e}" },
+            "conclusion": { "type": "string" }
+          }
+        },
+        "six_external_resonances": {
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 6,
+          "items": {
+            "type": "object",
+            "required": ["id", "framework", "anchors", "operational_primitive", "closure_or_fixed_point", "resonance_summary", "immanent_borders", "canonical_translation"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string" },
+              "framework": { "type": "string" },
+              "anchors": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+              "operational_primitive": { "type": "string" },
+              "closure_or_fixed_point": { "type": "string" },
+              "resonance_summary": { "type": "string" },
+              "immanent_borders": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+              "canonical_translation": { "type": "string" }
+            }
+          }
+        },
+        "von_foerster_ver_comparison": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": ["parameter", "second_order_cybernetics", "tcd_canonical"],
+            "additionalProperties": false,
+            "properties": {
+              "parameter": { "type": "string" },
+              "second_order_cybernetics": { "type": "string" },
+              "tcd_canonical": { "type": "string" }
+            }
+          }
+        },
+        "lexical_disambiguation_rules": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "required": ["id", "term", "canonical_definition", "prohibited_confusions"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string" },
+              "term": { "type": "string" },
+              "canonical_definition": { "type": "string" },
+              "prohibited_confusions": { "type": "string" }
+            }
+          }
+        },
+        "stratification_levels": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": ["stratum", "title", "contents", "rule", "mictlan_exp_e_audit"],
+            "additionalProperties": false,
+            "properties": {
+              "stratum": { "type": "string" },
+              "title": { "type": "string" },
+              "contents": { "type": "string" },
+              "rule": { "type": "string" },
+              "mictlan_exp_e_audit": {
+                "type": ["array", "null"],
+                "items": {
+                  "type": "object",
+                  "required": ["id", "description", "classification", "phase", "action"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": { "type": "string" },
+                    "description": { "type": "string" },
+                    "classification": { "type": "string", "enum": ["OK", "WARN"] },
+                    "phase": { "type": "string" },
+                    "action": { "type": "string" }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "audit_digests": {
+          "type": "object",
+          "required": [
+            "fixed_point_pass1_hash",
+            "reference_manifest_sha256_digest",
+            "g_invariance_nominal",
+            "g_invariance_negative_control",
+            "fleiss_kappa",
+            "kappa_items",
+            "kappa_annotators"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "fixed_point_pass1_hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+            "reference_manifest_sha256_digest": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+            "g_invariance_nominal": { "type": "string", "const": "390/390" },
+            "g_invariance_negative_control": { "type": "string", "const": "389/390" },
+            "fleiss_kappa": { "type": "number", "const": 0.6871 },
+            "kappa_items": { "type": "integer", "const": 14 },
+            "kappa_annotators": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "string" } }
+          }
         }
       }
     }

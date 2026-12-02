@@ -88,6 +88,10 @@ export interface TcaauCoreDocument {
     reference_url: string;
     canonical_pdf_path: string;
     canonical_pdf_workspace_path: string;
+    technical_spec_pdf_path: string;
+    technical_spec_workspace_path: string;
+    position_paper_pdf_path: string;
+    position_paper_workspace_path: string;
     prior_restored_pdf_path?: string;
     prior_canonical_pdf_path?: string;
     prior_lrgf13_pdf_path?: string;
@@ -413,6 +417,85 @@ export interface TcaauCoreDocument {
   theorems: TcaauTheorem[];
   ideas: TcaauIdea[];
   research_program: TcaauResearchProblem[];
+  external_resonances_and_borders: {
+    source_documents: Array<{
+      id: string;
+      title: string;
+      pdf_path: string;
+      workspace_path: string;
+    }>;
+    epistemic_firewall_rule: {
+      section: string;
+      non_contamination_principle: string;
+      protected_primitives_and_axioms: string;
+      allowed_status: string;
+    };
+    twenty_step_circuit: {
+      total_steps: number;
+      trace_modality_notation: {
+        continuous: string;
+        superimposed: string;
+      };
+      trajectories: Array<{
+        id: string;
+        perspective: 'Evolución' | 'Involución';
+        phase: 'avance' | 'retroceso';
+        arrow: '→' | '←';
+        axes: number[];
+        path: string;
+      }>;
+    };
+    carrier_stabilizer_proof: {
+      section: string;
+      carrier_cells: string[];
+      acting_subgroup: string;
+      stabilizer: string;
+      conclusion: string;
+    };
+    six_external_resonances: Array<{
+      id: string;
+      framework: string;
+      anchors: string[];
+      operational_primitive: string;
+      closure_or_fixed_point: string;
+      resonance_summary: string;
+      immanent_borders: string[];
+      canonical_translation: string;
+    }>;
+    von_foerster_ver_comparison: Array<{
+      parameter: string;
+      second_order_cybernetics: string;
+      tcd_canonical: string;
+    }>;
+    lexical_disambiguation_rules: Array<{
+      id: string;
+      term: string;
+      canonical_definition: string;
+      prohibited_confusions: string;
+    }>;
+    stratification_levels: Array<{
+      stratum: string;
+      title: string;
+      contents: string;
+      rule: string;
+      mictlan_exp_e_audit: Array<{
+        id: string;
+        description: string;
+        classification: 'OK' | 'WARN';
+        phase: string;
+        action: string;
+      }> | null;
+    }>;
+    audit_digests: {
+      fixed_point_pass1_hash: string;
+      reference_manifest_sha256_digest: string;
+      g_invariance_nominal: string;
+      g_invariance_negative_control: string;
+      fleiss_kappa: number;
+      kappa_items: number;
+      kappa_annotators: string[];
+    };
+  };
 }
 
 export interface TcaauCoreVerification {
@@ -472,6 +555,21 @@ export interface TcaauCoreVerification {
     siteIntegrationComplete: boolean;
     manifestFilePresent: boolean;
   };
+  resonancesAndBordersVerified: {
+    resonancesCount: number;
+    lexicalRulesCount: number;
+    circuitTotalSteps: number;
+    trajectoriesCount: number;
+    vonFoersterRowsCount: number;
+    stratificationCount: number;
+    mictlanExamplesCount: number;
+    firewallPresent: boolean;
+    carrierStabilizerTrivial: boolean;
+    fixedPointHashMatchesEngine: boolean;
+    technicalSpecPdfExists: boolean;
+    positionPaperPdfExists: boolean;
+    verified: boolean;
+  };
   axiomCount: number;
   propositionCount: number;
   definitionCount: number;
@@ -482,6 +580,8 @@ export interface TcaauCoreVerification {
 
 export interface TcaauCoreFilePresence {
   canonicalPdf: boolean;
+  technicalSpecPdf?: boolean;
+  positionPaperPdf?: boolean;
   canonicalDiagram: boolean;
   manifest: boolean;
 }
@@ -772,9 +872,18 @@ export function verifyTcaauCore(
       mat.mediates_between.join(',') === vac.coincides_with_in_superposition.join(',')
   );
 
+  const technicalSpecPdfExists = options?.filePresence
+    ? (options.filePresence.technicalSpecPdf ?? Boolean(options.filePresence.canonicalPdf))
+    : nodeFileExists(core.canonical_edition.technical_spec_workspace_path);
+  const positionPaperPdfExists = options?.filePresence
+    ? (options.filePresence.positionPaperPdf ?? Boolean(options.filePresence.canonicalPdf))
+    : nodeFileExists(core.canonical_edition.position_paper_workspace_path);
+
   const canonicalPdfExists = options?.filePresence
-    ? Boolean(options.filePresence.canonicalPdf)
+    ? Boolean(options.filePresence.canonicalPdf) && technicalSpecPdfExists && positionPaperPdfExists
     : nodeFileExists(core.canonical_edition.canonical_pdf_workspace_path) &&
+      technicalSpecPdfExists &&
+      positionPaperPdfExists &&
       (!core.canonical_edition.prior_restored_pdf_path ||
         nodeFileExists(
           `public/${core.canonical_edition.prior_restored_pdf_path.replace(/^\/+/, '')}`
@@ -855,6 +964,65 @@ export function verifyTcaauCore(
       s11.t12_priority_route_11_6.priority_route === 'localización'
   );
 
+  const erb = core.external_resonances_and_borders;
+  const mictlanStratum = erb?.stratification_levels?.find((s) =>
+    Array.isArray(s.mictlan_exp_e_audit)
+  );
+  const mictlanExamplesCount = mictlanStratum?.mictlan_exp_e_audit?.length ?? 0;
+  const firewallPresent = Boolean(
+    erb?.epistemic_firewall_rule?.non_contamination_principle &&
+      erb?.epistemic_firewall_rule?.protected_primitives_and_axioms &&
+      erb?.epistemic_firewall_rule?.allowed_status
+  );
+  const carrierStabilizerTrivial = Boolean(
+    erb?.carrier_stabilizer_proof?.stabilizer === 'Stab(c_i) = {e}' &&
+      erb?.carrier_stabilizer_proof?.carrier_cells?.length === 8
+  );
+  const fixedPointHashMatchesEngine = Boolean(
+    erb?.audit_digests?.fixed_point_pass1_hash &&
+      erb.audit_digests.fixed_point_pass1_hash === artifacts.fixedPoint.pass1Hash
+  );
+  const resonancesCount = erb?.six_external_resonances?.length ?? 0;
+  const lexicalRulesCount = erb?.lexical_disambiguation_rules?.length ?? 0;
+  const circuitTotalSteps = erb?.twenty_step_circuit?.total_steps ?? 0;
+  const trajectoriesCount = erb?.twenty_step_circuit?.trajectories?.length ?? 0;
+  const vonFoersterRowsCount = erb?.von_foerster_ver_comparison?.length ?? 0;
+  const stratificationCount = erb?.stratification_levels?.length ?? 0;
+
+  const resonancesAndBordersVerified = {
+    resonancesCount,
+    lexicalRulesCount,
+    circuitTotalSteps,
+    trajectoriesCount,
+    vonFoersterRowsCount,
+    stratificationCount,
+    mictlanExamplesCount,
+    firewallPresent,
+    carrierStabilizerTrivial,
+    fixedPointHashMatchesEngine,
+    technicalSpecPdfExists,
+    positionPaperPdfExists,
+    verified: Boolean(
+      erb &&
+        erb.source_documents?.length >= 2 &&
+        firewallPresent &&
+        circuitTotalSteps === 20 &&
+        trajectoriesCount === 4 &&
+        carrierStabilizerTrivial &&
+        resonancesCount === 6 &&
+        vonFoersterRowsCount === 3 &&
+        lexicalRulesCount === 4 &&
+        stratificationCount === 3 &&
+        mictlanExamplesCount === 5 &&
+        fixedPointHashMatchesEngine &&
+        technicalSpecPdfExists &&
+        positionPaperPdfExists &&
+        erb.audit_digests?.g_invariance_nominal === '390/390' &&
+        erb.audit_digests?.g_invariance_negative_control === '389/390' &&
+        erb.audit_digests?.fleiss_kappa === 0.6871
+    ),
+  };
+
   const digestPayload = JSON.stringify({
     core,
     mirrorPairs,
@@ -890,6 +1058,7 @@ export function verifyTcaauCore(
     verifiableTraceabilityPresent &&
     siteIntegrationComplete &&
     manifestFilePresent &&
+    resonancesAndBordersVerified.verified &&
     core.axioms.length === 8 &&
     core.canonical_propositions.length === 8 &&
     core.definitions_and_modes.definitions.length === 4 &&
@@ -939,6 +1108,7 @@ export function verifyTcaauCore(
       siteIntegrationComplete,
       manifestFilePresent,
     },
+    resonancesAndBordersVerified,
     axiomCount: core.axioms.length,
     propositionCount: core.canonical_propositions.length,
     definitionCount: core.definitions_and_modes.definitions.length,

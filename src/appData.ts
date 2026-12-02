@@ -49,15 +49,24 @@ async function assetExists(urlPath: string): Promise<boolean> {
 }
 
 export async function resolveFilePresence(): Promise<TcaauCoreFilePresence> {
-  const [canonicalPdf, canonicalDiagram, figure3Diagram] = await Promise.all([
-    assetExists(
-      '/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf'
-    ),
-    assetExists('/assets/aistudio/Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png'),
-    assetExists('/assets/aistudio/LR_e59ef9ae.jpg'),
-  ]);
+  const [canonicalPdf, technicalSpecPdf, positionPaperPdf, canonicalDiagram, figure3Diagram] =
+    await Promise.all([
+      assetExists(
+        '/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf'
+      ),
+      assetExists(
+        '/assets/aistudio/ESPECIFICACI_N_T_CNICA-_VERIFICABILIDAD_COMPUTACIONAL_Y_L_GICA_DEL_N_CLEO_INFORMACIONAL_IOM_v1.10.0_-_TCD_410d3133.pdf'
+      ),
+      assetExists(
+        '/assets/aistudio/Documento_de_Posici_n-_Resonancias_Ontol_gicas__Isomorfismos_y_Fronteras_Inmanentes_de_la_TCD_frente_a_Marcos_Te_ricos_Externos_85f99240.pdf'
+      ),
+      assetExists('/assets/aistudio/Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png'),
+      assetExists('/assets/aistudio/LR_e59ef9ae.jpg'),
+    ]);
   return {
     canonicalPdf,
+    technicalSpecPdf,
+    positionPaperPdf,
     canonicalDiagram: canonicalDiagram && figure3Diagram,
     manifest: embeddedManifest.trim().length > 0,
   };

@@ -294,6 +294,8 @@ interface TesseractResponse {
     monochromeAssetPath?: string;
     pdfPath?: string;
     canonicalPdfPath?: string;
+    technicalSpecPdfPath?: string;
+    positionPaperPdfPath?: string;
     priorRestoredPdfPath?: string;
     priorCanonicalPdfPath?: string;
     priorLrgf13PdfPath?: string;
@@ -1402,7 +1404,7 @@ export default function App() {
               </div>
 
               <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-mono">
-                <span className="text-slate-500 mr-1">Láminas fuente (25):</span>
+                <span className="text-slate-500 mr-1">Láminas fuente (27):</span>
                 {tesseractData.instruction.canonicalPdfPath && (
                   <a
                     href={tesseractData.instruction.canonicalPdfPath}
@@ -1413,6 +1415,30 @@ export default function App() {
                   >
                     <FileText className="w-3 h-3" />
                     Texto canónico TCAAU (PDF · 1 dic)
+                  </a>
+                )}
+                {tesseractData.instruction.technicalSpecPdfPath && (
+                  <a
+                    href={tesseractData.instruction.technicalSpecPdfPath}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded border bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-200 border-emerald-400/40 font-semibold transition"
+                    title="Especificación Técnica: Verificabilidad Computacional y Lógica del Núcleo Informacional IOM v1.10.0 / TCD"
+                  >
+                    <FileText className="w-3 h-3" />
+                    Espec. Técnica v1.10.0 / TCD (PDF)
+                  </a>
+                )}
+                {tesseractData.instruction.positionPaperPdfPath && (
+                  <a
+                    href={tesseractData.instruction.positionPaperPdfPath}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded border bg-sky-500/15 hover:bg-sky-500/25 text-sky-200 border-sky-400/40 font-semibold transition"
+                    title="Documento de Posición: Resonancias Ontológicas, Isomorfismos y Fronteras Inmanentes de la TCD frente a Marcos Teóricos Externos"
+                  >
+                    <FileText className="w-3 h-3" />
+                    Resonancias y Fronteras TCD (PDF)
                   </a>
                 )}
                 {tesseractData.instruction.priorRestoredPdfPath && (

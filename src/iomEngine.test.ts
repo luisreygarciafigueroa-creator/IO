@@ -84,6 +84,14 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
     '/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf'
   );
   assert.equal(
+    model.instruction.technicalSpecPdfPath,
+    '/assets/aistudio/ESPECIFICACI_N_T_CNICA-_VERIFICABILIDAD_COMPUTACIONAL_Y_L_GICA_DEL_N_CLEO_INFORMACIONAL_IOM_v1.10.0_-_TCD_410d3133.pdf'
+  );
+  assert.equal(
+    model.instruction.positionPaperPdfPath,
+    '/assets/aistudio/Documento_de_Posici_n-_Resonancias_Ontol_gicas__Isomorfismos_y_Fronteras_Inmanentes_de_la_TCD_frente_a_Marcos_Te_ricos_Externos_85f99240.pdf'
+  );
+  assert.equal(
     model.instruction.priorRestoredPdfPath,
     '/assets/aistudio/PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf'
   );

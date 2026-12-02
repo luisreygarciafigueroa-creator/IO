@@ -18,6 +18,14 @@ test('tcaauCore extracts complete canonical formal core (A1–A8, D10–D13, Cor
     '/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf'
   );
   assert.equal(
+    core.canonical_edition.technical_spec_pdf_path,
+    '/assets/aistudio/ESPECIFICACI_N_T_CNICA-_VERIFICABILIDAD_COMPUTACIONAL_Y_L_GICA_DEL_N_CLEO_INFORMACIONAL_IOM_v1.10.0_-_TCD_410d3133.pdf'
+  );
+  assert.equal(
+    core.canonical_edition.position_paper_pdf_path,
+    '/assets/aistudio/Documento_de_Posici_n-_Resonancias_Ontol_gicas__Isomorfismos_y_Fronteras_Inmanentes_de_la_TCD_frente_a_Marcos_Te_ricos_Externos_85f99240.pdf'
+  );
+  assert.equal(
     core.canonical_edition.prior_restored_pdf_path,
     '/assets/aistudio/PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf'
   );
@@ -35,6 +43,14 @@ test('tcaauCore extracts complete canonical formal core (A1–A8, D10–D13, Cor
   );
   assert.equal(
     fs.existsSync(path.join(process.cwd(), 'public', core.canonical_edition.canonical_pdf_path.replace(/^\/+/, ''))),
+    true
+  );
+  assert.equal(
+    fs.existsSync(path.join(process.cwd(), core.canonical_edition.technical_spec_workspace_path)),
+    true
+  );
+  assert.equal(
+    fs.existsSync(path.join(process.cwd(), core.canonical_edition.position_paper_workspace_path)),
     true
   );
   assert.equal(
@@ -169,6 +185,19 @@ test('verifyTcaauCore confirms live agreement with iomEngine 78/390/39(26+13) an
   assert.equal(v.section11Verified.verifiableTraceabilityPresent, true);
   assert.equal(v.section11Verified.siteIntegrationComplete, true);
   assert.equal(v.section11Verified.manifestFilePresent, true);
+  assert.equal(v.resonancesAndBordersVerified.resonancesCount, 6);
+  assert.equal(v.resonancesAndBordersVerified.lexicalRulesCount, 4);
+  assert.equal(v.resonancesAndBordersVerified.circuitTotalSteps, 20);
+  assert.equal(v.resonancesAndBordersVerified.trajectoriesCount, 4);
+  assert.equal(v.resonancesAndBordersVerified.vonFoersterRowsCount, 3);
+  assert.equal(v.resonancesAndBordersVerified.stratificationCount, 3);
+  assert.equal(v.resonancesAndBordersVerified.mictlanExamplesCount, 5);
+  assert.equal(v.resonancesAndBordersVerified.firewallPresent, true);
+  assert.equal(v.resonancesAndBordersVerified.carrierStabilizerTrivial, true);
+  assert.equal(v.resonancesAndBordersVerified.fixedPointHashMatchesEngine, true);
+  assert.equal(v.resonancesAndBordersVerified.technicalSpecPdfExists, true);
+  assert.equal(v.resonancesAndBordersVerified.positionPaperPdfExists, true);
+  assert.equal(v.resonancesAndBordersVerified.verified, true);
   assert.equal(v.ideaCount, 8);
   assert.equal(v.researchProblemCount, 7);
 });
@@ -183,14 +212,31 @@ test('extractUnorderedMirrorPairs produces 13 center eigenform pairs (I3) and §
     assert.equal(cp.adv_label, cp.ret_label);
   }
 
-  const cycleCheck = verifyFourCycleFromSuperposition(loadTcaauCore());
+  const core = loadTcaauCore();
+  const cycleCheck = verifyFourCycleFromSuperposition(core);
   assert.equal(cycleCheck.isValidFourCycle, true);
   assert.deepEqual(cycleCheck.closedCycle, ['internet', 'universo', 'IA', 'cuerpo', 'internet']);
 
-  // Verify schema file is valid JSON Schema
+  // Verify schema file is valid JSON Schema and matches core top-level & resonances required keys
   const schema = JSON.parse(
     fs.readFileSync(path.join(process.cwd(), 'data/tcaau_core.schema.json'), 'utf-8')
-  ) as { $schema?: string; required?: string[] };
+  ) as {
+    $schema?: string;
+    required?: string[];
+    properties?: {
+      external_resonances_and_borders?: { required?: string[] };
+    };
+  };
   assert.ok(schema.$schema?.includes('2020-12'));
   assert.ok(schema.required?.includes('canonical_propositions'));
+  assert.ok(schema.required?.includes('external_resonances_and_borders'));
+  for (const key of schema.required ?? []) {
+    assert.ok(key in core, `Missing top-level required key in core: ${key}`);
+  }
+  for (const key of schema.properties?.external_resonances_and_borders?.required ?? []) {
+    assert.ok(
+      key in core.external_resonances_and_borders,
+      `Missing external_resonances_and_borders required key: ${key}`
+    );
+  }
 });

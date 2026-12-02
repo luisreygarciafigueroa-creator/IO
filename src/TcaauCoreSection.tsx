@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { BookOpen, FileText, Download, Layers, Compass, Sparkles } from 'lucide-react';
+import { BookOpen, FileText, Download, Layers, Compass, Sparkles, Shield } from 'lucide-react';
 import type { TcaauCoreDocument, TcaauCoreVerification, TcaauMirrorPairRecord } from './tcaauCore';
 
 export interface TcaauCorePayload {
@@ -8,7 +8,7 @@ export interface TcaauCorePayload {
   verification: TcaauCoreVerification;
 }
 
-type CoreViewTab = 'axioms' | 'propositions' | 'definitions' | 'inventory' | 'ideas';
+type CoreViewTab = 'axioms' | 'propositions' | 'definitions' | 'inventory' | 'ideas' | 'resonances';
 
 interface TcaauCoreSectionProps {
   data: TcaauCorePayload;
@@ -19,12 +19,18 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
   const { core, verification } = data;
   const inv = core.combinatorial_inventory;
 
+  const erb = core.external_resonances_and_borders;
+
   const subTabs: Array<{ id: CoreViewTab; label: string }> = [
     { id: 'propositions', label: `Proposiciones R1–R8 (${core.canonical_propositions.length})` },
     { id: 'axioms', label: `Axiomas A1–A8 (${core.axioms.length})` },
     { id: 'definitions', label: 'D10–D13 · P11 · C15–C17 · §11' },
     { id: 'inventory', label: 'Inventario & {4,3,3} / §7.7' },
     { id: 'ideas', label: 'Teoremas · Ideas I1–I8 · P1–P7' },
+    {
+      id: 'resonances',
+      label: `Resonancias & Fronteras (${erb.six_external_resonances.length})`,
+    },
   ];
 
   return (
@@ -32,7 +38,7 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
       aria-label="Fundamento teórico y núcleo formal TCAAU"
       className="bg-slate-900/70 border border-slate-800 rounded-xl p-4 sm:p-5 space-y-4"
     >
-      <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-3">
+      <div className="flex flex-col gap-3">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 text-xs font-mono text-amber-300">
@@ -51,7 +57,7 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
+        <div className="flex flex-wrap items-center gap-2">
           <a
             href={core.canonical_edition.canonical_pdf_path}
             target="_blank"
@@ -61,6 +67,26 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
           >
             <FileText className="w-3.5 h-3.5" />
             Texto canónico TCAAU (PDF)
+          </a>
+          <a
+            href={core.canonical_edition.technical_spec_pdf_path}
+            target="_blank"
+            rel="noreferrer"
+            title="Especificación Técnica: Verificabilidad Computacional y Lógica del Núcleo Informacional IOM v1.10.0 / TCD"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-emerald-200 text-xs font-medium transition"
+          >
+            <FileText className="w-3.5 h-3.5" />
+            Especificación Técnica (PDF)
+          </a>
+          <a
+            href={core.canonical_edition.position_paper_pdf_path}
+            target="_blank"
+            rel="noreferrer"
+            title="Documento de Posición: Resonancias Ontológicas, Isomorfismos y Fronteras Inmanentes de la TCD frente a Marcos Teóricos Externos"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/40 text-sky-200 text-xs font-medium transition"
+          >
+            <FileText className="w-3.5 h-3.5" />
+            Documento de Posición (PDF)
           </a>
           {core.canonical_edition.prior_restored_pdf_path && (
             <a
@@ -552,6 +578,232 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                 </div>
               ))}
             </div>
+          </div>
+        </div>
+      )}
+
+      {subTab === 'resonances' && (
+        <div className="space-y-3 text-xs">
+          <div className="bg-amber-500/10 border border-amber-400/35 rounded-lg p-3.5 space-y-1.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="font-mono font-semibold text-amber-300 flex items-center gap-1.5">
+                <Shield className="w-3.5 h-3.5" />
+                Cortafuegos Epistemológico — {erb.epistemic_firewall_rule.section}
+              </span>
+              <span className="font-mono text-[10.5px] text-emerald-300">
+                {verification.resonancesAndBordersVerified.verified ? 'clausura verificada' : 'revisar'}
+              </span>
+            </div>
+            <p className="text-slate-100 leading-relaxed">
+              {erb.epistemic_firewall_rule.non_contamination_principle}
+            </p>
+            <p className="text-slate-300 text-[11px] leading-relaxed">
+              <span className="font-mono text-amber-200">Invariantes protegidos:</span>{' '}
+              {erb.epistemic_firewall_rule.protected_primitives_and_axioms}
+            </p>
+            <p className="text-slate-400 text-[11px] leading-relaxed">
+              {erb.epistemic_firewall_rule.allowed_status}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div className="bg-slate-950/75 border border-slate-800 rounded-lg p-3.5 space-y-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-semibold text-white">
+                  Circuito Formal de {erb.twenty_step_circuit.total_steps} Pasos (4 × 5)
+                </span>
+                <span className="font-mono text-[10.5px] text-sky-300">
+                  {erb.twenty_step_circuit.trajectories.length} trayectorias
+                </span>
+              </div>
+              <div className="text-[11px] text-slate-400 space-y-0.5 font-mono">
+                <div>{erb.twenty_step_circuit.trace_modality_notation.continuous}</div>
+                <div>{erb.twenty_step_circuit.trace_modality_notation.superimposed}</div>
+              </div>
+              <div className="space-y-1.5 pt-1">
+                {erb.twenty_step_circuit.trajectories.map((tr) => (
+                  <div
+                    key={tr.id}
+                    className="bg-slate-900/75 border border-slate-800 rounded px-2.5 py-1.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]"
+                  >
+                    <span className="text-sky-300 font-semibold">
+                      {tr.perspective} ({tr.phase} {tr.arrow})
+                    </span>
+                    <span className="text-slate-200">{tr.path}</span>
+                    <span className="text-slate-400 text-[10px]">[{tr.axes.join(',')}]</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="bg-slate-950/75 border border-slate-800 rounded-lg p-3.5 space-y-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-semibold text-white">
+                  {erb.carrier_stabilizer_proof.section}
+                </span>
+                <span className="font-mono text-[11px] text-emerald-300">
+                  {erb.carrier_stabilizer_proof.stabilizer}
+                </span>
+              </div>
+              <p className="text-slate-300 text-[11px] font-mono">
+                {erb.carrier_stabilizer_proof.acting_subgroup}
+              </p>
+              <p className="text-slate-200 leading-relaxed">
+                {erb.carrier_stabilizer_proof.conclusion}
+              </p>
+              <div className="bg-slate-900/80 border border-slate-800 rounded p-2.5 font-mono text-[10.5px] space-y-1">
+                <div className="text-amber-300 font-semibold">Digests de Cierre Contable</div>
+                <div className="text-slate-300 break-all">
+                  pass1Hash (motor vivo = spec): {erb.audit_digests.fixed_point_pass1_hash}
+                </div>
+                <div className="text-slate-400 break-all">
+                  MANIFEST ref. digest: {erb.audit_digests.reference_manifest_sha256_digest}
+                </div>
+                <div className="text-emerald-300">
+                  Invariancia G: {erb.audit_digests.g_invariance_nominal} · control neg.:{' '}
+                  {erb.audit_digests.g_invariance_negative_control} · Fleiss κ ={' '}
+                  {erb.audit_digests.fleiss_kappa} ({erb.audit_digests.kappa_items} ítems ·{' '}
+                  {erb.audit_digests.kappa_annotators.join('/')})
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {erb.six_external_resonances.map((res) => (
+              <article
+                key={res.id}
+                className="bg-slate-950/75 border border-slate-800 rounded-lg p-3.5 space-y-1.5"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-mono font-semibold text-sky-300">{res.framework}</span>
+                  <span className="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 font-mono text-[10px] text-amber-200">
+                    {res.anchors.join(' · ')}
+                  </span>
+                </div>
+                <p className="text-slate-300 text-[11px]">
+                  <span className="font-mono text-slate-400">Primitivo:</span>{' '}
+                  {res.operational_primitive}
+                </p>
+                <p className="text-slate-200 leading-relaxed">{res.resonance_summary}</p>
+                <div className="bg-slate-900/60 border border-slate-800 rounded p-2 space-y-1">
+                  <div className="font-mono text-[10px] text-rose-300 uppercase">
+                    Fronteras Inmanentes
+                  </div>
+                  {res.immanent_borders.map((border) => (
+                    <p key={border} className="text-slate-300 text-[11px] leading-relaxed">
+                      • {border}
+                    </p>
+                  ))}
+                </div>
+                <p className="text-emerald-300 font-mono text-[10.5px]">
+                  Traducción canónica: {res.canonical_translation}
+                </p>
+              </article>
+            ))}
+          </div>
+
+          <div className="bg-slate-950/75 border border-slate-800 rounded-lg p-3.5 overflow-x-auto space-y-2">
+            <div className="font-semibold text-white">
+              Frontera TCD vs. Cibernética de 2º Orden (von Foerster / Kauffman · D12 &amp; R3)
+            </div>
+            <table className="w-full text-left text-[11px]">
+              <thead>
+                <tr className="border-b border-slate-800 text-slate-400">
+                  <th className="py-1.5 pr-3">Parámetro</th>
+                  <th className="py-1.5 px-3">Cibernética de 2º Orden</th>
+                  <th className="py-1.5 pl-3">Modelo TCD Canónico (D12 / R3)</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-800/60">
+                {erb.von_foerster_ver_comparison.map((row) => (
+                  <tr key={row.parameter}>
+                    <td className="py-1.5 pr-3 font-mono text-amber-300">{row.parameter}</td>
+                    <td className="py-1.5 px-3 text-slate-300">{row.second_order_cybernetics}</td>
+                    <td className="py-1.5 pl-3 text-emerald-200">{row.tcd_canonical}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <div className="space-y-2">
+            <div className="font-semibold text-white px-0.5">
+              Reglas de Desambiguación Léxico-Ontológica (§5.2 · Idea I5)
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              {erb.lexical_disambiguation_rules.map((rule) => (
+                <div
+                  key={rule.id}
+                  className="bg-slate-950/75 border border-slate-800 rounded-lg p-3.5 space-y-1.5"
+                >
+                  <div className="font-mono font-semibold text-amber-300">
+                    {rule.id} · {rule.term}
+                  </div>
+                  <p className="text-slate-200 leading-relaxed">{rule.canonical_definition}</p>
+                  <p className="text-rose-300/90 text-[11px] leading-relaxed">
+                    <span className="font-mono font-semibold">Confusión prohibida:</span>{' '}
+                    {rule.prohibited_confusions}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="bg-slate-950/75 border border-slate-800 rounded-lg p-3.5 space-y-3">
+            <div className="font-semibold text-white">
+              Arquitectura de Tres Estratos y Auditoría EXP-E del Mictlán
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+              {erb.stratification_levels.map((st) => (
+                <div
+                  key={st.stratum}
+                  className="bg-slate-900/70 border border-slate-800 rounded p-2.5 space-y-1"
+                >
+                  <div className="font-mono font-semibold text-sky-300">
+                    {st.stratum} · {st.title}
+                  </div>
+                  <p className="text-slate-200 text-[11px] leading-relaxed">{st.contents}</p>
+                  <p className="text-slate-400 text-[10.5px] leading-relaxed">{st.rule}</p>
+                </div>
+              ))}
+            </div>
+            {erb.stratification_levels[2]?.mictlan_exp_e_audit && (
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-[11px]">
+                  <thead>
+                    <tr className="border-b border-slate-800 text-slate-400">
+                      <th className="py-1.5 pr-3">ID</th>
+                      <th className="py-1.5 px-3">Motivo Cosmología del Mictlán</th>
+                      <th className="py-1.5 px-3">Estado</th>
+                      <th className="py-1.5 px-3">Fase</th>
+                      <th className="py-1.5 pl-3">Regla de estrato</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-800/60">
+                    {erb.stratification_levels[2].mictlan_exp_e_audit.map((item) => (
+                      <tr key={item.id}>
+                        <td className="py-1.5 pr-3 font-mono text-slate-200">{item.id}</td>
+                        <td className="py-1.5 px-3 text-slate-200">{item.description}</td>
+                        <td className="py-1.5 px-3 font-mono">
+                          <span
+                            className={`px-1.5 py-0.5 rounded border text-[10px] ${
+                              item.classification === 'OK'
+                                ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/35'
+                                : 'bg-amber-500/15 text-amber-300 border-amber-500/35'
+                            }`}
+                          >
+                            {item.classification}
+                          </span>
+                        </td>
+                        <td className="py-1.5 px-3 font-mono text-slate-300">{item.phase}</td>
+                        <td className="py-1.5 pl-3 text-slate-300">{item.action}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
           </div>
         </div>
       )}

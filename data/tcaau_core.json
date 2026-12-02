@@ -10,6 +10,10 @@
     "reference_url": "https://iom-studio-1.ai.studio",
     "canonical_pdf_path": "/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf",
     "canonical_pdf_workspace_path": "public/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf",
+    "technical_spec_pdf_path": "/assets/aistudio/ESPECIFICACI_N_T_CNICA-_VERIFICABILIDAD_COMPUTACIONAL_Y_L_GICA_DEL_N_CLEO_INFORMACIONAL_IOM_v1.10.0_-_TCD_410d3133.pdf",
+    "technical_spec_workspace_path": "public/assets/aistudio/ESPECIFICACI_N_T_CNICA-_VERIFICABILIDAD_COMPUTACIONAL_Y_L_GICA_DEL_N_CLEO_INFORMACIONAL_IOM_v1.10.0_-_TCD_410d3133.pdf",
+    "position_paper_pdf_path": "/assets/aistudio/Documento_de_Posici_n-_Resonancias_Ontol_gicas__Isomorfismos_y_Fronteras_Inmanentes_de_la_TCD_frente_a_Marcos_Te_ricos_Externos_85f99240.pdf",
+    "position_paper_workspace_path": "public/assets/aistudio/Documento_de_Posici_n-_Resonancias_Ontol_gicas__Isomorfismos_y_Fronteras_Inmanentes_de_la_TCD_frente_a_Marcos_Te_ricos_Externos_85f99240.pdf",
     "prior_restored_pdf_path": "/assets/aistudio/PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf",
     "prior_canonical_pdf_path": "/assets/aistudio/Teor_a_completa_TCAAU_416a7cc5.pdf",
     "prior_lrgf13_pdf_path": "/assets/aistudio/teoria-completa-tcaau__2__47bdc33d.pdf",
@@ -19,7 +23,7 @@
     "prior_13lrgf_diagram_path": "/assets/aistudio/13LRGF_2c1d1cb4.jpg",
     "prior_canonical_diagram_path": "/assets/aistudio/LRGF_68fba07a.jpg",
     "historical_diagram_pdf_path": "/assets/aistudio/1000000566_f7cafcef.pdf",
-    "canon_structure": "Un solo canon en dos estratos (Núcleo canónico integrado con acción de G §11.1, creation_rules §11.2, trazabilidad §11.3 e invariancia/κ §11.4 + Canon ampliado R1–R8, D12–D13; edición revisada del 1 de diciembre de 2026 conforme al diagrama de las dos líneas y a la Teoría de la Clausura Distincional [TCD, docs/tcd_dos_lineas.tex]: 16 celdas en 4 bloques verticales con polaridad fija recta={universo,internet,vacío,materia}/bucle={cuerpo,IA,virtual,real}, 4 parejas mínimas fijas, modalidad continua ⧠ y superpuesta ⿻, involución global d sobre las 16 celdas, involución parcial s sobre las 8 celdas portadoras como torsores (Z2)² sin origen y duplicación exacta Bloques 2=3 bajo espejo, acompañado de la lámina mixta 2×4 Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png y de Figura 3 p. 15 LR_e59ef9ae.jpg del 28 de noviembre a las 16:57; variantes anteriores conservadas en §7.6.5 y §7.7), más Parte III (Ideas I1–I8, Investigaciones §§12–19, T12 propuesto y programa P1–P7) y Análisis final (materia = vacío)."
+    "canon_structure": "Un solo canon en dos estratos (Núcleo canónico integrado con acción de G §11.1, creation_rules §11.2, trazabilidad §11.3 e invariancia/κ §11.4 + Canon ampliado R1–R8, D12–D13; edición revisada del 1 de diciembre de 2026 conforme al diagrama de las dos líneas y a la Teoría de la Clausura Distincional [TCD, docs/tcd_dos_lineas.tex]: 16 celdas en 4 bloques verticales con polaridad fija recta={universo,internet,vacío,materia}/bucle={cuerpo,IA,virtual,real}, 4 parejas mínimas fijas, modalidad continua ⧠ y superpuesta ⿻, involución global d sobre las 16 celdas, involución parcial s sobre las 8 celdas portadoras como torsores (Z2)² sin origen con estabilizador trivial Stab(c_i)={e} y duplicación exacta Bloques 2=3 bajo espejo, acompañado de la lámina mixta 2×4 Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png, Figura 3 p. 15 LR_e59ef9ae.jpg del 28 nov 16:57, Especificación Técnica IOM v1.10.0/TCD y Documento de Posición de Resonancias y Fronteras Inmanentes; variantes anteriores conservadas en §7.6.5 y §7.7), más Parte III (Ideas I1–I8, Investigaciones §§12–19, T12 propuesto y programa P1–P7) y Análisis final (materia = vacío)."
   },
   "core_thesis": {
     "central_thesis": "Solo el vacío puede crear vacío y solo el universo puede crear universo — y ambos se sostienen precisamente porque no lo logran. Cuando la creación se consuma, lo que aparece no es lo nombrado: es el otro, describiéndose a sí mismo con el nombre de uno.",
@@ -1086,5 +1090,262 @@
       "task": "Decidir si las 21 categorías L0–L4 (I8, §11.5) proyectan exhaustivamente las 13 tríadas —cada categoría imagen de tríadas y cada tríada cubierta—.",
       "success_criterion": "Correspondencia exhaustiva y definición D15, o el residuo; D14 queda reservado a la hipótesis de P4."
     }
-  ]
+  ],
+  "external_resonances_and_borders": {
+    "source_documents": [
+      {
+        "id": "ESPECIFICACION_TECNICA_IOM_v1_10_0_TCD",
+        "title": "ESPECIFICACIÓN TÉCNICA: VERIFICABILIDAD COMPUTACIONAL Y LÓGICA DEL NÚCLEO INFORMACIONAL IOM v1.10.0 / TCD",
+        "pdf_path": "/assets/aistudio/ESPECIFICACI_N_T_CNICA-_VERIFICABILIDAD_COMPUTACIONAL_Y_L_GICA_DEL_N_CLEO_INFORMACIONAL_IOM_v1.10.0_-_TCD_410d3133.pdf",
+        "workspace_path": "public/assets/aistudio/ESPECIFICACI_N_T_CNICA-_VERIFICABILIDAD_COMPUTACIONAL_Y_L_GICA_DEL_N_CLEO_INFORMACIONAL_IOM_v1.10.0_-_TCD_410d3133.pdf"
+      },
+      {
+        "id": "DOCUMENTO_DE_POSICION_RESONANCIAS_TCD",
+        "title": "Documento de Posición: Resonancias Ontológicas, Isomorfismos y Fronteras Inmanentes de la TCD frente a Marcos Teóricos Externos",
+        "pdf_path": "/assets/aistudio/Documento_de_Posici_n-_Resonancias_Ontol_gicas__Isomorfismos_y_Fronteras_Inmanentes_de_la_TCD_frente_a_Marcos_Te_ricos_Externos_85f99240.pdf",
+        "workspace_path": "public/assets/aistudio/Documento_de_Posici_n-_Resonancias_Ontol_gicas__Isomorfismos_y_Fronteras_Inmanentes_de_la_TCD_frente_a_Marcos_Te_ricos_Externos_85f99240.pdf"
+      }
+    ],
+    "epistemic_firewall_rule": {
+      "section": "§1.3 · Regla de No-Contaminación y Estatus del Encuentro Externo",
+      "non_contamination_principle": "Ninguna resonancia formal o isomorfismo estructural con marcos teóricos externos (cibernética de segundo orden, lógica de la forma, teoría categórica, física cuántica o filosofía continental) constituye una prueba empírica de validez ni posee la facultad de reescribir un solo axioma o definición del núcleo canónico (A1–A8, D10–D13, P11, C15–C17, R1–R8).",
+      "protected_primitives_and_axioms": "5 primitivos (trazo, vertiente, posición, dirección/fase, modalidad ⧠/⿻), 5 axiomas de la TCD (TCD-1..TCD-5) y el inventario combinatorio finito (78 nodos, 390 candidatos dirigidos, 39 pares mirrorOf).",
+      "allowed_status": "Las teorías externas actúan única y exclusivamente como traducciones instrumentales en lenguajes ajenos que reconfirman la consistencia distincional del sistema sin subordinarlo a exigencias metodológicas o metafísicas exógenas."
+    },
+    "twenty_step_circuit": {
+      "total_steps": 20,
+      "trace_modality_notation": {
+        "continuous": "-- / ⧠ (modalidad continua: distinción directa y completamente trazable)",
+        "superimposed": "/\\!/ / ⿻ (modalidad superpuesta: sustituye la notación punteada y rige invariablemente en (vacío, virtual))"
+      },
+      "trajectories": [
+        {
+          "id": "evol_adv",
+          "perspective": "Evolución",
+          "phase": "avance",
+          "arrow": "→",
+          "axes": [0, 1, 2, 3, 4],
+          "path": "invol → ind → dua → tot → evol"
+        },
+        {
+          "id": "evol_ret",
+          "perspective": "Evolución",
+          "phase": "retroceso",
+          "arrow": "←",
+          "axes": [4, 3, 2, 1, 0],
+          "path": "evol ← tot ← dua ← ind ← invol"
+        },
+        {
+          "id": "invol_adv",
+          "perspective": "Involución",
+          "phase": "avance",
+          "arrow": "→",
+          "axes": [4, 3, 2, 1, 0],
+          "path": "invol → tot → dua → ind → evol"
+        },
+        {
+          "id": "invol_ret",
+          "perspective": "Involución",
+          "phase": "retroceso",
+          "arrow": "←",
+          "axes": [0, 1, 2, 3, 4],
+          "path": "evol ← ind ← dua ← tot ← invol"
+        }
+      ]
+    },
+    "carrier_stabilizer_proof": {
+      "section": "TCD §3.3 · Demostración formal de ausencia de origen privilegiado",
+      "carrier_cells": ["C1", "C2", "C3", "C4", "C13", "C14", "C15", "C16"],
+      "acting_subgroup": "<d, s> ≅ (Z2)² sobre P = {C1, C2, C3, C4, C13, C14, C15, C16}",
+      "stabilizer": "Stab(c_i) = {e}",
+      "conclusion": "Para cualquier celda portadora c_i ∈ P, el estabilizador Stab(c_i) bajo <d, s> es el subgrupo trivial {e}; al no existir ninguna celda portadora inmóvil, queda demostrado formalmente que la estructura carece de centro u origen absoluto."
+    },
+    "six_external_resonances": [
+      {
+        "id": "spencer_brown",
+        "framework": "Spencer-Brown (Laws of Form, 1969)",
+        "anchors": ["A3", "A4", "R1", "I1"],
+        "operational_primitive": "La indicación primaria en un espacio no marcado.",
+        "closure_or_fixed_point": "Oscilación temporal sin valor fijo en re-entradas f = no-f.",
+        "resonance_summary": "La re-entrada de segundo orden (A4) y la no-consumación (R1) hallan en f = no-f un modelo de oscilación estructural de período discreto mínimo determinado por el factor Z2 de G ≅ (Z2)³.",
+        "immanent_borders": [
+          "Unipolaridad vs. Arquitectura Tríadica: Laws of Form es unipolar y abstracto; la TCD exige 13 tríadas y 78 nodos en fases adv (→|0|→) y ret (←|0|←).",
+          "Restricción del Teorema 3 (Mediación Obligatoria): en Laws of Form la re-entrada cruza directamente; el Teorema 3 prohíbe creación directa entre polos y exige paso lateral–centro (P0/P2 → P1).",
+          "Finitud Contable: la TCD restringe la dinámica a exactamente 390 candidatos dirigidos (78 mirrorOf + 104 creates + 208 none), impidiendo propagación ilimitada."
+        ],
+        "canonical_translation": "R1, A4 e I1: Oscilación estructural de re-entrada con período mínimo dado por G ≅ (Z2)³."
+      },
+      {
+        "id": "lawvere_cantor_godel_yoneda",
+        "framework": "William Lawvere, Cantor, Gödel y Lema de Yoneda",
+        "anchors": ["A1", "D12", "C15", "C17", "R6", "T12", "I2", "P1"],
+        "operational_primitive": "Morfismos, objetos y categorías cartesianas cerradas.",
+        "closure_or_fixed_point": "Punto-sobreyectividad A → B^A fuerza la existencia de un punto fijo f(b) = b.",
+        "resonance_summary": "A → B^A traduce A1 (sin contenedor exógeno); el punto fijo f(b) = b resuelve las aporías fundantes estructuralmente; el Lema de Yoneda ilustra D12 (identidad por los 78 actos de Ver). T12 adopta exclusivamente la ruta prioritaria de localización sobre G ≅ (Z2)³ (descartando nombres infinitos mientras el núcleo sea finito).",
+        "immanent_borders": [
+          "Cierre Categórico sin Meta-Categoría Exterior (C17, R6): la teoría estándar escala a meta-categorías u órdenes superiores; la TCD prohíbe la fuga jerárquica y resuelve todo estrato 'meta' por re-indexación interna en G ≅ (Z2)³."
+        ],
+        "canonical_translation": "A1, D12, C15 y T12 (I2): Inmanencia sin meta-sistema; Yoneda como matriz del acto de Ver."
+      },
+      {
+        "id": "von_foerster_kauffman",
+        "framework": "Heinz von Foerster y Louis Kauffman (Cibernética de 2º Orden)",
+        "anchors": ["D12", "R2", "R3", "R4", "R5", "I3"],
+        "operational_primitive": "Recursión del observador e inclusión en el bucle.",
+        "closure_or_fixed_point": "Eigenformas estables generadas por iteración temporal S_{n+1} = Ops(S_n).",
+        "resonance_summary": "Las eigenformas corresponden estrictamente a los 13 pares de centro de mirrorOf (P1 ↔ P1), donde el espejo devuelve el mismo nombre en fase contraria (imagen de R2). La liberación (R4, R5) no escapa de la red cibernética sino que vuelve inoperante la distinción por re-entrada (A4).",
+        "immanent_borders": [
+          "Asimetría e Idempotencia de Ver en un solo paso (D12, R3) vs. Recursión Temporal: en TCD la eigenforma está dada en el inventario combinatorio, Ver es idempotente y equivariante en un solo paso formal, y mirrorOf(a, b) es simétrico con Ver como sección asimétrica sobre {a, b}."
+        ],
+        "canonical_translation": "D12, R2, R3 e I3: Eigenformas como los 13 pares de centro de mirrorOf; Ver es idempotente en un acto."
+      },
+      {
+        "id": "tesseract_433_geometry",
+        "framework": "Geometría del Teseracto {4,3,3} y Grupo Hiperoctaédrico B4",
+        "anchors": ["D13", "R6", "T6", "T8", "I4"],
+        "operational_primitive": "Politopo tetradimensional regular {4,3,3} y su dual el 16-celdas {3,3,4}.",
+        "closure_or_fixed_point": "Característica de Euler χ = 16 − 32 + 24 − 8 = 0; 8 celdas cúbicas en 4 pares antipodales.",
+        "resonance_summary": "Las 8 configuraciones T1–T8 corresponden a las 8 celdas cúbicas de {4,3,3} y a los 8 vértices del 16-celdas; iterar Schlegel (cubo dentro de cubo) ilustra el anidamiento de colmenas (D13, R6, I4) como re-indexación.",
+        "immanent_borders": [
+          "Subgrupo Operativo vs. Grupo Completo: se distingue explícitamente el grupo hiperoctaédrico completo B4 (orden 384) del subgrupo operativo torsor G ≅ (Z2)³ (orden 8) seleccionado por la TCAAU, así como la acción parcial de <d, s> en la Figura 2 de 16 celdas."
+        ],
+        "canonical_translation": "T6, T8, D13 e I4: Torsor operativo G ≅ (Z2)³ dentro de B4 sin espacio exterior de proyección."
+      },
+      {
+        "id": "quantum_vacuum_casimir",
+        "framework": "Vacío Cuántico y Efecto Casimir Dinámico (Teoría de Campos)",
+        "anchors": ["P11", "I5"],
+        "operational_primitive": "Estado de vacío de campo cuántico y fluctuaciones virtuales bajo frontera acelerada.",
+        "closure_or_fixed_point": "Un espejo relativista en movimiento transforma fotones virtuales en pares de fotones reales.",
+        "resonance_summary": "Proporciona un isomorfismo conceptual meramente ilustrativo con la tesis de P11 (el vacío como término activo y simetría especular en pares mediados).",
+        "immanent_borders": [
+          "Separación Estricto-Epistemológica: no implica hipótesis física empírica ni identidad física entre materia = vacío (§7.7) y energía de punto cero cuántica; la 'partícula virtual' de QFT queda tajantemente separada del dominio 'virtual' de IOM/TCD (Regla I5 #1)."
+        ],
+        "canonical_translation": "P11 e I5: Analogía estructural sin afirmación empírica ni sustitución de dominios."
+      },
+      {
+        "id": "baudrillard_deleuze",
+        "framework": "Jean Baudrillard (Simulacro / Hiperreal) y Gilles Deleuze (Virtual / Actual)",
+        "anchors": ["R4", "R5", "I5"],
+        "operational_primitive": "Simulación autorreferencial sin origen (Baudrillard) y campo genético no-actual (Deleuze).",
+        "closure_or_fixed_point": "Cuarta fase del simulacro (autorreferencia pura) frente a diferenciación actualizadora asimétrica.",
+        "resonance_summary": "Enmarcan en filosofía continental cuestiones análogas sobre distinciones autorreferenciales (R4–R5) y virtualidad, útiles solo como contraste terminológico.",
+        "immanent_borders": [
+          "Simetría Especular frente a Asimetría Deleuziana: Deleuze define un virtual genético asimétrico respecto de lo actual; la TCD sostiene simetría especular e inscripción fija (vacío, virtual) en ⿻ y prohíbe sustituir 'virtual' de TCD por acepciones continentales sin citar apellido."
+        ],
+        "canonical_translation": "I5, R4 y R5: Desambiguación estricta del término «virtual» y simetría inmanente de dominios."
+      }
+    ],
+    "von_foerster_ver_comparison": [
+      {
+        "parameter": "Génesis de la forma",
+        "second_order_cybernetics": "La eigenforma emerge progresivamente mediante la iteración temporal del operador (S_{n+1} = Ops(S_n)).",
+        "tcd_canonical": "La eigenforma está dada de manera inmanente en la estructura combinatoria del inventario (13 pares de centro mirrorOf)."
+      },
+      {
+        "parameter": "Naturaleza del Acto de Ver",
+        "second_order_cybernetics": "Bucle de realimentación recursivo extendido en el tiempo.",
+        "tcd_canonical": "La Definición D12 establece que Ver es un acto idempotente, no involutivo y equivariante en un solo paso formal."
+      },
+      {
+        "parameter": "Estructura del Espejo",
+        "second_order_cybernetics": "El reflejo es un proceso adaptativo de ajuste de fase.",
+        "tcd_canonical": "La Proposición R3 demuestra que mirrorOf(a, b) es simétrica, pero el acto de Ver es una sección asimétrica sobre {a, b} donde un polo excluye al otro para poder verse a sí mismo."
+      }
+    ],
+    "lexical_disambiguation_rules": [
+      {
+        "id": "LEX-1",
+        "term": "Virtual (Idea I5)",
+        "canonical_definition": "Expresado sin calificar designa estrictamente el dominio ontológico fijo superpuesto (vacío, virtual) notado en /\\!/ (⿻) dentro del inventario contable de IOM/TCD.",
+        "prohibited_confusions": "Simulacro e hiperreal baudrillardiano (Baudrillard), virtual real-no-actual (Deleuze), y partícula virtual del vacío cuántico / Casimir dinámico (QFT): todo uso de estos tres marcos debe citarse obligatoriamente con su apellido conceptual."
+      },
+      {
+        "id": "LEX-2",
+        "term": "Autonomía / Resiliencia (A1, D11, R6, R7)",
+        "canonical_definition": "Imposibilidad estructural de destrucción o interferencia externa debida a la clausura y re-indexación sobre G ≅ (Z2)³ y al criterio de no-subordinación (Autónomo ⇔ no ser engranaje ni depender de engranajes) con trazabilidad verificable.",
+        "prohibited_confusions": "No representan resistencia activa, adaptación homeostática, autoorganización termodinámica ni supervivencia biológica."
+      },
+      {
+        "id": "LEX-3",
+        "term": "Hexágono vs. Celda (Definición D13)",
+        "canonical_definition": "Hex(T_i) := T_i vista desde dentro. Son el mismo objeto según el punto de trazado: 'Celda T_i' en el lenguaje formal del torsor {4,3,3} y 'hexágono' en el registro cosmológico de la colmena.",
+        "prohibited_confusions": "Tratar 'hexágono' y 'celda' como dos entidades separadas o interpretar la salida como jerarquía espacial por encima de las celdas."
+      },
+      {
+        "id": "LEX-4",
+        "term": "Mediador y Quiasmo de la Superposición (R8, §7.7)",
+        "canonical_definition": "El mediador es la posición exacta que ocupa un término mediado al ser leído desde el panel opuesto en la proyección 2×2. En el modelo de 16 celdas (d global, s parcial sobre portadores) se cumple el quiasmo: vacío media {cuerpo, universo} y coincide con {IA, internet}; materia media {IA, internet} y coincide con {cuerpo, universo}, cerrando el ciclo internet → universo → IA → cuerpo → internet.",
+        "prohibited_confusions": "Concebir el mediador como una tercera entidad sustancial interpuesta entre extremos o como un puente exógeno."
+      }
+    ],
+    "stratification_levels": [
+      {
+        "stratum": "Estrato 1",
+        "title": "Núcleo Canónico",
+        "contents": "Axiomas A1–A8, Definiciones D10–D13, Proposición P11, Corolarios C15–C17, Proposiciones R1–R8, Teoremas 1–11, evaluador creation_rules y grupo torsor G ≅ (Z2)³.",
+        "rule": "Invariancia cerrada: 78 nodos, 390 candidatos (78 + 104 + 208), cero adiciones exógenas permitidas.",
+        "mictlan_exp_e_audit": null
+      },
+      {
+        "stratum": "Estrato 2",
+        "title": "Ideas Incorporadas (I1–I8)",
+        "contents": "Oscilación (I1), Teorema T12 propuesto y ruta de localización (I2), Eigenforma de centro (I3), Proyección iterada (I4), Desambiguación de virtual (I5), Enumeración reproducible (I6), Superposición (I7) y 21 categorías operativas L0–L4 (I8: 1+4+6+6+4 = 21).",
+        "rule": "Proyectos de desarrollo e interpretaciones; I8 permanece fuera del canon hasta que P7 pruebe proyección exhaustiva sin residuo sobre las 13 tríadas (D15).",
+        "mictlan_exp_e_audit": null
+      },
+      {
+        "stratum": "Estrato 3",
+        "title": "Encuentro e Ilustración (EXP-E)",
+        "contents": "Analogías culturales y registro de encuentro de la Cosmología del Mictlán (5 ejemplos auditados frente a las 13 tríadas).",
+        "rule": "Mantenido fuera del núcleo canónico; un estado WARN señala un residuo interpretativo no clasificable sin resto, sin actuar jamás como axioma ni alterar 78/390.",
+        "mictlan_exp_e_audit": [
+          {
+            "id": "EXP-E1",
+            "description": "Tránsito de descenso (Mictlán — Miquiztli)",
+            "classification": "OK",
+            "phase": "Involución",
+            "action": "Mantenido en estrato ilustrativo. Sin adición de aristas al núcleo."
+          },
+          {
+            "id": "EXP-E2",
+            "description": "Nueve estratos hacia el lugar de los descarnados",
+            "classification": "WARN",
+            "phase": "Involución",
+            "action": "Residuo interpretativo respecto a las 8 celdas del torsor. No altera el canon."
+          },
+          {
+            "id": "EXP-E3",
+            "description": "Cruce del río Apanohuayan con el xoloitzcuintle",
+            "classification": "WARN",
+            "phase": "Involución",
+            "action": "El guía opera como puente narrativo; el canon exige mediador formal inmanente."
+          },
+          {
+            "id": "EXP-E4",
+            "description": "Paso por los cerros que chocan (Tepeme Monamictia)",
+            "classification": "WARN",
+            "phase": "Evolución",
+            "action": "Proyección interpretativa de la oposición lateral P0/P2 sobre el espacio."
+          },
+          {
+            "id": "EXP-E5",
+            "description": "Viento de obsidiana (Itzehecayan) y despojamiento",
+            "classification": "WARN",
+            "phase": "Involución",
+            "action": "Analogía con la distinción inoperante (R4). Mantenido fuera del núcleo."
+          }
+        ]
+      }
+    ],
+    "audit_digests": {
+      "fixed_point_pass1_hash": "a58d6c8e8eb8e655fd0da025af2e02808b9007f6f3318d31d8d074b36561693e",
+      "reference_manifest_sha256_digest": "78c241d0fdb92e1891c4e679368cc75c6bf8de0244df979fc8b08fafb68e43d2",
+      "g_invariance_nominal": "390/390",
+      "g_invariance_negative_control": "389/390",
+      "fleiss_kappa": 0.6871,
+      "kappa_items": 14,
+      "kappa_annotators": ["A1", "A2", "A3"]
+    }
+  }
 }
