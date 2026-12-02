@@ -378,15 +378,15 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
               <p className="text-slate-300 text-[11px] leading-relaxed">
                 {core.tesseract_and_projections.two_lines_diagram_16.reading_rules.recta}{' '}
                 {core.tesseract_and_projections.two_lines_diagram_16.reading_rules.bucle}{' '}
-                {core.tesseract_and_projections.two_lines_diagram_16.reading_rules.punteadas}
+                {core.tesseract_and_projections.two_lines_diagram_16.reading_rules.superpuestas}
               </p>
               <div className="flex flex-wrap gap-1.5 text-[10.5px] font-mono">
                 <span className="px-2 py-0.5 rounded bg-sky-500/15 border border-sky-500/30 text-sky-200">
-                  {verification.twoLinesDiagramVerified.cellsCount} celdas · {verification.twoLinesDiagramVerified.linesCount} líneas
+                  {verification.twoLinesDiagramVerified.cellsCount} celdas · {verification.twoLinesDiagramVerified.linesCount} líneas · 8 ⧠ + 8 ⿻
                 </span>
                 <span className="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-200">
-                  Reflejo / Espejo / 180°:{' '}
-                  {verification.twoLinesDiagramVerified.verified ? 'exactos' : 'revisar'}
+                  d global · s parcial · Bloques 2=3:{' '}
+                  {verification.twoLinesDiagramVerified.verified ? 'verificados' : 'revisar'}
                 </span>
                 <span className="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-slate-300">
                   Mictlán: {verification.twoLinesDiagramVerified.mictlanAbsent ? 'ausente (canónico)' : 'presente'}

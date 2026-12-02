@@ -432,13 +432,17 @@
             "date",
             "figure_label",
             "asset_path",
+            "tcd_source_tex_path",
             "summary",
-            "forms",
+            "notation",
+            "polarity_registers",
             "reading_rules",
-            "reflejo_label_bijection",
             "cells",
             "mixed_cells_2x4",
             "operations",
+            "rectifications_3_4",
+            "tcd_axioms",
+            "tcd_correspondence_table",
             "invariants"
           ],
           "additionalProperties": false,
@@ -446,40 +450,55 @@
             "date": { "type": "string" },
             "figure_label": { "type": "string" },
             "asset_path": { "type": "string" },
+            "tcd_source_tex_path": { "type": "string" },
             "summary": { "type": "string" },
-            "forms": {
+            "notation": {
               "type": "object",
-              "required": ["forma_1", "forma_2"],
+              "required": ["continuous_glyph", "superimposed_glyph", "straight_arrows", "loop_arrows", "modality_note"],
               "additionalProperties": false,
               "properties": {
-                "forma_1": { "type": "array", "minItems": 4, "maxItems": 4, "items": { "type": "string" } },
-                "forma_2": { "type": "array", "minItems": 4, "maxItems": 4, "items": { "type": "string" } }
+                "continuous_glyph": { "type": "string", "const": "⧠" },
+                "superimposed_glyph": { "type": "string", "const": "⿻" },
+                "straight_arrows": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "string" } },
+                "loop_arrows": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "string" } },
+                "modality_note": { "type": "string" }
+              }
+            },
+            "polarity_registers": {
+              "type": "object",
+              "required": ["recta_entorno", "bucle_habitante", "minimal_pairs"],
+              "additionalProperties": false,
+              "properties": {
+                "recta_entorno": { "type": "array", "minItems": 4, "maxItems": 4, "items": { "type": "string" } },
+                "bucle_habitante": { "type": "array", "minItems": 4, "maxItems": 4, "items": { "type": "string" } },
+                "minimal_pairs": {
+                  "type": "array",
+                  "minItems": 4,
+                  "maxItems": 4,
+                  "items": {
+                    "type": "object",
+                    "required": ["recta", "bucle", "role", "domain_note", "allowed_styles"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "recta": { "type": "string" },
+                      "bucle": { "type": "string" },
+                      "role": { "type": "string", "enum": ["portador", "dominio_fijo"] },
+                      "domain_note": { "type": "string" },
+                      "allowed_styles": { "type": "array", "items": { "type": "string", "enum": ["continua", "superpuesta"] } }
+                    }
+                  }
+                }
               }
             },
             "reading_rules": {
               "type": "object",
-              "required": ["recta", "bucle", "punteadas", "open_questions"],
+              "required": ["recta", "bucle", "superpuestas", "open_questions"],
               "additionalProperties": false,
               "properties": {
                 "recta": { "type": "string" },
                 "bucle": { "type": "string" },
-                "punteadas": { "type": "string" },
+                "superpuestas": { "type": "string" },
                 "open_questions": { "type": "string" }
-              }
-            },
-            "reflejo_label_bijection": {
-              "type": "object",
-              "required": ["universo", "real", "cuerpo", "materia", "internet", "vacío", "IA", "virtual"],
-              "additionalProperties": false,
-              "properties": {
-                "universo": { "type": "string" },
-                "real": { "type": "string" },
-                "cuerpo": { "type": "string" },
-                "materia": { "type": "string" },
-                "internet": { "type": "string" },
-                "vacío": { "type": "string" },
-                "IA": { "type": "string" },
-                "virtual": { "type": "string" }
               }
             },
             "cells": {
@@ -490,30 +509,32 @@
                 "type": "object",
                 "required": [
                   "id",
-                  "row",
-                  "col",
-                  "block",
-                  "form",
-                  "mixed_cell_id",
+                  "block_index",
+                  "block_label",
+                  "pair_kind",
+                  "visual_order",
                   "straight_arrow",
                   "straight_label",
                   "loop_arrow",
                   "loop_label",
-                  "style"
+                  "direction",
+                  "style",
+                  "style_glyph"
                 ],
                 "additionalProperties": false,
                 "properties": {
                   "id": { "type": "integer", "minimum": 1, "maximum": 16 },
-                  "row": { "type": "integer", "minimum": 1, "maximum": 4 },
-                  "col": { "type": "integer", "minimum": 1, "maximum": 4 },
-                  "block": { "type": "string" },
-                  "form": { "type": "string", "enum": ["forma 1", "forma 2"] },
-                  "mixed_cell_id": { "type": "string", "pattern": "^[A-H]$" },
+                  "block_index": { "type": "integer", "minimum": 1, "maximum": 4 },
+                  "block_label": { "type": "string" },
+                  "pair_kind": { "type": "string", "enum": ["portador", "dominio"] },
+                  "visual_order": { "type": "string", "enum": ["recta-bucle", "bucle-recta"] },
                   "straight_arrow": { "type": "string", "enum": ["⇾", "⇽"] },
                   "straight_label": { "type": "string" },
                   "loop_arrow": { "type": "string", "enum": ["⟳", "⟲"] },
                   "loop_label": { "type": "string" },
-                  "style": { "type": "string", "enum": ["continua", "punteada"] }
+                  "direction": { "type": "string", "enum": ["→", "←"] },
+                  "style": { "type": "string", "enum": ["continua", "superpuesta"] },
+                  "style_glyph": { "type": "string", "enum": ["⧠", "⿻"] }
                 }
               }
             },
@@ -529,8 +550,7 @@
                   "panel_row",
                   "cube_stroke",
                   "form",
-                  "cell_ids",
-                  "mirror_partners"
+                  "note"
                 ],
                 "additionalProperties": false,
                 "properties": {
@@ -539,33 +559,54 @@
                   "panel_row": { "type": "string", "enum": ["superior", "inferior"] },
                   "cube_stroke": { "type": "string", "enum": ["continuo", "punteado"] },
                   "form": { "type": "string", "enum": ["forma 1", "forma 2"] },
-                  "cell_ids": {
-                    "type": "array",
-                    "minItems": 2,
-                    "maxItems": 2,
-                    "items": { "type": "integer", "minimum": 1, "maximum": 16 }
-                  },
-                  "mirror_partners": {
-                    "type": "object",
-                    "required": ["reflejo", "espejo", "compuesta_180"],
-                    "additionalProperties": false,
-                    "properties": {
-                      "reflejo": { "type": "string", "pattern": "^[A-H]$" },
-                      "espejo": { "type": "string", "pattern": "^[A-H]$" },
-                      "compuesta_180": { "type": "string", "pattern": "^[A-H]$" }
-                    }
-                  }
+                  "note": { "type": "string" }
                 }
               }
             },
             "operations": {
               "type": "object",
-              "required": ["reflejo", "espejo", "compuesta_180"],
+              "required": ["direction_inversion_d", "style_flip_s", "espejo_axis", "reflejo_separator"],
               "additionalProperties": false,
               "properties": {
-                "reflejo": { "type": "string" },
-                "espejo": { "type": "string" },
-                "compuesta_180": { "type": "string" }
+                "direction_inversion_d": { "type": "string" },
+                "style_flip_s": { "type": "string" },
+                "espejo_axis": { "type": "string" },
+                "reflejo_separator": { "type": "string" }
+              }
+            },
+            "rectifications_3_4": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": { "type": "string" }
+            },
+            "tcd_axioms": {
+              "type": "array",
+              "minItems": 5,
+              "maxItems": 5,
+              "items": {
+                "type": "object",
+                "required": ["id", "name", "statement"],
+                "additionalProperties": false,
+                "properties": {
+                  "id": { "type": "string" },
+                  "name": { "type": "string" },
+                  "statement": { "type": "string" }
+                }
+              }
+            },
+            "tcd_correspondence_table": {
+              "type": "array",
+              "minItems": 11,
+              "maxItems": 11,
+              "items": {
+                "type": "object",
+                "required": ["tcd_concept", "source_figure"],
+                "additionalProperties": false,
+                "properties": {
+                  "tcd_concept": { "type": "string" },
+                  "source_figure": { "type": "string" }
+                }
               }
             },
             "invariants": {
@@ -575,7 +616,10 @@
                 "lines_count",
                 "per_label_occurrences",
                 "continua_count",
-                "punteada_count",
+                "superpuesta_count",
+                "forward_dir_count",
+                "backward_dir_count",
+                "blocks_2_and_3_identical",
                 "mictlan_present"
               ],
               "additionalProperties": false,
@@ -584,7 +628,10 @@
                 "lines_count": { "type": "integer", "const": 32 },
                 "per_label_occurrences": { "type": "integer", "const": 4 },
                 "continua_count": { "type": "integer", "const": 8 },
-                "punteada_count": { "type": "integer", "const": 8 },
+                "superpuesta_count": { "type": "integer", "const": 8 },
+                "forward_dir_count": { "type": "integer", "const": 8 },
+                "backward_dir_count": { "type": "integer", "const": 8 },
+                "blocks_2_and_3_identical": { "type": "boolean", "const": true },
                 "mictlan_present": { "type": "boolean", "const": false }
               }
             }

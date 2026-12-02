@@ -142,19 +142,33 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
     model.twoLinesDiagram.assetPath,
     '/assets/aistudio/Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png'
   );
+  assert.equal(model.twoLinesDiagram.tcdSourceTexPath, 'docs/tcd_dos_lineas.tex');
+  assert.equal(model.twoLinesDiagram.notation.continuousGlyph, '⧠');
+  assert.equal(model.twoLinesDiagram.notation.superimposedGlyph, '⿻');
   assert.equal(model.twoLinesDiagram.cells.length, 16);
   assert.equal(model.twoLinesDiagram.mixedCells.length, 8);
+  assert.equal(model.twoLinesDiagram.tcdAxioms.length, 5);
+  assert.equal(model.twoLinesDiagram.rectifications34.length, 3);
+  assert.equal(model.twoLinesDiagram.tcdCorrespondenceTable.length, 11);
   assert.equal(model.twoLinesDiagram.verification.linesCount, 32);
   assert.equal(model.twoLinesDiagram.verification.continuaCount, 8);
-  assert.equal(model.twoLinesDiagram.verification.punteadaCount, 8);
+  assert.equal(model.twoLinesDiagram.verification.superpuestaCount, 8);
+  assert.equal(model.twoLinesDiagram.verification.forwardDirCount, 8);
+  assert.equal(model.twoLinesDiagram.verification.backwardDirCount, 8);
   assert.equal(model.twoLinesDiagram.verification.allLabelsExactlyFourTimes, true);
-  assert.equal(model.twoLinesDiagram.verification.allLabelsHaveOneOfEachArrow, true);
+  assert.equal(model.twoLinesDiagram.verification.fixedPolarityExact, true);
+  assert.equal(model.twoLinesDiagram.verification.minimalPairsExact, true);
+  assert.equal(model.twoLinesDiagram.verification.blocks2And3Identical, true);
+  assert.equal(model.twoLinesDiagram.verification.globalDirectionInvolutionDExact, true);
+  assert.equal(model.twoLinesDiagram.verification.partialStyleInvolutionSExact, true);
+  assert.equal(model.twoLinesDiagram.verification.carrierTorsorFreeAndTransitive, true);
+  assert.equal(model.twoLinesDiagram.verification.espejoSwapsCarriersFixesDomains, true);
   assert.equal(model.twoLinesDiagram.verification.mictlanPresent, false);
-  assert.equal(model.twoLinesDiagram.verification.reflejoExact, true);
-  assert.equal(model.twoLinesDiagram.verification.espejoExact, true);
-  assert.equal(model.twoLinesDiagram.verification.compuesta180PreservesLabels, true);
   assert.equal(model.twoLinesDiagram.verification.mixedCellsComplete, true);
   assert.equal(model.twoLinesDiagram.verification.verified, true);
+  // Spot check s null on fixed domain cell #5 and defined on carrier cell #1
+  assert.equal(model.twoLinesDiagram.cells.find((c) => c.id === 1)?.partners.s, 14);
+  assert.equal(model.twoLinesDiagram.cells.find((c) => c.id === 5)?.partners.s, null);
 
   const expectedByCell: Record<
     string,

@@ -1743,12 +1743,33 @@ export default function App() {
                 const twoLines = tesseractData.twoLinesDiagram;
                 const activeCell =
                   twoLines.cells.find((c) => c.id === selectedTwoLineCellId) ?? twoLines.cells[0];
-                const activeMixed = twoLines.mixedCells.find((m) => m.id === activeCell.mixedCellId);
                 const cellById = new Map(twoLines.cells.map((c) => [c.id, c]));
+                const blocks: Array<{
+                  blockIndex: 1 | 2 | 3 | 4;
+                  title: string;
+                  separatorAfter?: 'reflejo' | 'espejo';
+                }> = [
+                  { blockIndex: 1, title: 'Bloque 1 · Portadores superiores (recta–bucle)', separatorAfter: 'reflejo' },
+                  { blockIndex: 2, title: 'Bloque 2 · Dominios fijos superiores (bucle–recta)', separatorAfter: 'espejo' },
+                  { blockIndex: 3, title: 'Bloque 3 · Dominios fijos inferiores (recta–bucle · idéntico a Bloque 2)', separatorAfter: 'reflejo' },
+                  { blockIndex: 4, title: 'Bloque 4 · Portadores inferiores (bucle–recta)' },
+                ];
+                const renderCellPair = (cell: typeof activeCell) => {
+                  const straightStr = `${cell.straightArrow} ${cell.styleGlyph} ${cell.straightLabel}`;
+                  const loopStr = `${cell.loopArrow} ${cell.styleGlyph} ${cell.loopLabel}`;
+                  return cell.visualOrder === 'recta-bucle'
+                    ? { first: straightStr, second: loopStr }
+                    : { first: loopStr, second: straightStr };
+                };
+                const activePair = renderCellPair(activeCell);
+                const dTarget = cellById.get(activeCell.partners.d);
+                const sTarget = activeCell.partners.s !== null ? cellById.get(activeCell.partners.s) : null;
+                const espejoTarget = cellById.get(activeCell.partners.espejo);
+
                 return (
                   <section
                     data-testid="two-lines-explorer"
-                    aria-label="Explorador de Figura 2 — Edición de las Dos Líneas"
+                    aria-label="Explorador de Figura 2 — Edición revisada de las Dos Líneas & TCD"
                     className="bg-slate-950/80 border border-sky-500/35 rounded-xl p-4 space-y-4"
                   >
                     <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-3">
@@ -1758,11 +1779,10 @@ export default function App() {
                             {twoLines.figureLabel}
                           </span>
                           <span className="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 font-mono text-[10.5px] text-emerald-200">
-                            {twoLines.verification.cellsCount} celdas · {twoLines.verification.linesCount} líneas ·{' '}
-                            {twoLines.mixedCells.length} Celdas A–H
+                            {twoLines.verification.cellsCount} celdas · {twoLines.verification.linesCount} líneas · 8 ⧠ + 8 ⿻
                           </span>
                           <span className="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 font-mono text-[10.5px] text-slate-300">
-                            {twoLines.verification.verified ? 'Simetrías verificadas' : 'En revisión'}
+                            {twoLines.verification.verified ? 'Polaridad fija y simetría parcial verificadas' : 'En revisión'}
                           </span>
                         </div>
                         <p className="text-xs text-slate-300 leading-relaxed max-w-4xl">
@@ -1770,94 +1790,133 @@ export default function App() {
                         </p>
                       </div>
                       <div className="flex flex-wrap gap-1.5 text-[10.5px] font-mono shrink-0">
-                        <span className="px-2 py-1 rounded bg-slate-900 border border-slate-700 text-amber-200">
-                          Forma 1: {twoLines.forms.forma1.join(' · ')}
-                        </span>
                         <span className="px-2 py-1 rounded bg-slate-900 border border-slate-700 text-sky-200">
-                          Forma 2: {twoLines.forms.forma2.join(' · ')}
+                          Recta (entorno): {twoLines.polarityRegisters.rectaEntorno.join(' · ')}
+                        </span>
+                        <span className="px-2 py-1 rounded bg-slate-900 border border-slate-700 text-emerald-200">
+                          Bucle (habitante): {twoLines.polarityRegisters.bucleHabitante.join(' · ')}
                         </span>
                       </div>
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-[11px]">
                       <div className="bg-slate-900/70 border border-slate-800 rounded-lg p-2.5 text-slate-300">
-                        <span className="font-mono font-semibold text-sky-300 block mb-0.5">Recta (⇾ / ⇽)</span>
+                        <span className="font-mono font-semibold text-sky-300 block mb-0.5">Recta — Entorno (⇾ / ⇽)</span>
                         {twoLines.readingRules.recta}
                       </div>
                       <div className="bg-slate-900/70 border border-slate-800 rounded-lg p-2.5 text-slate-300">
-                        <span className="font-mono font-semibold text-emerald-300 block mb-0.5">Bucle (⟳ / ⟲)</span>
+                        <span className="font-mono font-semibold text-emerald-300 block mb-0.5">Bucle — Habitante (⟳ / ⟲)</span>
                         {twoLines.readingRules.bucle}
                       </div>
                       <div className="bg-slate-900/70 border border-slate-800 rounded-lg p-2.5 text-slate-300">
-                        <span className="font-mono font-semibold text-amber-300 block mb-0.5">Continuo vs Punteado</span>
-                        {twoLines.readingRules.punteadas}
+                        <span className="font-mono font-semibold text-amber-300 block mb-0.5">Modalidad ⧠ continua / ⿻ superpuesta</span>
+                        {twoLines.readingRules.superpuestas}
                       </div>
                     </div>
 
                     <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
-                      <div className="xl:col-span-8 space-y-2 min-w-0">
+                      <div className="xl:col-span-8 space-y-2.5 min-w-0">
                         <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-slate-400">
-                          <span>Retícula 4×4 en cuatro bloques (pulsa una celda para trazar Reflejo / Espejo / 180°)</span>
+                          <span>4 bloques verticales (pulsa una celda para inspeccionar d global, s parcial y espejo)</span>
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="text-sky-300">● Seleccionada</span>
-                            <span className="text-emerald-300">● Reflejo H</span>
-                            <span className="text-amber-300">● Espejo V</span>
-                            <span className="text-violet-300">● Compuesta 180°</span>
+                            <span className="text-sky-300">● Activa</span>
+                            <span className="text-emerald-300">● d (→↔←)</span>
+                            <span className="text-amber-300">● s (⧠↔⿻)</span>
+                            <span className="text-violet-300">● Espejo</span>
                           </div>
                         </div>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
-                          {twoLines.cells.map((cell) => {
-                            const isSelected = cell.id === activeCell.id;
-                            const isReflejo = cell.id === activeCell.partners.reflejo;
-                            const isEspejo = cell.id === activeCell.partners.espejo;
-                            const isComp = cell.id === activeCell.partners.compuesta180;
-                            const borderClass = isSelected
-                              ? 'border-sky-400 bg-sky-500/15 ring-1 ring-sky-400/50'
-                              : isReflejo
-                              ? 'border-emerald-400/70 bg-emerald-500/10'
-                              : isEspejo
-                              ? 'border-amber-400/70 bg-amber-500/10'
-                              : isComp
-                              ? 'border-violet-400/70 bg-violet-500/10'
-                              : 'border-slate-800 bg-slate-900/75 hover:border-slate-600';
-                            const strokeToken = cell.style === 'continua' ? '_' : '...';
-                            const roleTag = isSelected
-                              ? 'Activa'
-                              : isReflejo
-                              ? 'Reflejo'
-                              : isEspejo
-                              ? 'Espejo'
-                              : isComp
-                              ? '180°'
-                              : null;
+
+                        <div className="space-y-2">
+                          {blocks.map((blk) => {
+                            const blockCells = twoLines.cells.filter((c) => c.blockIndex === blk.blockIndex);
                             return (
-                              <button
-                                key={cell.id}
-                                type="button"
-                                onClick={() => setSelectedTwoLineCellId(cell.id)}
-                                className={`text-left rounded-lg border p-2.5 transition cursor-pointer min-w-0 ${borderClass}`}
-                              >
-                                <div className="flex items-center justify-between gap-1 text-[10px] font-mono mb-1">
-                                  <span className="text-slate-300 font-semibold">
-                                    #{cell.id} · Celda {cell.mixedCellId}
-                                  </span>
-                                  <span
-                                    className={`px-1.5 py-0.2 rounded ${
-                                      cell.style === 'continua'
-                                        ? 'bg-slate-800 text-slate-200'
-                                        : 'bg-slate-950 text-sky-300 border border-dashed border-sky-500/40'
-                                    }`}
-                                  >
-                                    {roleTag ?? (cell.style === 'continua' ? 'continua' : 'punteada')}
-                                  </span>
+                              <div key={blk.blockIndex} className="space-y-2">
+                                <div className="bg-slate-900/45 border border-slate-800/90 rounded-lg p-2.5 space-y-2">
+                                  <div className="flex items-center justify-between gap-2 text-[10.5px] font-mono text-slate-400">
+                                    <span>{blk.title}</span>
+                                    <span className="text-slate-500">
+                                      {blk.blockIndex === 1 || blk.blockIndex === 4
+                                        ? 'parejas portadoras · (Z₂)²-torsor'
+                                        : 'dominios fijos · pares Z₂'}
+                                    </span>
+                                  </div>
+                                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+                                    {blockCells.map((cell) => {
+                                      const isSelected = cell.id === activeCell.id;
+                                      const isD = cell.id === activeCell.partners.d;
+                                      const isS = activeCell.partners.s !== null && cell.id === activeCell.partners.s;
+                                      const isEspejo = cell.id === activeCell.partners.espejo;
+                                      const borderClass = isSelected
+                                        ? 'border-sky-400 bg-sky-500/15 ring-1 ring-sky-400/50'
+                                        : isD && isEspejo
+                                        ? 'border-emerald-400/75 bg-emerald-500/10'
+                                        : isD
+                                        ? 'border-emerald-400/70 bg-emerald-500/10'
+                                        : isS
+                                        ? 'border-amber-400/70 bg-amber-500/10'
+                                        : isEspejo
+                                        ? 'border-violet-400/70 bg-violet-500/10'
+                                        : 'border-slate-800 bg-slate-900/80 hover:border-slate-600';
+                                      const roleTag = isSelected
+                                        ? 'Activa'
+                                        : isD && isEspejo
+                                        ? 'd / Espejo'
+                                        : isD
+                                        ? 'd'
+                                        : isS
+                                        ? 's'
+                                        : isEspejo
+                                        ? 'Espejo'
+                                        : null;
+                                      const pairLines = renderCellPair(cell);
+                                      return (
+                                        <button
+                                          key={cell.id}
+                                          type="button"
+                                          data-testid={`two-line-cell-${cell.id}`}
+                                          onClick={() => setSelectedTwoLineCellId(cell.id)}
+                                          className={`text-left rounded-lg border p-2 transition cursor-pointer min-w-0 ${borderClass}`}
+                                        >
+                                          <div className="flex items-center justify-between gap-1 text-[10px] font-mono mb-1">
+                                            <span className="text-slate-300 font-semibold whitespace-nowrap">
+                                              #{cell.id}
+                                            </span>
+                                            <span
+                                              className={`px-1.5 py-0.2 rounded whitespace-nowrap ${
+                                                cell.style === 'continua'
+                                                  ? 'bg-slate-800 text-slate-200'
+                                                  : 'bg-slate-950 text-sky-300 border border-sky-500/40'
+                                              }`}
+                                            >
+                                              {roleTag ?? `${cell.styleGlyph} ${cell.style}`}
+                                            </span>
+                                          </div>
+                                          <div className="font-mono text-[11px] text-white truncate">
+                                            ( {pairLines.first} )
+                                          </div>
+                                          <div className="font-mono text-[11px] text-slate-300 truncate">
+                                            ( {pairLines.second} )
+                                          </div>
+                                        </button>
+                                      );
+                                    })}
+                                  </div>
                                 </div>
-                                <div className="font-mono text-[11px] text-white truncate">
-                                  ( {cell.straightArrow} {strokeToken} {cell.straightLabel} )
-                                </div>
-                                <div className="font-mono text-[11px] text-slate-300 truncate">
-                                  ( {cell.loopArrow} {strokeToken} {cell.loopLabel} )
-                                </div>
-                              </button>
+                                {blk.separatorAfter === 'reflejo' && (
+                                  <div className="flex items-center gap-3 px-2 text-[10.5px] font-mono text-slate-400">
+                                    <div className="h-px flex-1 border-t border-dashed border-slate-700" />
+                                    <span>--- reflejo ---</span>
+                                    <div className="h-px flex-1 border-t border-dashed border-slate-700" />
+                                  </div>
+                                )}
+                                {blk.separatorAfter === 'espejo' && (
+                                  <div className="flex items-center gap-3 px-2 py-0.5 text-[11px] font-mono font-semibold text-amber-300">
+                                    <div className="h-px flex-1 bg-amber-500/45" />
+                                    <span>--- espejo (Bloques 1↔4 permutan · Bloques 2=3 identidad) ---</span>
+                                    <div className="h-px flex-1 bg-amber-500/45" />
+                                  </div>
+                                )}
+                              </div>
                             );
                           })}
                         </div>
@@ -1866,56 +1925,85 @@ export default function App() {
                       <div className="xl:col-span-4 bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 space-y-3 text-xs min-w-0">
                         <div className="flex items-center justify-between gap-2">
                           <span className="font-mono font-semibold text-sky-300">
-                            Celda #{activeCell.id} · Bloque {activeCell.block}
+                            Celda #{activeCell.id} · Bloque {activeCell.blockIndex}
                           </span>
                           <span className="px-2 py-0.5 rounded bg-slate-950 border border-slate-700 font-mono text-[10.5px] text-slate-200 shrink-0 whitespace-nowrap">
-                            {activeCell.form}
+                            {activeCell.pairKind === 'portador' ? 'portador (Z₂)²' : 'dominio fijo Z₂'}
                           </span>
                         </div>
 
                         <div className="bg-slate-950/90 border border-slate-800 rounded-lg p-2.5 font-mono text-xs space-y-1">
-                          <div className="text-white">
-                            Recta: ( {activeCell.straightArrow} {activeCell.style === 'continua' ? '_' : '...'}{' '}
-                            {activeCell.straightLabel} )
-                          </div>
-                          <div className="text-emerald-300">
-                            Bucle: ( {activeCell.loopArrow} {activeCell.style === 'continua' ? '_' : '...'}{' '}
-                            {activeCell.loopLabel} )
-                          </div>
+                          <div className="text-white">( {activePair.first} )</div>
+                          <div className="text-emerald-300">( {activePair.second} )</div>
                           <div className="text-[11px] text-slate-400 pt-1">
-                            Lámina mixta: <span className="text-sky-300 font-semibold">Celda {activeCell.mixedCellId}</span>{' '}
-                            (cubo {activeMixed?.cubeStroke ?? activeCell.style}, estilo {activeCell.style})
+                            Orden visual: <span className="text-slate-200">{activeCell.visualOrder}</span> · Dirección:{' '}
+                            <span className="text-sky-300">{activeCell.direction}</span> · Estilo:{' '}
+                            <span className="text-amber-300">{activeCell.styleGlyph} {activeCell.style}</span>
                           </div>
                         </div>
 
-                        <div className="space-y-1.5 text-[11px]">
-                          {(
-                            [
-                              { label: 'Reflejo H', targetId: activeCell.partners.reflejo, cls: 'text-emerald-300 border-emerald-500/35 bg-emerald-500/10' },
-                              { label: 'Espejo V', targetId: activeCell.partners.espejo, cls: 'text-amber-300 border-amber-500/35 bg-amber-500/10' },
-                              { label: 'Compuesta 180°', targetId: activeCell.partners.compuesta180, cls: 'text-violet-300 border-violet-500/35 bg-violet-500/10' },
-                            ] as const
-                          ).map((rel) => {
-                            const target = cellById.get(rel.targetId);
-                            if (!target) return null;
-                            return (
-                              <button
-                                key={rel.label}
-                                type="button"
-                                onClick={() => setSelectedTwoLineCellId(target.id)}
-                                className={`w-full text-left rounded-lg border px-2.5 py-1.5 font-mono transition hover:brightness-110 cursor-pointer ${rel.cls}`}
-                              >
-                                <div className="flex items-center justify-between">
-                                  <span className="font-semibold">{rel.label} → #{target.id} (Celda {target.mixedCellId})</span>
-                                  <span>{target.straightLabel} / {target.loopLabel}</span>
-                                </div>
-                              </button>
-                            );
-                          })}
+                        <div className="space-y-1.5 text-[11px]" data-testid="two-line-inspector-ops">
+                          {dTarget && (
+                            <button
+                              type="button"
+                              onClick={() => setSelectedTwoLineCellId(dTarget.id)}
+                              className="w-full text-left rounded-lg border border-emerald-500/35 bg-emerald-500/10 text-emerald-200 px-2.5 py-1.5 font-mono transition hover:brightness-110 cursor-pointer"
+                            >
+                              <div className="flex items-center justify-between gap-2">
+                                <span className="font-semibold">d (global →↔←) → #{dTarget.id}</span>
+                                <span>{dTarget.direction} · {dTarget.styleGlyph}</span>
+                              </div>
+                            </button>
+                          )}
+
+                          {sTarget ? (
+                            <button
+                              type="button"
+                              onClick={() => setSelectedTwoLineCellId(sTarget.id)}
+                              className="w-full text-left rounded-lg border border-amber-500/35 bg-amber-500/10 text-amber-200 px-2.5 py-1.5 font-mono transition hover:brightness-110 cursor-pointer"
+                            >
+                              <div className="flex items-center justify-between gap-2">
+                                <span className="font-semibold">s (portador ⧠↔⿻) → #{sTarget.id}</span>
+                                <span>{sTarget.direction} · {sTarget.styleGlyph}</span>
+                              </div>
+                            </button>
+                          ) : (
+                            <div
+                              data-testid="two-line-s-undefined"
+                              className="w-full rounded-lg border border-slate-700 bg-slate-950/70 text-slate-400 px-2.5 py-1.5 font-mono"
+                            >
+                              s (volteo ⧠↔⿻): No definido en dominio fijo ({activeCell.styleGlyph} constante)
+                            </div>
+                          )}
+
+                          {espejoTarget && (
+                            <button
+                              type="button"
+                              onClick={() => setSelectedTwoLineCellId(espejoTarget.id)}
+                              className="w-full text-left rounded-lg border border-violet-500/35 bg-violet-500/10 text-violet-200 px-2.5 py-1.5 font-mono transition hover:brightness-110 cursor-pointer"
+                            >
+                              <div className="flex items-center justify-between gap-2">
+                                <span className="font-semibold">Espejo → #{espejoTarget.id} (Bloque {espejoTarget.blockIndex})</span>
+                                <span>{espejoTarget.straightLabel} / {espejoTarget.loopLabel}</span>
+                              </div>
+                            </button>
+                          )}
                         </div>
 
-                        <div className="text-[10.5px] text-slate-400 leading-relaxed border-t border-slate-800 pt-2">
-                          {twoLines.readingRules.openQuestions}
+                        <div className="border-t border-slate-800 pt-2.5 space-y-1.5">
+                          <div className="font-mono text-[10.5px] font-semibold text-amber-300">
+                            Rectificaciones TCD §3.4
+                          </div>
+                          <ul className="space-y-1 text-[10.5px] text-slate-300 leading-relaxed list-disc pl-4">
+                            {twoLines.rectifications34.map((item, idx) => (
+                              <li key={idx}>{item}</li>
+                            ))}
+                          </ul>
+                        </div>
+
+                        <div className="border-t border-slate-800 pt-2 text-[10.5px] text-slate-400 leading-relaxed">
+                          <span className="font-mono text-sky-300">5 Axiomas TCD ({twoLines.tcdSourceTexPath}): </span>
+                          {twoLines.tcdAxioms.map((ax) => `${ax.name}`).join(' · ')}
                         </div>
                       </div>
                     </div>

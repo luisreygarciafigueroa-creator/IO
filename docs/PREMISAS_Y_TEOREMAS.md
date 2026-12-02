@@ -114,8 +114,8 @@ Teoremas del núcleo combinatorio TCAAU (`data/tcaau_core.json`, verificados en 
 | Premisas tabuladas IOM | `data/iom_spec.json` |
 | Núcleo formal TCAAU legible por máquina | `data/tcaau_core.json`, `data/tcaau_core.schema.json`, `src/tcaauCore.ts`, `src/tcaauCore.test.ts` |
 | Motor determinista e invariancia | `src/iomEngine.ts`, `server.ts` |
-| Reglas `mirrorOf` / `creates` y `{4,3,3}` (`2 × 4` y dos líneas) | `src/iomEngine.ts`, `src/iomEngine.test.ts`, Figura 2 `Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png` (1 dic 2026; Figura 3 p. 15 `LR_e59ef9ae.jpg`; previas en `§7.6.5`: `Figura_3___imagen_del_28_de_noviembre__21_17__1__647c514b.jpg`, `LRGF13_73e96eed.jpg`, `13LRGF_2c1d1cb4.jpg`, `LRGF_68fba07a.jpg`, `6dr__1__0283eca1.jpg`) |
+| Reglas `mirrorOf` / `creates` y `{4,3,3}` (`2 × 4` y dos líneas revisado TCD) | `src/iomEngine.ts`, `src/iomEngine.test.ts`, [`tcd_dos_lineas.tex`](tcd_dos_lineas.tex) (polaridad fija, `⧠`/`⿻`, $d$ global, $s$ parcial, rectificaciones `§3.4`), Figura 2 `Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png` (Figura 3 p. 15 `LR_e59ef9ae.jpg`; previas en `§7.6.5`) |
 | Grafo dinámico D3 y panel TCAAU | `src/tesseractFlowGraph.ts`, `src/TesseractFlowchart.tsx`, `src/TcaauCoreSection.tsx` |
 | Validez semántica (mundo real, residuo) | `datasets/independent_eval/` |
 | Sentido cosmológico y no-subordinación | [`COSMOLOGIA_DEL_MICTLAN.md`](COSMOLOGIA_DEL_MICTLAN.md), [`DICTAMEN_CRITERIO_DE_REALIDAD_POR_NO_SUBORDINACION.md`](DICTAMEN_CRITERIO_DE_REALIDAD_POR_NO_SUBORDINACION.md) |
-| Tratado y reconstrucción TCAAU | [`TCAAU.md`](TCAAU.md), [`TCAAU_RECONSTRUCCION_ACADEMICA.md`](TCAAU_RECONSTRUCCION_ACADEMICA.md) |
+| Tratado, TCD y reconstrucción TCAAU | [`TCAAU.md`](TCAAU.md), [`TCAAU_RECONSTRUCCION_ACADEMICA.md`](TCAAU_RECONSTRUCCION_ACADEMICA.md), [`tcd_dos_lineas.tex`](tcd_dos_lineas.tex) |

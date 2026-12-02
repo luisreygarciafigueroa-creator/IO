@@ -139,9 +139,13 @@ test('verifyTcaauCore confirms live agreement with iomEngine 78/390/39(26+13) an
   assert.equal(v.twoLinesDiagramVerified.mixedCellsCount, 8);
   assert.equal(v.twoLinesDiagramVerified.linesCount, 32);
   assert.equal(v.twoLinesDiagramVerified.allLabelsExactlyFourTimes, true);
-  assert.equal(v.twoLinesDiagramVerified.reflejoExact, true);
-  assert.equal(v.twoLinesDiagramVerified.espejoExact, true);
-  assert.equal(v.twoLinesDiagramVerified.compuesta180PreservesLabels, true);
+  assert.equal(v.twoLinesDiagramVerified.fixedPolarityExact, true);
+  assert.equal(v.twoLinesDiagramVerified.minimalPairsExact, true);
+  assert.equal(v.twoLinesDiagramVerified.blocks2And3Identical, true);
+  assert.equal(v.twoLinesDiagramVerified.globalDirectionInvolutionDExact, true);
+  assert.equal(v.twoLinesDiagramVerified.partialStyleInvolutionSExact, true);
+  assert.equal(v.twoLinesDiagramVerified.carrierTorsorFreeAndTransitive, true);
+  assert.equal(v.twoLinesDiagramVerified.espejoSwapsCarriersFixesDomains, true);
   assert.equal(v.twoLinesDiagramVerified.mictlanAbsent, true);
   assert.equal(v.twoLinesDiagramVerified.verified, true);
 
