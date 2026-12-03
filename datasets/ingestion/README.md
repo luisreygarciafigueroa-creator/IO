@@ -1,6 +1,6 @@
 # Ingesta guiada de dominios externos
 
-> **Fundamento teórico:** **TCAAU** — [`PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf`](../../public/assets/aistudio/PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf) · [`docs/TCAAU.md`](../../docs/TCAAU.md) · [`data/tcaau_core.json`](../../data/tcaau_core.json). Esta carpeta pertenece al orden del **encuentro** (alineación hacia la ontología canónica de 78 nodos) y no reescribe las definiciones canónicas (`I5` / `§12–§17`).
+> **Fundamento teórico:** **TCAAU / TCD v1.10.0** — [`Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf`](../../public/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf) · [`docs/TCAAU.md`](../../docs/TCAAU.md) · [`data/tcaau_core.json`](../../data/tcaau_core.json). Esta carpeta pertenece al orden del **encuentro** (alineación hacia la ontología canónica de 78 nodos) y no reescribe las definiciones canónicas (`I5` / `§12–§17`).
 
 Esta carpeta permite a investigadores de otras disciplinas **alinear conceptos nuevos** a la ontología canónica de 78 nodos **sin modificar** `data/iom_spec.json`, `data/tcaau_core.json`, RDF/OWL ni SHACL.
 
@@ -23,15 +23,9 @@ datasets/ingestion/
    - `mapped_node_id` (uno de los 78 de `datasets/triad_nodes.csv`)
    - `perspective`, `phase`, `position`, `relation_candidate`, `notes` (opcionales)
 
-2. Ejecuta el script de validación y alineación:
+2. Valida la alineación contra los 78 nodos y reglas `mirrorOf` / `creates` mediante el catálogo y motor activo en TypeScript (`POST /api/domain-mapping` / `GET /api/domain-mapping` sobre `experiments/domain_mapping/examples.json`, o verificando los identificadores de `datasets/triad_nodes.csv` con `npx tsx --test src/iomEngine.test.ts`).
 
-```bash
-python scripts/importar_datos_personalizados.py \
-    --input datasets/ingestion/templates/cosmos_nahuatl.csv \
-    --output datasets/ingestion/aligned/cosmos_nahuatl_aligned.csv
-```
-
-3. Revisa el informe JSON generado junto al CSV alineado. Solo se aceptan mapeos a nodos existentes.
+3. Todo mapeo externo acepta únicamente `mapped_node_id` perteneciente a los 78 nodos canónicos y queda segregado en el orden del encuentro (`§11.5`, `EXP-E`).
 
 ## Documentación de mapeo por dominio
 

@@ -1,4 +1,5 @@
 import { sha256Hex } from './sha256.ts';
+import { sha256C1Hex } from './canonicalC1.ts';
 import { readNodeJsonFile, readNodeTextFile } from './nodeRuntime.ts';
 import type {
   AnalysisChainColor,
@@ -144,6 +145,9 @@ export interface GeneratedArtifacts {
     pass1Hash: string;
     pass2Hash: string;
     idempotent: boolean;
+    c1Pass1Hash: string;
+    c1Pass2Hash: string;
+    c1Idempotent: boolean;
     specVersion: string;
   };
 }
@@ -337,6 +341,14 @@ export function generateArtifacts(spec: IomSpec = loadSpec()): GeneratedArtifact
   const pass2 = buildOnce(spec);
   const hash1 = sha256Hex(JSON.stringify(pass1));
   const hash2 = sha256Hex(JSON.stringify(pass2));
+  const c1Hash1 = sha256C1Hex(pass1, {
+    discreteIntegersOnly: true,
+    excludeDigestFields: true,
+  }).hash;
+  const c1Hash2 = sha256C1Hex(pass2, {
+    discreteIntegersOnly: true,
+    excludeDigestFields: true,
+  }).hash;
 
   return {
     ...pass1,
@@ -344,6 +356,9 @@ export function generateArtifacts(spec: IomSpec = loadSpec()): GeneratedArtifact
       pass1Hash: hash1,
       pass2Hash: hash2,
       idempotent: hash1 === hash2,
+      c1Pass1Hash: c1Hash1,
+      c1Pass2Hash: c1Hash2,
+      c1Idempotent: c1Hash1 === c1Hash2,
       specVersion: spec.spec_version,
     },
   };

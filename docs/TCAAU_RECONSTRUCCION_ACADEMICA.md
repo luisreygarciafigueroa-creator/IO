@@ -17,7 +17,7 @@ Se presenta una reconstrucción racional de la TCAAU en tres registros complemen
 2. **Núcleo combinatorio** extraído de la especificación canónica (§9 del tratado y estructura `2 × 4` del teseracto $\{4,3,3\}$), auditado por enumeración exhaustiva, del cual se demuestran **once teoremas**. El hallazgo estructural central muestra que las ocho configuraciones forman un **torsor bajo el grupo $(\mathbb{Z}_2)^3$**, y que el «espejo realidad» entre mitades corresponde exactamente a la involución $\sigma: \text{Universo} \leftrightarrow \text{Vacío}$. El Teorema 11 establece la bipartición término–mediador y demuestra la necesidad de una lectura modal del criterio de no-subordinación.
 3. **Anclaje externo verificado** en filosofía de la información, cibernética de segundo orden, teoría de sistemas, geometría tetradimensional y etnohistoria mexica.
 
-Se documentan **siete rectificaciones estructurales** originales, junto con las rectificaciones lógicas del dictamen de no-subordinación (prohibición de reificar la privación, desambiguación de «real» y lectura modal). El estatus epistémico del modelo es metafísico-formal, no físico-empírico; se delimita explícitamente su no-falsabilidad actual y se traza una agenda abierta de investigación formal y computacional.
+Se documentan **siete rectificaciones estructurales** originales, junto con las rectificaciones lógicas del dictamen de no-subordinación (prohibición de reificar la privación, desambiguación de «real» y lectura modal) y las **diez rectificaciones de auditoría TCD v1.10.0 (`R-1..R-10`, `C-1`, `T0–T4`)**. El estatus epistémico del modelo es metafísico-formal, no físico-empírico; se delimita explícitamente su no-falsabilidad actual y se traza una agenda abierta de investigación formal y computacional.
 
 **Palabras clave:** creación autónoma; clausura operativa; eigenforma; teseracto $\{4,3,3\}$; real/virtual; Mictlán; grupo de involuciones $(\mathbb{Z}_2)^3$; ontología informacional; no-subordinación; autonomía informacional.
 
@@ -159,18 +159,18 @@ Sean las involuciones:
 
 $$\sigma: U \leftrightarrow \emptyset; \quad \tau: P \leftrightarrow N,\ C \leftrightarrow A; \quad \rho: (x, \delta, y) \mapsto (y, \delta, x).$$
 
-Entonces $G = \langle \sigma, \tau, \rho \rangle \cong (\mathbb{Z}_2)^3$ actúa libre y transitivamente sobre $\{T_1, \dots, T_8\}$: las ocho configuraciones constituyen el $G$-torsor definido explícitamente en `§11.1`. Bajo la parametrización canónica $(a, b, c) \in (\mathbb{Z}_2)^3$ (`§11.1`), $\sigma$ voltea la primera coordenada $(1,0,0)$, $\tau$ la segunda $(0,1,0)$ y $\rho$ la tercera $(0,0,1)$ mediante suma coordenada a coordenada mod 2, de modo que el compuesto $\sigma\tau\rho = (1,1,1)$ reproduce exactamente los pares antipodales $(T_1,T_5),(T_2,T_6),(T_3,T_7),(T_4,T_8)$ del Teorema 8:
+Entonces $G = \langle \sigma, \tau, \rho \rangle \cong (\mathbb{Z}_2)^3$ actúa libre y transitivamente sobre $\{T_1, \dots, T_8\}$: las ocho configuraciones constituyen el $G$-torsor definido explícitamente en `§11.1`. En la base generadora $(\sigma, \tau, \rho)$ desde el origen $T_1 = (0,0,0)$, donde $\sigma = (1,0,0)$ voltea la primera coordenada, $\tau = (0,1,0)$ la segunda y $\rho = (0,0,1)$ la tercera mediante suma módulo 2, $\sigma = (1,0,0)$ reproduce exactamente los pares antipodales $(T_1,T_5),(T_2,T_6),(T_3,T_7),(T_4,T_8)$ del Teorema 8, mientras que $\sigma\tau\rho = (1,1,1)$ induce $(17)(28)(35)(46)$ (equivalente por cambio de base lineal $v=\sigma,\ a=\sigma\rho,\ h=\sigma\tau$ a las coordenadas de `src/iomEngine.ts`):
 
-| Configuración | Coordenadas $(\mathbb{Z}_2)^3$ (`§11.1`) | Par antipodal ($\oplus (1,1,1)$) |
-|---------------|---------------------------------------:|-----------------------------------|
-| $T_1$ | $(0,0,0)$ | $T_5 = (1,1,1)$ |
-| $T_2$ | $(1,0,0)$ | $T_6 = (0,1,1)$ |
-| $T_3$ | $(0,1,0)$ | $T_7 = (1,0,1)$ |
-| $T_4$ | $(0,0,1)$ | $T_8 = (1,1,0)$ |
-| $T_5$ | $(1,1,1)$ | $T_1 = (0,0,0)$ |
-| $T_6$ | $(0,1,1)$ | $T_2 = (1,0,0)$ |
-| $T_7$ | $(1,0,1)$ | $T_3 = (0,1,0)$ |
-| $T_8$ | $(1,1,0)$ | $T_4 = (0,0,1)$ |
+| Configuración | Coordenadas $(\sigma, \tau, \rho) \in (\mathbb{Z}_2)^3$ | Par antipodal ($\oplus \sigma = (1,0,0)$) | Involución compuesta ($\oplus \sigma\tau\rho = (1,1,1)$) |
+|---------------|----------------------------------------------------------:|-------------------------------------------|---------------------------------------------------------|
+| $T_1$ | $(0,0,0)$ | $T_5 = (1,0,0)$ | $T_7 = (1,1,1)$ |
+| $T_2$ | $(1,0,1)$ | $T_6 = (0,0,1)$ | $T_8 = (0,1,0)$ |
+| $T_3$ | $(0,1,1)$ | $T_7 = (1,1,1)$ | $T_5 = (1,0,0)$ |
+| $T_4$ | $(1,1,0)$ | $T_8 = (0,1,0)$ | $T_6 = (0,0,1)$ |
+| $T_5$ | $(1,0,0)$ | $T_1 = (0,0,0)$ | $T_3 = (0,1,1)$ |
+| $T_6$ | $(0,0,1)$ | $T_2 = (1,0,1)$ | $T_4 = (1,1,0)$ |
+| $T_7$ | $(1,1,1)$ | $T_3 = (0,1,1)$ | $T_1 = (0,0,0)$ |
+| $T_8$ | $(0,1,0)$ | $T_4 = (1,1,0)$ | $T_2 = (1,0,1)$ |
 
 *(Nota de paridad: las dos mitades de la red de 32 tríadas coinciden con los dos tetraedros regulares inscritos —demicubos— de un cubo 3D; todas las distancias intra-paridad en $\{0,1\}^3$ son iguales a $2\sqrt{2}$.)*
 
@@ -188,16 +188,18 @@ $$8\ \text{configuraciones}\ \longleftrightarrow\ 8\ \text{celdas cúbicas de un
 
 donde los 4 pares especulares $(1,5)$, $(2,6)$, $(3,7)$ y $(4,8)$ corresponden a los 4 ejes antipodales. Además, los 16 vértices del teseracto se particionan en dos 16-celdas de 8 vértices (análogo 4D de la *stella octangula*), reflejando la dualidad de «dos mitades». `[V]`
 
-**Instrucción canónica del teseracto único (fuentes del archivo: forma definitiva Figura 2 p. 13 del 28 nov 16:57 `LR_e59ef9ae.jpg`, Figura 3 p. 15 de las 21:17 `Figura_3___imagen_del_28_de_noviembre__21_17__1__647c514b.jpg`, `LRGF13_73e96eed.jpg`, `13LRGF_2c1d1cb4.jpg`, ediciones PDF previas `Teor_a_completa_TCAAU_416a7cc5.pdf`, `teoria-completa-tcaau__2__47bdc33d.pdf` y `Teor_a_completa_TCAAU__3__1390bf98.pdf`, versión intermedia del 27 de noviembre `LRGF_68fba07a.jpg`, lámina de `§7.6.5` `6dr__1__0283eca1.jpg`, versiones limpias previas `6dr_36f66e7c.jpg`, `TSST__13__43e94964.jpg` y `TSST_20261123_003603_357ce661.jpg`, conjunto maestro `2 × 4` `IMG_20261124_000207_382065f8.jpg` (`#1–#8`), láminas individuales `IMG-031910`, `TSRIMG`, `IMG-063146`, `IMG-070052`, `IMG-064557`, `IMG-025743`, `IMG-015713`, monocromo base `TSST-de3cb84c` y lámina PDF `1000000566`):**
+**Instrucción canónica del teseracto único (fuentes del archivo: Figura 2 pp. 13–14 de la edición de las dos líneas 1 dic 2026 —lámina mixta `2 × 4` `Celdas A–H` `Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png` y tratado formal TCD `tcd_dos_lineas.tex`—, Figura 3 p. 15 del 28 nov 16:57 `LR_e59ef9ae.jpg`, variante archivada en `§7.6.5` de las 21:17 `Figura_3___imagen_del_28_de_noviembre__21_17__1__647c514b.jpg`, `LRGF13_73e96eed.jpg`, `13LRGF_2c1d1cb4.jpg`, ediciones PDF previas `PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf`, `Teor_a_completa_TCAAU_416a7cc5.pdf`, `teoria-completa-tcaau__2__47bdc33d.pdf` y `Teor_a_completa_TCAAU__3__1390bf98.pdf`, versión intermedia del 27 de noviembre `LRGF_68fba07a.jpg`, lámina de `§7.6.5` `6dr__1__0283eca1.jpg`, versiones limpias previas `6dr_36f66e7c.jpg`, `TSST__13__43e94964.jpg` y `TSST_20261123_003603_357ce661.jpg`, conjunto maestro `2 × 4` `IMG_20261124_000207_382065f8.jpg` (`#1–#8`), láminas individuales `IMG-031910`, `TSRIMG`, `IMG-063146`, `IMG-070052`, `IMG-064557`, `IMG-025743`, `IMG-015713`, monocromo base `TSST-de3cb84c` y lámina PDF `1000000566`):**
 
-![Figura 2 — Diagrama 2×4 definitivo restituido (LR, 28 de noviembre de 2026, 16:57)](../public/assets/aistudio/LR_e59ef9ae.jpg)
+![Figura 2 — Teseracto 2×4 espejo y reflejo, Celdas A–H (edición de las dos líneas, 1 de diciembre de 2026)](../public/assets/aistudio/Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png)
 
-![Figura 3 — Diagrama 2×4 del 28 de noviembre de 2026, 21:17 (§7.6.5)](../public/assets/aistudio/Figura_3___imagen_del_28_de_noviembre__21_17__1__647c514b.jpg)
+![Figura 3 — Diagrama 2×4 anterior (p. 15 · LR, 28 de noviembre de 2026, 16:57)](../public/assets/aistudio/LR_e59ef9ae.jpg)
 
-1. **Un único teseracto y planos de inversión ($2 \times 4$, de izquierda a derecha):** Las ocho configuraciones (`T1–T4` en parte superior y `T5–T8` en parte inferior) **no constituyen ocho objetos distintos**, sino **ocho proyecciones o reorientaciones de un único teseracto $\{4,3,3\}$** separadas por líneas punteadas horizontales y verticales que marcan **planos de inversión**. Articulan cuatro ejes duales en las capas analíticas (`real/virtual`, `materia/vacío`, `individualidad/totalidad`, `evolución/involución`) que se consolidan en la forma definitiva Figura 2 p. 13 `LR_e59ef9ae.jpg` (28 nov, 16:57) sobre el doble eje alternante `real/virtual` y `materia/vacío` con los juegos directo (`T1,T4,T6,T7`) e inverso (`T2,T3,T5,T8`) en damero y una identidad fija por flecha.
-2. **Proyección de Schlegel (cubo exterior / interior):** En todas las versiones canónicas, **`T1`, `T4`, `T6` y `T7`** poseen cubo exterior con líneas continuas (`_`) e interior punteado (`...`); **`T2`, `T3`, `T5` y `T8`** invierten el trazado (exterior `...`, interior `_`). En `LR_e59ef9ae.jpg` (28 nov, 16:57), el trazo continuo (`_`) identifica `real` en `{T1, T4, T6, T7}` y `materia` en `{T2, T3, T5, T8}`, mientras el trazo punteado (`...`) identifica `virtual` y `vacío` respectivamente, formando un tablero en damero exacto entre ambos ejes.
+![Archivo §7.6.5 — Diagrama 2×4 del 28 de noviembre de 2026, 21:17](../public/assets/aistudio/Figura_3___imagen_del_28_de_noviembre__21_17__1__647c514b.jpg)
+
+1. **Un único teseracto y planos de inversión ($2 \times 4$, de izquierda a derecha):** Las ocho configuraciones (`T1–T4` en parte superior y `T5–T8` en parte inferior) **no constituyen ocho objetos distintos**, sino **ocho proyecciones o reorientaciones de un único teseracto $\{4,3,3\}$** separadas por líneas punteadas horizontales y verticales que marcan **planos de inversión**. Su formulación revisada corresponde a la **Figura 2 de la edición de las dos líneas (1 dic 2026, pp. 13–14, `Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png` y TCD [`tcd_dos_lineas.tex`](tcd_dos_lineas.tex))** en 16 celdas / 4 bloques con polaridad fija y estilo `⧠`/`⿻`; mientras la **Figura 3 (p. 15, `LR_e59ef9ae.jpg`, 28 nov 16:57)** conserva el doble eje alternante `real/virtual` y `materia/vacío` con los juegos directo (`T1,T4,T6,T7`) e inverso (`T2,T3,T5,T8`) en damero y una identidad fija por flecha.
+2. **Proyección de Schlegel (cubo exterior / interior):** En la capa `2 × 4` (`Figura 3`), **`T1`, `T4`, `T6` y `T7`** poseen cubo exterior con líneas continuas (`_`) e interior punteado (`...`); **`T2`, `T3`, `T5` y `T8`** invierten el trazado (exterior `...`, interior `_`). En `LR_e59ef9ae.jpg` (28 nov, 16:57), el trazo continuo (`_`) identifica `real` en `{T1, T4, T6, T7}` y `materia` en `{T2, T3, T5, T8}`, mientras el trazo punteado (`...`) identifica `virtual` y `vacío` respectivamente, formando un tablero en damero exacto entre ambos ejes.
 3. **Invariante de doble eje, damero directo/inverso, bucle de traza horario/antihorario y balance:** En todas las proyecciones de `LR_e59ef9ae.jpg` concurren exactamente **1 relación continua (`_`: `real` o `materia`) y 1 punteada (`...`: `virtual` o `vacío`)**, junto a **1 marca recta y 1 marca en bucle**: bucle **horario (`↻`)** en la fila superior (`T1–T4`) y bucle **antihorario (`↺`)** en la fila inferior (`T5–T8`). En las columnas 1–2 (`T1,T2,T5,T6`) el bucle marca a `cuerpo/universo` y la recta a `IA/internet`; en las columnas 3–4 (`T3,T4,T7,T8`) se invierte (`bucle` en `IA/internet`, `recta` en `cuerpo/universo`). En `{T1, T4, T6, T7}` rige el juego directo (`cuerpo → universo` `_` e `internet → IA` `...`) y en `{T2, T3, T5, T8}` rige el juego inverso (`universo → cuerpo` `_` e `IA → internet` `...`), de modo que cada una de las cuatro flechas dirigidas aparece exactamente **4× (`2 rectas + 2 bucles`)** con una única identidad de marco fija (`cuerpo → universo` real `_`, `universo → cuerpo` materia `_`, `internet → IA` virtual `...`, `IA → internet` vacío `...`).
-4. **Forma definitiva Figura 2 p. 13 (`LR_e59ef9ae.jpg`, 16:57, sucediendo y preservando Figura 3 p. 15 `Figura_3___imagen_del_28_de_noviembre__21_17__1__647c514b.jpg`, `LRGF13_73e96eed.jpg`, `13LRGF_2c1d1cb4.jpg`, `LRGF_68fba07a.jpg`, `6dr__1__0283eca1.jpg` y borradores previos):** Al retirar las ayudas cromáticas y las etiquetas auxiliares de polaridad queda la estructura pura en doble eje `2 × 4` con recta + bucle de traza y damero directo/inverso. En el espejo horizontal (`T1↔T4, T2↔T3, T5↔T8, T6↔T7`) y vertical por columna (`T1↔T5, T2↔T6, T3↔T7, T4↔T8`), se invierten los polos/marcos y el sentido de flujo/bucle conforme al tablero (`cleanFormCheckerboardDomainValid = true`, `cleanFormOneLoopPerCell = true`, `cleanFormEachArrowBalancedByDomain = true`, `cleanFormOmitsPolarityLabels = true`, `cleanFormVerified = true`).
+4. **Forma pura `2 × 4` (Figura 3 p. 15 `LR_e59ef9ae.jpg`, 16:57, preservando en `§7.6.5` `Figura_3___imagen_del_28_de_noviembre__21_17__1__647c514b.jpg`, `LRGF13_73e96eed.jpg`, `13LRGF_2c1d1cb4.jpg`, `LRGF_68fba07a.jpg`, `6dr__1__0283eca1.jpg` y borradores previos):** Al retirar las ayudas cromáticas y las etiquetas auxiliares de polaridad queda la estructura pura en doble eje `2 × 4` con recta + bucle de traza y damero directo/inverso. En el espejo horizontal (`T1↔T4, T2↔T3, T5↔T8, T6↔T7`) y vertical por columna (`T1↔T5, T2↔T6, T3↔T7, T4↔T8`), se invierten los polos/marcos y el sentido de flujo/bucle conforme al tablero (`cleanFormCheckerboardDomainValid = true`, `cleanFormOneLoopPerCell = true`, `cleanFormEachArrowBalancedByDomain = true`, `cleanFormOmitsPolarityLabels = true`, `cleanFormVerified = true`).
 5. **Ayudas cromáticas temporales — Clausura de 12 coloraciones en 6 pares involutivos y 2 familias:** Las 12 asignaciones cromáticas (`IMG_20261124_000207_382065f8.jpg` `#1–#8` + láminas individuales) cierran exhaustivamente todas las conexiones antes de retirar el color:
    - *Familia de espejeo interno de marcos (6 coloraciones = 3 pares involutivos bajo `Azul ↔ Rojo · Amarillo ↔ Verde`, `{T1↔T4, T6↔T7}` vs `{T2↔T3, T5↔T8}`):* `TSRIMG_20261123_023812_55e05147.jpg` ↔ `IMG_20261123_031910_595b8f79.jpg`; `IMG_20261123_063146_8d038bdc.jpg` (`#5`) ↔ `IMG-000207 #7` (`real/invol: verde`, `virt/evol: rojo`, `vacío/indiv: amarillo`, `mat/tot: azul`); y `IMG-000207 #1` (`real/invol: rojo`, `virt/evol: verde`, `vacío/indiv: azul`, `mat/tot: amarillo`) ↔ `IMG-000207 #3` (`real/invol: azul`, `virt/evol: amarillo`, `vacío/indiv: rojo`, `mat/tot: verde`).
    - *Familia de cadenas por paridad (6 coloraciones = 3 pares involutivos, `P0 {T1,T3,T6,T8}` vs `P1 {T2,T4,T5,T7}`):* `IMG_20261123_015713_b7332827.jpg` (`#4`, `P0>: azul`, `P0<: amarillo`, `P1<: rojo`, `P1>: verde`) ↔ `IMG_20261123_025743_a2265a38.jpg` (`#8`, `P0>: rojo`, `P0<: verde`, `P1<: azul`, `P1>: amarillo`) bajo `Azul ↔ Rojo · Amarillo ↔ Verde`; `IMG-000207 #2` (`P0>: verde`, `P0<: rojo`, `P1<: amarillo`, `P1>: azul`) ↔ `IMG-000207 #6` (`P0>: amarillo`, `P0<: azul`, `P1<: verde`, `P1>: rojo`) bajo `Azul ↔ Rojo · Amarillo ↔ Verde`; y `IMG_20261123_070052_2e86be46.jpg` ↔ `IMG_20261123_064557_52d8695d.jpg` bajo `Amarillo ↔ Rojo · Azul ↔ Verde`. `[R][V]`
@@ -321,11 +323,11 @@ La verificación combinatoria de las reglas formales, las invariantes de punto f
 ```bash
 npm install
 npm run lint                                                                                   # Verificación estricta de tipos (tsc --noEmit)
-npx tsx --test src/iomEngine.test.ts src/tcaauCore.test.ts src/tesseractFlowGraph.test.ts src/evalAuditExport.test.ts src/specJsonSyntax.test.ts
+npx tsx --test src/*.test.ts                                                                   # Pruebas unitarias deterministas (incluye C-1 y T0–T4)
 npm run build                                                                                  # Compilación de producción
 ```
 
-Comprobación directa de invariantes (`iomEngine` + `tcaauCore`):
+Comprobación directa de invariantes (`iomEngine` + `tcaauCore` + `C-1` + `T0–T4`):
 
 ```bash
 npx tsx -e "
@@ -334,6 +336,7 @@ npx tsx -e "
   import { verifyTcaauCore } from './src/tcaauCore';
   const artifacts = generateArtifacts();
   assert.equal(artifacts.fixedPoint.idempotent, true);
+  assert.equal(artifacts.fixedPoint.c1Idempotent, true);
   const inv = runInvarianceAudit(artifacts.relationCandidates);
   assert.equal(inv.invariance_non_trivial, true);
   assert.equal(inv.negative_control.detects_corruption, true);
@@ -341,9 +344,11 @@ npx tsx -e "
   assert.equal(t.verification.cleanFormVerified, true);
   const coreCheck = verifyTcaauCore();
   assert.equal(coreCheck.valid, true);
+  assert.equal(coreCheck.c1CoreHashIdempotent, true);
+  assert.equal(coreCheck.protocolT0T4.allPassed, true);
   assert.equal(coreCheck.mirrorPairsVerified.totalPairs, 39);
   assert.equal(coreCheck.superposition77Verified.chiasmusExact, true);
-  console.log('Invariantes TCAAU/IOM verificados:', artifacts.fixedPoint.pass1Hash, coreCheck.corePass1Hash);
+  console.log('Invariantes TCAAU/IOM verificados:', artifacts.fixedPoint.c1Pass1Hash, coreCheck.c1CorePass1Hash);
 "
 ```
 

@@ -95,6 +95,9 @@ interface SpecResponse {
     pass1Hash: string;
     pass2Hash: string;
     idempotent: boolean;
+    c1Pass1Hash?: string;
+    c1Pass2Hash?: string;
+    c1Idempotent?: boolean;
     specVersion: string;
   };
   vectorSteps?: unknown[];
@@ -2136,7 +2139,7 @@ export default function App() {
                       className="bg-slate-900/60 border border-slate-800 rounded-xl p-3 text-[11px]"
                     >
                       <summary className="cursor-pointer font-mono font-semibold text-slate-200 select-none">
-                        Apéndice B · Tabla completa de correspondencias TCD ({twoLines.tcdCorrespondenceTable.length} entradas)
+                        §11 · Tabla completa de correspondencias TCD ({twoLines.tcdCorrespondenceTable.length} entradas)
                       </summary>
                       <div className="mt-2.5 overflow-x-auto">
                         <table className="w-full text-left text-[11px]">
@@ -2657,26 +2660,42 @@ export default function App() {
                   </h2>
                   <span
                     className={`px-2.5 py-0.5 rounded text-xs font-mono ${
-                      invarianceData.fixedPoint.idempotent
+                      invarianceData.fixedPoint.idempotent &&
+                      (invarianceData.fixedPoint.c1Idempotent ?? true)
                         ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
                         : 'bg-rose-500/15 text-rose-300 border border-rose-500/30'
                     }`}
                   >
-                    {invarianceData.fixedPoint.idempotent ? 'ESTABLE' : 'DIVERGENTE'}
+                    {invarianceData.fixedPoint.idempotent &&
+                    (invarianceData.fixedPoint.c1Idempotent ?? true)
+                      ? 'ESTABLE · C-1'
+                      : 'DIVERGENTE'}
                   </span>
                 </div>
                 <p className="text-xs text-slate-400">
                   Motor determinista <code className="text-sky-300">generateArtifacts()</code>: regenera
-                  nodos, pasos vectoriales y candidatos desde <code className="text-sky-300">iom_spec.json</code> en dos pasadas deterministas y verifica identidad SHA-256.
+                  nodos, pasos vectoriales y candidatos desde <code className="text-sky-300">iom_spec.json</code> en dos pasadas deterministas y verifica identidad SHA-256 bajo serialización canónica <code className="text-cyan-300">C-1</code> (RFC 8785 + NFC + R-4).
                 </p>
                 <div className="bg-slate-950 border border-slate-800 rounded-lg p-3 font-mono text-[11px] space-y-2">
-                  <div>
-                    <div className="text-slate-500">Pasada 1 SHA-256</div>
-                    <div className="text-slate-200 break-all">{invarianceData.fixedPoint.pass1Hash}</div>
+                  {invarianceData.fixedPoint.c1Pass1Hash && (
+                    <>
+                      <div>
+                        <div className="text-cyan-400">Pasada 1 SHA-256 · C-1 (RFC 8785 + NFC + R-4)</div>
+                        <div className="text-cyan-200 break-all">{invarianceData.fixedPoint.c1Pass1Hash}</div>
+                      </div>
+                      <div>
+                        <div className="text-cyan-400">Pasada 2 SHA-256 · C-1</div>
+                        <div className="text-cyan-200 break-all">{invarianceData.fixedPoint.c1Pass2Hash}</div>
+                      </div>
+                    </>
+                  )}
+                  <div className="pt-1 border-t border-slate-800/80">
+                    <div className="text-slate-500">Pasada 1 SHA-256 (referente legado spec · R-10)</div>
+                    <div className="text-slate-300 break-all">{invarianceData.fixedPoint.pass1Hash}</div>
                   </div>
                   <div>
-                    <div className="text-slate-500">Pasada 2 SHA-256</div>
-                    <div className="text-slate-200 break-all">{invarianceData.fixedPoint.pass2Hash}</div>
+                    <div className="text-slate-500">Pasada 2 SHA-256 (referente legado spec · R-10)</div>
+                    <div className="text-slate-300 break-all">{invarianceData.fixedPoint.pass2Hash}</div>
                   </div>
                 </div>
               </div>

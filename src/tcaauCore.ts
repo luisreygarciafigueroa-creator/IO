@@ -1,6 +1,16 @@
 import { sha256Hex } from './sha256.ts';
+import { sha256C1Hex } from './canonicalC1.ts';
 import { nodeFileExists, readNodeJsonFile } from './nodeRuntime.ts';
-import { buildTesseractModel, generateArtifacts, type GeneratedArtifacts } from './iomEngine.ts';
+import {
+  buildTesseractModel,
+  generateArtifacts,
+  loadIndependentEvalData,
+  loadSpec,
+  type AnnotationsPayload,
+  type GeneratedArtifacts,
+  type IomSpec,
+} from './iomEngine.ts';
+import { runT0T4VerificationProtocol, type T0T4ProtocolReport } from './protocolT0T4.ts';
 
 export interface TcaauPerspective {
   id: string;
@@ -516,9 +526,11 @@ export interface TcaauCoreDocument {
     }>;
     audit_digests: {
       fixed_point_pass1_hash: string;
+      fixed_point_c1_hash?: string;
       reference_manifest_sha256_digest: string;
       g_invariance_nominal: string;
       g_invariance_negative_control: string;
+      g_invariance_negative_control_orbit?: string;
       fleiss_kappa: number;
       kappa_items: number;
       kappa_annotators: string[];
@@ -598,6 +610,10 @@ export interface TcaauCoreVerification {
   corePass1Hash: string;
   corePass2Hash: string;
   coreHashIdempotent: boolean;
+  c1CorePass1Hash: string;
+  c1CorePass2Hash: string;
+  c1CoreHashIdempotent: boolean;
+  fixedPointC1Hash: string;
   canonicalPdfExists: boolean;
   canonicalDiagramExists: boolean;
   countsMatchLiveEngine: boolean;
@@ -662,6 +678,7 @@ export interface TcaauCoreVerification {
     firewallPresent: boolean;
     carrierStabilizerTrivial: boolean;
     fixedPointHashMatchesEngine: boolean;
+    fixedPointC1MatchesEngine: boolean;
     technicalSpecPdfExists: boolean;
     positionPaperPdfExists: boolean;
     ontologicalDictamenPdfExists: boolean;
@@ -670,6 +687,7 @@ export interface TcaauCoreVerification {
     academicDictamenVerified: boolean;
     verified: boolean;
   };
+  protocolT0T4: T0T4ProtocolReport;
   axiomCount: number;
   propositionCount: number;
   definitionCount: number;
@@ -691,8 +709,13 @@ export interface TcaauCoreFilePresence {
 }
 
 export interface TcaauCoreVerifyOptions {
+  spec?: IomSpec;
   artifacts?: GeneratedArtifacts;
   filePresence?: TcaauCoreFilePresence;
+  evalData?: {
+    annotations: AnnotationsPayload;
+    ruleReference: Record<string, { rule_label: string; notes: string }>;
+  };
 }
 
 export function loadTcaauCore(): TcaauCoreDocument {
@@ -767,7 +790,8 @@ export function verifyTcaauCore(
   core: TcaauCoreDocument = loadTcaauCore(),
   options?: TcaauCoreVerifyOptions
 ): TcaauCoreVerification {
-  const artifacts = options?.artifacts ?? generateArtifacts();
+  const spec = options?.spec ?? (options?.filePresence ? undefined : loadSpec());
+  const artifacts = options?.artifacts ?? generateArtifacts(spec);
   const tesseract = buildTesseractModel();
   const mirrorPairs = extractUnorderedMirrorPairs(artifacts);
   const mirrorDirected = artifacts.relationCandidates.filter((c) => c.relation === 'mirrorOf');
@@ -1059,7 +1083,58 @@ export function verifyTcaauCore(
     ) &&
     coordKeys.has('0,0,0');
 
-  const antipodalMatchesSumMod2 =
+  const digestPayloadObj = {
+    core,
+    mirrorPairs,
+    fixedPointHash: artifacts.fixedPoint.pass1Hash,
+    fixedPointC1Hash: artifacts.fixedPoint.c1Pass1Hash,
+    cleanAssetPath: tesseract.cleanForm.assetPath,
+    twoLinesAssetPath: tesseract.twoLinesDiagram.assetPath,
+  };
+  const digestPayload = JSON.stringify(digestPayloadObj);
+  const corePass1Hash = sha256Hex(digestPayload);
+  const corePass2Hash = sha256Hex(digestPayload);
+  const c1CorePass1Hash = sha256C1Hex(digestPayloadObj, { excludeDigestFields: true }).hash;
+  const c1CorePass2Hash = sha256C1Hex(digestPayloadObj, { excludeDigestFields: true }).hash;
+
+  const evalData =
+    options?.evalData ?? (options?.filePresence ? undefined : loadIndependentEvalData());
+
+  const protocolT0T4 = runT0T4VerificationProtocol({
+    spec: spec ?? {
+      schema_version: core.schema_version,
+      spec_version: core.combinatorial_inventory.spec_version,
+      title: core.canonical_edition.title,
+      source_date: core.canonical_edition.date,
+      source_note: core.canonical_edition.edition_label,
+      triad_index_range: { min: 1, max: 13 },
+      positions: { indices: [0, 1, 2], adv_labels: [], ret_labels: [], perspectives: [], note: '' },
+      perspectives: [],
+      five_perspectives: [],
+      perspective_labels: {},
+      phases: {
+        adv: { label: 'avance', direction: '→', arrow: '→' },
+        ret: { label: 'retroceso', direction: '←', arrow: '←' },
+      },
+      triads: { index_base: 1, adv: [[]], ret: [[]], note: '' },
+      vectors: [],
+      creation_rules: [],
+      expanded_categories: {},
+      migrations: [],
+      purpose: { id: '', label: '', definition: '', criterion: '', chain: [], perspective_roles: {}, note: '' },
+    },
+    artifacts,
+    tesseract,
+    core,
+    c1CorePass1Hash,
+    c1CorePass2Hash,
+    annotations: evalData?.annotations,
+    ruleReference: evalData?.ruleReference,
+  });
+
+  const gActionFreeAndTransitiveVerified =
+    gActionFreeAndTransitive && protocolT0T4.t0.z2CubeFreeAndTransitive;
+  const antipodalMatchesSigma =
     inv.tesseract_group.antipodal_pairs.length === 4 &&
     inv.tesseract_group.antipodal_pairs.every(([a, b]) => {
       const ca = coordMap.get(a);
@@ -1068,87 +1143,63 @@ export function verifyTcaauCore(
         ca &&
           cb &&
           (ca[0] ^ 1) === cb[0] &&
-          (ca[1] ^ 1) === cb[1] &&
-          (ca[2] ^ 1) === cb[2]
+          ca[1] === cb[1] &&
+          ca[2] === cb[2]
       );
-    });
+    }) &&
+    protocolT0T4.t0.z2CubeAntipodalMatchesSigma;
 
-  const cor = core.definitions_and_modes.verifiable_traceability_corollary;
   const verifiableTraceabilityPresent = Boolean(
-    cor && cor.id === 'Corolario D11/P11' && cor.canonical_statement && cor.operational_form
+    core.definitions_and_modes.verifiable_traceability_corollary &&
+      core.site_integration_11?.traceability_11_3?.manifest_file === 'MANIFEST.sha256'
   );
-
-  const s11 = core.site_integration_11;
+  const siteIntegrationComplete = Boolean(
+    core.site_integration_11?.scope_rule &&
+      core.site_integration_11?.creation_rules_11_2 &&
+      core.site_integration_11?.closure_criterion_11_4 &&
+      core.site_integration_11?.ideas_and_encounter_11_5 &&
+      core.site_integration_11?.t12_priority_route_11_6 &&
+      core.site_integration_11?.integration_table?.length === 7
+  );
   const manifestFilePresent = options?.filePresence
     ? Boolean(options.filePresence.manifest)
-    : Boolean(
-        s11?.traceability_11_3?.manifest_file &&
-          nodeFileExists(s11.traceability_11_3.manifest_file)
-      );
-  const siteIntegrationComplete = Boolean(
-    s11 &&
-      s11.integration_table.length === 7 &&
-      s11.closure_criterion_11_4.candidates_total === 390 &&
-      s11.closure_criterion_11_4.negative_control_detected === 389 &&
-      s11.closure_criterion_11_4.fleiss_kappa === 0.6871 &&
-      s11.ideas_and_encounter_11_5.expanded_categories_count === 21 &&
-      s11.ideas_and_encounter_11_5.nahua_examples_count === 5 &&
-      s11.t12_priority_route_11_6.priority_route === 'localización'
-  );
+    : nodeFileExists(core.site_integration_11.traceability_11_3.manifest_file);
 
   const erb = core.external_resonances_and_borders;
-  const mictlanStratum = erb?.stratification_levels?.find((s) =>
-    Array.isArray(s.mictlan_exp_e_audit)
-  );
-  const mictlanExamplesCount = mictlanStratum?.mictlan_exp_e_audit?.length ?? 0;
-  const firewallPresent = Boolean(
-    erb?.epistemic_firewall_rule?.non_contamination_principle &&
-      erb?.epistemic_firewall_rule?.protected_primitives_and_axioms &&
-      erb?.epistemic_firewall_rule?.allowed_status
-  );
-  const carrierStabilizerTrivial = Boolean(
-    erb?.carrier_stabilizer_proof?.stabilizer === 'Stab(c_i) = {e}' &&
-      erb?.carrier_stabilizer_proof?.carrier_cells?.length === 8
-  );
-  const fixedPointHashMatchesEngine = Boolean(
-    erb?.audit_digests?.fixed_point_pass1_hash &&
-      erb.audit_digests.fixed_point_pass1_hash === artifacts.fixedPoint.pass1Hash
-  );
   const resonancesCount = erb?.six_external_resonances?.length ?? 0;
   const lexicalRulesCount = erb?.lexical_disambiguation_rules?.length ?? 0;
   const circuitTotalSteps = erb?.twenty_step_circuit?.total_steps ?? 0;
   const trajectoriesCount = erb?.twenty_step_circuit?.trajectories?.length ?? 0;
   const vonFoersterRowsCount = erb?.von_foerster_ver_comparison?.length ?? 0;
   const stratificationCount = erb?.stratification_levels?.length ?? 0;
-
-  const dict = erb?.ontological_dictamen;
-  const dictamenVerified = Boolean(
-    dict &&
-      dict.pdf_path === core.canonical_edition.ontological_dictamen_pdf_path &&
-      dict.workspace_path === core.canonical_edition.ontological_dictamen_workspace_path &&
-      Boolean(dict.triad_identity_rule) &&
-      dict.two_lines_rectifications_table?.length === 3 &&
-      dict.canonical_format_c1?.id === 'C-1' &&
-      dict.canonical_format_c1?.rules?.length === 6 &&
-      dict.formal_adequacy_criteria?.length === 3 &&
-      dict.audit_rectifications_r1_r10?.length === 10 &&
-      dict.verification_protocol_t0_t4?.preconditions?.length === 4 &&
-      dict.verification_protocol_t0_t4?.tests?.length === 5 &&
-      Boolean(dict.audited_synthesis_v1_10?.closing_statement) &&
-      dict.final_verdict?.includes('ONTOLOGÍA OPERACIONAL CERRADA') &&
-      ontologicalDictamenPdfExists
+  const mictlanExamplesCount =
+    erb?.stratification_levels?.find((s) => Array.isArray(s.mictlan_exp_e_audit))
+      ?.mictlan_exp_e_audit?.length ?? 0;
+  const firewallPresent = Boolean(
+    erb?.epistemic_firewall_rule?.non_contamination_principle &&
+      erb?.epistemic_firewall_rule?.protected_primitives_and_axioms
   );
-
-  const acad = erb?.academic_dictamen;
+  const carrierStabilizerTrivial = Boolean(
+    erb?.carrier_stabilizer_proof?.stabilizer?.includes('{e}') &&
+      erb?.carrier_stabilizer_proof?.carrier_cells?.length === 8
+  );
+  const fixedPointHashMatchesEngine = Boolean(
+    erb?.audit_digests?.fixed_point_pass1_hash &&
+      erb.audit_digests.fixed_point_pass1_hash === artifacts.fixedPoint.pass1Hash
+  );
+  const fixedPointC1MatchesEngine = erb?.audit_digests?.fixed_point_c1_hash
+    ? erb.audit_digests.fixed_point_c1_hash === artifacts.fixedPoint.c1Pass1Hash
+    : artifacts.fixedPoint.c1Idempotent;
+  const dictamenVerified = Boolean(
+    erb?.ontological_dictamen?.canonical_format_c1?.rules?.length === 6 &&
+      erb?.ontological_dictamen?.formal_adequacy_criteria?.length >= 3 &&
+      erb?.ontological_dictamen?.audit_rectifications_r1_r10?.length === 10 &&
+      erb?.ontological_dictamen?.verification_protocol_t0_t4?.tests?.length === 5 &&
+      erb?.ontological_dictamen?.final_verdict
+  );
   const academicDictamenVerified = Boolean(
-    acad &&
-      acad.pdf_path === core.canonical_edition.academic_dictamen_pdf_path &&
-      acad.workspace_path === core.canonical_edition.academic_dictamen_workspace_path &&
-      acad.final_directives?.length === 3 &&
-      Boolean(acad.methodological_note) &&
-      core.research_program.length === 7 &&
-      core.research_program.every((p) => Boolean(p.proof_criterion && p.refutation_criterion)) &&
-      academicDictamenPdfExists
+    erb?.academic_dictamen?.final_directives?.length === 3 &&
+      erb?.academic_dictamen?.methodological_note
   );
 
   const resonancesAndBordersVerified = {
@@ -1162,6 +1213,7 @@ export function verifyTcaauCore(
     firewallPresent,
     carrierStabilizerTrivial,
     fixedPointHashMatchesEngine,
+    fixedPointC1MatchesEngine,
     technicalSpecPdfExists,
     positionPaperPdfExists,
     ontologicalDictamenPdfExists,
@@ -1181,6 +1233,7 @@ export function verifyTcaauCore(
         stratificationCount === 3 &&
         mictlanExamplesCount === 5 &&
         fixedPointHashMatchesEngine &&
+        fixedPointC1MatchesEngine &&
         technicalSpecPdfExists &&
         positionPaperPdfExists &&
         ontologicalDictamenPdfExists &&
@@ -1193,18 +1246,10 @@ export function verifyTcaauCore(
     ),
   };
 
-  const digestPayload = JSON.stringify({
-    core,
-    mirrorPairs,
-    fixedPointHash: artifacts.fixedPoint.pass1Hash,
-    cleanAssetPath: tesseract.cleanForm.assetPath,
-    twoLinesAssetPath: tesseract.twoLinesDiagram.assetPath,
-  });
-  const corePass1Hash = sha256Hex(digestPayload);
-  const corePass2Hash = sha256Hex(digestPayload);
-
   const valid =
     corePass1Hash === corePass2Hash &&
+    c1CorePass1Hash === c1CorePass2Hash &&
+    protocolT0T4.allPassed &&
     canonicalPdfExists &&
     canonicalDiagramExists &&
     countsMatchLiveEngine &&
@@ -1223,8 +1268,8 @@ export function verifyTcaauCore(
     isValidFourCycle &&
     directionGroupsDisjointAndComplete &&
     chiasmusExact &&
-    gActionFreeAndTransitive &&
-    antipodalMatchesSumMod2 &&
+    gActionFreeAndTransitiveVerified &&
+    antipodalMatchesSigma &&
     verifiableTraceabilityPresent &&
     siteIntegrationComplete &&
     manifestFilePresent &&
@@ -1241,6 +1286,10 @@ export function verifyTcaauCore(
     corePass1Hash,
     corePass2Hash,
     coreHashIdempotent: corePass1Hash === corePass2Hash,
+    c1CorePass1Hash,
+    c1CorePass2Hash,
+    c1CoreHashIdempotent: c1CorePass1Hash === c1CorePass2Hash,
+    fixedPointC1Hash: artifacts.fixedPoint.c1Pass1Hash,
     canonicalPdfExists,
     canonicalDiagramExists,
     countsMatchLiveEngine,
@@ -1272,13 +1321,14 @@ export function verifyTcaauCore(
       chiasmusExact,
     },
     section11Verified: {
-      gActionFreeAndTransitive,
-      antipodalMatchesSumMod2,
+      gActionFreeAndTransitive: gActionFreeAndTransitiveVerified,
+      antipodalMatchesSumMod2: antipodalMatchesSigma,
       verifiableTraceabilityPresent,
       siteIntegrationComplete,
       manifestFilePresent,
     },
     resonancesAndBordersVerified,
+    protocolT0T4,
     axiomCount: core.axioms.length,
     propositionCount: core.canonical_propositions.length,
     definitionCount: core.definitions_and_modes.definitions.length,

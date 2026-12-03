@@ -32,10 +32,10 @@ Dataset estructural del corpus **IOM v1.10.0** (esquema 1.1.0, fuente 2026-11-09
 
 ## Origen y trazabilidad (§11.3)
 
-- **Fuente canónica:** texto completo (PDF restituido, 28 de noviembre de 2026, 41 pp.) en el [repositorio IOM](https://github.com/luisreygarciafigueroa-creator/IO) (`public/assets/aistudio/PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf`). Su **Figura 2** (p. 13, diagrama `2×4` definitivo, 16:57) es el diagrama canónico: `public/assets/aistudio/LR_e59ef9ae.jpg`.
-- **Ediciones previas:** `teoria-completa-tcaau__2__47bdc33d.pdf`, `Teor_a_completa_TCAAU_416a7cc5.pdf` y `Teor_a_completa_TCAAU__3__1390bf98.pdf` se conservan como historial en `§7.6.5` del corpus; **no** son la fuente de este dataset.
+- **Fuente canónica:** texto completo edición de las dos líneas (1 de diciembre de 2026, 41 pp.) y tratado TCD v1.10.0 (`docs/tcd_dos_lineas.tex`) en el [repositorio IOM](https://github.com/luisreygarciafigueroa-creator/IO) (`public/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf`). Su **Figura 2** (`Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png` / 16 celdas TCD) se acompaña de la **Figura 3** (`LR_e59ef9ae.jpg`, p. 15, 28 nov 16:57).
+- **Ediciones previas:** `PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf`, `teoria-completa-tcaau__2__47bdc33d.pdf`, `Teor_a_completa_TCAAU_416a7cc5.pdf` y `Teor_a_completa_TCAAU__3__1390bf98.pdf` se conservan como historial en `§7.6.5` del corpus; **no** son la fuente primaria de este dataset.
 - **Generación:** los CSV se derivan deterministamente de `data/iom_spec.json` por `src/iomEngine.ts` (ver `datasets/GENERATED_FROM.json`).
-- **Manifiesto:** cada archivo del repositorio fuente lleva huella SHA-256 en `MANIFEST.sha256`; el CI la verifica en cada cambio. Cambiar una arista, un par o una regla altera la huella (A5 y D11 aplicados al propio documento).
+- **Manifiesto y formato `C-1`:** cada archivo del repositorio fuente lleva huella SHA-256 en `MANIFEST.sha256` y el núcleo satisface serialización canónica `C-1`; el CI los verifica junto al protocolo `T0–T4` en cada cambio. Cambiar una arista, un par o una regla altera la huella (A5 y D11 aplicados al propio documento).
 
 ## Estructura
 
@@ -53,8 +53,8 @@ El reconteo es ejecutable sin exterior:
 ```bash
 git clone https://github.com/luisreygarciafigueroa-creator/IO && cd IO
 npm install
-npx tsx --test src/iomEngine.test.ts src/tcaauCore.test.ts   # 78/390/39, punto fijo, invariancia 390/390
-sha256sum --check MANIFEST.sha256                             # trazabilidad §11.3
+npx tsx --test src/*.test.ts                                    # 78/390/39, C-1, protocolo T0–T4, invariancia 390/390
+sha256sum --check MANIFEST.sha256                               # trazabilidad §11.3
 ```
 
 La aplicación interactiva (todo corre en el navegador del visitante): [Simple7up/iom-tcaau](https://huggingface.co/spaces/Simple7up/iom-tcaau).
@@ -86,7 +86,7 @@ La aplicación interactiva (todo corre en el navegador del visitante): [Simple7u
 El repositorio `Simple7up/iom-tcaau-core` contiene una versión anterior con los CSV en la raíz y `independent_eval/` fuera de `data/`. La subida del nuevo layout **no elimina** los archivos antiguos: antes de publicar, hay que sustituir el contenido completo del repositorio remoto:
 
 ```bash
-npm run hf:dataset            # ensambla dist_hf_dataset/ (7 archivos)
+npm run hf:dataset            # ensambla dist_hf_dataset/ (8 archivos)
 
 git clone https://huggingface.co/datasets/Simple7up/iom-tcaau-core hf_repo
 cd hf_repo && git rm -r triad_nodes.csv relation_candidates.csv vector_steps.csv independent_eval/

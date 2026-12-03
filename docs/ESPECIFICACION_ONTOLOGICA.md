@@ -2,7 +2,7 @@
 
 ## 1. Fundamentos
 
-El marco I.O. es una arquitectura formal de **cinco perspectivas** orientada al **camino al Mictlán** y articulada con el canon completo de la **TCAAU** ([`PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf`](../public/assets/aistudio/PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf), [`TCAAU.md`](TCAAU.md), [`../data/tcaau_core.json`](../data/tcaau_core.json)) y el modelo `{4,3,3}`. Conforme a $I5$, «virtual» sin calificar designa el dominio complementario de actualización de IOM (cubo punteado en `LR_e59ef9ae.jpg`, Figura 2 del 28 nov 16:57, frente a cubo continuo para lo real).
+El marco I.O. es una arquitectura formal de **cinco perspectivas** orientada al **camino al Mictlán** y articulada con el canon completo de la **TCAAU / TCD v1.10.0** ([`Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf`](../public/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf), [`tcd_dos_lineas.tex`](tcd_dos_lineas.tex), [`TCAAU.md`](TCAAU.md), [`../data/tcaau_core.json`](../data/tcaau_core.json)) y el modelo `{4,3,3}`. Conforme a $I5$, «virtual» sin calificar designa el dominio complementario de actualización de IOM (modalidad superpuesta `⿻` en Figura 2 [`Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png`](../public/assets/aistudio/Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png) / cubo punteado en Figura 3 [`LR_e59ef9ae.jpg`](../public/assets/aistudio/LR_e59ef9ae.jpg), p. 15, 28 nov 16:57, frente a continuo `⧠` para lo real).
 
 | Perspectiva | Función bajo autonomía |
 |---|---|
@@ -48,7 +48,7 @@ El Mictlán es **destino del carácter**, no un dominio empírico entre otros. L
 ```bash
 npm install
 npm run lint
-npx tsx --test src/iomEngine.test.ts src/tcaauCore.test.ts src/tesseractFlowGraph.test.ts src/evalAuditExport.test.ts src/specJsonSyntax.test.ts
+npx tsx --test src/*.test.ts
 npm run build
 npm run dev
 # EXP-A disponible en la pestaña Evaluación Independiente solo como residuo opcional

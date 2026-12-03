@@ -61,14 +61,14 @@ Núcleo combinatorio ampliado (`T1–T11`, `R1–R8`, `D12–D13`): [`TCAAU.md`]
 
 ## 2. Premisas estructurales (tablas y relaciones)
 
-Estas premisas **no se demuestran**: se **asumen** como codificación operativa del marco y se **comprueban** de forma determinista sobre `data/iom_spec.json` mediante `src/iomEngine.ts` y las pruebas unitarias en TypeScript (`src/iomEngine.test.ts`, `src/tesseractFlowGraph.test.ts`).
+Estas premisas **no se demuestran**: se **asumen** como codificación operativa del marco y se **comprueban** de forma determinista sobre `data/iom_spec.json` mediante `src/iomEngine.ts` y las pruebas unitarias en TypeScript (`src/*.test.ts`).
 
 1. Hay **cinco perspectivas**: Individualidad, Dualidad, Totalidad, Evolución, Involución.
 2. Hay **trece tríadas** por fase (avance/retroceso) con etiquetas canónicas en `data/iom_spec.json`.
 3. **Espejo (`mirrorOf`)**: misma tríada, fase opuesta, posición lateral invertida (`pos' = 2 - pos`), centro fijo.
 4. **Creación (`creates`)**: exactamente las cuatro reglas de `creation_rules` (lateral→centro o centro→laterales entre fases opuestas).
 5. **Vectores**: cuatro secuencias de cinco pasos con ejes y flechas declarados (detalle narrativo en [`VECTORES_4_5.md`](VECTORES_4_5.md) y [`COSMOLOGIA_DEL_MICTLAN.md`](COSMOLOGIA_DEL_MICTLAN.md)).
-6. **Bipartición término–mediador y ocho teseractos `{4,3,3}`** (Teoremas 8 y 11): las ocho celdas (`T1–T8`, `2 × 4`) articulan los siete conceptos (`universo, materia, vacio, internet, cuerpo, IA, mictlan`) con asignación explícita de dominio (`real`/`virtual`) y trazo (`_`/`...`) en cubo interior y exterior.
+6. **Bipartición término–mediador y único teseracto `{4,3,3}`** (Teoremas 8 y 11): la signatura completa de las 13 tríadas incluye **7 individuos** (`universo, materia, vacío, internet, cuerpo, IA, Mictlán`), mientras que las proyecciones del teseracto (`2 × 4` `T1–T8` y edición revisada de `16` celdas en `tcd_dos_lineas.tex`) articulan únicamente los **6 conceptos de entorno y habitante** (`universo, materia, vacío, internet, cuerpo, IA`) junto con sus ejes duales y el grafo D3 —sin Mictlán dentro de las celdas (`mictlanAbsent = true`); Mictlán opera transversalmente en las 13 tríadas, vectores 4/5 y `EXP-E`—.
 
 ---
 

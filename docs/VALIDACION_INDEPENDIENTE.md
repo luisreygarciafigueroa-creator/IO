@@ -2,7 +2,7 @@
 
 Este documento **no** define el repositorio como prueba de validez semántica en un mundo compartido por conciencias separadas. Conforme a la proposición $I6$ de la TCAAU, el único control legítimo de una teoría sin exterior es el reconteo ejecutable y reproducible desde dentro.
 
-Texto canónico (PDF restituido, 28 nov 2026, 41 pp.): [`PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf`](../public/assets/aistudio/PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf) (eds. previas preservadas: [`Teor_a_completa_TCAAU_416a7cc5.pdf`](../public/assets/aistudio/Teor_a_completa_TCAAU_416a7cc5.pdf), [`teoria-completa-tcaau__2__47bdc33d.pdf`](../public/assets/aistudio/teoria-completa-tcaau__2__47bdc33d.pdf) y [`Teor_a_completa_TCAAU__3__1390bf98.pdf`](../public/assets/aistudio/Teor_a_completa_TCAAU__3__1390bf98.pdf)) · Núcleo legible por máquina: [`../data/tcaau_core.json`](../data/tcaau_core.json) · Carácter: [`CARACTER_REPOSITORIO.md`](CARACTER_REPOSITORIO.md) · Tratado TCAAU: [`TCAAU.md`](TCAAU.md)
+Texto canónico (Edición de las dos líneas, 1 dic 2026, 41 pp.) & TCD v1.10.0 (`R-1..R-10`, `C-1`, `T0–T4`): [`Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf`](../public/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf) · [`tcd_dos_lineas.tex`](tcd_dos_lineas.tex) (eds. previas preservadas: [`PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf`](../public/assets/aistudio/PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf), [`Teor_a_completa_TCAAU_416a7cc5.pdf`](../public/assets/aistudio/Teor_a_completa_TCAAU_416a7cc5.pdf), [`teoria-completa-tcaau__2__47bdc33d.pdf`](../public/assets/aistudio/teoria-completa-tcaau__2__47bdc33d.pdf) y [`Teor_a_completa_TCAAU__3__1390bf98.pdf`](../public/assets/aistudio/Teor_a_completa_TCAAU__3__1390bf98.pdf)) · Núcleo legible por máquina: [`../data/tcaau_core.json`](../data/tcaau_core.json) · Carácter: [`CARACTER_REPOSITORIO.md`](CARACTER_REPOSITORIO.md) · Tratado TCAAU: [`TCAAU.md`](TCAAU.md)
 
 ---
 
@@ -61,7 +61,7 @@ El protocolo y las anotaciones se **conservan como archivo** de una fase en la q
 # 1) Autonomía formal y reconteo ejecutable (eje)
 npm install
 npm run lint
-npx tsx --test src/iomEngine.test.ts src/tcaauCore.test.ts src/tesseractFlowGraph.test.ts src/evalAuditExport.test.ts src/specJsonSyntax.test.ts
+npx tsx --test src/*.test.ts
 npm run build
 
 # 2) Servidor e inspección interactiva (EXP-B, EXP-C, TCAAU Core, EXP-E y residuo EXP-A)
@@ -72,7 +72,7 @@ npm run dev
 
 ## Referencias
 
-- Texto canónico TCAAU (PDF restituido): [`PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf`](../public/assets/aistudio/PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf) (previas: [`Teor_a_completa_TCAAU_416a7cc5.pdf`](../public/assets/aistudio/Teor_a_completa_TCAAU_416a7cc5.pdf), [`teoria-completa-tcaau__2__47bdc33d.pdf`](../public/assets/aistudio/teoria-completa-tcaau__2__47bdc33d.pdf), [`Teor_a_completa_TCAAU__3__1390bf98.pdf`](../public/assets/aistudio/Teor_a_completa_TCAAU__3__1390bf98.pdf))
+- Texto canónico TCAAU (Edición de las dos líneas, 1 dic 2026) & TCD v1.10.0: [`Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf`](../public/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf) · [`tcd_dos_lineas.tex`](tcd_dos_lineas.tex) (previas: [`PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf`](../public/assets/aistudio/PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf), [`Teor_a_completa_TCAAU_416a7cc5.pdf`](../public/assets/aistudio/Teor_a_completa_TCAAU_416a7cc5.pdf), [`teoria-completa-tcaau__2__47bdc33d.pdf`](../public/assets/aistudio/teoria-completa-tcaau__2__47bdc33d.pdf), [`Teor_a_completa_TCAAU__3__1390bf98.pdf`](../public/assets/aistudio/Teor_a_completa_TCAAU__3__1390bf98.pdf))
 - Núcleo legible por máquina: [`data/tcaau_core.json`](../data/tcaau_core.json) (`src/tcaauCore.ts`)
 - Tratado TCAAU: [`TCAAU.md`](TCAAU.md) · [`TCAAU_RECONSTRUCCION_ACADEMICA.md`](TCAAU_RECONSTRUCCION_ACADEMICA.md)
 - Delimitación y carácter: [`DELIMITACION_EPISTEMOLOGICA.md`](DELIMITACION_EPISTEMOLOGICA.md) · [`CARACTER_REPOSITORIO.md`](CARACTER_REPOSITORIO.md)

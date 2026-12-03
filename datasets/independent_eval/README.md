@@ -1,6 +1,6 @@
 # Evaluación independiente (resonancia provisional — EXP-A)
 
-> **Fundamento teórico:** **TCAAU** — [`PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf`](../../public/assets/aistudio/PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf) · [`docs/TCAAU.md`](../../docs/TCAAU.md) · [`data/tcaau_core.json`](../../data/tcaau_core.json). Por el criterio de autonomía absoluta (`A1`, `D11`, `R7`), el único control legítimo del núcleo es el reconteo determinista desde dentro (`I6`, `§11.3–§11.4`); el protocolo κ integra la tercera condición del criterio de clausura y la concordancia no funda el marco por sí sola.
+> **Fundamento teórico:** **TCAAU / TCD v1.10.0** — [`Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf`](../../public/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf) · [`docs/tcd_dos_lineas.tex`](../../docs/tcd_dos_lineas.tex) · [`docs/TCAAU.md`](../../docs/TCAAU.md) · [`data/tcaau_core.json`](../../data/tcaau_core.json). Por el criterio de autonomía absoluta (`A1`, `D11`, `R7`), el único control legítimo del núcleo es el reconteo determinista desde dentro (`I6`, `C-1`, `T0–T4`, `§11.3–§11.4`); el protocolo κ integra la tercera condición del criterio de clausura y la concordancia no funda el marco por sí sola.
 
 **Estado histórico: completado** (κ = 0.6871).  
 Bajo el carácter actual del repo, este conjunto es un **registro del encuentro**
@@ -40,7 +40,9 @@ Registrar en el log de acceso **cuándo** se entregó qué y si hubo exposición
 | Desacuerdos | NC01, NC02, AM01, AM03 |
 
 ```bash
-python scripts/score_independent_eval.py --annotations datasets/independent_eval/annotations.json
+# Cálculo activo en TypeScript / protocolo T3 (en vivo, sin Python heredado):
+npx tsx -e "import { loadAnnotations, scoreIndependentEval } from './src/iomEngine'; console.log(scoreIndependentEval(loadAnnotations()));"
+# O mediante API activa: GET /api/independent-eval · POST /api/independent-eval/score
 ```
 
 ## Lenguaje

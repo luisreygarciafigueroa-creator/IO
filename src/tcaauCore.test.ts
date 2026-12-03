@@ -158,6 +158,7 @@ test('verifyTcaauCore confirms live agreement with iomEngine 78/390/39(26+13) an
 
   assert.equal(v.valid, true);
   assert.equal(v.coreHashIdempotent, true);
+  assert.equal(v.c1CoreHashIdempotent, true);
   assert.equal(v.canonicalPdfExists, true);
   assert.equal(v.canonicalDiagramExists, true);
   assert.equal(v.countsMatchLiveEngine, true);
@@ -237,6 +238,7 @@ test('verifyTcaauCore confirms live agreement with iomEngine 78/390/39(26+13) an
   assert.equal(v.resonancesAndBordersVerified.firewallPresent, true);
   assert.equal(v.resonancesAndBordersVerified.carrierStabilizerTrivial, true);
   assert.equal(v.resonancesAndBordersVerified.fixedPointHashMatchesEngine, true);
+  assert.equal(v.resonancesAndBordersVerified.fixedPointC1MatchesEngine, true);
   assert.equal(v.resonancesAndBordersVerified.technicalSpecPdfExists, true);
   assert.equal(v.resonancesAndBordersVerified.positionPaperPdfExists, true);
   assert.equal(v.resonancesAndBordersVerified.ontologicalDictamenPdfExists, true);
@@ -244,6 +246,17 @@ test('verifyTcaauCore confirms live agreement with iomEngine 78/390/39(26+13) an
   assert.equal(v.resonancesAndBordersVerified.dictamenVerified, true);
   assert.equal(v.resonancesAndBordersVerified.academicDictamenVerified, true);
   assert.equal(v.resonancesAndBordersVerified.verified, true);
+  assert.equal(v.protocolT0T4.allPassed, true);
+  assert.deepEqual(snapshot.core.combinatorial_inventory.tesseract_group.coordinates_z2_3, [
+    { cell: 'T1', coordinates: [0, 0, 0] },
+    { cell: 'T2', coordinates: [1, 0, 1] },
+    { cell: 'T3', coordinates: [0, 1, 1] },
+    { cell: 'T4', coordinates: [1, 1, 0] },
+    { cell: 'T5', coordinates: [1, 0, 0] },
+    { cell: 'T6', coordinates: [0, 0, 1] },
+    { cell: 'T7', coordinates: [1, 1, 1] },
+    { cell: 'T8', coordinates: [0, 1, 0] },
+  ]);
   assert.equal(snapshot.core.external_resonances_and_borders.source_documents.length, 6);
   assert.equal(
     snapshot.core.external_resonances_and_borders.academic_dictamen?.final_directives.length,

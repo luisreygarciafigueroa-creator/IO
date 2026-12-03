@@ -186,7 +186,9 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
             {core.tesseract_and_projections.superposition_7_7.traces_total} trazos
           </div>
           <div className="text-[10.5px] text-slate-500">
-            {verification.valid ? 'clausura [V] verificada vs motor' : 'revisar'}
+            {verification.valid && verification.protocolT0T4.allPassed
+              ? 'protocolo T0–T4 y C-1 verificados en vivo'
+              : 'revisar'}
           </div>
         </div>
       </div>
@@ -524,7 +526,7 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
               <div className="font-mono text-[11px] text-sky-300 bg-slate-900/90 border border-slate-800 rounded px-2.5 py-1.5">
                 Ciclo: {core.tesseract_and_projections.superposition_7_7.four_cycle.join(' – ')}
               </div>
-              <p className="text-slate-400 text-[11px] leading-relaxed">
+              <p className="text-slate-400 text-[11px] leading-relaxed break-words [overflow-wrap:anywhere]">
                 {core.tesseract_and_projections.scope_5_2_delimitation}
               </p>
             </div>
@@ -534,16 +536,16 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
             <div className="font-semibold text-white">
               Acción definida de G ≅ (Z₂)³ sobre {'{T₁,…,T₈}'} (§11.1)
             </div>
-            <p className="text-slate-300 leading-relaxed">{inv.tesseract_group.action_rule}</p>
+            <p className="text-slate-300 leading-relaxed break-words [overflow-wrap:anywhere]">{inv.tesseract_group.action_rule}</p>
             <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-8 gap-2 pt-1">
               {inv.tesseract_group.coordinates_z2_3.map((entry) => (
                 <div
                   key={entry.cell}
-                  className="bg-slate-900/80 border border-slate-800 rounded px-2.5 py-1.5 text-center font-mono"
+                  className="bg-slate-900/80 border border-slate-800 rounded px-1.5 py-1.5 text-center font-mono"
                 >
                   <div className="text-sky-300 font-semibold">{entry.cell}</div>
-                  <div className="text-[11px] text-slate-300">
-                    ({entry.coordinates.join(', ')})
+                  <div className="whitespace-nowrap text-[11px] text-slate-300">
+                    ({entry.coordinates.join(',')})
                   </div>
                 </div>
               ))}
@@ -913,9 +915,62 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                 <span className="font-mono font-semibold text-emerald-200">
                   {erb.ontological_dictamen.verification_protocol_t0_t4.title}
                 </span>
-                <span className="font-mono text-[10.5px] text-slate-400">
-                  D11 aplicado al documento
+                <span className="font-mono text-[10.5px] text-emerald-300">
+                  {verification.protocolT0T4.allPassed
+                    ? 'Ejecución en vivo: T0–T4 aprobados (D11)'
+                    : 'Revisar ejecución T0–T4'}
                 </span>
+              </div>
+              <div
+                data-testid="live-protocol-t0-t4-bar"
+                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2 text-[10.5px] font-mono"
+              >
+                <div className="bg-slate-900/90 border border-emerald-500/30 rounded p-2 space-y-0.5">
+                  <div className="text-emerald-300 font-semibold">
+                    T0 · {verification.protocolT0T4.t0.passed ? 'OK' : 'FAIL'}
+                  </div>
+                  <div className="text-slate-300">
+                    {verification.protocolT0T4.t0.nodesCount}/{verification.protocolT0T4.t0.candidatesTotal} · G (Z₂)³{' '}
+                    {verification.protocolT0T4.t0.z2CubeFreeAndTransitive ? 'libre+trans.' : 'error'}
+                  </div>
+                </div>
+                <div className="bg-slate-900/90 border border-cyan-500/30 rounded p-2 space-y-0.5">
+                  <div className="text-cyan-300 font-semibold">
+                    T1 · {verification.protocolT0T4.t1.passed ? 'OK' : 'FAIL'}
+                  </div>
+                  <div className="text-slate-300">
+                    C-1 {verification.protocolT0T4.t1.c1Idempotent ? 'idemp.' : 'diff'} · R-4{' '}
+                    {verification.protocolT0T4.t1.r4DigestExclusionInvariant ? 'invar.' : 'fail'}
+                  </div>
+                </div>
+                <div className="bg-slate-900/90 border border-emerald-500/30 rounded p-2 space-y-0.5">
+                  <div className="text-emerald-300 font-semibold">
+                    T2 · {verification.protocolT0T4.t2.passed ? 'OK' : 'FAIL'}
+                  </div>
+                  <div className="text-slate-300">
+                    {verification.protocolT0T4.t2.equivariantMatched}/390 · neg{' '}
+                    {verification.protocolT0T4.t2.negativeControlRuleMatched}/
+                    {verification.protocolT0T4.t2.negativeControlEquivariantMatched}
+                  </div>
+                </div>
+                <div className="bg-slate-900/90 border border-sky-500/30 rounded p-2 space-y-0.5">
+                  <div className="text-sky-300 font-semibold">
+                    T3 · {verification.protocolT0T4.t3.passed ? 'OK' : 'FAIL'}
+                  </div>
+                  <div className="text-slate-300">
+                    κ={verification.protocolT0T4.t3.fleissKappa} (≥{verification.protocolT0T4.t3.threshold} ·{' '}
+                    {verification.protocolT0T4.t3.itemsScored} ítems)
+                  </div>
+                </div>
+                <div className="bg-slate-900/90 border border-amber-500/30 rounded p-2 space-y-0.5">
+                  <div className="text-amber-300 font-semibold">
+                    T4 · {verification.protocolT0T4.t4.passed ? 'OK' : 'FAIL'}
+                  </div>
+                  <div className="text-slate-300">
+                    {verification.protocolT0T4.t4.cellsCount}c/{verification.protocolT0T4.t4.linesCount}l · d/s 2×4{' '}
+                    {verification.protocolT0T4.t4.carrierTorsorFreeAndTransitive ? 'exacto' : 'error'}
+                  </div>
+                </div>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-[10.5px]">
                 {erb.ontological_dictamen.verification_protocol_t0_t4.preconditions.map((pre) => (
@@ -1033,16 +1088,20 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                 {erb.carrier_stabilizer_proof.conclusion}
               </p>
               <div className="bg-slate-900/80 border border-slate-800 rounded p-2.5 font-mono text-[10.5px] space-y-1">
-                <div className="text-amber-300 font-semibold">Digests de Cierre Contable</div>
+                <div className="text-amber-300 font-semibold">Digests de Cierre Contable (C-1 &amp; R-10)</div>
+                <div className="text-cyan-300 break-all">
+                  c1Pass1Hash (C-1 JCS+NFC+R-4): {verification.fixedPointC1Hash}
+                </div>
                 <div className="text-slate-300 break-all">
-                  pass1Hash (motor vivo = spec): {erb.audit_digests.fixed_point_pass1_hash}
+                  pass1Hash (legado JSON.stringify = spec): {erb.audit_digests.fixed_point_pass1_hash}
                 </div>
                 <div className="text-slate-400 break-all">
-                  MANIFEST ref. digest: {erb.audit_digests.reference_manifest_sha256_digest}
+                  MANIFEST ref. histórico externo (R-10): {erb.audit_digests.reference_manifest_sha256_digest}
                 </div>
                 <div className="text-emerald-300">
-                  Invariancia G: {erb.audit_digests.g_invariance_nominal} · control neg.:{' '}
-                  {erb.audit_digests.g_invariance_negative_control} · Fleiss κ ={' '}
+                  Invariancia ⟨φ, μ, ι⟩: {erb.audit_digests.g_invariance_nominal} · ctrl neg.:{' '}
+                  {erb.audit_digests.g_invariance_negative_control} (regla T2b) /{' '}
+                  {erb.audit_digests.g_invariance_negative_control_orbit ?? '382/390'} (órbita T2a) · Fleiss κ ={' '}
                   {erb.audit_digests.fleiss_kappa} ({erb.audit_digests.kappa_items} ítems ·{' '}
                   {erb.audit_digests.kappa_annotators.join('/')})
                 </div>

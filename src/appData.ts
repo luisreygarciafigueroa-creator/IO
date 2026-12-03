@@ -162,5 +162,13 @@ export function loadTesseractPayload() {
 export async function loadTcaauCorePayload() {
   const filePresence = await resolveFilePresence();
   const artifacts = generateArtifacts(embeddedSpec);
-  return buildTcaauCoreSnapshot(embeddedCore, { artifacts, filePresence });
+  return buildTcaauCoreSnapshot(embeddedCore, {
+    spec: embeddedSpec,
+    artifacts,
+    filePresence,
+    evalData: {
+      annotations: embeddedAnnotations,
+      ruleReference: embeddedRuleReference,
+    },
+  });
 }

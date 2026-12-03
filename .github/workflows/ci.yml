@@ -26,8 +26,8 @@ jobs:
         run: npm install
       - name: Strict TypeScript check
         run: npm run lint
-      - name: Unit tests (FormalRules, Núcleo TCAAU, Teseractos {4,3,3}, Grafo D3, Auditoría JSON & Panel specData)
-        run: npx tsx --test src/iomEngine.test.ts src/tcaauCore.test.ts src/tesseractFlowGraph.test.ts src/evalAuditExport.test.ts src/specJsonSyntax.test.ts
+      - name: Unit tests (FormalRules, C-1, T0–T4, Núcleo TCAAU, Teseractos {4,3,3}, Grafo D3, Auditoría JSON & Panel specData)
+        run: npx tsx --test src/*.test.ts
       - name: Build frontend bundle
         run: npm run build
       - name: Verify fixed-point invariance, TCAAU formal core, and tesseract model invariants
@@ -38,6 +38,7 @@ jobs:
             import { verifyTcaauCore } from './src/tcaauCore';
             const artifacts = generateArtifacts();
             assert.equal(artifacts.fixedPoint.idempotent, true);
+            assert.equal(artifacts.fixedPoint.c1Idempotent, true);
             const inv = runInvarianceAudit(artifacts.relationCandidates);
             assert.equal(inv.invariance_non_trivial, true);
             assert.equal(inv.negative_control.detects_corruption, true);
@@ -69,6 +70,7 @@ jobs:
             const tcaau = verifyTcaauCore();
             assert.equal(tcaau.valid, true);
             assert.equal(tcaau.coreHashIdempotent, true);
+            assert.equal(tcaau.c1CoreHashIdempotent, true);
             assert.equal(tcaau.countsMatchLiveEngine, true);
             assert.equal(tcaau.diagram2x4Verified.assetPathMatches, true);
             assert.equal(tcaau.diagram2x4Verified.eachArrowBalancedByDomain, true);
@@ -77,9 +79,12 @@ jobs:
             assert.equal(tcaau.diagram2x4Verified.cleanFormVerified, true);
             assert.equal(tcaau.section11Verified.gActionFreeAndTransitive, true);
             assert.equal(tcaau.section11Verified.antipodalMatchesSumMod2, true);
+            assert.equal(tcaau.section11Verified.verifiableTraceabilityPresent, true);
             assert.equal(tcaau.section11Verified.siteIntegrationComplete, true);
             assert.equal(tcaau.section11Verified.manifestFilePresent, true);
+            assert.equal(tcaau.resonancesAndBordersVerified.fixedPointC1MatchesEngine, true);
+            assert.equal(tcaau.protocolT0T4.allPassed, true);
             assert.equal(tcaau.ideaCount, 8);
             assert.equal(tcaau.researchProblemCount, 7);
-            console.log('Core invariants verified:', artifacts.fixedPoint.pass1Hash, tcaau.corePass1Hash);
+            console.log('Core invariants verified:', artifacts.fixedPoint.c1Pass1Hash, tcaau.c1CorePass1Hash);
           "

@@ -8,6 +8,6 @@
     "datasets/triad_nodes.csv",
     "datasets/vector_steps.csv",
     "datasets/relation_candidates.csv",
-    "ontology/io_ontology.ttl"
+    "ontology/io_shapes.ttl"
   ]
 }

@@ -438,16 +438,16 @@
           "pairing": "(T1,T8)(T2,T7)(T3,T6)(T4,T5)"
         }
       ],
-      "action_rule": "Cada configuración Ti se nombra por una terna (a, b, c) ∈ (Z2)^3; la acción G × {T1,…,T8} → {T1,…,T8} es la suma coordenada a coordenada mod 2: σ voltea la primera coordenada, τ la segunda y ρ la tercera (§11.1). El compuesto στρ es la suma (1, 1, 1) y reproduce exactamente los pares antipodales del Teorema 8.",
+      "action_rule": "Cada configuración Ti se nombra por una terna (a, b, c) ∈ (Z2)^3 en la base canónica de generadores (σ, τ, ρ) respecto de T1 = (0,0,0): σ voltea la primera coordenada (1,0,0), τ la segunda (0,1,0) y ρ la tercera (0,0,1) mediante suma mod 2 (§11.1). La primera mitad {T1,T2,T3,T4} tiene paridad par (a+b+c ≡ 0 mod 2) y la segunda mitad {T5,T6,T7,T8} paridad impar; σ = +(1,0,0) reproduce exactamente los pares antipodales del Teorema 8 (T1↔T5, T2↔T6, T3↔T7, T4↔T8), y στρ = +(1,1,1) realiza (T1,T7)(T2,T8)(T3,T5)(T4,T6). (En la retícula geométrica 2×4 de iomEngine.ts se emplea el cambio de base equivalente {v=σ, a=σρ, h=στ}).",
       "coordinates_z2_3": [
         { "cell": "T1", "coordinates": [0, 0, 0] },
-        { "cell": "T2", "coordinates": [1, 0, 0] },
-        { "cell": "T3", "coordinates": [0, 1, 0] },
-        { "cell": "T4", "coordinates": [0, 0, 1] },
-        { "cell": "T5", "coordinates": [1, 1, 1] },
-        { "cell": "T6", "coordinates": [0, 1, 1] },
-        { "cell": "T7", "coordinates": [1, 0, 1] },
-        { "cell": "T8", "coordinates": [1, 1, 0] }
+        { "cell": "T2", "coordinates": [1, 0, 1] },
+        { "cell": "T3", "coordinates": [0, 1, 1] },
+        { "cell": "T4", "coordinates": [1, 1, 0] },
+        { "cell": "T5", "coordinates": [1, 0, 0] },
+        { "cell": "T6", "coordinates": [0, 0, 1] },
+        { "cell": "T7", "coordinates": [1, 1, 1] },
+        { "cell": "T8", "coordinates": [0, 1, 0] }
       ],
       "torsor_property": "G ≅ (Z2)^3 actúa libre y transitivamente sobre {T1,…,T8} con acción definida (§11.1): las ocho configuraciones forman el G-torsor sin elemento neutro privilegiado que P5 audita, subgrupo operativo seleccionado de B4 (orden 384).",
       "antipodal_pairs": [
@@ -840,7 +840,7 @@
       "kappa_annotators": ["A1", "A2", "A3"],
       "conditions": [
         "(i) El manifiesto MANIFEST.sha256 reproduce las huellas de los artefactos del núcleo.",
-        "(ii) La invariancia bajo la acción de G definida en §11.1 conserva los 390 candidatos, y el control negativo cae a 389 de 390.",
+        "(ii) La invariancia bajo ⟨φ, μ, ι⟩ ≅ (Z2)^3 conserva los 390 candidatos (390/390); al corromper 1 candidato el control negativo cae a 389/390 en conformidad con la regla (T2b) y a 382/390 en equivariancia de órbita de tamaño 8 (T2a).",
         "(iii) La clasificación sostiene el acuerdo independiente del protocolo κ (Fleiss' κ = 0.6871 sobre 14 ítems y A1/A2/A3)."
       ],
       "failure_interpretation": "Fallar en cualquiera de los tres criterios no refuta la teoría desde fuera: localiza, desde dentro, el punto exacto donde el inventario dejó de ser el que se afirma."
@@ -1417,9 +1417,11 @@
     ],
     "audit_digests": {
       "fixed_point_pass1_hash": "a58d6c8e8eb8e655fd0da025af2e02808b9007f6f3318d31d8d074b36561693e",
+      "fixed_point_c1_hash": "debae19a54d49245871b476bcec0cd59454a8ee21afd903007d03674bce243ac",
       "reference_manifest_sha256_digest": "78c241d0fdb92e1891c4e679368cc75c6bf8de0244df979fc8b08fafb68e43d2",
       "g_invariance_nominal": "390/390",
       "g_invariance_negative_control": "389/390",
+      "g_invariance_negative_control_orbit": "382/390",
       "fleiss_kappa": 0.6871,
       "kappa_items": 14,
       "kappa_annotators": ["A1", "A2", "A3"]
@@ -1493,8 +1495,8 @@
         {
           "id": "DICT-2",
           "title": "Verificabilidad, Formato C-1 y Anclaje [R/A]",
-          "status": "INTEGRIDAD C-1 · ANCLAJE R-10",
-          "summary": "La idempotencia pass1Hash = pass2Hash exige excluir campos de digest del payload bajo C-1 (R-4) y solo verifica integridad respecto del referente declarado (R-5). La huella 78c241d0...e43d2 es referente no corroborado en las 8 versiones del manifiesto y a58d6c8e...1693e conserva doble atribución hasta anclar objeto/formato (R-10)."
+          "status": "INTEGRIDAD C-1 VERIFICADA · R-10 RESUELTO",
+          "summary": "La idempotencia pass1Hash = pass2Hash se verifica ejecutando serialización canónica C-1 (debae19a...43ac, excluyendo digests bajo R-4). Respecto a R-10: a58d6c8e...1693e queda anclado como SHA-256 del JSON.stringify de buildOnce(spec) en src/iomEngine.ts, mientras 78c241d0...e43d2 permanece registrado como referente histórico externo no corroborado en MANIFEST.sha256."
         },
         {
           "id": "DICT-3",
@@ -1552,14 +1554,14 @@
         {
           "id": "R-10",
           "source_claim": "Huellas 78c241d0… (atribuida a MANIFEST.sha256 sobre tcaau_core.json) y a58d6c8e… (doble atribución entre measure_invariance.py en corpus §11.4 y pass1Hash=pass2Hash en Espec. §5.1).",
-          "rectification": "Toda huella [R] debe declarar su objeto («huella de X»), formato canónico (C-1) y versión; 78c241d0… es referente no corroborado en las 8 versiones del manifiesto y a58d6c8e… requiere unificación de referente. Criterio de cierre: publicar el objeto hasheado y su serialización o regenerar el manifiesto bajo C-1 y registrar la nueva huella."
+          "rectification": "Toda huella [R] debe declarar su objeto («huella de X»), formato canónico (C-1) y versión; 78c241d0… permanece como referente histórico externo no corroborado y a58d6c8e… queda anclado en src/iomEngine.ts como SHA-256 de JSON.stringify(buildOnce(spec)), acompañado ahora por la huella C-1 reproducible debae19a…43ac (RFC 8785 + NFC + enteros discretos + exclusión R-4)."
         }
       ],
       "verification_protocol_t0_t4": {
         "title": "Apéndice B · Protocolo de verificación (Precondiciones · T0–T4 · Regla de aceptación)",
         "preconditions": [
           "1. Formato canónico C-1 declarado (§9.1: RFC 8785 JCS + UTF-8 sin BOM + NFC + enteros discretos).",
-          "2. Exclusión de campos digest (pass1Hash, pass2Hash) del payload hasheado (R-4).",
+          "2. Exclusión de campos digest (pass1Hash, pass2Hash, c1Pass1Hash, c1Pass2Hash) del payload hasheado (R-4).",
           "3. Universo de candidatos declarado: pares ordenados intra-tríada con a ≠ b (13 × 6 × 5 = 390, R-3).",
           "4. Acción de grupo separada por nivel: configuraciones (σ, τ, ρ) frente a candidatos (φ, μ, ι); sin mezclar niveles."
         ],
@@ -1568,22 +1570,22 @@
             "id": "T0",
             "title": "Reconteo combinatorio [V]",
             "status": "VERIFICADO [V]",
-            "expected": "78 nodos · 390 candidatos (78/104/208) · 39=26+13 · Teorema 3 104/104 · 8 configs · 4 antípodas",
-            "summary": "Re-deriva 0 self-loops, simetría sin excepciones de mirrorOf y creates, 6/8/16 por tríada, torsor (Z2)³ sobre T1–T8 y pares antipodales vía (1,1,1)."
+            "expected": "78 nodos · 390 candidatos (78/104/208) · 39=26+13 · Teorema 3 104/104 · 8 configs · 4 antípodas vía σ=(1,0,0)",
+            "summary": "Re-deriva 0 self-loops, simetría sin excepciones de mirrorOf y creates, 6/8/16 por tríada, torsor (Z2)³ sobre T1–T8 en base (σ,τ,ρ) y pares antipodales vía σ=(1,0,0)."
           },
           {
             "id": "T1",
             "title": "Trazabilidad por huella [R]",
-            "status": "REPORTADO [R] · R-10",
-            "expected": "pass1Hash = pass2Hash bajo C-1 sin digests (R-4); falla si muta nodo, etiqueta o regla",
-            "summary": "Verifica integridad por reconteo respecto al referente declarado (R-5), con anclaje pendiente de referentes históricos (R-10)."
+            "status": "EJECUTABLE [V/R] · R-10 ANCLADO",
+            "expected": "c1Pass1Hash = c1Pass2Hash (debae19a...43ac) bajo C-1 sin digests (R-4); falla si muta nodo, etiqueta o regla",
+            "summary": "Verifica en vivo C-1 (RFC 8785 + NFC + exclusión R-4) e invariancia de digests; ancla a58d6c8e... al serializado JSON.stringify(buildOnce(spec)) y mantiene 78c241d0... como referente externo no corroborado (R-10)."
           },
           {
             "id": "T2",
             "title": "Invariancia y control negativo [V / R]",
-            "status": "ESTRUCTURAL [V] · TASAS [R]",
-            "expected": "T2a M[g·e]=M[e] 390/390 · T2b M[e]=rule(e) 390/390 · Control negativo <390 (389/390 [R])",
-            "summary": "Confirma equivariancia bajo ⟨φ, μ, ι⟩ y conformidad con creation_rules; corromper creates→none rompe el manifiesto. Nota: pares de centro tienen estabilizador {e, φι} en candidatos."
+            "status": "EJECUTABLE [V] · TASAS [R]",
+            "expected": "T2a M[g·e]=M[e] 390/390 · T2b M[e]=rule(e) 390/390 · Control negativo: 389/390 (T2b regla) y 382/390 (T2a órbita de 8)",
+            "summary": "Confirma en vivo equivariancia bajo ⟨φ, μ, ι⟩ y conformidad con creation_rules; corromper un candidato rompe tanto conformidad (389/390) como su órbita equivariante de tamaño 8 (382/390). Pares de centro tienen estabilizador {e, φι}."
           },
           {
             "id": "T3",

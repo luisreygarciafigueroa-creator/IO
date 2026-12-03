@@ -1,37 +1,18 @@
 # ontology/
 
-> **Fundamento teórico:** **Teoría completa de la Creación Autónoma Absoluta del Universo (TCAAU)** — [`public/assets/aistudio/PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf`](../public/assets/aistudio/PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf) · [`docs/TCAAU.md`](../docs/TCAAU.md) · Núcleo legible por máquina: [`data/tcaau_core.json`](../data/tcaau_core.json) (`src/tcaauCore.ts`). Las restricciones OWL/SHACL materializan la signatura de 78 nodos y las relaciones `mirrorOf` / `creates` sin alterar el núcleo combinatorio.
+> **Fundamento teórico:** **Teoría completa de la Creación Autónoma Absoluta del Universo (TCAAU / TCD v1.10.0)** — [`public/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf`](../public/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf) · [`docs/tcd_dos_lineas.tex`](../docs/tcd_dos_lineas.tex) · [`docs/TCAAU.md`](../docs/TCAAU.md) · Núcleo legible por máquina: [`data/tcaau_core.json`](../data/tcaau_core.json) (`src/tcaauCore.ts`). Las restricciones SHACL materializan la signatura de 78 nodos y las relaciones `mirrorOf` / `creates` sin alterar el núcleo combinatorio.
 
 | Archivo | Rol |
 |---------|-----|
-| `io_shapes.ttl` | Restricciones SHACL **escritas**; se versionan |
-| `io_ontology.ttl` | OWL **derivado** desde `data/iom_spec.json` |
+| `io_shapes.ttl` | Restricciones SHACL canónicas; se versionan y verifican en `MANIFEST.sha256` |
 
-## Regenerar / materializar
+## Verificación en Node.js 22 / TypeScript
 
-```bash
-# Fuente canónica (requiere rdflib)
-python scripts/generate_ontology.py
-
-# Derivado determinista embebido (hash fijo, sin rdflib)
-python scripts/materialize_ttl.py
-```
-
-SHA-256 esperado:
-
-```text
-84e2fe878fcf4a41b7ad364fb6f22e28e16db9132b7e2de89d36de55deeb87ba
-```
-
-CI regenera antes de tests y SHACL. El punto fijo compara CSV + `GENERATED_FROM.json`, **no** el TTL byte-a-byte.
-
-## Versionar el TTL en el árbol
+La materialización OWL/RDF (`rdflib` / `pyshacl`) corresponde al entorno Python previo a la migración; el entorno activo verifica de manera determinista las mismas restricciones de `data/iom_spec.json` (`78` nodos, `390` candidatos, `39` pares `mirrorOf`, `C-1` y protocolo `T0–T4`) en TypeScript y regenera las huellas de trazabilidad mediante:
 
 ```bash
-python scripts/materialize_ttl.py
-git add ontology/io_ontology.ttl
-python scripts/create_manifest.py
-git add MANIFEST.sha256
-git commit -m "chore: versionar io_ontology.ttl alineado al generador"
-git push
+npm run lint
+npx tsx --test src/*.test.ts
+npm run manifest
+sha256sum --check MANIFEST.sha256
 ```

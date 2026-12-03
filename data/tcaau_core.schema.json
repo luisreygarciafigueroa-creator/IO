@@ -1334,9 +1334,11 @@
           "additionalProperties": false,
           "properties": {
             "fixed_point_pass1_hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+            "fixed_point_c1_hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
             "reference_manifest_sha256_digest": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
             "g_invariance_nominal": { "type": "string", "const": "390/390" },
             "g_invariance_negative_control": { "type": "string", "const": "389/390" },
+            "g_invariance_negative_control_orbit": { "type": "string", "const": "382/390" },
             "fleiss_kappa": { "type": "number", "const": 0.6871 },
             "kappa_items": { "type": "integer", "const": 14 },
             "kappa_annotators": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "string" } }
