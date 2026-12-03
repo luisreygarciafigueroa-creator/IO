@@ -13,7 +13,7 @@
 | Fleiss' κ | **0.6871** |
 | Fracción unánime | 0.7143 (10/14) |
 | Fracción mayoría (≥2) | 0.9286 (13/14) |
-| Acuerdo post-hoc con reglas | 0.9394 (31/33) |
+| Acuerdo post-hoc con reglas (por juicio / mayoría) | 0.9394 (31/33 juicios individuales) · 1.0000 (11/11 mayorías en `scoreIndependentEval`) |
 | Controles unánimes | True |
 | Fuera-de-reglas unánimes | True |
 
@@ -52,5 +52,5 @@
 - `datasets/independent_eval/annotations.json`
 - `datasets/independent_eval/rule_reference.json`
 - `datasets/independent_eval/PROTOCOL.json`
-- `experiments/results/independent_eval_metrics.json`
+- Cálculo vivo equivalente al antiguo JSON opcional: `GET /api/independent-eval` (`scoreIndependentEval` en `src/iomEngine.ts`)
 - `datasets/independent_eval/SCORE_REPORT.md`

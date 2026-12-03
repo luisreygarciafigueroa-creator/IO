@@ -15,8 +15,13 @@ import {
 } from './src/iomEngine.ts';
 import type { AnnotationsPayload, GeneratedArtifacts } from './src/iomEngine.ts';
 import { buildTcaauCoreSnapshot } from './src/tcaauCore.ts';
-import { isValidNodeId } from './src/formalRules.ts';
-import { resolveExistingStaticAsset } from './src/assetPaths.ts';
+import { hasPathTraversal, resolveExistingStaticAsset } from './src/assetPaths.ts';
+import {
+  validateIndependentEvalBody,
+  validateInvarianceBody,
+  validateQuizScoreBody,
+  validateRuleCheckBody,
+} from './src/apiValidation.ts';
 
 let cachedArtifacts: GeneratedArtifacts | null = null;
 
@@ -27,12 +32,46 @@ function getArtifacts(): GeneratedArtifacts {
   return cachedArtifacts;
 }
 
+function sendInternalError(res: express.Response, context: string, error: unknown) {
+  console.error(`[IOM API Error] ${context}:`, error);
+  return res.status(500).json({ error: 'Error interno del servidor.' });
+}
+
 const PORT = Number(process.env.PORT ?? 3000);
 const HOST = '0.0.0.0';
 
 async function startServer() {
   const app = express();
-  app.use(express.json());
+  app.disable('x-powered-by');
+  app.use((req, res, next) => {
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Referrer-Policy', 'no-referrer');
+    const urlPath = req.originalUrl.split('?')[0] ?? '';
+    if (hasPathTraversal(urlPath)) {
+      return res.status(400).json({ error: 'Ruta inválida.' });
+    }
+    return next();
+  });
+  app.use(express.json({ limit: '256kb' }));
+  app.use(
+    (
+      err: unknown,
+      _req: express.Request,
+      res: express.Response,
+      next: express.NextFunction
+    ) => {
+      if (err && typeof err === 'object') {
+        const errObj = err as { type?: string; status?: number };
+        if (errObj.type === 'entity.too.large' || errObj.status === 413) {
+          return res.status(413).json({ error: 'El cuerpo JSON excede el límite permitido (256 KB).' });
+        }
+        if (errObj.type === 'entity.parse.failed' || errObj.status === 400 || err instanceof SyntaxError) {
+          return res.status(400).json({ error: 'JSON inválido en el cuerpo de la solicitud.' });
+        }
+      }
+      return next(err);
+    }
+  );
 
   // API Routes
   app.get('/api/health', (_req, res) => {
@@ -51,13 +90,12 @@ async function startServer() {
         expandedCategories: artifacts.expandedCategories,
       });
     } catch (error) {
-      res.status(500).json({ error: (error as Error).message });
+      return sendInternalError(res, 'GET /api/spec', error);
     }
   });
 
   app.get('/api/triads', (_req, res) => {
     try {
-      const spec = loadSpec();
       const artifacts = getArtifacts();
       res.json({
         nodes: artifacts.nodes,
@@ -65,43 +103,37 @@ async function startServer() {
         counts: artifacts.counts,
       });
     } catch (error) {
-      res.status(500).json({ error: (error as Error).message });
+      return sendInternalError(res, 'GET /api/triads', error);
     }
   });
 
   app.post('/api/rule-check', (req, res) => {
     try {
-      const { source, target } = req.body as { source?: string; target?: string };
-      if (!source || !target) {
-        return res.status(400).json({ error: 'Se requieren los identificadores source y target.' });
+      const parsed = validateRuleCheckBody(req.body);
+      if (!parsed.ok) {
+        return res.status(400).json({ error: parsed.error });
       }
-      if (!isValidNodeId(source) || !isValidNodeId(target)) {
-        return res.status(400).json({
-          error:
-            'Formato de identificador invalido. Formato esperado: T##_(adv|ret)_P[0-2] (p. ej. T01_adv_P0).',
-        });
-      }
-      return res.json(evaluatePairRule(source, target));
+      return res.json(evaluatePairRule(parsed.source, parsed.target));
     } catch (error) {
-      return res.status(500).json({ error: (error as Error).message });
+      return sendInternalError(res, 'POST /api/rule-check', error);
     }
   });
 
   app.post('/api/invariance', (req, res) => {
     try {
-      const body = (req.body ?? {}) as { corruptCandidateIndex?: number };
       const artifacts = getArtifacts();
-      const report = runInvarianceAudit(
-        artifacts.relationCandidates,
-        typeof body.corruptCandidateIndex === 'number' ? body.corruptCandidateIndex : undefined
-      );
-      res.json({
+      const parsed = validateInvarianceBody(req.body, artifacts.relationCandidates.length);
+      if (!parsed.ok) {
+        return res.status(400).json({ error: parsed.error });
+      }
+      const report = runInvarianceAudit(artifacts.relationCandidates, parsed.corruptCandidateIndex);
+      return res.json({
         fixedPoint: artifacts.fixedPoint,
         counts: artifacts.counts,
         invariance: report,
       });
     } catch (error) {
-      res.status(500).json({ error: (error as Error).message });
+      return sendInternalError(res, 'POST /api/invariance', error);
     }
   });
 
@@ -116,22 +148,22 @@ async function startServer() {
         report,
       });
     } catch (error) {
-      res.status(500).json({ error: (error as Error).message });
+      return sendInternalError(res, 'GET /api/independent-eval', error);
     }
   });
 
   app.post('/api/independent-eval/score', (req, res) => {
     try {
-      const { annotations, minAnnotators } = req.body as {
-        annotations?: AnnotationsPayload;
-        minAnnotators?: number;
-      };
+      const parsed = validateIndependentEvalBody(req.body);
+      if (!parsed.ok) {
+        return res.status(400).json({ error: parsed.error });
+      }
       const base = loadIndependentEvalData();
-      const payload = annotations ?? base.annotations;
-      const report = scoreIndependentEval(payload, base.ruleReference, minAnnotators ?? 3);
-      res.json({ report });
+      const payload = parsed.annotations ?? base.annotations;
+      const report = scoreIndependentEval(payload, base.ruleReference, parsed.minAnnotators);
+      return res.json({ report });
     } catch (error) {
-      res.status(400).json({ error: (error as Error).message });
+      return res.status(400).json({ error: 'No fue posible calcular el acuerdo con los datos proporcionados.' });
     }
   });
 
@@ -141,7 +173,7 @@ async function startServer() {
       const validation = validateDomainMapping(artifacts);
       res.json(validation);
     } catch (error) {
-      res.status(500).json({ error: (error as Error).message });
+      return sendInternalError(res, 'GET /api/domain-mapping', error);
     }
   });
 
@@ -150,17 +182,20 @@ async function startServer() {
       const quiz = loadQuiz();
       res.json(quiz);
     } catch (error) {
-      res.status(500).json({ error: (error as Error).message });
+      return sendInternalError(res, 'GET /api/quiz', error);
     }
   });
 
   app.post('/api/quiz/score', (req, res) => {
     try {
-      const { answers } = req.body as { answers?: Record<string, string> };
-      const result = scoreQuiz(answers ?? {});
-      res.json(result);
+      const parsed = validateQuizScoreBody(req.body);
+      if (!parsed.ok) {
+        return res.status(400).json({ error: parsed.error });
+      }
+      const result = scoreQuiz(parsed.answers);
+      return res.json(result);
     } catch (error) {
-      res.status(500).json({ error: (error as Error).message });
+      return sendInternalError(res, 'POST /api/quiz/score', error);
     }
   });
 
@@ -168,7 +203,7 @@ async function startServer() {
     try {
       res.json(buildTesseractModel());
     } catch (error) {
-      res.status(500).json({ error: (error as Error).message });
+      return sendInternalError(res, 'GET /api/tesseract', error);
     }
   });
 
@@ -176,7 +211,7 @@ async function startServer() {
     try {
       res.json(buildTcaauCoreSnapshot());
     } catch (error) {
-      res.status(500).json({ error: (error as Error).message });
+      return sendInternalError(res, 'GET /api/tcaau-core', error);
     }
   });
 
@@ -203,15 +238,16 @@ async function startServer() {
   app.get('/assets/aistudio/tcaau_core.json', sendCoreJson);
   app.get('/data/tcaau_core.json', sendCoreJson);
 
-  app.get('/assets/{*splat}', (req, res, next) => {
+  app.use('/assets', (req, res, next) => {
+    const cleanPath = req.originalUrl.split('?')[0] ?? '';
     const assetPath = resolveExistingStaticAsset(
       [path.join(process.cwd(), 'public'), path.join(process.cwd(), 'dist')],
-      req.path
+      cleanPath
     );
     if (assetPath) {
       return next();
     }
-    return res.status(404).json({ error: `Asset not found: ${req.path}` });
+    return res.status(404).json({ error: 'Recurso no encontrado.' });
   });
 
   const isProd = process.env.NODE_ENV === 'production';

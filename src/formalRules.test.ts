@@ -11,7 +11,7 @@ test('parseNodeId descompone identificadores canónicos T##_phase_P#', () => {
 });
 
 test('parseNodeId rechaza identificadores malformados con error descriptivo', () => {
-  for (const bad of ['', 'T1_adv_P0', 'T01_adv_P3', 'T01_mid_P0', 'T01_adv_Px', 'T01_adv']) {
+  for (const bad of ['', 'T00_adv_P0', 'T14_ret_P0', 'T1_adv_P0', 'T01_adv_P3', 'T01_mid_P0', 'T01_adv_Px', 'T01_adv']) {
     assert.throws(() => parseNodeId(bad), /Formato esperado/);
   }
 });
@@ -19,6 +19,8 @@ test('parseNodeId rechaza identificadores malformados con error descriptivo', ()
 test('isValidNodeId acepta solo identificadores canónicos', () => {
   assert.equal(isValidNodeId('T01_adv_P0'), true);
   assert.equal(isValidNodeId('T13_ret_P2'), true);
+  assert.equal(isValidNodeId('T00_adv_P0'), false);
+  assert.equal(isValidNodeId('T14_adv_P0'), false);
   assert.equal(isValidNodeId('T01_adv_P3'), false);
   assert.equal(isValidNodeId('../../server.ts'), false);
   assert.equal(isValidNodeId(''), false);

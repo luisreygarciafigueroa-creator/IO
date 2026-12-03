@@ -63,4 +63,4 @@ npx tsx -e "
 "
 ```
 
-Artefacto histórico de auditoría: `experiments/results/perfect_metrics_audit.json`.
+Referencia histórica (artefacto opcional no versionado): diagnósticos reemplazados en vivo por `POST /api/invariance` y `src/protocolT0T4.ts`.

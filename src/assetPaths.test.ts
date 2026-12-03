@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
-import { resolveExistingStaticAsset, resolveStaticAsset } from './assetPaths';
+import { hasPathTraversal, resolveExistingStaticAsset, resolveStaticAsset } from './assetPaths';
 
 const ROOTS = ['/srv/iom/public', '/srv/iom/dist'];
 
@@ -20,8 +20,14 @@ test('resolveStaticAsset rechaza cualquier segmento de path traversal', () => {
   assert.equal(resolveStaticAsset(ROOTS, '/../server.ts'), null);
   assert.equal(resolveStaticAsset(ROOTS, '/../../etc/passwd'), null);
   assert.equal(resolveStaticAsset(ROOTS, '/assets/../../server.ts'), null);
+  assert.equal(resolveStaticAsset(ROOTS, '/assets/%2e%2e/package.json'), null);
+  assert.equal(resolveStaticAsset(ROOTS, '/assets/%252e%252e/package.json'), null);
+  assert.equal(resolveStaticAsset(ROOTS, '/assets/..\\package.json'), null);
+  assert.equal(resolveStaticAsset(ROOTS, '/assets/%ZZ/package.json'), null);
   assert.equal(resolveStaticAsset(ROOTS, '/assets/aistudio/../secret.txt'), null);
   assert.equal(resolveStaticAsset(ROOTS, '/./server.ts'), null);
+  assert.equal(hasPathTraversal('/assets/%2e%2e/package.json'), true);
+  assert.equal(hasPathTraversal('/assets/aistudio/LR_e59ef9ae.jpg'), false);
 });
 
 test('resolveStaticAsset rechaza bytes nulos y entradas vacías', () => {

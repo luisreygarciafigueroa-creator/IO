@@ -7,11 +7,10 @@ Material pedagógico derivado de los manuales y del dictamen técnico.
 | Artefacto | Descripción |
 |---|---|
 | [`quiz_blind_protocol.json`](quiz_blind_protocol.json) | 4 preguntas de autoevaluación |
-| [`score_quiz.py`](score_quiz.py) | Corrección local del quiz |
+| [`src/iomEngine.ts`](../../src/iomEngine.ts) (`scoreQuiz`) | Evaluador activo en TypeScript y vía `POST /api/quiz/score` |
 
 ```bash
-python experiments/learning/score_quiz.py --self-test
-python experiments/learning/score_quiz.py Q1=b Q2=b Q3=c Q4=c
+npx tsx -e "import { scoreQuiz } from './src/iomEngine'; console.log(scoreQuiz({ Q1: 'b', Q2: 'b', Q3: 'c', Q4: 'c' }));"
 ```
 
 Fundamento y manuales:

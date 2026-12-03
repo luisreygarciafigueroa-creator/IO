@@ -41,7 +41,7 @@ Registrar en el log de acceso **cuándo** se entregó qué y si hubo exposición
 
 ```bash
 # Cálculo activo en TypeScript / protocolo T3 (en vivo, sin Python heredado):
-npx tsx -e "import { loadAnnotations, scoreIndependentEval } from './src/iomEngine'; console.log(scoreIndependentEval(loadAnnotations()));"
+npx tsx -e "import { loadIndependentEvalData, scoreIndependentEval } from './src/iomEngine'; const { annotations, ruleReference } = loadIndependentEvalData(); console.log(scoreIndependentEval(annotations, ruleReference));"
 # O mediante API activa: GET /api/independent-eval · POST /api/independent-eval/score
 ```
 

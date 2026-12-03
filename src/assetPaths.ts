@@ -1,12 +1,46 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
+export function hasPathTraversal(urlPath: string): boolean {
+  if (urlPath.includes('\0') || urlPath.includes('\\')) {
+    return true;
+  }
+  let current = urlPath;
+  for (let round = 0; round < 3; round += 1) {
+    if (current.includes('\0') || current.includes('\\')) {
+      return true;
+    }
+    const segments = current.split('/');
+    if (segments.some((segment) => segment === '..' || segment === '.')) {
+      return true;
+    }
+    try {
+      const next = decodeURIComponent(current);
+      if (next === current) break;
+      current = next;
+    } catch {
+      return true;
+    }
+  }
+  return false;
+}
+
 export function resolveStaticAsset(
   roots: string[],
   urlPath: string | string[] | undefined
 ): string | null {
-  const relative = (Array.isArray(urlPath) ? urlPath.join('/') : urlPath)?.replace(/^\/+/, '');
-  if (typeof relative !== 'string' || relative.length === 0 || relative.includes('\0')) {
+  const raw = Array.isArray(urlPath) ? urlPath.join('/') : urlPath;
+  if (typeof raw !== 'string' || raw.length === 0 || hasPathTraversal(raw)) {
+    return null;
+  }
+  let decoded = raw;
+  try {
+    decoded = decodeURIComponent(raw);
+  } catch {
+    return null;
+  }
+  const relative = decoded.replace(/^\/+/, '');
+  if (relative.length === 0 || relative.includes('\0') || relative.includes('\\')) {
     return null;
   }
   const segments = relative.split('/');

@@ -4,20 +4,20 @@
     {
       "id": "cosmos_nahuatl",
       "label": "Cosmología náhuatl (Mictlán / Quinto Sol)",
-      "runner": "experiments/domain_mapping/validate_examples.py",
+      "runner": "src/iomEngine.ts#validateDomainMapping",
       "status": "optional_encounter"
     }
   ],
   "synthetic_diagnostics": [
     {
-      "id": "pi_hgat_t",
-      "runner": "experiments/optional/pi_hgat_t.py",
-      "status": "optional_circular_diagnostic"
+      "id": "invariance_audit",
+      "runner": "src/iomEngine.ts#runInvarianceAudit",
+      "status": "non_circular_invariance_control"
     },
     {
-      "id": "baselines",
-      "runner": "experiments/optional/baselines.py",
-      "status": "optional_circular_diagnostic"
+      "id": "protocol_t0_t4",
+      "runner": "src/protocolT0T4.ts#runT0T4VerificationProtocol",
+      "status": "deterministic_verification_protocol"
     }
   ]
 }

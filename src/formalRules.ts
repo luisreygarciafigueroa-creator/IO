@@ -1,6 +1,6 @@
 export type RelationLabel = 'none' | 'mirrorOf' | 'creates';
 
-const NODE_ID_PATTERN = /^T\d{2}_(adv|ret)_P[0-2]$/;
+const NODE_ID_PATTERN = /^T(?:0[1-9]|1[0-3])_(adv|ret)_P[0-2]$/;
 
 export interface EvaluatedPairRule {
   source: string;

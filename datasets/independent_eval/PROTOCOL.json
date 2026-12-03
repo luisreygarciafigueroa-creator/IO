@@ -36,7 +36,7 @@
     "annotations.json",
     "annotator_pairs.csv",
     "instrument/",
-    "experiments/results/independent_eval_metrics.json",
+    "GET /api/independent-eval (reemplaza el JSON opcional histórico no versionado)",
     "SCORE_REPORT.md"
   ]
 }

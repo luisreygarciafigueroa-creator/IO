@@ -21,10 +21,10 @@ El Mictlán **no** es un dominio empírico entre otros. Es la **lectura de desti
 ## Ejecución
 
 ```bash
-python experiments/domain_mapping/validate_examples.py
+npx tsx -e "import { generateArtifacts, validateDomainMapping } from './src/iomEngine'; console.log(validateDomainMapping(generateArtifacts()));"
 ```
 
-Artefacto: `experiments/results/domain_mapping_validation.json`.
+También disponible en vivo mediante `GET /api/domain-mapping` y en `.github/workflows/encuentro.yml` (antes documentado como artefacto no versionado `domain_mapping_validation.json`).
 
 ## Relación con otras capas
 
