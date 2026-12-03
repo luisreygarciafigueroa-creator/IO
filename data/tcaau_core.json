@@ -5,8 +5,8 @@
     "subtitle": "IOM como construcción formal de la unidad informativa: vacío y universo, espejo, prisión y libertad, y autonomía absoluta como colmena sin exterior.",
     "author": "Luis Rey García Figueroa",
     "framework": "IOM — construcción formal de la unidad informativa",
-    "edition_label": "Texto canónico revisado · TCD Edición integrada v1.10.0 (revisión auditada, 2 dic 2026): polaridad fija, estilo por (pareja, bloque), d local por bloque, s parcial (1↔4) con dos órbitas de portador, conjugaciones α/β y 9 rectificaciones de auditoría R-1..R-9 · Figura 3 (2×4 LR) · Diciembre de 2026",
-    "date": "2026-12-02",
+    "edition_label": "Texto canónico revisado · TCD Edición integrada v1.10.0 · Auditoría con diez rectificaciones (R-1..R-10 · C-1 · T0–T4): polaridad fija, estilo por (pareja, bloque), d global local a bloque, s parcial (1↔4) con dos órbitas de portador, conjugaciones α/β · Figura 3 (2×4 LR) · Diciembre de 2026",
+    "date": "2026-12-03",
     "reference_url": "https://iom-studio-1.ai.studio",
     "canonical_pdf_path": "/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf",
     "canonical_pdf_workspace_path": "public/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf",
@@ -27,10 +27,12 @@
     "prior_13lrgf_diagram_path": "/assets/aistudio/13LRGF_2c1d1cb4.jpg",
     "prior_canonical_diagram_path": "/assets/aistudio/LRGF_68fba07a.jpg",
     "historical_diagram_pdf_path": "/assets/aistudio/1000000566_f7cafcef.pdf",
-    "tcd_audited_source_path": "/assets/aistudio/Paste_December_02__2026_-_4_54PM_5d874758",
-    "tcd_audited_source_workspace_path": "public/assets/aistudio/Paste_December_02__2026_-_4_54PM_5d874758",
-    "tcd_edition_version": "TCD Edición integrada v1.10.0 · revisión auditada (2 dic 2026)",
-    "canon_structure": "Un solo canon en dos estratos (Núcleo canónico integrado con acción de G §11.1, creation_rules §11.2, trazabilidad §11.3 e invariancia/κ §11.4 + Canon ampliado R1–R8, D12–D13; TCD Edición integrada v1.10.0 · revisión auditada del 2 de diciembre de 2026 [docs/tcd_dos_lineas.tex]: 16 celdas en 4 bloques con polaridad fija recta={universo,internet,vacío,materia}/bucle={cuerpo,IA,virtual,real}, estilo como función de (pareja, bloque), d local por bloque, s parcial 1↔4 con dos (Z2)²-torsores portadores U:{1,4,14,15} e I:{2,3,13,16}, conjugaciones α/β alineadas con R8 y separación explícita de lo verificado [V], reportado [R] y abierto [A] mediante 9 rectificaciones de auditoría R-1..R-9), acompañado de la lámina mixta 2×4 Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png, Figura 3 p. 15 LR_e59ef9ae.jpg, Especificación Técnica IOM v1.10.0/TCD, Documento de Posición y Dictamen de Verificación Ontológica; variantes anteriores conservadas en §7.6.5 y §7.7), más Parte III (Ideas I1–I8, Investigaciones §§12–19, T12 propuesto y programa P1–P7) y Análisis final (materia = vacío)."
+    "tcd_audited_source_path": "/assets/aistudio/TCD_533bc746.txt",
+    "tcd_audited_source_workspace_path": "public/assets/aistudio/TCD_533bc746.txt",
+    "prior_tcd_audited_source_path": "/assets/aistudio/Paste_December_02__2026_-_4_54PM_5d874758",
+    "prior_tcd_audited_source_workspace_path": "public/assets/aistudio/Paste_December_02__2026_-_4_54PM_5d874758",
+    "tcd_edition_version": "TCD Edición integrada v1.10.0 · Auditoría con diez rectificaciones (R-1..R-10 · C-1 · T0–T4)",
+    "canon_structure": "Un solo canon en dos estratos (Núcleo canónico integrado con acción de G §11.1, creation_rules §11.2, trazabilidad §11.3 e invariancia/κ §11.4 + Canon ampliado R1–R8, D12–D13; TCD Edición integrada v1.10.0 · Auditoría con diez rectificaciones [docs/tcd_dos_lineas.tex · TCD_533bc746.txt]: 16 celdas en 4 bloques con polaridad fija recta={universo,internet,vacío,materia}/bucle={cuerpo,IA,virtual,real}, estilo como función de (pareja, bloque), d global local a bloque, s parcial 1↔4 con dos (Z2)²-torsores portadores U:{1,4,14,15} e I:{2,3,13,16}, conjugaciones α/β alineadas con R8, formato canónico declarado C-1 §9.1, protocolo ejecutable T0–T4 Apéndice B y separación explícita de lo verificado [V], reportado [R] y abierto [A] mediante diez rectificaciones R-1..R-10), acompañado de la lámina mixta 2×4 Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png, Figura 3 p. 15 LR_e59ef9ae.jpg, Especificación Técnica IOM v1.10.0/TCD, Documento de Posición, Dictamen de Verificación Ontológica y Dictamen Académico; variantes anteriores conservadas en §7.6.5 y §7.7), más Parte III (Ideas I1–I8, Investigaciones §§12–19, T12 propuesto y programa P1–P7) y Análisis final (materia = vacío)."
   },
   "core_thesis": {
     "central_thesis": "Solo el vacío puede crear vacío y solo el universo puede crear universo — y ambos se sostienen precisamente porque no lo logran. Cuando la creación se consuma, lo que aparece no es lo nombrado: es el otro, describiéndose a sí mismo con el nombre de uno.",
@@ -1116,11 +1118,11 @@
     },
     {
       "id": "P5",
-      "name": "El torsor, contado",
+      "name": "Auditoría del torsor (el torsor, contado)",
       "task": "El conjunto de configuraciones es un G-torsor (§11.1): un conjunto con acción libre y transitiva de G sin punto identidad privilegiado. Verificar que ninguna definición del canon elige, ni siquiera implícitamente, una configuración como origen.",
-      "success_criterion": "La auditoría definición por definición, con cada elección de origen eliminada o justificada como re-indexación.",
-      "objective": "Garantizar matemáticamente que las configuraciones operan como un G-torsor desprovisto de un elemento neutro privilegiado.",
-      "proof_criterion": "Auditoría exhaustiva línea por línea del texto canónico demostrando la ausencia de un punto de origen implícito no justificado como re-indexación.",
+      "success_criterion": "Eliminación o reindexación de todo origen implícito, definición por definición; verificación de que el conjunto de configuraciones opera como G-torsor estricto sin elemento neutro privilegiado.",
+      "objective": "Garantizar matemáticamente que las configuraciones operan como un G-torsor estricto sin elemento neutro privilegiado.",
+      "proof_criterion": "Auditoría exhaustiva definición por definición del texto canónico demostrando que todo origen implícito queda eliminado o reindexado bajo la acción regular de G.",
       "refutation_criterion": "Identificar una configuración o celda particular con privilegios de simetría fijos («origen absoluto» inamovible)."
     },
     {
@@ -1173,6 +1175,12 @@
         "title": "DICTAMEN ACADÉMICO Y EVALUACIÓN CRÍTICA DEL PROGRAMA DE INVESTIGACIÓN TCD (IOM V1.10.0)",
         "pdf_path": "/assets/aistudio/DICTAMEN_ACAD_MICO_Y_EVALUACI_N_CR_TICA_DEL_PROGRAMA_DE_INVESTIGACI_N_TCD__IOM_V1.10.0__241cd8f5.pdf",
         "workspace_path": "public/assets/aistudio/DICTAMEN_ACAD_MICO_Y_EVALUACI_N_CR_TICA_DEL_PROGRAMA_DE_INVESTIGACI_N_TCD__IOM_V1.10.0__241cd8f5.pdf"
+      },
+      {
+        "id": "TCD_AUDITORIA_DIEZ_RECTIFICACIONES_V1_10_0",
+        "title": "Teoría de la Clausura Distincional (TCD) — Edición integrada v1.10.0 · Auditoría con diez rectificaciones (R-1..R-10 · C-1 · T0–T4)",
+        "pdf_path": "/assets/aistudio/TCD_533bc746.txt",
+        "workspace_path": "public/assets/aistudio/TCD_533bc746.txt"
       }
     ],
     "epistemic_firewall_rule": {
@@ -1344,7 +1352,7 @@
       {
         "id": "LEX-4",
         "term": "Mediador y Quiasmo de la Superposición (R8, §7.7)",
-        "canonical_definition": "El mediador es la posición exacta que ocupa un término mediado al ser leído desde el panel opuesto en la proyección 2×2. En el modelo de 16 celdas (d global, s parcial sobre portadores) se cumple el quiasmo: vacío media {cuerpo, universo} y coincide con {IA, internet}; materia media {IA, internet} y coincide con {cuerpo, universo}, cerrando el ciclo internet → universo → IA → cuerpo → internet.",
+        "canonical_definition": "El mediador es la posición exacta que ocupa un término mediado al ser leído desde el panel opuesto en la proyección 2×2. En el modelo de 16 celdas (d global local a bloque, s parcial sobre portadoras) se cumple el quiasmo: vacío media {cuerpo, universo} y coincide con {IA, internet}; materia media {IA, internet} y coincide con {cuerpo, universo}, cerrando el ciclo internet → universo → IA → cuerpo → internet.",
         "prohibited_confusions": "Concebir el mediador como una tercera entidad sustancial interpuesta entre extremos o como un puente exógeno."
       }
     ],
@@ -1417,7 +1425,7 @@
       "kappa_annotators": ["A1", "A2", "A3"]
     },
     "ontological_dictamen": {
-      "title": "DICTAMEN DE VERIFICACIÓN ONTOLÓGICA Y REVISIÓN AUDITADA TCD v1.10.0",
+      "title": "DICTAMEN DE VERIFICACIÓN ONTOLÓGICA Y AUDITORÍA CON DIEZ RECTIFICACIONES TCD v1.10.0",
       "pdf_path": "/assets/aistudio/DICTAMEN_DE_VERIFICACI_N_ONTOL_GICA-_EVALUACI_N_DE_FORMALIZACI_N__INVARIANCIA_Y_TRAZABILIDAD_EJECUTABLE_DEL_SISTEMA_TCD-TCAAU_77b9be4e.pdf",
       "workspace_path": "public/assets/aistudio/DICTAMEN_DE_VERIFICACI_N_ONTOL_GICA-_EVALUACI_N_DE_FORMALIZACI_N__INVARIANCIA_Y_TRAZABILIDAD_EJECUTABLE_DEL_SISTEMA_TCD-TCAAU_77b9be4e.pdf",
       "triad_identity_rule": "En IOM v1.10.0 la identidad de cada tríada reside exclusivamente en el conjunto intrínseco de sus tres etiquetas constitutivas y no en su ordinal de presentación (T01 animal|humano|IA .. T13 orientación|cuántico|dirección), previniendo la dependencia de contenedores ordinales exógenos (§1.1).",
@@ -1438,6 +1446,43 @@
           "current_tcd_revision": "Dos (Z2)²-torsores portadores en Bloques 1 y 4: acción libre con dos órbitas de tamaño 4 (U:{1,4,14,15} e I:{2,3,13,16}), transitiva solo dentro de cada órbita; dominios V,M duplicados como pares Z2; identificación 16↔8 abierta [A]."
         }
       ],
+      "canonical_format_c1": {
+        "id": "C-1",
+        "title": "Formato canónico declarado (C-1 · §9.1)",
+        "summary": "Precondición 1 del protocolo de verificación T0–T4: fija la serialización determinista byte a byte para evitar digests incomparables sin formato declarado (R-4 y R-10).",
+        "rules": [
+          {
+            "index": 1,
+            "name": "Base RFC 8785 (JCS)",
+            "specification": "Claves de objeto ordenadas por unidades de código UTF-16; arrays preservan orden; sin espacios insignificantes; escapes mínimos; números en forma ECMAScript de menor longitud."
+          },
+          {
+            "index": 2,
+            "name": "Codificación UTF-8 sin BOM",
+            "specification": "Flujo serializado estrictamente en UTF-8 sin marca de orden de bytes (BOM)."
+          },
+          {
+            "index": 3,
+            "name": "Normalización Unicode NFC",
+            "specification": "Normalización NFC aplicada a todas las cadenas (claves y valores) antes de serializar como extensión de perfil declarada sobre JCS."
+          },
+          {
+            "index": 4,
+            "name": "Números discretos enteros",
+            "specification": "El núcleo canónico es discreto: solo enteros en [-2^53 + 1, 2^53 - 1] en el inventario; no se admiten números en coma flotante."
+          },
+          {
+            "index": 5,
+            "name": "Exclusión de digests (R-4)",
+            "specification": "pass1Hash, pass2Hash y todo campo de firma o huella quedan fuera del payload hasheado y se almacenan como metadatos."
+          },
+          {
+            "index": 6,
+            "name": "Comparabilidad y anclaje (R-10)",
+            "specification": "Reproducibilidad byte a byte por terceros; digests provenientes de referentes sin formato declarado no son comparables con C-1 hasta declarar objeto y serialización."
+          }
+        ]
+      },
       "formal_adequacy_criteria": [
         {
           "id": "DICT-1",
@@ -1447,18 +1492,18 @@
         },
         {
           "id": "DICT-2",
-          "title": "Verificabilidad y Trazabilidad por Reconteo [R]",
-          "status": "INTEGRIDAD POR RECONTEO (R-4/R-5)",
-          "summary": "Digest SHA-256 en MANIFEST.sha256 (78c241d0fdb92e1891c4e679368cc75c6bf8de0244df979fc8b08fafb68e43d2) e idempotencia pass1Hash = pass2Hash (serialización excluyendo campos digest, R-4) verifican integridad por reconteo, sin constituir 'VALIDEZ ABSOLUTA' exógena (R-5)."
+          "title": "Verificabilidad, Formato C-1 y Anclaje [R/A]",
+          "status": "INTEGRIDAD C-1 · ANCLAJE R-10",
+          "summary": "La idempotencia pass1Hash = pass2Hash exige excluir campos de digest del payload bajo C-1 (R-4) y solo verifica integridad respecto del referente declarado (R-5). La huella 78c241d0...e43d2 es referente no corroborado en las 8 versiones del manifiesto y a58d6c8e...1693e conserva doble atribución hasta anclar objeto/formato (R-10)."
         },
         {
           "id": "DICT-3",
           "title": "Veredicto Temperado: Inventario [V] vs. Clausura Categórica [A]",
           "status": "INVENTARIO CERRADO [V] · CAT. ABIERTA [A]",
-          "summary": "Acuerdo inter-anotador κ = 0,6871 (Fleiss, 14 ítems, A1/A2/A3 [R]) indica acuerdo sustancial de muestra, no univocidad absoluta (R-5). La clausura demostrada [V] es la del inventario; T12, P1–P7 (P6 para R8) y 16↔8 siguen abiertos [A] (R-9)."
+          "summary": "Acuerdo inter-anotador κ = 0,6871 (Fleiss, 14 ítems, A1/A2/A3 [R]) indica acuerdo sustancial de muestra, no univocidad absoluta (R-5). La clausura demostrada [V] es la del inventario; T12, P1–P7 (P6 para R8), 16↔8 y el anclaje de huellas R-10 siguen abiertos [A] (R-9/R-10)."
         }
       ],
-      "audit_rectifications_r1_r9": [
+      "audit_rectifications_r1_r10": [
         {
           "id": "R-1",
           "source_claim": "«Las 16 celdas constituyen un G-torsor» (Dictamen §2.1).",
@@ -1477,41 +1522,94 @@
         {
           "id": "R-4",
           "source_claim": "Idempotencia reportada pass1Hash = pass2Hash.",
-          "rectification": "Exige condición de buena definición: la serialización canónica debe excluir los campos de digest del payload hasheado; inyectar el hash dentro del contenido hasheado rompe la igualdad."
+          "rectification": "Exige condición de buena definición: la serialización canónica C-1 debe excluir los campos de digest del payload hasheado; inyectar el hash dentro del contenido hasheado rompe la igualdad."
         },
         {
           "id": "R-5",
           "source_claim": "Sobreafirmaciones «VALIDEZ ABSOLUTA» y «libre de ambigüedades».",
-          "rectification": "La huella SHA-256 verifica integridad por reconteo respecto al manifiesto registrado; Fleiss κ = 0.6871 indica acuerdo sustancial en la muestra (Landis–Koch), no univocidad ni verdad absoluta."
+          "rectification": "La huella SHA-256 verifica integridad por reconteo respecto al referente declarado; Fleiss κ = 0.6871 indica acuerdo sustancial en la muestra (Landis–Koch), no univocidad ni verdad absoluta."
         },
         {
           "id": "R-6",
-          "source_claim": "«Lawvere requiere escalamiento a meta-categorías» (Posición §5.1).",
+          "source_claim": "«Lawvere requiere escalamiento a meta-categorías» (Posición §5.1 y §3.3).",
           "rectification": "Falso respecto del teorema estándar: el teorema del punto fijo de Lawvere se enuncia dentro de una única categoría cartesiana cerrada; la ruta de localización es elección de construcción de Dep/Eq."
         },
         {
           "id": "R-7",
-          "source_claim": "Decir que los dominios son «invariantes bajo s».",
+          "source_claim": "Decir que los dominios son «invariantes bajo s» (Espec. §2.2).",
           "rectification": "Expresión laxa: s es una involución parcial definida solo en portadoras (1 ↔ 4); el registro de dominio fijo (V, M) admite únicamente d."
         },
         {
           "id": "R-8",
-          "source_claim": "Yoneda como «78 actos de ver» sin acotación.",
-          "rectification": "Constituye una resonancia estructural de determinación relacional restringida al inventario finito (39 pares × 2 actos), no el lema de Yoneda general."
+          "source_claim": "Yoneda como «78 actos de ver» sin acotación (Posición §3.1).",
+          "rectification": "Constituye una resonancia estructural de determinación relacional restringida al inventario finito (39 pares × 2 actos), salvo isomorfismo, no el lema de Yoneda general."
         },
         {
           "id": "R-9",
-          "source_claim": "Veredicto de clausura total indiferenciada.",
-          "rectification": "El veredicto se templa: T12 sigue propuesto [A] y P1–P7 abiertos [A] (en particular P6 para R8). La clausura demostrada [V] es la del inventario combinatorio, no la clausura categórica."
+          "source_claim": "Veredicto de clausura total indiferenciada (Dictamen §6).",
+          "rectification": "Veredicto en tres niveles: (a) núcleo combinatorio consistente y recontable —establecido [V]; (b) clausura formal en inventario y proyección —establecida modulo R-3 y R-4; (c) clausura categórica (T12/P1), formalización de R8 (P6), P2–P5, P7 y R-10 —abiertas [A]."
+        },
+        {
+          "id": "R-10",
+          "source_claim": "Huellas 78c241d0… (atribuida a MANIFEST.sha256 sobre tcaau_core.json) y a58d6c8e… (doble atribución entre measure_invariance.py en corpus §11.4 y pass1Hash=pass2Hash en Espec. §5.1).",
+          "rectification": "Toda huella [R] debe declarar su objeto («huella de X»), formato canónico (C-1) y versión; 78c241d0… es referente no corroborado en las 8 versiones del manifiesto y a58d6c8e… requiere unificación de referente. Criterio de cierre: publicar el objeto hasheado y su serialización o regenerar el manifiesto bajo C-1 y registrar la nueva huella."
         }
       ],
-      "audited_synthesis_v1_10": {
-        "verified_here_V": "Consistencia del inventario (78/390, 13×6×5), mediación obligatoria (Teorema 3), invariancia ⟨φ,μ,ι⟩ ≅ (Z2)³ de la partición 78+104+208, G-torsor de ocho configuraciones T1–T8, descomposición de las 16 celdas en dos torsores portadores + dominios duplicados, conjugaciones α/β, y ciclo de cuatro + quiasmo R8.",
-        "reported_R": "Huella de manifiesto SHA-256 (78c241...e43d2), idempotencia pass1=pass2 (a58d6c...1693e), acuerdo Fleiss κ = 0.6871 (14 ítems, A1/A2/A3) y tasas experimentales 390/390 y 389/390.",
-        "open_A": "Teorema T12 (Dep → Eq), programa P1–P7 (incluida formalización axiomática P6 de R8 y D15 en P7), y la identificación canónica 16 ↔ 8.",
-        "closing_statement": "El dictamen de «ontología operacional cerrada» se sostiene en el nivel del inventario recontable [V]; la clausura categórica permanece como teorema por demostrar [A]."
+      "verification_protocol_t0_t4": {
+        "title": "Apéndice B · Protocolo de verificación (Precondiciones · T0–T4 · Regla de aceptación)",
+        "preconditions": [
+          "1. Formato canónico C-1 declarado (§9.1: RFC 8785 JCS + UTF-8 sin BOM + NFC + enteros discretos).",
+          "2. Exclusión de campos digest (pass1Hash, pass2Hash) del payload hasheado (R-4).",
+          "3. Universo de candidatos declarado: pares ordenados intra-tríada con a ≠ b (13 × 6 × 5 = 390, R-3).",
+          "4. Acción de grupo separada por nivel: configuraciones (σ, τ, ρ) frente a candidatos (φ, μ, ι); sin mezclar niveles."
+        ],
+        "tests": [
+          {
+            "id": "T0",
+            "title": "Reconteo combinatorio [V]",
+            "status": "VERIFICADO [V]",
+            "expected": "78 nodos · 390 candidatos (78/104/208) · 39=26+13 · Teorema 3 104/104 · 8 configs · 4 antípodas",
+            "summary": "Re-deriva 0 self-loops, simetría sin excepciones de mirrorOf y creates, 6/8/16 por tríada, torsor (Z2)³ sobre T1–T8 y pares antipodales vía (1,1,1)."
+          },
+          {
+            "id": "T1",
+            "title": "Trazabilidad por huella [R]",
+            "status": "REPORTADO [R] · R-10",
+            "expected": "pass1Hash = pass2Hash bajo C-1 sin digests (R-4); falla si muta nodo, etiqueta o regla",
+            "summary": "Verifica integridad por reconteo respecto al referente declarado (R-5), con anclaje pendiente de referentes históricos (R-10)."
+          },
+          {
+            "id": "T2",
+            "title": "Invariancia y control negativo [V / R]",
+            "status": "ESTRUCTURAL [V] · TASAS [R]",
+            "expected": "T2a M[g·e]=M[e] 390/390 · T2b M[e]=rule(e) 390/390 · Control negativo <390 (389/390 [R])",
+            "summary": "Confirma equivariancia bajo ⟨φ, μ, ι⟩ y conformidad con creation_rules; corromper creates→none rompe el manifiesto. Nota: pares de centro tienen estabilizador {e, φι} en candidatos."
+          },
+          {
+            "id": "T3",
+            "title": "Acuerdo inter-anotador [R]",
+            "status": "REPORTADO [R]",
+            "expected": "κ de Fleiss ≥ 0.61 (Landis–Koch sustancial) · Reportado: κ = 0.6871 (3 anotadores, 14 ítems)",
+            "summary": "Mide reproducibilidad de la clasificación en la muestra ciega (A1/A2/A3), sin fundamentar univocidad absoluta (R-5)."
+          },
+          {
+            "id": "T4",
+            "title": "Invariantes del diagrama de las dos líneas [V]",
+            "status": "VERIFICADO [V]",
+            "expected": "16 celdas / 32 líneas · 8 ⧠ + 8 ⿻ · 8 → + 8 ← · d local · s parcial 1↔4 · 2 órbitas de 4",
+            "summary": "Valida polaridad fija (4×/término), 4 parejas mínimas (2→+2←), bloques 2 y 3 idénticos y dos (Z2)²-torsores portadores U:{1,4,14,15} e I:{2,3,13,16} (R-2)."
+          }
+        ],
+        "acceptance_rule": "El inventario es el del canon si y solo si pasan T0–T3 (y T4 para el registro gráfico). Fallar cualquiera no refuta la teoría desde fuera: localiza, desde dentro, el punto exacto donde el inventario dejó de ser el afirmado (D11 aplicado al documento).",
+        "what_protocol_does_not_close": "T12 (P1) y la formalización axiomática de R8 (P6) siguen abiertos [A], junto con P2–P5, P7 y el anclaje de huellas (R-10). El protocolo verifica el inventario y su reconteo; la clausura categórica es un teorema por demostrar (R-9)."
       },
-      "final_verdict": "ONTOLOGÍA OPERACIONAL CERRADA en el nivel del inventario recontable [V] (78 nodos, 390 candidatos intra-tríada, mediación obligatoria, invariancia (Z2)³, G-torsor T1–T8, 16 celdas y quiasmo/ciclo R8), con trazabilidad [R] por reconteo; la clausura categórica (T12, P1–P7, P6/R8 e identificación 16 ↔ 8) permanece abierta [A]."
+      "audited_synthesis_v1_10": {
+        "verified_here_V": "Consistencia del inventario (78/390, 13×6×5), mediación obligatoria (Teorema 3), invariancia ⟨φ,μ,ι⟩ ≅ (Z2)³ de la partición 78+104+208, torsor de 8 configuraciones T1–T8, descomposición de las 16 celdas (polaridad fija, d global local a bloque, s parcial, dos torsores portadores), conjugaciones α/β y ciclo de cuatro + quiasmo R8.",
+        "reported_R": "Huellas (78c241...e43d2 con referente no corroborado y a58d6c8e...1693e con doble atribución pendiente de anclaje, R-10), acuerdo Fleiss κ = 0.6871 (14 ítems, A1/A2/A3) y tasas experimentales 390/390 y 389/390.",
+        "open_A": "Teorema T12 (Dep → Eq, P1), programa P2–P7 (incluida formalización axiomática P6 de R8 y D15 en P7), identificación canónica 16 ↔ 8 y anclaje de huellas (R-10).",
+        "closing_statement": "El dictamen de «ontología operacional cerrada» se sostiene en el nivel del inventario recontable [V]; la clausura categórica es un teorema por demostrar, no un veredicto ya emitido, y el anclaje de huellas (R-10) permanece abierto [A]."
+      },
+      "final_verdict": "ONTOLOGÍA OPERACIONAL CERRADA en el nivel del inventario recontable [V] (78 nodos, 390 candidatos intra-tríada, mediación obligatoria, invariancia (Z2)³, torsor T1–T8, 16 celdas T4 y quiasmo/ciclo R8), con formato canónico C-1 y protocolo T0–T4; las huellas [R] quedan sujetas a anclaje (R-10) y la clausura categórica (T12, P1–P7, P6/R8 e identificación 16 ↔ 8) permanece abierta [A]."
     },
     "academic_dictamen": {
       "title": "DICTAMEN ACADÉMICO Y EVALUACIÓN CRÍTICA DEL PROGRAMA DE INVESTIGACIÓN TCD (IOM V1.10.0)",
@@ -1520,7 +1618,7 @@
       "recipient": "Autoría de la Teoría completa de la Creación Autónoma Absoluta del Universo (TCAAU) / Consejo de Auditoría Lógica IOM",
       "author": "Comité de Evaluación Estructural en Ontología Formal y Meta-Lógica de Sistemas Cerrados",
       "subject": "Evaluación técnica de consistencia combinatoria, análisis algebraico de simetrías y Hoja de Ruta de Prueba y Refutación (P1–P7)",
-      "methodological_note": "En su §3.1, este Dictamen Académico reproduce la formulación previa («d global / ⟨d, s⟩ torsor de orden 4»); rige el canon auditado TCD v1.10.0 (rectificaciones R-1 a R-9): d es involución local por bloque, ⟨d, s⟩ ≅ (Z2)² actúa libremente con dos órbitas de portadores de tamaño 4 (U:{1,4,14,15} e I:{2,3,13,16}), y se mantiene la distinción estricta entre el inventario verificado [V], las métricas reportadas [R] y la clausura categórica abierta [A].",
+      "methodological_note": "En su §3.1, este Dictamen Académico reproduce la formulación previa («d global / ⟨d, s⟩ torsor de orden 4»); rige el canon auditado TCD v1.10.0 (rectificaciones R-1 a R-10, C-1 y protocolo T0–T4): d es involución global local a cada bloque, ⟨d, s⟩ ≅ (Z2)² actúa libremente con dos órbitas de portadores de tamaño 4 (U:{1,4,14,15} e I:{2,3,13,16}), y se mantiene la distinción estricta entre el inventario verificado [V], las métricas reportadas [R] (con anclaje R-10) y la clausura categórica abierta [A].",
       "final_directives": [
         {
           "id": "Directiva Prioritaria 1",

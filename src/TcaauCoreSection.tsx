@@ -115,11 +115,14 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
               href={core.canonical_edition.tcd_audited_source_path}
               target="_blank"
               rel="noreferrer"
-              title={core.canonical_edition.tcd_edition_version ?? 'TCD Edición integrada v1.10.0 · revisión auditada'}
+              title={
+                core.canonical_edition.tcd_edition_version ??
+                'TCD Edición integrada v1.10.0 · Auditoría con diez rectificaciones'
+              }
               className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/40 text-cyan-200 text-xs font-medium transition"
             >
               <FileText className="w-3.5 h-3.5" />
-              TCD v1.10.0 Auditada (LaTeX)
+              TCD v1.10.0 · 10 Rectif. (LaTeX)
             </a>
           )}
           {core.canonical_edition.prior_restored_pdf_path && (
@@ -832,34 +835,133 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
             </table>
           </div>
 
-          {erb.ontological_dictamen.audit_rectifications_r1_r9 && (
+          {erb.ontological_dictamen.canonical_format_c1 && (
             <div
-              data-testid="audit-rectifications-r1-r9"
+              data-testid="canonical-format-c1"
+              className="bg-slate-950/75 border border-cyan-500/35 rounded-lg p-3.5 space-y-2.5"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-mono font-semibold text-cyan-200">
+                  {erb.ontological_dictamen.canonical_format_c1.title}
+                </span>
+                <span className="px-2 py-0.5 rounded bg-cyan-500/15 border border-cyan-400/35 font-mono text-[10px] text-cyan-200">
+                  Precondición 1 · {erb.ontological_dictamen.canonical_format_c1.id}
+                </span>
+              </div>
+              <p className="text-slate-300 text-[11px] leading-relaxed">
+                {erb.ontological_dictamen.canonical_format_c1.summary}
+              </p>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 text-[11px]">
+                {erb.ontological_dictamen.canonical_format_c1.rules.map((rule) => (
+                  <div
+                    key={rule.index}
+                    className="bg-slate-900/75 border border-slate-800 rounded p-2.5 space-y-1"
+                  >
+                    <div className="font-mono font-semibold text-cyan-300">
+                      {rule.index}. {rule.name}
+                    </div>
+                    <p className="text-slate-300 text-[10.5px] leading-relaxed [overflow-wrap:anywhere]">
+                      {rule.specification}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {erb.ontological_dictamen.audit_rectifications_r1_r10 && (
+            <div
+              data-testid="audit-rectifications-r1-r10"
               className="bg-slate-950/75 border border-slate-800 rounded-lg p-3.5 overflow-x-auto space-y-2"
             >
               <div className="font-semibold text-white">
-                Apéndice A · Tabla de 9 Rectificaciones de Auditoría (R-1 a R-9 · TCD v1.10.0)
+                Apéndice A · Diez Rectificaciones de Auditoría (R-1 a R-10 · TCD v1.10.0)
               </div>
               <table className="w-full text-left text-[11px]">
                 <thead>
                   <tr className="border-b border-slate-800 text-slate-400">
                     <th className="py-1.5 pr-3">ID</th>
-                    <th className="py-1.5 px-3">Afirmación en fuente</th>
+                    <th className="py-1.5 px-3">Afirmación / Referente en fuente</th>
                     <th className="py-1.5 pl-3">Rectificación TCD v1.10.0</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-800/60">
-                  {erb.ontological_dictamen.audit_rectifications_r1_r9.map((item) => (
+                  {erb.ontological_dictamen.audit_rectifications_r1_r10.map((item) => (
                     <tr key={item.id}>
                       <td className="py-1.5 pr-3 font-mono font-semibold text-cyan-300 whitespace-nowrap">
                         {item.id}
                       </td>
-                      <td className="py-1.5 px-3 text-slate-400">{item.source_claim}</td>
-                      <td className="py-1.5 pl-3 text-slate-200">{item.rectification}</td>
+                      <td className="py-1.5 px-3 text-slate-400 [overflow-wrap:anywhere]">
+                        {item.source_claim}
+                      </td>
+                      <td className="py-1.5 pl-3 text-slate-200 [overflow-wrap:anywhere]">
+                        {item.rectification}
+                      </td>
                     </tr>
                   ))}
                 </tbody>
               </table>
+            </div>
+          )}
+
+          {erb.ontological_dictamen.verification_protocol_t0_t4 && (
+            <div
+              data-testid="verification-protocol-t0-t4"
+              className="bg-slate-950/75 border border-emerald-500/35 rounded-lg p-3.5 space-y-2.5"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-mono font-semibold text-emerald-200">
+                  {erb.ontological_dictamen.verification_protocol_t0_t4.title}
+                </span>
+                <span className="font-mono text-[10.5px] text-slate-400">
+                  D11 aplicado al documento
+                </span>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-[10.5px]">
+                {erb.ontological_dictamen.verification_protocol_t0_t4.preconditions.map((pre) => (
+                  <div
+                    key={pre}
+                    className="bg-slate-900/70 border border-slate-800 rounded px-2.5 py-1.5 text-slate-300"
+                  >
+                    {pre}
+                  </div>
+                ))}
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-[11px]">
+                {erb.ontological_dictamen.verification_protocol_t0_t4.tests.map((testItem) => (
+                  <div
+                    key={testItem.id}
+                    className={`bg-slate-900/80 border border-slate-800 rounded p-2.5 space-y-1.5 ${
+                      testItem.id === 'T4' ? 'md:col-span-2' : ''
+                    }`}
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-1.5">
+                      <span className="font-mono font-semibold text-emerald-300">
+                        {testItem.id} · {testItem.title}
+                      </span>
+                      <span className="px-1.5 py-0.5 rounded bg-slate-950 border border-slate-700 font-mono text-[9.5px] text-slate-200 whitespace-nowrap">
+                        {testItem.status}
+                      </span>
+                    </div>
+                    <div className="font-mono text-[10.5px] text-sky-300 [overflow-wrap:anywhere]">
+                      {testItem.expected}
+                    </div>
+                    <p className="text-slate-400 text-[10.5px] leading-relaxed [overflow-wrap:anywhere]">
+                      {testItem.summary}
+                    </p>
+                  </div>
+                ))}
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-[11px] pt-0.5">
+                <p className="bg-slate-900/60 border border-emerald-500/25 rounded p-2.5 text-slate-200 leading-relaxed">
+                  <span className="font-mono font-semibold text-emerald-300">Regla de aceptación:</span>{' '}
+                  {erb.ontological_dictamen.verification_protocol_t0_t4.acceptance_rule}
+                </p>
+                <p className="bg-slate-900/60 border border-amber-500/25 rounded p-2.5 text-slate-300 leading-relaxed">
+                  <span className="font-mono font-semibold text-amber-300">Lo que no cierra (R-9/R-10):</span>{' '}
+                  {erb.ontological_dictamen.verification_protocol_t0_t4.what_protocol_does_not_close}
+                </p>
+              </div>
             </div>
           )}
 

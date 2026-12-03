@@ -81,6 +81,8 @@
         "historical_diagram_pdf_path": { "type": "string" },
         "tcd_audited_source_path": { "type": "string" },
         "tcd_audited_source_workspace_path": { "type": "string" },
+        "prior_tcd_audited_source_path": { "type": "string" },
+        "prior_tcd_audited_source_workspace_path": { "type": "string" },
         "tcd_edition_version": { "type": "string" },
         "canon_structure": { "type": "string" }
       }
@@ -1348,8 +1350,10 @@
             "workspace_path",
             "triad_identity_rule",
             "two_lines_rectifications_table",
+            "canonical_format_c1",
             "formal_adequacy_criteria",
-            "audit_rectifications_r1_r9",
+            "audit_rectifications_r1_r10",
+            "verification_protocol_t0_t4",
             "audited_synthesis_v1_10",
             "final_verdict"
           ],
@@ -1374,6 +1378,31 @@
                 }
               }
             },
+            "canonical_format_c1": {
+              "type": "object",
+              "required": ["id", "title", "summary", "rules"],
+              "additionalProperties": false,
+              "properties": {
+                "id": { "type": "string", "const": "C-1" },
+                "title": { "type": "string" },
+                "summary": { "type": "string" },
+                "rules": {
+                  "type": "array",
+                  "minItems": 6,
+                  "maxItems": 6,
+                  "items": {
+                    "type": "object",
+                    "required": ["index", "name", "specification"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "index": { "type": "integer", "minimum": 1, "maximum": 6 },
+                      "name": { "type": "string" },
+                      "specification": { "type": "string" }
+                    }
+                  }
+                }
+              }
+            },
             "formal_adequacy_criteria": {
               "type": "array",
               "minItems": 3,
@@ -1390,19 +1419,52 @@
                 }
               }
             },
-            "audit_rectifications_r1_r9": {
+            "audit_rectifications_r1_r10": {
               "type": "array",
-              "minItems": 9,
-              "maxItems": 9,
+              "minItems": 10,
+              "maxItems": 10,
               "items": {
                 "type": "object",
                 "required": ["id", "source_claim", "rectification"],
                 "additionalProperties": false,
                 "properties": {
-                  "id": { "type": "string", "pattern": "^R-[1-9]$" },
+                  "id": { "type": "string", "pattern": "^R-(10|[1-9])$" },
                   "source_claim": { "type": "string" },
                   "rectification": { "type": "string" }
                 }
+              }
+            },
+            "verification_protocol_t0_t4": {
+              "type": "object",
+              "required": ["title", "preconditions", "tests", "acceptance_rule", "what_protocol_does_not_close"],
+              "additionalProperties": false,
+              "properties": {
+                "title": { "type": "string" },
+                "preconditions": {
+                  "type": "array",
+                  "minItems": 4,
+                  "maxItems": 4,
+                  "items": { "type": "string" }
+                },
+                "tests": {
+                  "type": "array",
+                  "minItems": 5,
+                  "maxItems": 5,
+                  "items": {
+                    "type": "object",
+                    "required": ["id", "title", "status", "expected", "summary"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": { "type": "string", "pattern": "^T[0-4]$" },
+                      "title": { "type": "string" },
+                      "status": { "type": "string" },
+                      "expected": { "type": "string" },
+                      "summary": { "type": "string" }
+                    }
+                  }
+                },
+                "acceptance_rule": { "type": "string" },
+                "what_protocol_does_not_close": { "type": "string" }
               }
             },
             "audited_synthesis_v1_10": {

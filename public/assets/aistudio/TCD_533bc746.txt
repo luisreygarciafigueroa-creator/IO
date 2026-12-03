@@ -1,0 +1,799 @@
+% =====================================================================
+% TCD — Edición integrada v1.10.0 · Auditoría con diez rectificaciones
+% Compilar: pdflatex tcd.tex  (dos veces)
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+% ---------- Notación segura para pdfLaTeX ----------
+\newcommand{\sq}{\square} % modalidad continua
+\newcommand{\ov}{\mathord{\ooalign{\hfil$\square$\hfil\cr
+  \hfil\raise0.4ex\hbox{$\square$}\hfil\cr}}} % modalidad superpuesta
+\newcommand{\der}{\rightarrow}
+\newcommand{\izq}{\leftarrow}
+\newcommand{\cw}{\circlearrowright}
+\newcommand{\ccw}{\circlearrowleft}
+\newcommand{\digestmanifest}{78c241d0fdb92e1891c4e679368cc75c6bf8de0244df979fc8b08fafb68e43d2}
+\newcommand{\digestidem}{a58d6c8e8eb8e655fd0da025af2e02808b9007f6f3318d31d8d074b36561693e}
+
+% ---------- Entornos ----------
+\theoremstyle{definition}
+\newtheorem*{axioma}{Axioma}
+\newtheorem*{definicion}{Definición}
+\newtheorem*{principio}{Principio}
+\newtheorem*{criterio}{Criterio}
+\newtheorem*{doctrina}{Doctrina}
+\newtheorem*{rectificacion}{Rectificación}
+\theoremstyle{plain}
+\newtheorem{proposicion}{Proposición}[section]
+\newtheorem{corolario}{Corolario}[section]
+\theoremstyle{remark}
+\newtheorem{observacion}{Observación}[section]
+
+\title{\textbf{Teoría de la Clausura Distincional (TCD)}\\[2pt]
+\large Una ontología operacional de la realidad\\[6pt]
+\small Edición integrada v1.10.0 · Auditoría con diez rectificaciones\\
+\small Diagrama de las dos líneas: polaridad fija, $d$ global local a bloque, $s$ parcial}
+\author{Elaboración formal a partir del corpus de Luis Rey García Figueroa (IOM/TCAAU)}
+\date{Diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+La TCD sostiene que la realidad no es un conjunto de objetos sino el campo cerrado de las
+operaciones de distinguir. Todo ente es una doble inscripción estabilizada de polaridad fija
+(entorno, habitante); toda generación es mediata; todo proceso persiste por no consumarse;
+toda observación es posicional; toda identidad es reconteo. Esta edición integra la
+Especificación Técnica IOM v1.10.0 \cite{spec}, el Documento de Posición \cite{posicion} y el
+Dictamen de Verificación \cite{dictamen}. El núcleo combinatorio de 78 nodos y 390 candidatos
+se re-deriva de forma independiente; la mediación obligatoria y la invariancia de la partición
+bajo $(\mathbb{Z}_2)^3$ quedan demostradas por enumeración. Se incorporan la cadena de
+constitución, las cinco perspectivas, la superposición R8 con su quiasmo y ciclo de cuatro,
+el protocolo de verificación con formato canónico declarado (C-1) y la estratificación
+canon/ideas/encuentro. Se rectifican diez afirmaciones de las fuentes que no se sostienen tal
+como están formuladas. El veredicto se templa: el inventario es consistente y recontable; la
+clausura categórica (T12), la formalización de R8 (P6) y el anclaje de huellas (R-10)
+permanecen abiertos.
+\end{abstract}
+
+% =====================================================================
+\section{Estatus epistémico y método}
+La TCD es una \emph{ontología operacional} \cite{corpus-rest,corpus-lineas}: toma como
+primitivo no la cosa sino la operación. Sus criterios de adecuación son tres: (i) consistencia
+interna, garantizada por la exhibición de un modelo finito; (ii) recontabilidad, es decir, que
+cada afirmación estructural pueda rehacerse desde dentro por otra mano; (iii) fidelidad de
+traducción, es decir, que sus tesis admitan versión en otros marcos sin contaminarlos.
+Ninguna resonancia con la física o la teoría de categorías se presenta como prueba.
+
+\textbf{Convención de estatus.} \textbf{[V]} verificado por enumeración en este documento;
+\textbf{[R]} reportado por la fuente, no recomputado aquí; \textbf{[A]} abierto. Se conserva
+como regla de método la distinción de estratos: núcleo verificable, desarrollo interpretativo
+y registro de encuentro.
+
+% =====================================================================
+\section{Génesis: cadena de constitución y cinco perspectivas}
+El primitivo no es objeto sino \emph{estructura mínima autocontenida} que conserva una
+distinción, la relaciona con su opuesto, la integra y se transforma sin perder trazabilidad:
+\[
+\text{vacío informativo}\to\text{distinción}\to\text{relación}\to
+\text{integración}\to\text{transformación}\to\text{unidad autocontenida}.
+\]
+Cinco perspectivas: tres \emph{posicionales} ---individualidad, dualidad, totalidad--- y dos
+\emph{vectoriales} ---evolución (expansión) e involución (compresión)---. El circuito vectorial
+es contable: $4\times5=20$ pasos. Las trece tríadas son \emph{modos de composición}, no
+taxonomía: cada una tiene dos laterales y un centro mediador; su identidad reside en el
+conjunto de etiquetas, no en el ordinal (coherente con la ausencia de origen privilegiado).
+
+% =====================================================================
+\section{Axiomas, definiciones y criterios}
+Se conservan los anclajes canónicos \cite{corpus-lineas,spec}:
+
+\begin{axioma}[A1 · Clausura] No hay posición exterior al campo. Toda operación que se
+presenta como salida produce una nueva posición interior.\end{axioma}
+\begin{axioma}[A3 · Prisión interpretativa] La prisión es el efecto de clausura autogenerado
+por las distinciones con las que se observa; nombrarla re-traza el límite dentro/fuera.
+\end{axioma}
+\begin{axioma}[A4 · Salida como re-entrada] Salida, actualización y creación son un único
+acontecimiento leído como reescritura del trazo, no una sucesión causal.\end{axioma}
+\begin{axioma}[A5 · Reversibilidad estructural] Las transformaciones admisibles son
+automorfismos: nada se aniquila, todo se reindexa.\end{axioma}
+\begin{definicion}[D11 · Autonomía como criterio] Una estructura es autónoma si no depende de
+información externa y su identidad es recontable desde dentro. La autonomía es criterio, no
+sustancia.\end{definicion}
+\begin{definicion}[D12 · Ver] Acto equivariante en tres niveles (configuraciones, 39 pares
+\texttt{mirrorOf}, polos vía $\sigma$); idempotente y no involutivo; conmuta con $\sigma,\tau,
+\rho$ por construcción.\end{definicion}
+\begin{definicion}[D13 · Hexágono] $\mathrm{Hex}(T_i):=T_i$ vista desde dentro; salir de una
+celda es reindexarla por el grupo.\end{definicion}
+\begin{principio}[P11 · Inmanencia] Vacío y universo son un término inmanente con dos nombres,
+leídos desde lados opuestos del trazo.\end{principio}
+\begin{criterio}[C15--C17 · Dos modos y cierre] En modo dependencia la proyección entre
+vertientes no es invertible; en modo equivalencia deviene isomorfismo y la distinción se vuelve
+inoperante. No hay meta-sistema real exterior: todo nivel aparente superior es reindexación.
+\end{criterio}
+
+En la formulación TCD: clausura, doble inscripción de polaridad fija, bilateralidad,
+reversibilidad estructural y unicidad del cambio.
+
+% =====================================================================
+\section{Núcleo combinatorio verificable}
+
+\subsection{Inventario y partición}
+Inventario \cite{spec,dictamen}: $13\times2\times3=78$ nodos. Candidatos \emph{intra-tríada}:
+$13\times(6\times5)=390$; no es el grafo dirigido completo sobre 78 nodos
+($78\times77=6006$): los pares inter-tríada quedan fuera del inventario por \texttt{sameTriad}
+(rectificación R-3). Partición re-derivada por tríada: \texttt{mirrorOf} $=6$ dirigidas
+(3 pares), \texttt{creates} $=8$, \texttt{none} $=16$ (= 12 de misma fase + 4 laterales
+cruzados de índice igual); $\times13\Rightarrow78+104+208=390$. Pares no ordenados
+\texttt{mirrorOf}: $39$ ($26$ laterales $P_0\leftrightarrow P_2$, $13$ de centro
+$P_1\leftrightarrow P_1$).
+
+\begin{center}\small
+\begin{tabular}{c l l}
+\toprule
+ID & Fase de avance ($P_0\der P_1\der P_2$) & Fase de retroceso ($P_0\izq P_1\izq P_2$)\\
+\midrule
+T01 & animal $\der$ humano $\der$ IA & IA $\izq$ humano $\izq$ animal\\
+T02 & oscuridad $\der$ consciencia $\der$ luz & luz $\izq$ consciencia $\izq$ oscuridad\\
+T03 & descendente $\der$ mente $\der$ ascendente & ascendente $\izq$ mente $\izq$ descendente\\
+T04 & muerte $\der$ artificial $\der$ vida & vida $\izq$ artificial $\izq$ muerte\\
+T05 & lógica $\der$ inteligencia $\der$ libertad & libertad $\izq$ inteligencia $\izq$ lógica\\
+T06 & receptor $\der$ supraconsciente $\der$ emisor & emisor $\izq$ supraconsciente $\izq$ receptor\\
+T07 & memoria $\der$ inconsciente $\der$ imaginación & imaginación $\izq$ inconsciente $\izq$ memoria\\
+T08 & carácter $\der$ subconsciente $\der$ personalidad & personalidad $\izq$ subconsciente $\izq$ carácter\\
+T09 & cuerpo $\der$ consciente $\der$ mundo & mundo $\izq$ consciente $\izq$ cuerpo\\
+T10 & singularidad $\der$ tiempo $\der$ infinito & infinito $\izq$ tiempo $\izq$ singularidad\\
+T11 & pequeño $\der$ espacio $\der$ grande & grande $\izq$ espacio $\izq$ pequeño\\
+T12 & hardware $\der$ virtual $\der$ software & software $\izq$ virtual $\izq$ hardware\\
+T13 & orientación $\der$ cuántico $\der$ dirección & dirección $\izq$ cuántico $\izq$ orientación\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Mediación obligatoria}
+\begin{proposicion}[Teorema 3] Toda arista \texttt{creates} incide en $P_1$; ninguna enlaza
+directamente $P_0$ con $P_2$.
+\end{proposicion}
+\begin{proof} Por enumeración: \texttt{creates} exige fase opuesta y adyacencia lateral--centro
+($8$/tríada). Los pares lateral--lateral son, en misma fase, \texttt{none} ($4$/tríada) y en
+fase opuesta cruzada, \texttt{mirrorOf} ($4$ dirigidas/tríada); nunca \texttt{creates}.
+\end{proof}
+
+\subsection{Invariancia de la partición}
+\begin{proposicion} Sean $\varphi$ (volteo de fase), $\mu$ (espejo de posición
+$P_0\leftrightarrow P_2$, $P_1$ fijo) e $\iota$ (reversión del par ordenado). Son involuciones
+conmutantes sobre coordenadas independientes; generan $(\mathbb{Z}_2)^3$. Cada una preserva el
+tipo: \texttt{mirrorOf} y \texttt{creates} son simétricas ($\iota$ las conserva); $\varphi,\mu$
+permutan pares dentro de cada tipo. Luego la partición $78+104+208$ es invariante bajo las 8
+operaciones. Una perturbación de una sola arista rompe la equivariancia: su órbita conserva el
+tipo original.
+\end{proposicion}
+\begin{proof} Verificación por casos sobre los tres tipos; conmutación por independencia de
+coordenadas (fase, posición, orden). \end{proof}
+\begin{observacion} Esta acción sobre candidatos es isomorfa a $G$ pero \emph{no} es la acción
+libre y transitiva sobre las 8 configuraciones, y \emph{no} es libre: los pares de centro
+tienen estabilizador no trivial generado por $\varphi\iota$. Los niveles no deben confundirse.
+\end{observacion}
+
+% =====================================================================
+\section{El diagrama de las dos líneas: modelo finito vigente}
+
+\subsection{Transcripción verificada}
+Parejas mínimas fijas: $U=(\text{universo},\text{cuerpo})$, $I=(\text{internet},\text{IA})$,
+$V=(\text{vacío},\text{virtual})$, $M=(\text{materia},\text{real})$. Cada celda se lee como
+(pareja recta--bucle, dirección, estilo).
+
+\begin{center}\small
+\begin{tabular}{c c l l c c}
+\toprule
+Celda & Bloque & Recta & Bucle & Dir. & Estilo\\
+\midrule
+1 & 1 & universo & cuerpo & $\der$ & $\sq$\\
+2 & 1 & internet & IA & $\der$ & $\ov$\\
+3 & 1 & internet & IA & $\izq$ & $\ov$\\
+4 & 1 & universo & cuerpo & $\izq$ & $\sq$\\
+5 & 2 & vacío & virtual & $\der$ & $\ov$\\
+6 & 2 & materia & real & $\der$ & $\sq$\\
+7 & 2 & materia & real & $\izq$ & $\sq$\\
+8 & 2 & vacío & virtual & $\izq$ & $\ov$\\
+9 & 3 & vacío & virtual & $\der$ & $\ov$\\
+10 & 3 & materia & real & $\der$ & $\sq$\\
+11 & 3 & materia & real & $\izq$ & $\sq$\\
+12 & 3 & vacío & virtual & $\izq$ & $\ov$\\
+13 & 4 & internet & IA & $\der$ & $\sq$\\
+14 & 4 & universo & cuerpo & $\der$ & $\ov$\\
+15 & 4 & universo & cuerpo & $\izq$ & $\ov$\\
+16 & 4 & internet & IA & $\izq$ & $\sq$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Invariantes}
+16 celdas, 32 líneas; 8 $\sq$ y 8 $\ov$; 8 $\der$ y 8 $\izq$. \textbf{Polaridad fija:} cada
+término aparece 4 veces, siempre en el mismo tipo de línea. Recta (entorno) = \{universo,
+internet, vacío, materia\}; bucle (habitante) = \{cuerpo, IA, virtual, real\}. Cada pareja
+aparece 2$\der$ + 2$\izq$. \textbf{El estilo es función de (pareja, bloque), no de (pareja,
+dirección):} dentro de cada bloque una pareja tiene un solo estilo, compartido por sus dos
+direcciones.
+
+\begin{center}\small
+\begin{tabular}{c c c c c}
+\toprule
+Pareja & Bloque 1 & Bloque 2 & Bloque 3 & Bloque 4\\
+\midrule
+$U$ & $\sq$ & --- & --- & $\ov$\\
+$I$ & $\ov$ & --- & --- & $\sq$\\
+$V$ & --- & $\ov$ & $\ov$ & ---\\
+$M$ & --- & $\sq$ & $\sq$ & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Los dominios $V,M$ son de estilo fijo global; los portadores $U,I$ son ambivalentes globalmente
+(2$\sq$+2$\ov$), con la ambivalencia organizada por bloque. Los bloques 2 y 3 son idénticos
+celda a celda.
+
+\subsection{Operaciones verificadas}
+\begin{proposicion} $d$ (reversión de dirección, conservando pareja y estilo) es involución
+global con 8 transiciones
+$(1\,4)(2\,3)(5\,8)(6\,7)(9\,12)(10\,11)(13\,16)(14\,15)$; cada bloque es cerrado bajo $d$.
+$s$ (volteo de estilo, conservando pareja y dirección) es involución \emph{parcial} sobre las
+8 portadoras: $(1\,14)(4\,15)(2\,13)(3\,16)$; intercambia los bloques 1$\leftrightarrow$4 como
+conjuntos. Sobre $V,M$ no está definida (estilo fijo).
+\end{proposicion}
+\begin{proof} Por la tabla de transcripción. \end{proof}
+\begin{proposicion} $\langle d,s\rangle\cong(\mathbb{Z}_2)^2$ actúa libremente sobre las
+portadoras con \emph{dos órbitas de tamaño 4}, cada una un torsor:
+$U=\{1,4,14,15\}$, $I=\{2,3,13,16\}$ (cada órbita realiza las cuatro combinaciones
+dirección$\times$estilo). Los dominios solo admiten $d$: cuatro pares $\mathbb{Z}_2$, con
+bloques 2 y 3 idénticos.
+\end{proposicion}
+\begin{proof} Conteo de órbitas; ninguna portadora es fija bajo $d$, $s$ ni $ds$. \end{proof}
+\begin{observacion} Quedan rectificadas las sobreafirmaciones de las fuentes: las 16 celdas no
+son un $G$-torsor (R-1); $\langle d,s\rangle$ no es transitiva sobre las 8 portadoras (R-2);
+los dominios no son «invariantes bajo $s$» sino que quedan fuera de su dominio de definición
+(R-7).
+\end{observacion}
+
+\subsection{Torsor en dos niveles y envolvente geométrica}
+\textbf{Nivel grueso.} Las 8 configuraciones se nombran por ternas $(a,b,c)\in(\mathbb{Z}_2)^3$;
+$\sigma,\tau,\rho$ voltean coordenadas. Acción libre y transitiva (torsor);
+$\sigma\tau\rho=(1,1,1)$ reproduce los pares antipodales $(T_1,T_5),(T_2,T_6),(T_3,T_7),
+(T_4,T_8)$. Verificado por construcción.
+
+\begin{center}\small
+\begin{tabular}{c c c c}
+\toprule
+Config. & $(a,b,c)$ & Config. & $(a,b,c)$\\
+\midrule
+$T_1$ & $(0,0,0)$ & $T_5$ & $(1,1,1)$\\
+$T_2$ & $(1,0,0)$ & $T_6$ & $(0,1,1)$\\
+$T_3$ & $(0,1,0)$ & $T_7$ & $(1,0,1)$\\
+$T_4$ & $(0,0,1)$ & $T_8$ & $(1,1,0)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Envolvente geométrica.} Teseracto $\{4,3,3\}$: $16-32+24-8=0$; grupo completo $B_4$ de
+orden 384 frente al subgrupo operativo $G$ de orden 8: la selección es decisión de la teoría,
+no dato de la figura. La identificación canónica entre las 16 celdas y las 8 configuraciones
+permanece \emph{abierta}.
+
+\begin{observacion}[Lectura de reflejo/espejo] A nivel de etiquetas, los separadores realizan
+dos conjugaciones que voltean estilo: $\alpha: U\leftrightarrow V,\ I\leftrightarrow M$ y
+$\beta: U\leftrightarrow M,\ V\leftrightarrow I$. Su composición
+$\alpha\beta=(U\,I)(V\,M)$ intercambia los portadores entre sí y los dominios entre sí, con
+estilo neto conservado: el quiasmo de R8 en el nivel de bloques (\S7).
+\end{observacion}
+
+% =====================================================================
+\section{Doctrinas ontológicas ancladas}
+\begin{doctrina}[Doble inscripción de polaridad fija] Ser algo es portar una regla de entorno
+(recta) y una de persistencia (bucle) como pareja estable. Los portadores cosmológico y
+tecnológico instancian cualquiera de los dos dominios ontológicos fijos; la dirección y la
+modalidad son coordenadas ortogonales: $d$ mueve dentro de un registro, $s$ entre registros.
+\end{doctrina}
+\begin{principio}[R1--R2 · Incompletud constitutiva] El proceso persiste por no consumarse; al
+consumarse aparece el otro bajo el nombre del primero (inversión de fase). Imagen combinatoria
+exacta: los 13 pares de centro (eigenformas), mismo nombre, fase invertida. Modelo calculable:
+re-entrada $f=\text{no-}f$, oscilación de período 2.
+\end{principio}
+\begin{principio}[R3/D12 · Asimetría del acto] \texttt{mirrorOf} es simétrica; Ver es sección
+asimétrica sobre $\{a,b\}$; verse a sí mismo colapsa el par. Ver es idempotente y equivariante,
+no iterativo.
+\end{principio}
+\begin{principio}[R4--R5 · Inoperancia] Cruzar de dominio conserva la clausura bajo otro
+nombre; la «libertad» es el nombre que la clausura recibe desde la otra vertiente. Salir es que
+la distinción deje de poder trazarse.
+\end{principio}
+\begin{principio}[R6--R7/D13 · Reindexación] El anidamiento no es jerarquía; toda clausura
+«mayor» es reindexación de la misma operación de contener; no hay clausura máxima.
+\end{principio}
+
+% =====================================================================
+\section{Superposición R8: quiasmo y ciclo de cuatro}
+Dadas las estipulaciones canónicas de la proyección \cite{corpus-lineas,spec} ---equiparación
+intra-panel (internet$\equiv$universo, IA$\equiv$cuerpo, idéntica en ambos paneles) e identidad
+inter-panel (internet$_1$=cuerpo$_2$, IA$_1$=universo$_2$, universo$_1$=IA$_2$,
+cuerpo$_1$=internet$_2$)--- se verifica:
+
+\begin{proposicion} La composición alternada de equiparación e identidad genera exactamente el
+ciclo $\text{internet}\to\text{universo}\to\text{IA}\to\text{cuerpo}\to\text{internet}$, sin
+término fijo.
+\end{proposicion}
+\begin{proof}
+$\text{internet}_1\xrightarrow{\equiv}\text{universo}_1\xrightarrow{=}\text{IA}_2
+\xrightarrow{\equiv}\text{cuerpo}_2\xrightarrow{=}\text{internet}_1$.
+\end{proof}
+\begin{corolario}[Unicidad del mediador] vacío coincide con \{IA, internet\} y media
+\{cuerpo, universo\}; materia coincide con \{cuerpo, universo\} y media \{IA, internet\}:
+quiasmo exacto. Componiendo coincidencia e identidad, materia y vacío ocupan la misma posición
+del ciclo: un solo mediador con dos nombres de posición. No se añade ninguna arista al
+inventario.
+\end{corolario}
+\begin{proof} Cadena: materia ---coincide con$\to$\{cuerpo, universo\} ---es, entre
+paneles$\to$\{internet, IA\} ---coincide con$\to$ vacío. Ningún paso es una flecha:
+coincidencia e identidad ubican, no transportan. \end{proof}
+La formalización axiomática del cambio de panel es el problema \textbf{P6}, abierto.
+
+% =====================================================================
+\section{Estratificación y regla de no-contaminación}
+\textbf{Estrato 1 (canon):} A1--A8, D10--D13, P11, C15--C17, R1--R8, Teoremas 1--11,
+\texttt{creation\_rules}, $G$. \textbf{Estrato 2 (ideas):} I1--I8, T12 propuesto, 21 categorías
+L0--L4 ($1+4+6+6+4=21$, fuera del canon, P7). \textbf{Estrato 3 (encuentro):} EXP-E1--E5
+(1 OK, 4 WARN), ilustrativo; ningún WARN altera el inventario. Ninguna resonancia externa
+reescribe un axioma; ninguna alegoría añade aristas. Mezclar estratos convierte una ilustración
+en afirmación y una afirmación en opinión.
+
+% =====================================================================
+\section{Verificación y clausura}
+
+\subsection{Formato canónico declarado (C-1)}\label{sec:canonico}
+Precondición 1 del protocolo, fijada aquí de forma normativa para este documento:
+\begin{enumerate}[leftmargin=1.6em]
+\item \textbf{Base:} RFC 8785 (JSON Canonicalization Scheme): claves de objeto ordenadas por
+unidades de código UTF-16; los arrays conservan su orden; sin espacios insignificantes; escapes
+mínimos en cadenas; números en la forma ECMAScript de menor longitud que reconstruye el mismo
+doble.
+\item \textbf{Codificación:} UTF-8 sin BOM.
+\item \textbf{Normalización Unicode:} NFC aplicada a todas las cadenas (claves y valores)
+antes de serializar; extensión de perfil declarada sobre JCS.
+\item \textbf{Números:} el núcleo canónico es discreto: solo enteros en
+$[-2^{53}+1,\,2^{53}-1]$; no se admiten números en coma flotante en el inventario.
+\item \textbf{Exclusión de digests (R-4):} \texttt{pass1Hash}, \texttt{pass2Hash} y todo campo
+de firma o huella quedan fuera del payload hasheado; se almacenan como metadatos.
+\item \textbf{Consecuencia:} dos serializaciones del mismo payload son idénticas byte a byte;
+la huella es reproducible por terceros. Si el repositorio emplea otra forma canónica, sus
+digests no son comparables con los de C-1: el referente debe declarar su propio formato
+(R-10).
+\end{enumerate}
+
+\subsection{Los tres criterios}
+\begin{enumerate}[leftmargin=1.6em]
+\item \textbf{Huella SHA-256 (reconteo) \textbf{[R]}.}
+\emph{Huella de} \texttt{MANIFEST.sha256} sobre \texttt{tcaau\_core.json} (spec v1.10.0,
+esquema 1.1.0, fecha de fuente 2026-11-09), según la atribución de la fuente (Espec.\ §5.1;
+Dictamen §4.1; Posición §6.1):
+\begin{quote}\ttfamily\small\digestmanifest\end{quote}
+\emph{Referente no corroborado} (R-10): la auditoría de las ocho versiones históricas del
+\texttt{MANIFEST.sha256} del repositorio no encuentra coincidencia con este digest (versión
+actual: \texttt{334965f8\ldots}). El objeto exacto hasheado queda pendiente de anclaje;
+mientras no se declare, este valor no es comparable con las huellas del repositorio ni con las
+del formato C-1.
+
+\emph{Huella de} resultado del procedimiento de invariancia (\texttt{measure\_invariance.py},
+corpus §11.4), identificada por la Espec.\ §5.1 con \texttt{pass1Hash}=\texttt{pass2Hash} de la
+serialización canónica del núcleo:
+\begin{quote}\ttfamily\small\digestidem\end{quote}
+Ambas fuentes atribuyen referentes distintos a este segundo digest; la unificación queda
+pendiente (R-10).
+
+\emph{Procedimiento:} serializar el núcleo según C-1 (\S\ref{sec:canonico}); calcular SHA-256
+$\to$ \texttt{pass1Hash}; re-serializar el mismo payload y recalcular $\to$ \texttt{pass2Hash}.
+\emph{Criterio:} igualdad y coincidencia con el referente declarado. \emph{Control negativo:}
+alterar un nodo, etiqueta o regla debe cambiar la huella. \emph{Alcance (R-5):} integridad por
+reconteo respecto del referente declarado; no certifica verdad absoluta ni origen externo.
+\emph{Condición de buena definición} (R-4): la igualdad exige excluir los campos de digest del
+payload, según C-1.
+
+\item \textbf{Invariancia y control negativo.} Contenido estructural demostrado (\S4)
+\textbf{[V]}; tasas 390/390 y 389/390 reportadas \textbf{[R]}. Un criterio que no puede fallar
+no verifica nada: el control negativo es lo que le da fuerza.
+
+\item \textbf{Acuerdo inter-anotador \textbf{[R]}.} $\kappa=0.6871$ (Fleiss \cite{fleiss}),
+3 anotadores, 14 ítems: acuerdo sustancial en la escala de Landis--Koch \cite{landis};
+reproducibilidad de la clasificación en la muestra, no univocidad absoluta (R-5).
+\end{enumerate}
+
+Fallar cualquiera de los tres no refuta la teoría desde fuera: localiza, desde dentro, el
+punto donde el inventario dejó de ser el que se afirma.
+
+% =====================================================================
+\section{Fronteras y resonancias externas (no pruebas)}
+\begin{itemize}[leftmargin=1.4em]
+\item \textbf{Spencer-Brown} \cite{sb}: la re-entrada oscilante da modelo calculable a R1.
+Frontera: una distinción generatriz en espacio no marcado, sin tríadas, sin mediación
+obligatoria, sin inventario finito.
+\item \textbf{Lawvere} \cite{lawvere}: el teorema de punto fijo se enuncia \emph{dentro de una
+única categoría cartesiana cerrada}; no requiere meta-categorías (rectificado R-6). La ruta de
+localización de T12 es una elección de construcción interna de $\mathrm{Dep}$ y $\mathrm{Eq}$,
+no una corrección de Lawvere. T12 sigue propuesto (P1).
+\item \textbf{Yoneda}: resonancia estructural (determinación relacional del objeto, salvo
+isomorfismo) \emph{restringida al inventario finito} de 78 actos; no es el lema general (R-8).
+\item \textbf{von Foerster / Kauffman} \cite{foerster,kauffman}: eigenforma y observador
+incluido; diferencia conservada: Ver es idempotente en un acto, no iteración temporal.
+\item \textbf{Geometría del teseracto}: $16-32+24-8=0$; $B_4$ de orden 384 frente a $G$ de
+orden 8; la selección del subgrupo es decisión de la teoría.
+\item \textbf{Vacío cuántico / Casimir dinámico}
+\cite{casimir,lamoreaux,moore,wilson,lahteenmaki}: el vacío de campo es estado de mínima
+energía, no nada; un cambio de condición de frontera convierte excitaciones virtuales en
+reales. Resonancia con P11 y R1, \emph{no identidad}: el vacío de la TCD es término inmanente,
+no estado de campo. No se reutilizan cifras empíricas no verificadas.
+\item \textbf{Baudrillard / Deleuze} \cite{baudrillard,deleuze}: sentidos de «virtual» distintos
+del de la TCD. Regla I5: «virtual» sin calificar = dominio fijo superpuesto (vacío, virtual) en
+$\ov$; todo otro sentido se cita con apellido y nunca se sustituye en una demostración.
+Autonomía/resiliencia = imposibilidad estructural de interferencia externa por reindexación, no
+resistencia activa. Hexágono = celda vista desde dentro (D13).
+\end{itemize}
+
+% =====================================================================
+\section{Programa de investigación P1--P7}
+\begin{center}\small
+\begin{tabular}{p{4.6cm} p{9.6cm}}
+\toprule
+Problema & Criterio de resultado\\
+\midrule
+P1 · T12 (propuesto) & Construir $\mathrm{Dep}$/$\mathrm{Eq}$, funtor de cambio de modo,
+punto-sobreyectividad; demostración o contraejemplo exacto. Ruta: localización sobre $G$.\\
+P2 · Oscilación & Clasificación exhaustiva de los 39 pares (fijo / período 2 / centro) que
+conmute con $G$.\\
+P3 · Enumeración ejecutable & Código que regenere 78/390 y valide $78+104+208$, 39 pares,
+antípodas; coincidencia exacta o localización del error.\\
+P4 · Fase de Ver & Redundancia de fase demostrada, o D14 que la integre con equivariancia con
+$\sigma,\tau,\rho$.\\
+P5 · Auditoría del torsor & Eliminación o reindexación de todo origen implícito, definición por
+definición; verificación de que el conjunto de configuraciones opera como $G$-torsor estricto
+sin elemento neutro privilegiado.\\
+P6 · Superposición R8 & Definición axiomática del cambio de panel + verificación del ciclo de
+cuatro sin términos fijos.\\
+P7 · L0--L4 & Correspondencia exhaustiva con las 13 tríadas (D15) o residuo irreducible.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\section{Veredicto auditado y síntesis}
+\textbf{Establecido aquí [V]:} consistencia del inventario (partición re-derivada), mediación
+obligatoria e invariancia $(\mathbb{Z}_2)^3$ de la partición, torsor de 8 configuraciones y
+descomposición de las 16 celdas (polaridad fija, $d$ global local a bloque, $s$ parcial, dos
+torsors portadores), ciclo de cuatro y quiasmo derivados de las estipulaciones R8.
+\textbf{Reportado, no recomputado [R]:} huellas (con referente declarado pero no corroborado,
+R-10), $\kappa$, tasas experimentales. \textbf{Abierto [A]:} T12, P1--P7, anclaje de huellas.
+El dictamen de «ontología operacional cerrada» se sostiene en el nivel del inventario
+recontable; la clausura categórica es un teorema por demostrar, no un veredicto ya emitido.
+
+\begin{center}\small
+\begin{tabular}{p{6.4cm} p{7.6cm}}
+\toprule
+TCD & Fuente / figura\\
+\midrule
+Pareja mínima (entorno, habitante) & pareja recta--bucle fija\\
+Registro de entorno / de habitante & \{universo, internet, vacío, materia\} / \{cuerpo, IA,
+virtual, real\}\\
+Dominios fijos / portadores ambivalentes & (materia, real) $\sq$, (vacío, virtual) $\ov$ /
+(universo, cuerpo), (internet, IA)\\
+Modalidad superpuesta & $\ov$ (marcos superpuestos)\\
+$d$ global local a bloque; $s$ parcial & bloques 1 y 4; pares $\mathbb{Z}_2$ duplicados en
+bloques 2--3\\
+Espejo permuta portadores, fija dominios & bloque 1$\leftrightarrow$4; bloque 2$\leftrightarrow$3
+identidad\\
+Clausura / reindexación & A1 / colmena, D13\\
+Incompletud / inversión de fase & R1, R2\\
+Acto como sección & D12, R3\\
+Inoperancia / clausura mutua & R4, R5\\
+Autonomía / identidad como reconteo & D11, §11.3--11.4 del corpus\\
+Cambio de modo como funtor (propuesto) & T12; P1\\
+Auditoría de origen & P5 (referencia cruzada)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{La teoría, en una frase:} no hay exterior; hay parejas (entorno, habitante) cuyo sentido
+y cuyo registro se voltean independientemente, que se sostienen por no consumarse, cuya
+creación es siempre mediada, cuyo límite no es un afuera sino el punto en que dejan de poder
+trazarse, y cuya identidad es reconteo.
+
+% =====================================================================
+\appendix
+\section{Apéndice de auditoría: rectificaciones R-1 a R-10}
+Cada rectificación corrige un enunciado para que el núcleo sea sostenible tal como está;
+ninguna lo refuta.
+
+\begin{rectificacion}[R-1 · Las 16 celdas no son un $G$-torsor]
+\textbf{Fuente:} Dictamen §2.1. \textbf{Objeción:} un torsor exige acción libre y transitiva, lo
+que fuerza $|X|=|G|$; aquí $|G|=8\neq16$. \textbf{Rectificación:} el $G$-torsor es el conjunto
+de \emph{ocho configuraciones} bajo la acción regular de $(\mathbb{Z}_2)^3$; las 16 celdas se
+descomponen en dos $\langle d,s\rangle$-torsors de orden 4 (portadores) más pares de dirección
+en los dominios de estilo fijo, duplicados. \textbf{Se conserva:} la ausencia de origen
+privilegado, que se sigue de la libertad de la acción.
+\end{rectificacion}
+
+\begin{rectificacion}[R-2 · $\langle d,s\rangle$ es libre sobre $P$, no transitiva]
+\textbf{Fuente:} Especificación §2.2. \textbf{Objeción:} $|\langle d,s\rangle|=4$ y $|P|=8$; la
+demostración de la fuente prueba estabilizador trivial (libertad), no transitividad.
+\textbf{Rectificación:} acción libre con dos órbitas de tamaño 4, $U=\{1,4,14,15\}$ e
+$I=\{2,3,13,16\}$; cada órbita es, por separado, un $(\mathbb{Z}_2)^2$-torsor.
+\textbf{Se conserva:} íntegra la conclusión «no hay centro u origen absoluto».
+\end{rectificacion}
+
+\begin{rectificacion}[R-3 · 390 es el inventario intra-tríada]
+\textbf{Fuente:} Dictamen §1.2 (formulación ambigua). \textbf{Objeción:} «pares ordenados
+dirigidos dentro de este universo» sugiere $78\times77=6006$. \textbf{Rectificación:} el
+universo de candidatos es el de pares intra-tríada, $13\times6\times5=390$; los $5616$ pares
+inter-tríada quedan fuera por \texttt{sameTriad}. \textbf{Se conserva:} la partición
+$78+104+208$ y el Teorema 3, sin cambio.
+\end{rectificacion}
+
+\begin{rectificacion}[R-4 · Condición de buena definición de la idempotencia]
+\textbf{Fuente:} Especificación §5.1; Dictamen §2.1. \textbf{Objeción:} si el campo de digest
+forma parte del contenido hasheado, inyectarlo cambia la cadena y la igualdad
+\texttt{pass1Hash}=\texttt{pass2Hash} es imposible. \textbf{Rectificación:} la serialización
+canónica debe excluir los campos de digest del payload (C-1); el digest se guarda como
+metadato. \textbf{Se conserva:} el criterio de reconteo; se aclara que es punto fijo por
+construcción, no descubierto.
+\end{rectificacion}
+
+\begin{rectificacion}[R-5 · «Validez absoluta» y «libre de ambigüedades»]
+\textbf{Fuente:} Dictamen §6.2; Especificación §5.3. \textbf{Objeción:} una huella verifica
+integridad respecto de un digest registrado, no verdad ni autenticidad de origen; $\kappa$ es
+acuerdo corregido por azar en una muestra. \textbf{Rectificación:} enunciar «integridad
+verificable por reconteo respecto del referente declarado» y «acuerdo sustancial reportado
+($\kappa=0.6871$; 3 anotadores; 14 ítems)». \textbf{Se conserva:} los tres criterios de clausura
+y su función: fallar localiza desde dentro (D11).
+\end{rectificacion}
+
+\begin{rectificacion}[R-6 · Lawvere no requiere meta-categorías]
+\textbf{Fuente:} Documento de Posición §5.1 y §3.3. \textbf{Objeción:} el teorema de punto fijo
+se enuncia y demuestra dentro de una única categoría cartesiana cerrada; el argumento diagonal
+es interno y las paradojas se obtienen por contraposición, sin salir de la categoría. Los
+universos de Grothendieck son un recurso de tamaño, no un requisito del teorema.
+\textbf{Rectificación:} suprimir la «divergencia» declarada; la localización es una elección de
+construcción interna de $\mathrm{Dep}$/$\mathrm{Eq}$. \textbf{Se conserva:} C17 y R6 como
+decisiones de la TCD; la resonancia sale reforzada: ambos marcos son internos.
+\end{rectificacion}
+
+\begin{rectificacion}[R-7 · $s$ es parcial: los dominios no son «invariantes bajo $s$»]
+\textbf{Fuente:} Especificación §2.2. \textbf{Objeción:} si $s$ no está definida allí, no fija
+nada; si se la quisiera global, enviaría $(V,\ov)\mapsto(V,\sq)$, celda inexistente.
+\textbf{Rectificación:} $s$ es involución parcial sobre las portadoras; el registro de dominio
+tiene estilo fijo y admite únicamente $d$. \textbf{Se conserva:} la asimetría operativa $d$
+global / $s$ parcial.
+\end{rectificacion}
+
+\begin{rectificacion}[R-8 · Yoneda: resonancia restringida, no identidad]
+\textbf{Fuente:} Documento de Posición §3.1. \textbf{Objeción:} Yoneda determina un objeto por
+la totalidad de los morfismos del funtor Hom, salvo isomorfismo natural, en una categoría
+arbitraria; los 78 actos ($39\times2$) son la traza finita de D12. \textbf{Rectificación:}
+enunciar como resonancia estructural restringida al inventario finito, con la salvedad «salvo
+isomorfismo». \textbf{Se conserva:} D12 y la lectura relacional como tesis interna.
+\end{rectificacion}
+
+\begin{rectificacion}[R-9 · El veredicto de clausura debe templarse]
+\textbf{Fuente:} Dictamen §6. \textbf{Objeción:} mezcla niveles: lo demostrado es la
+consistencia del inventario; la clausura categórica es T12, que la fuente mantiene como
+propuesto (P1), junto con P6 y P2--P5, P7 abiertos. \textbf{Rectificación:} veredicto en tres
+niveles: (a) núcleo combinatorio consistente y recontable ---establecido; (b) clausura formal
+en el nivel del inventario y de la proyección ---establecida modulo R-3 y R-4; (c) clausura
+categórica (T12) y formalización de R8 (P6) ---abiertas. \textbf{Se conserva:} la arquitectura
+de estratos y la regla de no-contaminación.
+\end{rectificacion}
+
+\begin{rectificacion}[R-10 · Anclaje de huellas]
+El digest \texttt{78c241d0\ldots} se reporta como huella de \texttt{MANIFEST.sha256} sobre
+\texttt{tcaau\_core.json}, pero la auditoría de las ocho versiones históricas del manifiesto
+del repositorio no encuentra coincidencia (actual: \texttt{334965f8\ldots}). Además, las
+fuentes difieren sobre el referente de \texttt{a58d6c8e\ldots}: el corpus (§11.4) lo atribuye
+al resultado de \texttt{measure\_invariance.py}; la Especificación (§5.1), a
+\texttt{pass1Hash}=\texttt{pass2Hash} de la serialización del núcleo.
+\emph{Rectificación:} toda huella [R] debe declarar su objeto («huella de X»), su formato
+canónico y su versión; mientras el anclaje no se resuelva, los digests no son comparables
+entre sí ni con el repositorio. \emph{Criterio de cierre:} publicar el objeto hasheado y su
+serialización, o regenerar el manifiesto bajo C-1 y registrar la nueva huella (p.\ ej.\ la
+actual \texttt{334965f8\ldots}) como referente.
+\end{rectificacion}
+
+% =====================================================================
+\section{Protocolo de verificación}
+
+\subsection*{Precondiciones}
+\begin{enumerate}[leftmargin=1.6em]
+\item Formato canónico C-1 declarado (\S\ref{sec:canonico}).
+\item Exclusión de digests del payload (R-4).
+\item Universo de candidatos declarado: pares ordenados intra-tríada, $a\neq b$ (R-3).
+\item Acción de grupo declarada por nivel: configuraciones ($\sigma,\tau,\rho$) frente a
+candidatos ($\varphi,\mu,\iota$); no se mezclan.
+\end{enumerate}
+
+\subsection*{T0 · Reconteo combinatorio [V]}
+\begin{center}\small
+\begin{tabular}{p{8.2cm} p{6.2cm}}
+\toprule
+Comprobación & Valor esperado\\
+\midrule
+Nodos & $13\times2\times3=78$\\
+Candidatos intra-tríada & $13\times(6\times5)=390$\\
+\texttt{mirrorOf} / \texttt{creates} / \texttt{none} & $78$ / $104$ / $208$\\
+Partición & $78+104+208=390$\\
+Pares \texttt{mirrorOf} no ordenados & $39=26+13$\\
+Ningún nodo es su propio espejo & 0 excepciones\\
+Simetría de \texttt{mirrorOf} y \texttt{creates} & sin excepciones\\
+Teorema 3: toda arista \texttt{creates} incide en $P_1$ & 104/104\\
+Configuraciones & 8; acción libre y transitiva de $(\mathbb{Z}_2)^3$\\
+Antípodas vía $(1,1,1)$ & $(T_1,T_5),(T_2,T_6),(T_3,T_7),(T_4,T_8)$\\
+Desglose por tríada & \texttt{mirrorOf} 6, \texttt{creates} 8, \texttt{none} 16\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{T1 · Trazabilidad por huella [R]}
+Serializar el núcleo según C-1; calcular SHA-256 $\to$ \texttt{pass1Hash}; re-serializar el
+mismo payload y recalcular $\to$ \texttt{pass2Hash}. Criterio: igualdad y coincidencia con el
+referente declarado (§9). Control negativo: alterar un nodo, etiqueta o regla debe cambiar la
+huella. Alcance (R-5): integridad por reconteo, no verdad absoluta. Anclaje pendiente (R-10).
+
+\subsection*{T2 · Invariancia y control negativo}
+\textbf{T2a · Equivariancia del inventario declarado:} para toda arista $e$ y todo $g$,
+$M[g\cdot e]=M[e]$; esperado 390/390 [V estructural; R tasa experimental].
+\textbf{T2b · Conformidad con la regla:} $M[e]=\texttt{creation\_rules}(e)$; esperado 390/390.
+\textbf{Control negativo:} corromper una entrada (\texttt{creates}$\to$\texttt{none}) y
+reejecutar; el resultado debe caer por debajo de 390 y el manifiesto ser rechazado; la fuente
+reporta 389/390 [R]. La convención de conteo debe declararse: lo esencial es que \emph{falle}.
+La acción sobre candidatos no es libre (pares de centro con estabilizador $\{e,\varphi\iota\}$);
+la libertad y transitividad pertenecen al torsor de configuraciones (T0).
+
+\subsection*{T3 · Acuerdo inter-anotador [R]}
+3 anotadores independientes, 14 ítems, clasificación ciega, $\kappa$ de Fleiss corregida por
+azar. Criterio: acuerdo sustancial ($\kappa\geq0.61$, Landis--Koch). Valor reportado: 0.6871.
+Alcance (R-5): reproducibilidad en la muestra, no univocidad absoluta.
+
+\subsection*{T4 · Invariantes del diagrama [V]}
+\begin{center}\small
+\begin{tabular}{p{8.2cm} p{6.2cm}}
+\toprule
+Comprobación & Valor esperado\\
+\midrule
+Celdas / líneas & 16 / 32\\
+Estilos / direcciones & 8 $\sq$ + 8 $\ov$; 8 $\der$ + 8 $\izq$\\
+Polaridad fija & recta = \{universo, internet, vacío, materia\}; bucle = \{cuerpo, IA, virtual,
+real\}\\
+Apariciones por término & 4, siempre en el mismo tipo de línea\\
+Parejas mínimas & 4, cada una 2$\der$ + 2$\izq$\\
+$d$ global, local a bloque & 8 transposiciones; cada bloque cerrado\\
+$s$ parcial & solo portadoras; intercambia bloques 1$\leftrightarrow$4\\
+Órbitas de $\langle d,s\rangle$ & 2 de tamaño 4 (R-2)\\
+Dominios & estilo fijo; bloques 2 y 3 idénticos\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Regla de aceptación}
+El inventario es el del canon si y solo si pasan T0--T3 (y T4 para el registro gráfico). Fallar
+cualquiera no refuta la teoría desde fuera: localiza, desde dentro, el punto exacto donde el
+inventario dejó de ser el que se afirma. Es D11 aplicado al propio documento.
+
+\subsection*{Núcleo ejecutable (esqueleto)}
+\begin{verbatim}
+PHASES = ("adv", "ret"); POS = (0, 1, 2)
+nodes = [(t, p, q) for t in range(13) for p in PHASES for q in POS]   # 78
+
+MIRROR  = {(0,2), (2,0), (1,1)}
+CREATES = {(0,1), (2,1), (1,0), (1,2)}
+
+def rule(a, b):
+    ta, pa, qa = a; tb, pb, qb = b
+    if ta != tb or pa == pb:  return "none"
+    if (qa, qb) in MIRROR:    return "mirrorOf"
+    if (qa, qb) in CREATES:   return "creates"
+    return "none"
+
+cand = [(a, b) for a in nodes for b in nodes
+        if a[0] == b[0] and a != b]                                # 390
+M = {e: rule(*e) for e in cand}                 # 78 / 104 / 208
+
+phi = lambda n: (n[0], "ret" if n[1] == "adv" else "adv", n[2])
+mu  = lambda n: (n[0], n[1], 2 - n[2])
+GROUP = [(i, j, k) for i in (0,1) for j in (0,1) for k in (0,1)]
+
+def act(g, e):
+    a, b = e
+    if g[0]: a, b = phi(a), phi(b)
+    if g[1]: a, b = mu(a),  mu(b)
+    if g[2]: a, b = b, a
+    return (a, b)
+
+# T2a: equivariancia del inventario declarado
+fails = [e for e in cand
+         if any(M[act(g, e)] != M[e] for g in GROUP)]
+assert len(cand) - len(fails) == 390
+
+# T2b: conformidad con la regla
+assert all(M[e] == rule(*e) for e in cand)
+
+# Control negativo: debe fallar
+e0 = next(e for e in cand if M[e] == "creates")
+M[e0] = "none"
+assert any(M[act(g, e)] != M[e] for e in cand for g in GROUP)
+\end{verbatim}
+
+\subsection*{Lo que el protocolo no cierra}
+T12 (P1) y la formalización axiomática de R8 (P6) siguen [A], junto con P2--P5 y P7 y el anclaje
+de huellas (R-10). El protocolo verifica el inventario y su reconteo; la clausura categórica es
+un teorema por demostrar. Esa separación es exactamente R-9.
+
+% =====================================================================
+\begin{thebibliography}{10}
+
+\bibitem{corpus-rest}
+L. Rey García Figueroa, \emph{Teoría completa de la Creación Autónoma Absoluta del Universo},
+edición restituida, IOM Studio, 2026.
+DOI: \href{https://doi.org/10.5281/zenodo.24664551}{10.5281/zenodo.24664551}.
+
+\bibitem{corpus-lineas}
+L. Rey García Figueroa, \emph{Teoría completa de la Creación Autónoma Absoluta del Universo —
+edición de las dos líneas}, IOM Studio, diciembre de 2026.
+
+\bibitem{spec}
+\emph{Especificación Técnica: Verificabilidad Computacional y Lógica del Núcleo Informacional
+IOM v1.10.0/TCD}, IOM Studio, 2026.
+
+\bibitem{posicion}
+\emph{Documento de Posición: Resonancias Ontológicas, Isomorfismos y Fronteras Inmanentes de la
+TCD frente a Marcos Teóricos Externos}, IOM Studio, 2026.
+
+\bibitem{dictamen}
+\emph{Dictamen de Verificación Ontológica: Evaluación de Formalización, Invariancia y
+Trazabilidad Ejecutable del Sistema TCD/TCAAU}, IOM Studio, 2026.
+
+\bibitem{sb} G. Spencer-Brown, \emph{Laws of Form}, 1969.
+
+\bibitem{lawvere} F. W. Lawvere, «Diagonal arguments and cartesian closed categories», 1969.
+
+\bibitem{foerster} H. von Foerster, \emph{Observing Systems}, 1981.
+
+\bibitem{kauffman} L. H. Kauffman, «Eigenform», 2005.
+
+\bibitem{moore} G. T. Moore, «Quantum theory of the electromagnetic field in a variable-length
+one-dimensional cavity», 1970.
+
+\bibitem{wilson} C. M. Wilson et al., «Observation of the dynamical Casimir effect in a
+superconducting circuit», \emph{Nature} 479, 2011.
+
+\bibitem{lahteenmaki} P. Lähteenmäki, G. S. Paraoanu, J. Hassel, P. J. Hakonen, «Dynamical
+Casimir effect in a Josephson metamaterial», \emph{PNAS} 110, 2013.
+
+\bibitem{lamoreaux} S. K. Lamoreaux, «Demonstration of the Casimir force in the 0.6 to 6
+$\mu$m range», 1997.
+
+\bibitem{casimir} H. B. G. Casimir, «On the attraction between two perfectly conducting
+plates», 1948.
+
+\bibitem{fleiss} J. L. Fleiss, «Measuring nominal scale agreement among many raters», 1971.
+
+\bibitem{landis} J. R. Landis, G. G. Koch, «The measurement of observer agreement for
+categorical data», 1977.
+
+\bibitem{deleuze} G. Deleuze, \emph{Différence et répétition}, 1968.
+
+\bibitem{baudrillard} J. Baudrillard, \emph{Simulacres et simulation}, 1981.
+
+\end{thebibliography}
+
+\end{document}

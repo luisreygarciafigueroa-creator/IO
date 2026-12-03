@@ -111,6 +111,8 @@ export interface TcaauCoreDocument {
     historical_diagram_pdf_path: string;
     tcd_audited_source_path?: string;
     tcd_audited_source_workspace_path?: string;
+    prior_tcd_audited_source_path?: string;
+    prior_tcd_audited_source_workspace_path?: string;
     tcd_edition_version?: string;
     canon_structure: string;
   };
@@ -531,17 +533,40 @@ export interface TcaauCoreDocument {
         superseded_assumption: string;
         current_tcd_revision: string;
       }>;
+      canonical_format_c1?: {
+        id: string;
+        title: string;
+        summary: string;
+        rules: Array<{
+          index: number;
+          name: string;
+          specification: string;
+        }>;
+      };
       formal_adequacy_criteria: Array<{
         id: string;
         title: string;
         status: string;
         summary: string;
       }>;
-      audit_rectifications_r1_r9?: Array<{
+      audit_rectifications_r1_r10?: Array<{
         id: string;
         source_claim: string;
         rectification: string;
       }>;
+      verification_protocol_t0_t4?: {
+        title: string;
+        preconditions: string[];
+        tests: Array<{
+          id: string;
+          title: string;
+          status: string;
+          expected: string;
+          summary: string;
+        }>;
+        acceptance_rule: string;
+        what_protocol_does_not_close: string;
+      };
       audited_synthesis_v1_10?: {
         verified_here_V: string;
         reported_R: string;
@@ -660,6 +685,7 @@ export interface TcaauCoreFilePresence {
   ontologicalDictamenPdf?: boolean;
   academicDictamenPdf?: boolean;
   tcdAuditedSource?: boolean;
+  priorTcdAuditedSource?: boolean;
   canonicalDiagram: boolean;
   manifest: boolean;
 }
@@ -970,6 +996,10 @@ export function verifyTcaauCore(
     ? (options.filePresence.tcdAuditedSource ?? Boolean(options.filePresence.canonicalPdf))
     : (!core.canonical_edition.tcd_audited_source_workspace_path ||
         nodeFileExists(core.canonical_edition.tcd_audited_source_workspace_path));
+  const priorTcdAuditedSourceExists = options?.filePresence
+    ? (options.filePresence.priorTcdAuditedSource ?? Boolean(options.filePresence.canonicalPdf))
+    : (!core.canonical_edition.prior_tcd_audited_source_workspace_path ||
+        nodeFileExists(core.canonical_edition.prior_tcd_audited_source_workspace_path));
 
   const canonicalPdfExists = options?.filePresence
     ? Boolean(options.filePresence.canonicalPdf) &&
@@ -977,13 +1007,15 @@ export function verifyTcaauCore(
       positionPaperPdfExists &&
       ontologicalDictamenPdfExists &&
       academicDictamenPdfExists &&
-      tcdAuditedSourceExists
+      tcdAuditedSourceExists &&
+      priorTcdAuditedSourceExists
     : nodeFileExists(core.canonical_edition.canonical_pdf_workspace_path) &&
       technicalSpecPdfExists &&
       positionPaperPdfExists &&
       ontologicalDictamenPdfExists &&
       academicDictamenPdfExists &&
       tcdAuditedSourceExists &&
+      priorTcdAuditedSourceExists &&
       (!core.canonical_edition.prior_restored_pdf_path ||
         nodeFileExists(
           `public/${core.canonical_edition.prior_restored_pdf_path.replace(/^\/+/, '')}`
@@ -1096,8 +1128,12 @@ export function verifyTcaauCore(
       dict.workspace_path === core.canonical_edition.ontological_dictamen_workspace_path &&
       Boolean(dict.triad_identity_rule) &&
       dict.two_lines_rectifications_table?.length === 3 &&
+      dict.canonical_format_c1?.id === 'C-1' &&
+      dict.canonical_format_c1?.rules?.length === 6 &&
       dict.formal_adequacy_criteria?.length === 3 &&
-      dict.audit_rectifications_r1_r9?.length === 9 &&
+      dict.audit_rectifications_r1_r10?.length === 10 &&
+      dict.verification_protocol_t0_t4?.preconditions?.length === 4 &&
+      dict.verification_protocol_t0_t4?.tests?.length === 5 &&
       Boolean(dict.audited_synthesis_v1_10?.closing_statement) &&
       dict.final_verdict?.includes('ONTOLOGÍA OPERACIONAL CERRADA') &&
       ontologicalDictamenPdfExists
@@ -1134,7 +1170,7 @@ export function verifyTcaauCore(
     academicDictamenVerified,
     verified: Boolean(
       erb &&
-        erb.source_documents?.length >= 4 &&
+        erb.source_documents?.length >= 6 &&
         firewallPresent &&
         circuitTotalSteps === 20 &&
         trajectoriesCount === 4 &&

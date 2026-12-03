@@ -56,6 +56,7 @@ export async function resolveFilePresence(): Promise<TcaauCoreFilePresence> {
     ontologicalDictamenPdf,
     academicDictamenPdf,
     tcdAuditedSource,
+    priorTcdAuditedSource,
     canonicalDiagram,
     figure3Diagram,
   ] = await Promise.all([
@@ -74,6 +75,7 @@ export async function resolveFilePresence(): Promise<TcaauCoreFilePresence> {
     assetExists(
       '/assets/aistudio/DICTAMEN_ACAD_MICO_Y_EVALUACI_N_CR_TICA_DEL_PROGRAMA_DE_INVESTIGACI_N_TCD__IOM_V1.10.0__241cd8f5.pdf'
     ),
+    assetExists('/assets/aistudio/TCD_533bc746.txt'),
     assetExists('/assets/aistudio/Paste_December_02__2026_-_4_54PM_5d874758'),
     assetExists('/assets/aistudio/Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png'),
     assetExists('/assets/aistudio/LR_e59ef9ae.jpg'),
@@ -85,6 +87,7 @@ export async function resolveFilePresence(): Promise<TcaauCoreFilePresence> {
     ontologicalDictamenPdf,
     academicDictamenPdf,
     tcdAuditedSource,
+    priorTcdAuditedSource,
     canonicalDiagram: canonicalDiagram && figure3Diagram,
     manifest: embeddedManifest.trim().length > 0,
   };

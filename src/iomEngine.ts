@@ -2530,13 +2530,14 @@ export function buildTesseractModel() {
 
   const twoLinesDiagram: TwoLinesDiagramModel = {
     date: '2026-12-02',
-    figureLabel: 'Figura 2 · Diagrama de las dos líneas (TCD v1.10.0 · revisión auditada · polaridad fija · estilo por bloque · ⧠ / ⿻)',
+    figureLabel:
+      'Figura 2 · Diagrama de las dos líneas (TCD v1.10.0 · 10 rectificaciones R-1..R-10 · polaridad fija · ⧠ / ⿻)',
     assetPath: '/assets/aistudio/Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png',
     canonicalPdfPath:
       '/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf',
     tcdSourceTexPath: 'docs/tcd_dos_lineas.tex',
     summary:
-      'Versión vigente del diagrama de las dos líneas en TCD Edición integrada v1.10.0 (revisión auditada): 16 celdas en 4 bloques verticales con polaridad fija recta={universo, internet, vacío, materia} y bucle={cuerpo, IA, virtual, real}. Las filas de retroceso (←) de los bloques portadores (1 y 4) conservan el estilo de sus filas de avance (→) e invierten el orden de filas, haciendo que el estilo sea función de (pareja, bloque) y no de (pareja, dirección). En consecuencia, d es involución local a cada bloque sobre las 16 celdas, s es involución parcial sobre las 8 portadoras (1↔4), ⟨d,s⟩ ≅ (Z₂)² actúa libremente con dos órbitas de tamaño 4 (U:{1,4,14,15} e I:{2,3,13,16}), y los separadores inducen conjugaciones de registro α y β cuya composición αβ=(U I)(V M) coincide con el quiasmo R8.',
+      'Versión vigente del diagrama de las dos líneas en TCD Edición integrada v1.10.0 · Auditoría con diez rectificaciones: 16 celdas en 4 bloques verticales con polaridad fija recta={universo, internet, vacío, materia} y bucle={cuerpo, IA, virtual, real}. Las filas de retroceso (←) de los bloques portadores (1 y 4) conservan el estilo de sus filas de avance (→) e invierten el orden de filas, haciendo que el estilo sea función de (pareja, bloque) y no de (pareja, dirección). En consecuencia, d es involución global local a cada bloque sobre las 16 celdas, s es involución parcial sobre las 8 portadoras (1↔4), ⟨d,s⟩ ≅ (Z₂)² actúa libremente con dos órbitas de tamaño 4 (U:{1,4,14,15} e I:{2,3,13,16}), y los separadores inducen conjugaciones de registro α y β cuya composición αβ=(U I)(V M) coincide con el quiasmo R8.',
     notation: {
       continuousGlyph: '⧠',
       superimposedGlyph: '⿻',
@@ -2684,9 +2685,9 @@ export function buildTesseractModel() {
 
   return {
     instruction: {
-      title: 'Un único teseracto ({4,3,3}) — Edición integrada TCD v1.10.0 (2 dic 2026) & Forma 2×4 (LR)',
+      title: 'Un único teseracto ({4,3,3}) — Edición integrada TCD v1.10.0 · 10 rectificaciones (R-1..R-10 · C-1 · T0–T4) & Forma 2×4 (LR)',
       source:
-        'TCD Edición integrada v1.10.0 · revisión auditada (docs/tcd_dos_lineas.tex · 2 dic 2026) + Edición de las dos líneas (3d434406 · Fig. 2 pp. 13–14) + Lámina mixta 2×4 Celdas A–H (Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png) + PDF restituido (0c337dfc) + Fig. 3 p. 15 LR (e59ef9ae · 28 nov 16:57) + Archivo §7.6.5 (647c514b 21:17, LRGF13, 13LRGF, LRGF, 6dr-1 y borradores) + 12 ayudas cromáticas (IMG-000207 + láminas individuales) · docs/TCAAU.md',
+        'TCD Edición integrada v1.10.0 · Auditoría con diez rectificaciones (TCD_533bc746.txt · docs/tcd_dos_lineas.tex) + Edición de las dos líneas (3d434406 · Fig. 2 pp. 13–14) + Lámina mixta 2×4 Celdas A–H (Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png) + PDF restituido (0c337dfc) + Fig. 3 p. 15 LR (e59ef9ae · 28 nov 16:57) + Archivo §7.6.5 (647c514b 21:17, LRGF13, 13LRGF, LRGF, 6dr-1 y borradores) + 12 ayudas cromáticas (IMG-000207 + láminas individuales) · docs/TCAAU.md',
       twoLinesMixedAssetPath: '/assets/aistudio/Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png',
       cleanAssetPath: '/assets/aistudio/LR_e59ef9ae.jpg',
       cleanFigura3AssetPath: '/assets/aistudio/Figura_3___imagen_del_28_de_noviembre__21_17__1__647c514b.jpg',
@@ -2717,6 +2718,7 @@ export function buildTesseractModel() {
         '/assets/aistudio/DICTAMEN_DE_VERIFICACI_N_ONTOL_GICA-_EVALUACI_N_DE_FORMALIZACI_N__INVARIANCIA_Y_TRAZABILIDAD_EJECUTABLE_DEL_SISTEMA_TCD-TCAAU_77b9be4e.pdf',
       academicDictamenPdfPath:
         '/assets/aistudio/DICTAMEN_ACAD_MICO_Y_EVALUACI_N_CR_TICA_DEL_PROGRAMA_DE_INVESTIGACI_N_TCD__IOM_V1.10.0__241cd8f5.pdf',
+      tcdAuditedSourcePath: '/assets/aistudio/TCD_533bc746.txt',
       priorRestoredPdfPath: '/assets/aistudio/PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf',
       priorCanonicalPdfPath: '/assets/aistudio/Teor_a_completa_TCAAU_416a7cc5.pdf',
       priorLrgf13PdfPath: '/assets/aistudio/teoria-completa-tcaau__2__47bdc33d.pdf',
@@ -2729,10 +2731,10 @@ export function buildTesseractModel() {
         assetPath: c.assetPath,
       })),
       rules: [
-        'Figura 2 · Diagrama de las dos líneas (TCD v1.10.0 · revisión auditada, 2 dic 2026): 16 celdas en 4 bloques verticales con polaridad fija recta={universo, internet, vacío, materia} y bucle={cuerpo, IA, virtual, real}, estilo como función de (pareja, bloque), ⧠ continua y ⿻ superpuesta.',
+        'Figura 2 · Diagrama de las dos líneas (TCD v1.10.0 · auditoría R-1..R-10): 16 celdas en 4 bloques verticales con polaridad fija recta={universo, internet, vacío, materia} y bucle={cuerpo, IA, virtual, real}, estilo como función de (pareja, bloque), ⧠ continua y ⿻ superpuesta.',
         'Operaciones (TCD §5.3–§5.4): d (→ ↔ ←) es involución global local a cada bloque; s (⧠ ↔ ⿻) es involución parcial 1 ↔ 4 sobre las 8 portadoras formando dos (Z₂)²-torsores U:{1,4,14,15} e I:{2,3,13,16}; espejo permuta U ↔ I vía αβ=(U I)(V M) y duplica dominios 2–3.',
         'Figura 3 · Diagrama 2×4 anterior (p. 15, LR · 28 nov 16:57): doble eje simétrico continuo/punteado ({T1,T4,T6,T7} real/virtual; {T2,T3,T5,T8} materia/vacío) y damero directo/inverso con una sola identidad fija por flecha en sus 4 apariciones (2 rectas + 2 bucles).',
-        'Rectificaciones R-1..R-9 (TCD Apéndice A): las 16 celdas no forman un G-torsor (|G|=8≠16); ⟨d, s⟩ tiene dos órbitas de 4; 390≠6006; s es parcial; la clausura demostrada [V] es del inventario mientras T12, P1–P7 y 16↔8 quedan abiertos [A].',
+        'Diez rectificaciones R-1..R-10, C-1 y protocolo T0–T4 (TCD §§9–Apéndice B): formato C-1 (RFC 8785 + UTF-8 + NFC + enteros discretos + exclusión digest R-4), anclaje pendiente R-10 de huellas históricas, y separación estricta [V] inventario / [R] trazabilidad / [A] clausura categórica (T12, P1–P7, 16↔8).',
       ],
     },
     schlafli: '{4,3,3}',

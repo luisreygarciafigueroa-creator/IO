@@ -298,6 +298,7 @@ interface TesseractResponse {
     positionPaperPdfPath?: string;
     ontologicalDictamenPdfPath?: string;
     academicDictamenPdfPath?: string;
+    tcdAuditedSourcePath?: string;
     priorRestoredPdfPath?: string;
     priorCanonicalPdfPath?: string;
     priorLrgf13PdfPath?: string;
@@ -1385,16 +1386,16 @@ export default function App() {
           <div className="space-y-6">
             <section className="bg-slate-900/70 border border-slate-800 rounded-xl p-5 space-y-4">
               <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-3">
-                <div>
-                  <h2 className="text-base font-semibold text-white flex items-center gap-2">
-                    <Box className="w-4 h-4 text-sky-400" />
-                    {tesseractData.instruction.title}
+                <div className="min-w-0 flex-1">
+                  <h2 className="text-base font-semibold text-white flex items-start gap-2">
+                    <Box className="w-4 h-4 text-sky-400 shrink-0 mt-1" />
+                    <span>{tesseractData.instruction.title}</span>
                   </h2>
-                  <p className="text-xs font-mono text-slate-400 mt-0.5">
+                  <p className="text-xs font-mono text-slate-400 mt-1 leading-relaxed">
                     Fuente: {tesseractData.instruction.source} · Dual: {tesseractData.geometry.dual}
                   </p>
                 </div>
-                <div className="flex flex-wrap items-center gap-2 text-xs font-mono shrink-0">
+                <div className="flex flex-wrap items-center gap-2 text-xs font-mono lg:max-w-[46%] lg:justify-end">
                   <span className="px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30">
                     1 teseracto · {tesseractData.geometry.cubicCells} proyecciones (2 × 4)
                   </span>
@@ -1465,6 +1466,18 @@ export default function App() {
                   >
                     <FileText className="w-3 h-3" />
                     Dictamen Académico (PDF)
+                  </a>
+                )}
+                {tesseractData.instruction.tcdAuditedSourcePath && (
+                  <a
+                    href={tesseractData.instruction.tcdAuditedSourcePath}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded border bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-200 border-cyan-400/40 font-semibold transition"
+                    title="Teoría de la Clausura Distincional (TCD) — Edición integrada v1.10.0 · Auditoría con diez rectificaciones (R-1..R-10 · C-1 · T0–T4)"
+                  >
+                    <FileText className="w-3 h-3" />
+                    TCD v1.10.0 · 10 Rectif. (LaTeX)
                   </a>
                 )}
                 {tesseractData.instruction.priorRestoredPdfPath && (

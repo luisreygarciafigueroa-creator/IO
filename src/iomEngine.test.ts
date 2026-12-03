@@ -432,6 +432,8 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
     model.instruction.academicDictamenPdfPath,
     '/assets/aistudio/DICTAMEN_ACAD_MICO_Y_EVALUACI_N_CR_TICA_DEL_PROGRAMA_DE_INVESTIGACI_N_TCD__IOM_V1.10.0__241cd8f5.pdf'
   );
+  assert.equal(model.instruction.tcdAuditedSourcePath, '/assets/aistudio/TCD_533bc746.txt');
+  assert.ok(model.instruction.rules.some((r) => r.includes('R-1..R-10') && r.includes('T0–T4')));
   assert.equal(model.cleanForm.assetPath, '/assets/aistudio/LR_e59ef9ae.jpg');
   assert.equal(
     model.cleanForm.figura3AssetPath,
