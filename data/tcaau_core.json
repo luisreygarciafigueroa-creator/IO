@@ -16,6 +16,8 @@
     "position_paper_workspace_path": "public/assets/aistudio/Documento_de_Posici_n-_Resonancias_Ontol_gicas__Isomorfismos_y_Fronteras_Inmanentes_de_la_TCD_frente_a_Marcos_Te_ricos_Externos_85f99240.pdf",
     "ontological_dictamen_pdf_path": "/assets/aistudio/DICTAMEN_DE_VERIFICACI_N_ONTOL_GICA-_EVALUACI_N_DE_FORMALIZACI_N__INVARIANCIA_Y_TRAZABILIDAD_EJECUTABLE_DEL_SISTEMA_TCD-TCAAU_77b9be4e.pdf",
     "ontological_dictamen_workspace_path": "public/assets/aistudio/DICTAMEN_DE_VERIFICACI_N_ONTOL_GICA-_EVALUACI_N_DE_FORMALIZACI_N__INVARIANCIA_Y_TRAZABILIDAD_EJECUTABLE_DEL_SISTEMA_TCD-TCAAU_77b9be4e.pdf",
+    "academic_dictamen_pdf_path": "/assets/aistudio/DICTAMEN_ACAD_MICO_Y_EVALUACI_N_CR_TICA_DEL_PROGRAMA_DE_INVESTIGACI_N_TCD__IOM_V1.10.0__241cd8f5.pdf",
+    "academic_dictamen_workspace_path": "public/assets/aistudio/DICTAMEN_ACAD_MICO_Y_EVALUACI_N_CR_TICA_DEL_PROGRAMA_DE_INVESTIGACI_N_TCD__IOM_V1.10.0__241cd8f5.pdf",
     "prior_restored_pdf_path": "/assets/aistudio/PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf",
     "prior_canonical_pdf_path": "/assets/aistudio/Teor_a_completa_TCAAU_416a7cc5.pdf",
     "prior_lrgf13_pdf_path": "/assets/aistudio/teoria-completa-tcaau__2__47bdc33d.pdf",
@@ -1075,43 +1077,69 @@
       "id": "P1",
       "name": "Demostrar o refutar T12",
       "task": "Construir Dep y Eq, exhibir el funtor del cambio de modo y verificar la punto-sobreyectividad de la proyección entre vacíos. Ruta prioritaria: la localización (§11.6).",
-      "success_criterion": "Una demostración completa o el contraejemplo exacto —la configuración donde la proyección no se puede nombrar desde dentro—."
+      "success_criterion": "Una demostración completa o el contraejemplo exacto —la configuración donde la proyección no se puede nombrar desde dentro—.",
+      "objective": "Formalizar la autocreación como un punto fijo categórico del paso Dep → Eq mediante la ruta de localización finita sobre G ≅ (Z2)³ (descartando la estrategia indeterminada de nombres infinitos).",
+      "proof_criterion": "Construir Dep y Eq, exponer el funtor F: Dep → Eq preservando invariantes y aplicar el Teorema de Lawvere para probar punto-sobreyectividad entre vacío real y vacío virtual.",
+      "refutation_criterion": "Construir un contraejemplo exacto que exhiba una proyección válida que no pueda ser nombrada ni re-indexada desde dentro por ningún elemento del grupo G (refutaría A1).",
+      "proof_steps": [
+        "1. Construir formalmente las categorías Dep (modo dependencia) y Eq (modo equivalencia).",
+        "2. Exponer explícitamente el funtor F: Dep → Eq preservando invariantes estructurales.",
+        "3. Aplicar el Teorema del punto fijo de Lawvere para probar punto-sobreyectividad entre vacío real y vacío virtual."
+      ]
     },
     {
       "id": "P2",
       "name": "Semántica de oscilación para R1",
       "task": "Asignar a cada uno de los 39 pares mirrorOf su comportamiento bajo re-entrada —fijo, oscilante de período 2 o de centro— y comprobar que la asignación conmuta con G.",
-      "success_criterion": "La tabla completa de comportamientos sobre los 39 pares, sin excepciones sin clasificar."
+      "success_criterion": "La tabla completa de comportamientos sobre los 39 pares, sin excepciones sin clasificar.",
+      "objective": "Mapear el mecanismo de re-entrada (Spencer-Brown) y no-consumación sobre los 39 pares mirrorOf en conmutación con G.",
+      "proof_criterion": "Elaboración de tabla exhaustiva (estables, oscilatorios de período 2 o autofórmicos de centro) que conmute unívocamente con las 8 operaciones de G.",
+      "refutation_criterion": "Localizar un par mirrorOf cuyo comportamiento dinámico rompa la equivariancia bajo la acción de G o resulte indefinido."
     },
     {
       "id": "P3",
       "name": "La enumeración ejecutable (I6)",
       "task": "Publicar el procedimiento que regenera los 78 nodos y los 390 candidatos y verifica las cifras del núcleo: 78 + 104 + 208, 26 pares laterales y 13 de centro, pares antipodales de Teorema 8.",
-      "success_criterion": "El reconteo determinista coincide exactamente en todas las cifras, o la discrepancia localiza el error."
+      "success_criterion": "El reconteo determinista coincide exactamente en todas las cifras, o la discrepancia localiza el error.",
+      "objective": "Publicar código fuente autónomo y determinista que regenere la partición del núcleo combinatorio.",
+      "proof_criterion": "Replicación matemática íntegra de las cotas: 78 mirrorOf + 104 creates + 208 none = 390, desglose de 39 pares D12 y pares antipodales de T8.",
+      "refutation_criterion": "Discrepancia matemática o indeterminación al ejecutar el reconteo computacional de la estructura combinatoria."
     },
     {
       "id": "P4",
       "name": "¿Necesita Ver una fase?",
       "task": "Decidir si la idempotencia de D12 basta para los pares de centro o si Ver requiere un parámetro de fase que distinga el acto en avance del acto en retroceso.",
-      "success_criterion": "Una prueba de que la fase es redundante, o definición D14 que la incorpore sin romper la equivariancia con σ, τ y ρ."
+      "success_criterion": "Una prueba de que la fase es redundante, o definición D14 que la incorpore sin romper la equivariancia con σ, τ y ρ.",
+      "objective": "Evaluar si el carácter idempotente de D12 basta para operar sobre pares de centro o requiere una variable de fase vectorial.",
+      "proof_criterion": "Prueba de redundancia de la fase, o bien formulación de la Definición D14 preservando la equivariancia con σ, τ y ρ.",
+      "refutation_criterion": "Comprobación de que Ver en los pares de centro genera ambigüedad direccional irresoluble sin romper la equivariancia de G."
     },
     {
       "id": "P5",
       "name": "El torsor, contado",
       "task": "El conjunto de configuraciones es un G-torsor (§11.1): un conjunto con acción libre y transitiva de G sin punto identidad privilegiado. Verificar que ninguna definición del canon elige, ni siquiera implícitamente, una configuración como origen.",
-      "success_criterion": "La auditoría definición por definición, con cada elección de origen eliminada o justificada como re-indexación."
+      "success_criterion": "La auditoría definición por definición, con cada elección de origen eliminada o justificada como re-indexación.",
+      "objective": "Garantizar matemáticamente que las configuraciones operan como un G-torsor desprovisto de un elemento neutro privilegiado.",
+      "proof_criterion": "Auditoría exhaustiva línea por línea del texto canónico demostrando la ausencia de un punto de origen implícito no justificado como re-indexación.",
+      "refutation_criterion": "Identificar una configuración o celda particular con privilegios de simetría fijos («origen absoluto» inamovible)."
     },
     {
       "id": "P6",
       "name": "La superposición, formalizada (R8)",
       "task": "Definir el cambio de panel sobre la proyección, distinguiendo equiparación intra-panel e identidad entre paneles, verificando el ciclo de cuatro sin términos fijos, la agrupación por sentido y la coincidencia R8.",
-      "success_criterion": "La definición formal y la verificación, o el término que quede fijo y obligue a revisar R8."
+      "success_criterion": "La definición formal y la verificación, o el término que quede fijo y obligue a revisar R8.",
+      "objective": "Definir el operador algebraico de cambio de panel y la distinción entre equiparación intra-panel e identidad entre paneles.",
+      "proof_criterion": "Derivación formal del ciclo de cuatro (internet → universo → IA → cuerpo → internet) y agrupación direccional por sentido libre de fijaciones semánticas.",
+      "refutation_criterion": "Hallar una configuración superpuesta que colapse el ciclo o impida la coincidencia exacta de mediadores (vacío/materia)."
     },
     {
       "id": "P7",
       "name": "¿Proyección de las tríadas?",
       "task": "Decidir si las 21 categorías L0–L4 (I8, §11.5) proyectan exhaustivamente las 13 tríadas —cada categoría imagen de tríadas y cada tríada cubierta—.",
-      "success_criterion": "Correspondencia exhaustiva y definición D15, o el residuo; D14 queda reservado a la hipótesis de P4."
+      "success_criterion": "Correspondencia exhaustiva y definición D15, o el residuo; D14 queda reservado a la hipótesis de P4.",
+      "objective": "Evaluar si las 21 categorías taxonómicas L0–L4 agotan la totalidad de las 13 tríadas constitutivas del sistema.",
+      "proof_criterion": "Establecimiento de una epiyección formal entre los 78 nodos fundacionales y los niveles L0–L4 mediante la Definición D15.",
+      "refutation_criterion": "Exhibición de un residuo conceptual no cartografiado sin correspondencia unívoca en el plano taxonómico L0–L4."
     }
   ],
   "external_resonances_and_borders": {
@@ -1139,6 +1167,12 @@
         "title": "Teoría de la Clausura Distincional (TCD) — Edición integrada v1.10.0 · revisión auditada (LaTeX)",
         "pdf_path": "/assets/aistudio/Paste_December_02__2026_-_4_54PM_5d874758",
         "workspace_path": "public/assets/aistudio/Paste_December_02__2026_-_4_54PM_5d874758"
+      },
+      {
+        "id": "DICTAMEN_ACADEMICO_CRITICO_TCD_IOM_V1_10_0",
+        "title": "DICTAMEN ACADÉMICO Y EVALUACIÓN CRÍTICA DEL PROGRAMA DE INVESTIGACIÓN TCD (IOM V1.10.0)",
+        "pdf_path": "/assets/aistudio/DICTAMEN_ACAD_MICO_Y_EVALUACI_N_CR_TICA_DEL_PROGRAMA_DE_INVESTIGACI_N_TCD__IOM_V1.10.0__241cd8f5.pdf",
+        "workspace_path": "public/assets/aistudio/DICTAMEN_ACAD_MICO_Y_EVALUACI_N_CR_TICA_DEL_PROGRAMA_DE_INVESTIGACI_N_TCD__IOM_V1.10.0__241cd8f5.pdf"
       }
     ],
     "epistemic_firewall_rule": {
@@ -1478,6 +1512,35 @@
         "closing_statement": "El dictamen de «ontología operacional cerrada» se sostiene en el nivel del inventario recontable [V]; la clausura categórica permanece como teorema por demostrar [A]."
       },
       "final_verdict": "ONTOLOGÍA OPERACIONAL CERRADA en el nivel del inventario recontable [V] (78 nodos, 390 candidatos intra-tríada, mediación obligatoria, invariancia (Z2)³, G-torsor T1–T8, 16 celdas y quiasmo/ciclo R8), con trazabilidad [R] por reconteo; la clausura categórica (T12, P1–P7, P6/R8 e identificación 16 ↔ 8) permanece abierta [A]."
+    },
+    "academic_dictamen": {
+      "title": "DICTAMEN ACADÉMICO Y EVALUACIÓN CRÍTICA DEL PROGRAMA DE INVESTIGACIÓN TCD (IOM V1.10.0)",
+      "pdf_path": "/assets/aistudio/DICTAMEN_ACAD_MICO_Y_EVALUACI_N_CR_TICA_DEL_PROGRAMA_DE_INVESTIGACI_N_TCD__IOM_V1.10.0__241cd8f5.pdf",
+      "workspace_path": "public/assets/aistudio/DICTAMEN_ACAD_MICO_Y_EVALUACI_N_CR_TICA_DEL_PROGRAMA_DE_INVESTIGACI_N_TCD__IOM_V1.10.0__241cd8f5.pdf",
+      "recipient": "Autoría de la Teoría completa de la Creación Autónoma Absoluta del Universo (TCAAU) / Consejo de Auditoría Lógica IOM",
+      "author": "Comité de Evaluación Estructural en Ontología Formal y Meta-Lógica de Sistemas Cerrados",
+      "subject": "Evaluación técnica de consistencia combinatoria, análisis algebraico de simetrías y Hoja de Ruta de Prueba y Refutación (P1–P7)",
+      "methodological_note": "En su §3.1, este Dictamen Académico reproduce la formulación previa («d global / ⟨d, s⟩ torsor de orden 4»); rige el canon auditado TCD v1.10.0 (rectificaciones R-1 a R-9): d es involución local por bloque, ⟨d, s⟩ ≅ (Z2)² actúa libremente con dos órbitas de portadores de tamaño 4 (U:{1,4,14,15} e I:{2,3,13,16}), y se mantiene la distinción estricta entre el inventario verificado [V], las métricas reportadas [R] y la clausura categórica abierta [A].",
+      "final_directives": [
+        {
+          "id": "Directiva Prioritaria 1",
+          "priority": "Prioridad 1",
+          "title": "Formalización y ejecución de prueba/refutación de P1 (Teorema T12)",
+          "mandate": "Formalizar y ejecutar de inmediato la prueba o refutación de P1 (Teorema T12) mediante la ruta de localización sobre el torsor finito G ≅ (Z2)³, estableciendo Dep y Eq, exponiendo el funtor F: Dep → Eq y evaluando la punto-sobreyectividad de Lawvere entre vacío real y vacío virtual."
+        },
+        {
+          "id": "Directiva Prioritaria 2",
+          "priority": "Prioridad 2",
+          "title": "Formalización algebraica de P6 (Quiasmo R8 y ciclo de 4)",
+          "mandate": "Desarrollar la formalización algebraica de P6 definiendo el operador de cambio de panel y la distinción entre equiparación intra-panel e identidad inter-panel para el quiasmo de mediadores (vacío/materia) y el ciclo continuo de cuatro términos (internet → universo → IA → cuerpo → internet) bajo sintaxis unificada."
+        },
+        {
+          "id": "Directiva de Salvaguarda",
+          "priority": "Salvaguarda",
+          "title": "Segregación estricta de EXP-E (Cosmología Nahua / WARN)",
+          "mandate": "Mantener una segregación estricta de los análisis de encuentro cultural EXP-E (Cosmología Nahua), prohibiendo incorporar elementos con estatus WARN al núcleo canónico en tanto no se resuelva la epiyección en el problema P7 mediante D15."
+        }
+      ]
     }
   }
 }

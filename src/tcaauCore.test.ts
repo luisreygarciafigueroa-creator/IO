@@ -30,6 +30,10 @@ test('tcaauCore extracts complete canonical formal core (A1–A8, D10–D13, Cor
     '/assets/aistudio/DICTAMEN_DE_VERIFICACI_N_ONTOL_GICA-_EVALUACI_N_DE_FORMALIZACI_N__INVARIANCIA_Y_TRAZABILIDAD_EJECUTABLE_DEL_SISTEMA_TCD-TCAAU_77b9be4e.pdf'
   );
   assert.equal(
+    core.canonical_edition.academic_dictamen_pdf_path,
+    '/assets/aistudio/DICTAMEN_ACAD_MICO_Y_EVALUACI_N_CR_TICA_DEL_PROGRAMA_DE_INVESTIGACI_N_TCD__IOM_V1.10.0__241cd8f5.pdf'
+  );
+  assert.equal(
     core.canonical_edition.prior_restored_pdf_path,
     '/assets/aistudio/PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf'
   );
@@ -59,6 +63,10 @@ test('tcaauCore extracts complete canonical formal core (A1–A8, D10–D13, Cor
   );
   assert.equal(
     fs.existsSync(path.join(process.cwd(), core.canonical_edition.ontological_dictamen_workspace_path)),
+    true
+  );
+  assert.equal(
+    fs.existsSync(path.join(process.cwd(), core.canonical_edition.academic_dictamen_workspace_path!)),
     true
   );
   assert.equal(
@@ -138,6 +146,10 @@ test('tcaauCore extracts complete canonical formal core (A1–A8, D10–D13, Cor
     core.research_program.map((p) => p.id),
     ['P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7']
   );
+  assert.ok(
+    core.research_program.every((p) => Boolean(p.objective && p.proof_criterion && p.refutation_criterion))
+  );
+  assert.equal(core.research_program[0].proof_steps?.length, 3);
 });
 
 test('verifyTcaauCore confirms live agreement with iomEngine 78/390/39(26+13) and {4,3,3} clean 2x4 diagram', () => {
@@ -219,9 +231,15 @@ test('verifyTcaauCore confirms live agreement with iomEngine 78/390/39(26+13) an
   assert.equal(v.resonancesAndBordersVerified.technicalSpecPdfExists, true);
   assert.equal(v.resonancesAndBordersVerified.positionPaperPdfExists, true);
   assert.equal(v.resonancesAndBordersVerified.ontologicalDictamenPdfExists, true);
+  assert.equal(v.resonancesAndBordersVerified.academicDictamenPdfExists, true);
   assert.equal(v.resonancesAndBordersVerified.dictamenVerified, true);
+  assert.equal(v.resonancesAndBordersVerified.academicDictamenVerified, true);
   assert.equal(v.resonancesAndBordersVerified.verified, true);
-  assert.equal(snapshot.core.external_resonances_and_borders.source_documents.length, 4);
+  assert.equal(snapshot.core.external_resonances_and_borders.source_documents.length, 5);
+  assert.equal(
+    snapshot.core.external_resonances_and_borders.academic_dictamen?.final_directives.length,
+    3
+  );
   assert.equal(
     snapshot.core.external_resonances_and_borders.ontological_dictamen.audit_rectifications_r1_r9?.length,
     9
@@ -260,6 +278,7 @@ test('extractUnorderedMirrorPairs produces 13 center eigenform pairs (I3) and §
         required?: string[];
         properties?: {
           ontological_dictamen?: { required?: string[] };
+          academic_dictamen?: { required?: string[] };
         };
       };
     };
@@ -284,6 +303,14 @@ test('extractUnorderedMirrorPairs produces 13 center eigenform pairs (I3) and §
     assert.ok(
       key in core.external_resonances_and_borders.ontological_dictamen,
       `Missing ontological_dictamen required key: ${key}`
+    );
+  }
+  assert.ok(core.external_resonances_and_borders.academic_dictamen);
+  for (const key of schema.properties?.external_resonances_and_borders?.properties?.academic_dictamen
+    ?.required ?? []) {
+    assert.ok(
+      key in core.external_resonances_and_borders.academic_dictamen,
+      `Missing academic_dictamen required key: ${key}`
     );
   }
 });

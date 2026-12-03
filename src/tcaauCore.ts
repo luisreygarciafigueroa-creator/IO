@@ -63,6 +63,10 @@ export interface TcaauResearchProblem {
   name: string;
   task: string;
   success_criterion: string;
+  objective?: string;
+  proof_criterion?: string;
+  refutation_criterion?: string;
+  proof_steps?: string[];
 }
 
 export interface TcaauMirrorPairRecord {
@@ -94,6 +98,8 @@ export interface TcaauCoreDocument {
     position_paper_workspace_path: string;
     ontological_dictamen_pdf_path: string;
     ontological_dictamen_workspace_path: string;
+    academic_dictamen_pdf_path?: string;
+    academic_dictamen_workspace_path?: string;
     prior_restored_pdf_path?: string;
     prior_canonical_pdf_path?: string;
     prior_lrgf13_pdf_path?: string;
@@ -544,6 +550,21 @@ export interface TcaauCoreDocument {
       };
       final_verdict: string;
     };
+    academic_dictamen?: {
+      title: string;
+      pdf_path: string;
+      workspace_path: string;
+      recipient: string;
+      author: string;
+      subject: string;
+      methodological_note: string;
+      final_directives: Array<{
+        id: string;
+        priority: string;
+        title: string;
+        mandate: string;
+      }>;
+    };
   };
 }
 
@@ -619,7 +640,9 @@ export interface TcaauCoreVerification {
     technicalSpecPdfExists: boolean;
     positionPaperPdfExists: boolean;
     ontologicalDictamenPdfExists: boolean;
+    academicDictamenPdfExists: boolean;
     dictamenVerified: boolean;
+    academicDictamenVerified: boolean;
     verified: boolean;
   };
   axiomCount: number;
@@ -635,6 +658,7 @@ export interface TcaauCoreFilePresence {
   technicalSpecPdf?: boolean;
   positionPaperPdf?: boolean;
   ontologicalDictamenPdf?: boolean;
+  academicDictamenPdf?: boolean;
   tcdAuditedSource?: boolean;
   canonicalDiagram: boolean;
   manifest: boolean;
@@ -938,6 +962,10 @@ export function verifyTcaauCore(
   const ontologicalDictamenPdfExists = options?.filePresence
     ? (options.filePresence.ontologicalDictamenPdf ?? Boolean(options.filePresence.canonicalPdf))
     : nodeFileExists(core.canonical_edition.ontological_dictamen_workspace_path);
+  const academicDictamenPdfExists = options?.filePresence
+    ? (options.filePresence.academicDictamenPdf ?? Boolean(options.filePresence.canonicalPdf))
+    : (!core.canonical_edition.academic_dictamen_workspace_path ||
+        nodeFileExists(core.canonical_edition.academic_dictamen_workspace_path));
   const tcdAuditedSourceExists = options?.filePresence
     ? (options.filePresence.tcdAuditedSource ?? Boolean(options.filePresence.canonicalPdf))
     : (!core.canonical_edition.tcd_audited_source_workspace_path ||
@@ -948,11 +976,13 @@ export function verifyTcaauCore(
       technicalSpecPdfExists &&
       positionPaperPdfExists &&
       ontologicalDictamenPdfExists &&
+      academicDictamenPdfExists &&
       tcdAuditedSourceExists
     : nodeFileExists(core.canonical_edition.canonical_pdf_workspace_path) &&
       technicalSpecPdfExists &&
       positionPaperPdfExists &&
       ontologicalDictamenPdfExists &&
+      academicDictamenPdfExists &&
       tcdAuditedSourceExists &&
       (!core.canonical_edition.prior_restored_pdf_path ||
         nodeFileExists(
@@ -1073,6 +1103,18 @@ export function verifyTcaauCore(
       ontologicalDictamenPdfExists
   );
 
+  const acad = erb?.academic_dictamen;
+  const academicDictamenVerified = Boolean(
+    acad &&
+      acad.pdf_path === core.canonical_edition.academic_dictamen_pdf_path &&
+      acad.workspace_path === core.canonical_edition.academic_dictamen_workspace_path &&
+      acad.final_directives?.length === 3 &&
+      Boolean(acad.methodological_note) &&
+      core.research_program.length === 7 &&
+      core.research_program.every((p) => Boolean(p.proof_criterion && p.refutation_criterion)) &&
+      academicDictamenPdfExists
+  );
+
   const resonancesAndBordersVerified = {
     resonancesCount,
     lexicalRulesCount,
@@ -1087,10 +1129,12 @@ export function verifyTcaauCore(
     technicalSpecPdfExists,
     positionPaperPdfExists,
     ontologicalDictamenPdfExists,
+    academicDictamenPdfExists,
     dictamenVerified,
+    academicDictamenVerified,
     verified: Boolean(
       erb &&
-        erb.source_documents?.length >= 3 &&
+        erb.source_documents?.length >= 4 &&
         firewallPresent &&
         circuitTotalSteps === 20 &&
         trajectoriesCount === 4 &&
@@ -1104,7 +1148,9 @@ export function verifyTcaauCore(
         technicalSpecPdfExists &&
         positionPaperPdfExists &&
         ontologicalDictamenPdfExists &&
+        academicDictamenPdfExists &&
         dictamenVerified &&
+        academicDictamenVerified &&
         erb.audit_digests?.g_invariance_nominal === '390/390' &&
         erb.audit_digests?.g_invariance_negative_control === '389/390' &&
         erb.audit_digests?.fleiss_kappa === 0.6871

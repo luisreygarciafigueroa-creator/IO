@@ -5,6 +5,7 @@
 > - **Especificación Técnica (`IOM v1.10.0 / TCD`):** [`../public/assets/aistudio/ESPECIFICACI_N_T_CNICA-_VERIFICABILIDAD_COMPUTACIONAL_Y_L_GICA_DEL_N_CLEO_INFORMACIONAL_IOM_v1.10.0_-_TCD_410d3133.pdf`](../public/assets/aistudio/ESPECIFICACI_N_T_CNICA-_VERIFICABILIDAD_COMPUTACIONAL_Y_L_GICA_DEL_N_CLEO_INFORMACIONAL_IOM_v1.10.0_-_TCD_410d3133.pdf)
 > - **Documento de Posición (Resonancias Ontológicas, Isomorfismos y Fronteras Inmanentes):** [`../public/assets/aistudio/Documento_de_Posici_n-_Resonancias_Ontol_gicas__Isomorfismos_y_Fronteras_Inmanentes_de_la_TCD_frente_a_Marcos_Te_ricos_Externos_85f99240.pdf`](../public/assets/aistudio/Documento_de_Posici_n-_Resonancias_Ontol_gicas__Isomorfismos_y_Fronteras_Inmanentes_de_la_TCD_frente_a_Marcos_Te_ricos_Externos_85f99240.pdf)
 > - **Dictamen de Verificación Ontológica (TCD/TCAAU):** [`../public/assets/aistudio/DICTAMEN_DE_VERIFICACI_N_ONTOL_GICA-_EVALUACI_N_DE_FORMALIZACI_N__INVARIANCIA_Y_TRAZABILIDAD_EJECUTABLE_DEL_SISTEMA_TCD-TCAAU_77b9be4e.pdf`](../public/assets/aistudio/DICTAMEN_DE_VERIFICACI_N_ONTOL_GICA-_EVALUACI_N_DE_FORMALIZACI_N__INVARIANCIA_Y_TRAZABILIDAD_EJECUTABLE_DEL_SISTEMA_TCD-TCAAU_77b9be4e.pdf)
+> - **Dictamen Académico y Evaluación Crítica (`P1–P7`, IOM v1.10.0):** [`../public/assets/aistudio/DICTAMEN_ACAD_MICO_Y_EVALUACI_N_CR_TICA_DEL_PROGRAMA_DE_INVESTIGACI_N_TCD__IOM_V1.10.0__241cd8f5.pdf`](../public/assets/aistudio/DICTAMEN_ACAD_MICO_Y_EVALUACI_N_CR_TICA_DEL_PROGRAMA_DE_INVESTIGACI_N_TCD__IOM_V1.10.0__241cd8f5.pdf)
 > - **Módulo legible por máquina:** [`../data/tcaau_core.json`](../data/tcaau_core.json) (`external_resonances_and_borders`, `src/tcaauCore.ts`)
 
 ---
@@ -101,4 +102,17 @@ Al no existir ninguna celda portadora fija, la estructura carece de origen privi
   2. **`DICT-2` Integridad y Trazabilidad por Reconteo (`TRAZABLE [R]`):** Digest SHA-256 del manifiesto (`78c241d0fdb92e1891c4e679368cc75c6bf8de0244df979fc8b08fafb68e43d2`) e idempotencia `pass1Hash = pass2Hash` bajo serialización canónica sin auto-digest (`R-4`), verificando integridad de registro y no verdad absoluta (`R-5`).
   3. **`DICT-3` Veredicto Temperado: Inventario `[V]` vs. Clausura Categórica `[A]`:** Fleiss $\kappa = 0.6871$ sobre `14` ítems y `A1/A2/A3` indica acuerdo sustancial de muestra, no univocidad (`R-5`). La clausura demostrada `[V]` es la del inventario combinatorio; `T12`, `P1–P7` (`P6` para `R8`) y `16 ↔ 8` siguen abiertos `[A]` (`R-9`).
 - **Síntesis Final Auditada (`[V]` / `[R]` / `[A]`, TCD §13):** *«El dictamen de «ontología operacional cerrada» se sostiene en el nivel del inventario recontable `[V]`; la clausura categórica (`T12`, `P1–P7`, `16 ↔ 8`) permanece como teorema por demostrar `[A]` (trazabilidad por reconteo `[R]`).»*
+
+---
+
+## 7. Dictamen Académico Crítico: Hoja de Ruta de Prueba y Refutación (`P1–P7`, §5) y Directivas (§6.2)
+
+El **Dictamen Académico y Evaluación Crítica del Programa de Investigación TCD (`IOM V1.10.0`, 8 pp.)** desglosa la agenda abierta `[A]` del programa `P1–P7` en criterios explícitos de **prueba** vs. **refutación** (`§5.1–§5.2`) y fija tres directivas ejecutivas (`§6.2`):
+
+1. **Nota metodológica de auditoría (v1.10.0):** en `§3.1`, el Dictamen Académico reproduce la formulación previa («`d` global / `⟨d, s⟩` torsor de orden 4»); prevalece el canon auditado **TCD v1.10.0 (`R-1..R-9`)**: `d` es involución local por bloque, `⟨d, s⟩ ≅ (Z2)²` actúa libremente con dos órbitas de portadores de tamaño 4 (`U:{1,4,14,15}`, `I:{2,3,13,16}`) y se sostiene el triple estatus `[V]` / `[R]` / `[A]`.
+2. **Hoja de Ruta de Prueba y Refutación (`P1–P7`):** cada problema del canon conserva su doble criterio verificable (en particular `P1 (T12)` en tres pasos sobre `G ≅ (Z2)³`: construir `Dep` y `Eq`, exhibir `F: Dep → Eq` y aplicar el Teorema de Lawvere entre vacío real y vacío virtual; `P2–P7` con criterios simétricos de prueba y contraejemplo/residuo).
+3. **Directivas Finales de Obligada Ejecución (`§6.2`):**
+   - **Directiva Prioritaria 1:** Formalizar y ejecutar prueba/refutación de `P1 (T12)` sobre el torsor finito `G`.
+   - **Directiva Prioritaria 2:** Formalizar algebraicamente `P6` (operador de cambio de panel, equiparación intra-panel vs. identidad inter-panel, quiasmo de mediadores y ciclo continuo de cuatro).
+   - **Directiva de Salvaguarda:** Mantener segregación estricta de `EXP-E` (Cosmología Nahua / registros `WARN`), prohibiendo incorporar elementos no resueltos al núcleo canónico hasta resolver la epiyección de `P7` mediante `D15`.
 

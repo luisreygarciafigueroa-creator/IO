@@ -297,6 +297,7 @@ interface TesseractResponse {
     technicalSpecPdfPath?: string;
     positionPaperPdfPath?: string;
     ontologicalDictamenPdfPath?: string;
+    academicDictamenPdfPath?: string;
     priorRestoredPdfPath?: string;
     priorCanonicalPdfPath?: string;
     priorLrgf13PdfPath?: string;
@@ -1452,6 +1453,18 @@ export default function App() {
                   >
                     <FileText className="w-3 h-3" />
                     Dictamen Ontológico (PDF)
+                  </a>
+                )}
+                {tesseractData.instruction.academicDictamenPdfPath && (
+                  <a
+                    href={tesseractData.instruction.academicDictamenPdfPath}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded border bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-200 border-indigo-400/40 font-semibold transition"
+                    title="Dictamen Académico y Evaluación Crítica del Programa de Investigación TCD (IOM V1.10.0)"
+                  >
+                    <FileText className="w-3 h-3" />
+                    Dictamen Académico (PDF)
                   </a>
                 )}
                 {tesseractData.instruction.priorRestoredPdfPath && (

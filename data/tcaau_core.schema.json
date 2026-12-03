@@ -68,6 +68,8 @@
         "position_paper_workspace_path": { "type": "string" },
         "ontological_dictamen_pdf_path": { "type": "string" },
         "ontological_dictamen_workspace_path": { "type": "string" },
+        "academic_dictamen_pdf_path": { "type": "string" },
+        "academic_dictamen_workspace_path": { "type": "string" },
         "prior_restored_pdf_path": { "type": "string" },
         "prior_canonical_pdf_path": { "type": "string" },
         "prior_lrgf13_pdf_path": { "type": "string" },
@@ -1129,7 +1131,14 @@
           "id": { "type": "string", "pattern": "^P[1-7]$" },
           "name": { "type": "string" },
           "task": { "type": "string" },
-          "success_criterion": { "type": "string" }
+          "success_criterion": { "type": "string" },
+          "objective": { "type": "string" },
+          "proof_criterion": { "type": "string" },
+          "refutation_criterion": { "type": "string" },
+          "proof_steps": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
         }
       }
     },
@@ -1408,6 +1417,45 @@
               }
             },
             "final_verdict": { "type": "string" }
+          }
+        },
+        "academic_dictamen": {
+          "type": "object",
+          "required": [
+            "title",
+            "pdf_path",
+            "workspace_path",
+            "recipient",
+            "author",
+            "subject",
+            "methodological_note",
+            "final_directives"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "title": { "type": "string" },
+            "pdf_path": { "type": "string" },
+            "workspace_path": { "type": "string" },
+            "recipient": { "type": "string" },
+            "author": { "type": "string" },
+            "subject": { "type": "string" },
+            "methodological_note": { "type": "string" },
+            "final_directives": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "required": ["id", "priority", "title", "mandate"],
+                "additionalProperties": false,
+                "properties": {
+                  "id": { "type": "string" },
+                  "priority": { "type": "string" },
+                  "title": { "type": "string" },
+                  "mandate": { "type": "string" }
+                }
+              }
+            }
           }
         }
       }

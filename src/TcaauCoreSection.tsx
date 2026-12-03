@@ -98,6 +98,18 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
             <FileText className="w-3.5 h-3.5" />
             Dictamen Ontológico (PDF)
           </a>
+          {core.canonical_edition.academic_dictamen_pdf_path && (
+            <a
+              href={core.canonical_edition.academic_dictamen_pdf_path}
+              target="_blank"
+              rel="noreferrer"
+              title={erb.academic_dictamen?.title ?? 'Dictamen Académico y Evaluación Crítica TCD (IOM V1.10.0)'}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-400/40 text-indigo-200 text-xs font-medium transition"
+            >
+              <FileText className="w-3.5 h-3.5" />
+              Dictamen Académico (PDF)
+            </a>
+          )}
           {core.canonical_edition.tcd_audited_source_path && (
             <a
               href={core.canonical_edition.tcd_audited_source_path}
@@ -590,19 +602,85 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
               <span className="font-mono text-emerald-300 mr-1.5">T12 (propuesto):</span>
               {core.theorems.find((t) => t.id === 'T12')?.statement}
             </p>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-2 pt-1">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 pt-1">
               {core.research_program.map((p) => (
-                <div key={p.id} className="bg-slate-900/70 border border-slate-800 rounded p-2.5">
+                <div key={p.id} className="bg-slate-900/70 border border-slate-800 rounded p-3 space-y-1.5">
                   <div className="font-mono text-sky-300 font-semibold">
                     {p.id} · {p.name}
                   </div>
-                  <p className="text-slate-300 text-[11px] mt-0.5">{p.task}</p>
-                  <p className="text-slate-500 text-[10.5px] mt-0.5">
-                    Criterio: {p.success_criterion}
-                  </p>
+                  <p className="text-slate-300 text-[11px] leading-relaxed">{p.task}</p>
+                  {p.objective && (
+                    <p className="text-slate-200 text-[11px] leading-relaxed">
+                      <span className="font-mono text-indigo-300">Objetivo:</span> {p.objective}
+                    </p>
+                  )}
+                  {p.proof_steps && p.proof_steps.length > 0 && (
+                    <ul className="bg-slate-950/70 border border-slate-800/80 rounded px-2.5 py-1.5 space-y-0.5 text-[10.5px] text-slate-300">
+                      {p.proof_steps.map((step) => (
+                        <li key={step}>{step}</li>
+                      ))}
+                    </ul>
+                  )}
+                  {p.proof_criterion ? (
+                    <div className="space-y-1 pt-0.5 text-[10.5px] leading-relaxed">
+                      <p className="text-emerald-300/95">
+                        <span className="font-mono font-semibold">Prueba:</span> {p.proof_criterion}
+                      </p>
+                      {p.refutation_criterion && (
+                        <p className="text-rose-300/95">
+                          <span className="font-mono font-semibold">Refutación:</span>{' '}
+                          {p.refutation_criterion}
+                        </p>
+                      )}
+                    </div>
+                  ) : (
+                    <p className="text-slate-500 text-[10.5px] mt-0.5">
+                      Criterio: {p.success_criterion}
+                    </p>
+                  )}
                 </div>
               ))}
             </div>
+            {erb.academic_dictamen && (
+              <div
+                data-testid="academic-directives-6-2"
+                className="bg-indigo-500/10 border border-indigo-400/35 rounded-lg p-3 space-y-2 mt-2"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-mono font-semibold text-indigo-200">
+                    Directivas Finales de Obligada Ejecución (§6.2 · Dictamen Académico)
+                  </span>
+                  <a
+                    href={erb.academic_dictamen.pdf_path}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="font-mono text-[10.5px] text-indigo-300 hover:text-indigo-200 underline underline-offset-2"
+                  >
+                    Abrir PDF completo (8 pp.)
+                  </a>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
+                  {erb.academic_dictamen.final_directives.map((dir) => (
+                    <div
+                      key={dir.id}
+                      className="bg-slate-950/75 border border-slate-800 rounded p-2.5 space-y-1"
+                    >
+                      <div className="font-mono text-[10.5px] font-semibold text-amber-300">
+                        {dir.id}
+                      </div>
+                      <div className="text-slate-100 font-medium text-[11px]">{dir.title}</div>
+                      <p className="text-slate-300 text-[10.5px] leading-relaxed [overflow-wrap:anywhere]">
+                        {dir.mandate}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+                <p className="text-slate-400 text-[10.5px] leading-relaxed">
+                  <span className="font-mono text-indigo-300">Nota metodológica TCD v1.10.0:</span>{' '}
+                  {erb.academic_dictamen.methodological_note}
+                </p>
+              </div>
+            )}
           </div>
         </div>
       )}
@@ -682,6 +760,53 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
               {erb.ontological_dictamen.triad_identity_rule}
             </p>
           </div>
+
+          {erb.academic_dictamen && (
+            <div
+              data-testid="academic-dictamen-card"
+              className="bg-indigo-500/10 border border-indigo-400/35 rounded-lg p-3.5 space-y-2.5"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-mono font-semibold text-indigo-200 flex items-center gap-1.5">
+                  <Compass className="w-3.5 h-3.5" />
+                  {erb.academic_dictamen.title}
+                </span>
+                <a
+                  href={erb.academic_dictamen.pdf_path}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-400/40 font-mono text-[10.5px] text-indigo-200 transition"
+                >
+                  <FileText className="w-3 h-3" />
+                  PDF (8 pp.)
+                </a>
+              </div>
+              <p className="text-slate-200 text-[11px] leading-relaxed">
+                <span className="font-mono text-indigo-300">Objeto (§1–§6):</span>{' '}
+                {erb.academic_dictamen.subject}
+              </p>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
+                {erb.academic_dictamen.final_directives.map((dir) => (
+                  <div
+                    key={dir.id}
+                    className="bg-slate-950/75 border border-slate-800 rounded p-2.5 space-y-1"
+                  >
+                    <div className="font-mono text-[10.5px] font-semibold text-amber-300">
+                      {dir.id}
+                    </div>
+                    <div className="text-slate-100 font-medium text-[11px]">{dir.title}</div>
+                    <p className="text-slate-300 text-[10.5px] leading-relaxed [overflow-wrap:anywhere]">
+                      {dir.mandate}
+                    </p>
+                  </div>
+                ))}
+              </div>
+              <p className="text-slate-300 text-[10.5px] leading-relaxed">
+                <span className="font-mono text-indigo-300">Nota de auditoría TCD v1.10.0:</span>{' '}
+                {erb.academic_dictamen.methodological_note}
+              </p>
+            </div>
+          )}
 
           <div className="bg-slate-950/75 border border-slate-800 rounded-lg p-3.5 overflow-x-auto space-y-2">
             <div className="font-semibold text-white">
