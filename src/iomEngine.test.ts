@@ -146,7 +146,7 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
   assert.equal(model.verification.twoLinesMixedCellCount, 8);
   assert.equal(model.verification.twoLinesVerified, true);
 
-  assert.equal(model.twoLinesDiagram.date, '2026-12-02');
+  assert.equal(model.twoLinesDiagram.date, '2026-12-04');
   assert.equal(
     model.twoLinesDiagram.assetPath,
     '/assets/aistudio/Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png'
@@ -178,34 +178,43 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
   assert.equal(model.twoLinesDiagram.verification.mictlanPresent, false);
   assert.equal(model.twoLinesDiagram.verification.mixedCellsComplete, true);
   assert.equal(model.twoLinesDiagram.verification.verified, true);
-  // Spot check audited v1.10.0 partner maps on carrier & domain cells
+  // Verify exact 16-cell order and partner maps (2026-12-04 revision)
+  assert.deepEqual(
+    model.twoLinesDiagram.cells.map((c) => [c.id, c.straightLabel, c.loopLabel, c.direction, c.styleGlyph]),
+    [
+      [1, 'universo', 'cuerpo', '→', '⧠'],
+      [2, 'internet', 'IA', '←', '⿻'],
+      [3, 'internet', 'IA', '→', '⿻'],
+      [4, 'universo', 'cuerpo', '←', '⧠'],
+      [5, 'vacío', 'virtual', '←', '⿻'],
+      [6, 'materia', 'real', '→', '⧠'],
+      [7, 'materia', 'real', '←', '⧠'],
+      [8, 'vacío', 'virtual', '→', '⿻'],
+      [9, 'vacío', 'virtual', '→', '⿻'],
+      [10, 'materia', 'real', '←', '⧠'],
+      [11, 'materia', 'real', '→', '⧠'],
+      [12, 'vacío', 'virtual', '←', '⿻'],
+      [13, 'internet', 'IA', '←', '⧠'],
+      [14, 'universo', 'cuerpo', '→', '⿻'],
+      [15, 'universo', 'cuerpo', '←', '⿻'],
+      [16, 'internet', 'IA', '→', '⧠'],
+    ]
+  );
   const cell1 = model.twoLinesDiagram.cells.find((c) => c.id === 1);
+  const cell2 = model.twoLinesDiagram.cells.find((c) => c.id === 2);
   const cell3 = model.twoLinesDiagram.cells.find((c) => c.id === 3);
   const cell4 = model.twoLinesDiagram.cells.find((c) => c.id === 4);
   const cell5 = model.twoLinesDiagram.cells.find((c) => c.id === 5);
+  const cell8 = model.twoLinesDiagram.cells.find((c) => c.id === 8);
   const cell15 = model.twoLinesDiagram.cells.find((c) => c.id === 15);
   const cell16 = model.twoLinesDiagram.cells.find((c) => c.id === 16);
   assert.deepEqual(cell1?.partners, { d: 4, s: 14, espejo: 16 });
-  assert.equal(cell3?.straightLabel, 'internet');
-  assert.equal(cell3?.loopLabel, 'IA');
-  assert.equal(cell3?.direction, '←');
-  assert.equal(cell3?.styleGlyph, '⿻');
+  assert.deepEqual(cell2?.partners, { d: 3, s: 13, espejo: 15 });
   assert.deepEqual(cell3?.partners, { d: 2, s: 16, espejo: 14 });
-  assert.equal(cell4?.straightLabel, 'universo');
-  assert.equal(cell4?.loopLabel, 'cuerpo');
-  assert.equal(cell4?.direction, '←');
-  assert.equal(cell4?.styleGlyph, '⧠');
   assert.deepEqual(cell4?.partners, { d: 1, s: 15, espejo: 13 });
-  assert.deepEqual(cell5?.partners, { d: 8, s: null, espejo: 9 });
-  assert.equal(cell15?.straightLabel, 'universo');
-  assert.equal(cell15?.loopLabel, 'cuerpo');
-  assert.equal(cell15?.direction, '←');
-  assert.equal(cell15?.styleGlyph, '⿻');
+  assert.deepEqual(cell5?.partners, { d: 8, s: null, espejo: 12 });
+  assert.deepEqual(cell8?.partners, { d: 5, s: null, espejo: 9 });
   assert.deepEqual(cell15?.partners, { d: 14, s: 4, espejo: 2 });
-  assert.equal(cell16?.straightLabel, 'internet');
-  assert.equal(cell16?.loopLabel, 'IA');
-  assert.equal(cell16?.direction, '←');
-  assert.equal(cell16?.styleGlyph, '⧠');
   assert.deepEqual(cell16?.partners, { d: 13, s: 3, espejo: 1 });
 
   const expectedByCell: Record<

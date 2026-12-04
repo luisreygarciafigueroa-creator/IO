@@ -1819,7 +1819,7 @@ export default function App() {
                 }> = [
                   { blockIndex: 1, title: 'Bloque 1 · Portadores superiores (recta–bucle)', separatorAfter: 'reflejo' },
                   { blockIndex: 2, title: 'Bloque 2 · Dominios fijos superiores (bucle–recta)', separatorAfter: 'espejo' },
-                  { blockIndex: 3, title: 'Bloque 3 · Dominios fijos inferiores (recta–bucle · idéntico a Bloque 2)', separatorAfter: 'reflejo' },
+                  { blockIndex: 3, title: 'Bloque 3 · Dominios fijos inferiores (recta–bucle · espejo de B2 / d por fila)', separatorAfter: 'reflejo' },
                   { blockIndex: 4, title: 'Bloque 4 · Portadores inferiores (bucle–recta)' },
                 ];
                 const renderCellPair = (cell: typeof activeCell) => {
@@ -1973,14 +1973,16 @@ export default function App() {
                                 {blk.separatorAfter === 'reflejo' && (
                                   <div className="flex items-center gap-3 px-2 text-[10.5px] font-mono text-slate-400">
                                     <div className="h-px flex-1 border-t border-dashed border-slate-700" />
-                                    <span>--- reflejo ---</span>
+                                    <span className="text-center">
+                                      --- reflejo ({blk.blockIndex === 1 ? 'α: U↔V, I↔M' : 'β: U↔M, V↔I'} · conserva dir.) ---
+                                    </span>
                                     <div className="h-px flex-1 border-t border-dashed border-slate-700" />
                                   </div>
                                 )}
                                 {blk.separatorAfter === 'espejo' && (
                                   <div className="flex items-center gap-3 px-2 py-0.5 text-[11px] font-mono font-semibold text-amber-300">
                                     <div className="h-px flex-1 bg-amber-500/45" />
-                                    <span>--- espejo (Bloques 1↔4 permutan U↔I vía αβ · Bloques 2=3 identidad) ---</span>
+                                    <span className="text-center">--- espejo (k ↔ 17−k · B1↔B4 permuta U↔I · B2↔B3 espejo exacto) ---</span>
                                     <div className="h-px flex-1 bg-amber-500/45" />
                                   </div>
                                 )}

@@ -179,7 +179,7 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
           </div>
         </div>
         <div className="bg-slate-950/70 border border-slate-800 rounded-lg p-2.5">
-          <div className="text-[11px] text-slate-400">Fig. 2 (2 dic) &amp; §7.7</div>
+          <div className="text-[11px] text-slate-400">Fig. 2 (4 dic) &amp; §7.7</div>
           <div className="font-mono text-amber-300 font-semibold mt-0.5">
             {verification.twoLinesDiagramVerified.cellsCount} celdas ·{' '}
             {verification.twoLinesDiagramVerified.mixedCellsCount} A–H ·{' '}

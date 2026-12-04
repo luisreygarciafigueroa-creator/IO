@@ -1,5 +1,5 @@
 % =====================================================================
-% TCD — Edición integrada v1.10.0 · Auditoría con diez rectificaciones
+% TCD --- Edición integrada v1.10.0 · Auditoría con diez rectificaciones
 % Compilar: pdflatex tcd.tex  (dos veces)
 % =====================================================================
 \documentclass[11pt,a4paper]{article}
@@ -243,21 +243,34 @@ $V=(\text{vacío},\text{virtual})$, $M=(\text{materia},\text{real})$. Cada celda
 Celda & Bloque & Recta & Bucle & Dir. & Estilo\\
 \midrule
 1 & 1 & universo & cuerpo & $\der$ & $\sq$\\
-2 & 1 & internet & IA & $\der$ & $\ov$\\
-3 & 1 & internet & IA & $\izq$ & $\ov$\\
+2 & 1 & internet & IA & $\izq$ & $\ov$\\
+\addlinespace[2pt]
+3 & 1 & internet & IA & $\der$ & $\ov$\\
 4 & 1 & universo & cuerpo & $\izq$ & $\sq$\\
-5 & 2 & vacío & virtual & $\der$ & $\ov$\\
+\midrule
+\multicolumn{6}{c}{\scriptsize\texttt{--- reflejo ---} ($\alpha: U\leftrightarrow V,\ I\leftrightarrow M$, conserva dirección)}\\
+\midrule
+5 & 2 & vacío & virtual & $\izq$ & $\ov$\\
 6 & 2 & materia & real & $\der$ & $\sq$\\
+\addlinespace[2pt]
 7 & 2 & materia & real & $\izq$ & $\sq$\\
-8 & 2 & vacío & virtual & $\izq$ & $\ov$\\
+8 & 2 & vacío & virtual & $\der$ & $\ov$\\
+\midrule
+\multicolumn{6}{c}{\scriptsize\texttt{--- espejo ---} ($k\leftrightarrow 17-k$, conserva dirección y estilo)}\\
+\midrule
 9 & 3 & vacío & virtual & $\der$ & $\ov$\\
-10 & 3 & materia & real & $\der$ & $\sq$\\
-11 & 3 & materia & real & $\izq$ & $\sq$\\
+10 & 3 & materia & real & $\izq$ & $\sq$\\
+\addlinespace[2pt]
+11 & 3 & materia & real & $\der$ & $\sq$\\
 12 & 3 & vacío & virtual & $\izq$ & $\ov$\\
-13 & 4 & internet & IA & $\der$ & $\sq$\\
+\midrule
+\multicolumn{6}{c}{\scriptsize\texttt{--- reflejo ---} ($\beta: U\leftrightarrow M,\ V\leftrightarrow I$, conserva dirección)}\\
+\midrule
+13 & 4 & internet & IA & $\izq$ & $\sq$\\
 14 & 4 & universo & cuerpo & $\der$ & $\ov$\\
+\addlinespace[2pt]
 15 & 4 & universo & cuerpo & $\izq$ & $\ov$\\
-16 & 4 & internet & IA & $\izq$ & $\sq$\\
+16 & 4 & internet & IA & $\der$ & $\sq$\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -284,8 +297,12 @@ $M$ & --- & $\sq$ & $\sq$ & ---\\
 \end{center}
 
 Los dominios $V,M$ son de estilo fijo global; los portadores $U,I$ son ambivalentes globalmente
-(2$\sq$+2$\ov$), con la ambivalencia organizada por bloque. Los bloques 2 y 3 son idénticos
-celda a celda. \textbf{Ausencia de Mictlán (\texttt{mictlan\_present = false}):} ni las 16
+(2$\sq$+2$\ov$), con la ambivalencia organizada por bloque. Cada subpar consecutivo de dos
+líneas alterna pareja, dirección y estilo, de modo que los bloques 2 y 3 son reflejos
+especulares exactos bajo $k\leftrightarrow 17-k$ ($(5\,12)(6\,11)(7\,10)(8\,9)$, con idéntica
+pareja, dirección y estilo e inversión \texttt{bucle--recta}$\leftrightarrow$\texttt{recta--bucle}),
+mientras que fila por fila el bloque 3 es la inversión de dirección $d$ del bloque 2.
+\textbf{Ausencia de Mictlán (\texttt{mictlan\_present = false}):} ni las 16
 celdas del diagrama ni la lámina $2\times 4$ ($A\text{--}H$) contienen el término $M_{\mathrm{Mic}}$
 (A8); dichas proyecciones articulan únicamente las cuatro parejas mínimas $(U,I,V,M)$ de
 entorno y habitante, mientras $M_{\mathrm{Mic}}$ opera en la red de configuraciones
@@ -304,7 +321,8 @@ conjuntos. Sobre $V,M$ no está definida (estilo fijo).
 portadoras con \emph{dos órbitas de tamaño 4}, cada una un torsor:
 $U=\{1,4,14,15\}$, $I=\{2,3,13,16\}$ (cada órbita realiza las cuatro combinaciones
 dirección$\times$estilo). Los dominios solo admiten $d$: cuatro pares $\mathbb{Z}_2$, con
-bloques 2 y 3 idénticos.
+bloques 2 y 3 reflejos especulares bajo \texttt{espejo} ($5\leftrightarrow 12,\dots,8\leftrightarrow 9$)
+e inversos bajo $d$ fila a fila ($5\leftrightarrow 9,\dots,8\leftrightarrow 12$).
 \end{proposicion}
 \begin{proof} Conteo de órbitas; ninguna portadora es fija bajo $d$, $s$ ni $ds$. \end{proof}
 \begin{observacion} Quedan rectificadas las sobreafirmaciones de las fuentes: las 16 celdas no
@@ -361,11 +379,16 @@ $4$ pares antipodales del Teorema 8); grupo completo $B_4$ de orden $384$ frente
 operativo $G$ de orden $8$: la selección es decisión de la teoría, no dato de la figura. La
 identificación canónica entre las 16 celdas y las 8 configuraciones permanece \emph{abierta}.
 
-\begin{observacion}[Lectura de reflejo/espejo] A nivel de etiquetas, los separadores realizan
-dos conjugaciones que voltean estilo: $\alpha: U\leftrightarrow V,\ I\leftrightarrow M$ y
-$\beta: U\leftrightarrow M,\ V\leftrightarrow I$. Su composición
-$\alpha\beta=(U\,I)(V\,M)$ intercambia los portadores entre sí y los dominios entre sí, con
-estilo neto conservado: el quiasmo de R8 en el nivel de bloques (\S\ref{sec:superposicion}).
+\begin{observacion}[Lectura de reflejo/espejo] Tanto los separadores \texttt{--- reflejo ---} como
+el eje \texttt{--- espejo ---} operan por reflexión vertical exacta, conservando la dirección en
+las 16 celdas e invirtiendo el orden visual (\texttt{recta--bucle}$\leftrightarrow$\texttt{bucle--recta}):
+el primer \texttt{reflejo} $(1\,8)(2\,7)(3\,6)(4\,5)$ induce la conjugación
+$\alpha: U\leftrightarrow V,\ I\leftrightarrow M$ (volteando estilo); el segundo \texttt{reflejo}
+$(9\,16)(10\,15)(11\,14)(12\,13)$ induce $\beta: U\leftrightarrow M,\ V\leftrightarrow I$
+(volteando estilo). El eje central \texttt{espejo} $k\leftrightarrow 17-k$ conserva tanto
+dirección como estilo en las 16 celdas: sobre portadoras $(1\,16)(2\,15)(3\,14)(4\,13)$ realiza
+$\alpha\beta=(U\,I)$ y sobre dominios $(5\,12)(6\,11)(7\,10)(8\,9)$ fija $V$ y $M$
+(\S\ref{sec:superposicion}).
 \end{observacion}
 
 % =====================================================================
@@ -578,8 +601,7 @@ Dominios fijos / portadores ambivalentes & (materia, real) $\sq$, (vacío, virtu
 Modalidad superpuesta & $\ov$ (marcos superpuestos)\\
 $d$ global local a bloque; $s$ parcial & bloques 1 y 4; pares $\mathbb{Z}_2$ duplicados en
 bloques 2--3\\
-Espejo permuta portadores, fija dominios & bloque 1$\leftrightarrow$4; bloque 2$\leftrightarrow$3
-identidad\\
+Espejo permuta portadores, fija dominios & $k\leftrightarrow 17-k$ ($1\leftrightarrow 4$ en $\alpha\beta$; $2\leftrightarrow 3$ reflejo especular conservando dir.)\\
 Clausura / reindexación & A1 / colmena, D13\\
 Incompletud / inversión de fase & R1, R2\\
 Acto como sección & D12, R3\\
@@ -767,7 +789,8 @@ Parejas mínimas & 4, cada una 2$\der$ + 2$\izq$\\
 $d$ global, local a bloque & 8 transposiciones; cada bloque cerrado\\
 $s$ parcial & solo portadoras; intercambia bloques 1$\leftrightarrow$4\\
 Órbitas de $\langle d,s\rangle$ & 2 de tamaño 4 (R-2)\\
-Dominios & estilo fijo; bloques 2 y 3 idénticos\\
+Dominios & estilo fijo; bloques 2 y 3 reflejos especulares ($5\leftrightarrow 12,\dots,8\leftrightarrow 9$) e inversión $d$ por fila\\
+Espejo y reflejos & $k\leftrightarrow 17-k$ y ambos \texttt{reflejo} conservan dirección en las 16 celdas ($\alpha$, $\beta$, $\alpha\beta$)\\
 Ausencia de Mictlán & 0 apariciones de $M_{\mathrm{Mic}}$ en 16 celdas y $2\times 4$\\
 \bottomrule
 \end{tabular}

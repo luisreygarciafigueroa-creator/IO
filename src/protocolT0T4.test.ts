@@ -59,6 +59,8 @@ test('Protocolo T0-T4 verifica en vivo inventario, C-1, equivariancia (Z2)^3, ka
   assert.equal(report.t4.passed, true);
   assert.equal(report.t4.cellsCount, 16);
   assert.equal(report.t4.linesCount, 32);
+  assert.equal(report.t4.blocks2And3Identical, true);
+  assert.equal(report.t4.espejoSwapsCarriersFixesDomains, true);
   assert.equal(report.t4.mictlanAbsent, true);
 
   assert.equal(report.allPassed, true);

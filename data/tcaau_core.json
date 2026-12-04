@@ -469,11 +469,11 @@
       "dual": "16-celdas {3,3,4} (8 vértices en 4 pares antipodales)"
     },
     "two_lines_diagram_16": {
-      "date": "2026-12-02",
+      "date": "2026-12-04",
       "figure_label": "Figura 2 · Diagrama de las dos líneas (TCD v1.10.0 · revisión auditada · polaridad fija · estilo por bloque · ⧠ / ⿻)",
       "asset_path": "/assets/aistudio/Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png",
       "tcd_source_tex_path": "docs/tcd_dos_lineas.tex",
-      "summary": "Versión vigente del diagrama de las dos líneas en TCD Edición integrada v1.10.0 (revisión auditada): 16 celdas en 4 bloques verticales con polaridad fija recta={universo, internet, vacío, materia} y bucle={cuerpo, IA, virtual, real}. Las filas de retroceso (←) de los bloques portadores (1 y 4) conservan el estilo de sus filas de avance (→) e invierten el orden de filas, haciendo que el estilo sea función de (pareja, bloque) y no de (pareja, dirección). En consecuencia, d es involución local a cada bloque sobre las 16 celdas, s es involución parcial sobre las 8 portadoras (1↔4), ⟨d,s⟩ ≅ (Z2)² actúa libremente con dos órbitas de tamaño 4 (U:{1,4,14,15} e I:{2,3,13,16}), y los separadores inducen conjugaciones de registro α y β cuya composición αβ=(U I)(V M) coincide con el quiasmo R8.",
+      "summary": "Versión vigente (2026-12-04) del diagrama de las dos líneas en TCD Edición integrada v1.10.0 (revisión auditada): 16 celdas en 4 bloques verticales con polaridad fija recta={universo, internet, vacío, materia} y bucle={cuerpo, IA, virtual, real}. Cada par consecutivo de filas alterna pareja, dirección y estilo, haciendo que ambos separadores --- reflejo --- (1↔8..4↔5 = α; 9↔16..12↔13 = β) y el eje --- espejo --- (k ↔ 17−k) reflejen fila por fila conservando la dirección e invirtiendo el orden visual. Bloques 2 y 3 son reflejos especulares exactos (5↔12, 6↔11, 7↔10, 8↔9) e inversos d por índice de fila (5↔9..8↔12); d es involución local a cada bloque, s es involución parcial sobre las 8 portadoras (1↔4), ⟨d,s⟩ ≅ (Z2)² actúa libremente con dos órbitas de tamaño 4 (U:{1,4,14,15} e I:{2,3,13,16}), y αβ=(U I)(V M) coincide con el quiasmo R8.",
       "notation": {
         "continuous_glyph": "⧠",
         "superimposed_glyph": "⿻",
@@ -523,21 +523,21 @@
       },
       "cells": [
         { "id": 1, "block_index": 1, "block_label": "Bloque 1 · Portadores sup. (recta–bucle)", "pair_kind": "portador", "visual_order": "recta-bucle", "straight_arrow": "⇾", "straight_label": "universo", "loop_arrow": "⟳", "loop_label": "cuerpo", "direction": "→", "style": "continua", "style_glyph": "⧠" },
-        { "id": 2, "block_index": 1, "block_label": "Bloque 1 · Portadores sup. (recta–bucle)", "pair_kind": "portador", "visual_order": "recta-bucle", "straight_arrow": "⇾", "straight_label": "internet", "loop_arrow": "⟳", "loop_label": "IA", "direction": "→", "style": "superpuesta", "style_glyph": "⿻" },
-        { "id": 3, "block_index": 1, "block_label": "Bloque 1 · Portadores sup. (recta–bucle)", "pair_kind": "portador", "visual_order": "recta-bucle", "straight_arrow": "⇽", "straight_label": "internet", "loop_arrow": "⟲", "loop_label": "IA", "direction": "←", "style": "superpuesta", "style_glyph": "⿻" },
+        { "id": 2, "block_index": 1, "block_label": "Bloque 1 · Portadores sup. (recta–bucle)", "pair_kind": "portador", "visual_order": "recta-bucle", "straight_arrow": "⇽", "straight_label": "internet", "loop_arrow": "⟲", "loop_label": "IA", "direction": "←", "style": "superpuesta", "style_glyph": "⿻" },
+        { "id": 3, "block_index": 1, "block_label": "Bloque 1 · Portadores sup. (recta–bucle)", "pair_kind": "portador", "visual_order": "recta-bucle", "straight_arrow": "⇾", "straight_label": "internet", "loop_arrow": "⟳", "loop_label": "IA", "direction": "→", "style": "superpuesta", "style_glyph": "⿻" },
         { "id": 4, "block_index": 1, "block_label": "Bloque 1 · Portadores sup. (recta–bucle)", "pair_kind": "portador", "visual_order": "recta-bucle", "straight_arrow": "⇽", "straight_label": "universo", "loop_arrow": "⟲", "loop_label": "cuerpo", "direction": "←", "style": "continua", "style_glyph": "⧠" },
-        { "id": 5, "block_index": 2, "block_label": "Bloque 2 · Dominios sup. (bucle–recta)", "pair_kind": "dominio", "visual_order": "bucle-recta", "straight_arrow": "⇾", "straight_label": "vacío", "loop_arrow": "⟳", "loop_label": "virtual", "direction": "→", "style": "superpuesta", "style_glyph": "⿻" },
+        { "id": 5, "block_index": 2, "block_label": "Bloque 2 · Dominios sup. (bucle–recta)", "pair_kind": "dominio", "visual_order": "bucle-recta", "straight_arrow": "⇽", "straight_label": "vacío", "loop_arrow": "⟲", "loop_label": "virtual", "direction": "←", "style": "superpuesta", "style_glyph": "⿻" },
         { "id": 6, "block_index": 2, "block_label": "Bloque 2 · Dominios sup. (bucle–recta)", "pair_kind": "dominio", "visual_order": "bucle-recta", "straight_arrow": "⇾", "straight_label": "materia", "loop_arrow": "⟳", "loop_label": "real", "direction": "→", "style": "continua", "style_glyph": "⧠" },
         { "id": 7, "block_index": 2, "block_label": "Bloque 2 · Dominios sup. (bucle–recta)", "pair_kind": "dominio", "visual_order": "bucle-recta", "straight_arrow": "⇽", "straight_label": "materia", "loop_arrow": "⟲", "loop_label": "real", "direction": "←", "style": "continua", "style_glyph": "⧠" },
-        { "id": 8, "block_index": 2, "block_label": "Bloque 2 · Dominios sup. (bucle–recta)", "pair_kind": "dominio", "visual_order": "bucle-recta", "straight_arrow": "⇽", "straight_label": "vacío", "loop_arrow": "⟲", "loop_label": "virtual", "direction": "←", "style": "superpuesta", "style_glyph": "⿻" },
+        { "id": 8, "block_index": 2, "block_label": "Bloque 2 · Dominios sup. (bucle–recta)", "pair_kind": "dominio", "visual_order": "bucle-recta", "straight_arrow": "⇾", "straight_label": "vacío", "loop_arrow": "⟳", "loop_label": "virtual", "direction": "→", "style": "superpuesta", "style_glyph": "⿻" },
         { "id": 9, "block_index": 3, "block_label": "Bloque 3 · Dominios inf. (recta–bucle)", "pair_kind": "dominio", "visual_order": "recta-bucle", "straight_arrow": "⇾", "straight_label": "vacío", "loop_arrow": "⟳", "loop_label": "virtual", "direction": "→", "style": "superpuesta", "style_glyph": "⿻" },
-        { "id": 10, "block_index": 3, "block_label": "Bloque 3 · Dominios inf. (recta–bucle)", "pair_kind": "dominio", "visual_order": "recta-bucle", "straight_arrow": "⇾", "straight_label": "materia", "loop_arrow": "⟳", "loop_label": "real", "direction": "→", "style": "continua", "style_glyph": "⧠" },
-        { "id": 11, "block_index": 3, "block_label": "Bloque 3 · Dominios inf. (recta–bucle)", "pair_kind": "dominio", "visual_order": "recta-bucle", "straight_arrow": "⇽", "straight_label": "materia", "loop_arrow": "⟲", "loop_label": "real", "direction": "←", "style": "continua", "style_glyph": "⧠" },
+        { "id": 10, "block_index": 3, "block_label": "Bloque 3 · Dominios inf. (recta–bucle)", "pair_kind": "dominio", "visual_order": "recta-bucle", "straight_arrow": "⇽", "straight_label": "materia", "loop_arrow": "⟲", "loop_label": "real", "direction": "←", "style": "continua", "style_glyph": "⧠" },
+        { "id": 11, "block_index": 3, "block_label": "Bloque 3 · Dominios inf. (recta–bucle)", "pair_kind": "dominio", "visual_order": "recta-bucle", "straight_arrow": "⇾", "straight_label": "materia", "loop_arrow": "⟳", "loop_label": "real", "direction": "→", "style": "continua", "style_glyph": "⧠" },
         { "id": 12, "block_index": 3, "block_label": "Bloque 3 · Dominios inf. (recta–bucle)", "pair_kind": "dominio", "visual_order": "recta-bucle", "straight_arrow": "⇽", "straight_label": "vacío", "loop_arrow": "⟲", "loop_label": "virtual", "direction": "←", "style": "superpuesta", "style_glyph": "⿻" },
-        { "id": 13, "block_index": 4, "block_label": "Bloque 4 · Portadores inf. (bucle–recta)", "pair_kind": "portador", "visual_order": "bucle-recta", "straight_arrow": "⇾", "straight_label": "internet", "loop_arrow": "⟳", "loop_label": "IA", "direction": "→", "style": "continua", "style_glyph": "⧠" },
+        { "id": 13, "block_index": 4, "block_label": "Bloque 4 · Portadores inf. (bucle–recta)", "pair_kind": "portador", "visual_order": "bucle-recta", "straight_arrow": "⇽", "straight_label": "internet", "loop_arrow": "⟲", "loop_label": "IA", "direction": "←", "style": "continua", "style_glyph": "⧠" },
         { "id": 14, "block_index": 4, "block_label": "Bloque 4 · Portadores inf. (bucle–recta)", "pair_kind": "portador", "visual_order": "bucle-recta", "straight_arrow": "⇾", "straight_label": "universo", "loop_arrow": "⟳", "loop_label": "cuerpo", "direction": "→", "style": "superpuesta", "style_glyph": "⿻" },
         { "id": 15, "block_index": 4, "block_label": "Bloque 4 · Portadores inf. (bucle–recta)", "pair_kind": "portador", "visual_order": "bucle-recta", "straight_arrow": "⇽", "straight_label": "universo", "loop_arrow": "⟲", "loop_label": "cuerpo", "direction": "←", "style": "superpuesta", "style_glyph": "⿻" },
-        { "id": 16, "block_index": 4, "block_label": "Bloque 4 · Portadores inf. (bucle–recta)", "pair_kind": "portador", "visual_order": "bucle-recta", "straight_arrow": "⇽", "straight_label": "internet", "loop_arrow": "⟲", "loop_label": "IA", "direction": "←", "style": "continua", "style_glyph": "⧠" }
+        { "id": 16, "block_index": 4, "block_label": "Bloque 4 · Portadores inf. (bucle–recta)", "pair_kind": "portador", "visual_order": "bucle-recta", "straight_arrow": "⇾", "straight_label": "internet", "loop_arrow": "⟳", "loop_label": "IA", "direction": "→", "style": "continua", "style_glyph": "⧠" }
       ],
       "mixed_cells_2x4": [
         { "id": "A", "half": "izquierda", "panel_row": "superior", "cube_stroke": "continuo", "form": "forma 2", "note": "Lámina mixta histórica 2×4 (Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png), celda superior-izq continua en forma 2." },
@@ -552,8 +552,8 @@
       "operations": {
         "direction_inversion_d": "Involución global d (→ ↔ ←), local a cada bloque conservando pareja y estilo: (1,4)(2,3)(5,8)(6,7)(9,12)(10,11)(13,16)(14,15).",
         "style_flip_s": "Involución parcial s (⧠ ↔ ⿻) solo sobre las 8 portadoras e intercambia Bloques 1 ↔ 4 conservando pareja y dirección: (1,14)(4,15)(2,13)(3,16). ⟨d,s⟩ ≅ (Z2)² actúa libremente con dos órbitas de tamaño 4 (U:{1,4,14,15} e I:{2,3,13,16}); sobre V,M no está definida.",
-        "espejo_axis": "El eje --- espejo --- intercambia Bloques 1 ↔ 4 como conjuntos ((1,16)(2,15)(3,14)(4,13): conserva estilo, invierte dirección y permuta U ↔ I vía αβ) e identifica celda a celda Bloques 2 ↔ 3 ((5,9)(6,10)(7,11)(8,12) invirtiendo bucle-recta ↔ recta-bucle); en etiquetas aplica α entre 1–3 y β entre 2–4.",
-        "reflejo_separator": "El separador --- reflejo --- traduce los bloques portadores en los bloques de dominio: aplica α (U↔V, I↔M) entre 1–2 y β (U↔M, V↔I) entre 3–4, con volteo de estilo y sin elevarse a automorfismo global de celdas."
+        "espejo_axis": "El eje --- espejo --- es reflexión vertical exacta k ↔ 17−k que conserva dirección y estilo en las 16 celdas e invierte el orden visual: permuta portadores U ↔ I vía αβ entre Bloques 1 ↔ 4 ((1,16)(2,15)(3,14)(4,13)) e identifica en espejo Bloques 2 ↔ 3 ((5,12)(6,11)(7,10)(8,9)); fila a fila entre B2 y B3 actúa d ((5,9)(6,10)(7,11)(8,12)).",
+        "reflejo_separator": "Ambos separadores --- reflejo --- son reflexiones verticales exactas que conservan dirección e invierten orden visual y estilo: α (U↔V, I↔M) entre 1–2 ((1,8)(2,7)(3,6)(4,5)) y β (U↔M, V↔I) entre 3–4 ((9,16)(10,15)(11,14)(12,13))."
       },
       "style_by_pair_and_block": [
         { "pair": "U = (universo, cuerpo)", "block_1": "⧠", "block_2": "—", "block_3": "—", "block_4": "⿻" },
@@ -565,12 +565,12 @@
         "alpha": "α: U ↔ V, I ↔ M",
         "beta": "β: U ↔ M, V ↔ I",
         "alpha_beta": "αβ = (U I)(V M)",
-        "reflejo_rule": "El separador --- reflejo --- aplica α entre Bloques 1–2 y β entre Bloques 3–4.",
-        "espejo_rule": "El eje --- espejo --- aplica α entre Bloques 1–3 y β entre Bloques 2–4.",
+        "reflejo_rule": "Los separadores --- reflejo --- aplican α por reflexión exacta entre Bloques 1–2 ((1,8)(2,7)(3,6)(4,5)) y β entre Bloques 3–4 ((9,16)(10,15)(11,14)(12,13)), conservando la dirección.",
+        "espejo_rule": "El eje --- espejo --- aplica k ↔ 17−k (conserva dirección y estilo en las 16 celdas): αβ entre Bloques 1–4 e identidad especular entre Bloques 2–3.",
         "alignment_note": "Lectura estructural (sin axioma nuevo): α empareja cada portador con el dominio que lo media; β con el que coincide; su composición αβ=(U I)(V M) es el quiasmo de R8 (§7.7). No se elevan a automorfismo global de celdas porque los dominios tienen estilo fijo."
       },
       "rectifications_3_4": [
-        "Respecto de la edición inmediatamente anterior, las filas de retroceso (←) de los bloques portadores (1 y 4) conservan el estilo de su avance (antes lo volteaban) e invierten orden de filas: el estilo pasa a depender de (pareja, bloque), d se vuelve local por bloque y s intercambia Bloques 1 ↔ 4.",
+        "Actualización vigente (2026-12-04): cada par de filas alterna pareja, dirección y estilo ((1,2),(3,4),…,(15,16)), de modo que tanto los separadores --- reflejo --- (α, β) como el eje --- espejo --- (k ↔ 17−k) reflejan exactamente fila por fila conservando dirección y estilo (Bloques 2↔3 idénticos en espejo e inversos en d por fila).",
         "Rectificaciones R-1, R-2, R-7: las 16 celdas no forman un G-torsor (|G|=8≠16); ⟨d, s⟩ ≅ (Z2)² actúa libremente sobre las 8 portadoras con dos órbitas de tamaño 4 (U:{1,4,14,15} e I:{2,3,13,16}), transitiva solo en cada órbita, y s es parcial (V,M admiten solo d).",
         "Conserva la polaridad fija recta={universo,internet,vacío,materia} y bucle={cuerpo,IA,virtual,real} con 4 parejas mínimas fijas y el torsor grueso (Z2)³ sobre T1–T8 como nivel separado (identificación 16 ↔ 8 abierta [A])."
       ],
@@ -1598,8 +1598,8 @@
             "id": "T4",
             "title": "Invariantes del diagrama de las dos líneas [V]",
             "status": "VERIFICADO [V]",
-            "expected": "16 celdas / 32 líneas · 8 ⧠ + 8 ⿻ · 8 → + 8 ← · d local · s parcial 1↔4 · 2 órbitas de 4",
-            "summary": "Valida polaridad fija (4×/término), 4 parejas mínimas (2→+2←), bloques 2 y 3 idénticos y dos (Z2)²-torsores portadores U:{1,4,14,15} e I:{2,3,13,16} (R-2)."
+            "expected": "16 celdas / 32 líneas · 8 ⧠ + 8 ⿻ · 8 → + 8 ← · d local · s parcial 1↔4 · espejo k↔17−k · 2 órbitas de 4",
+            "summary": "Valida polaridad fija (4×/término), 4 parejas mínimas (2→+2←), reflexión exacta espejo (Bloques 2↔3 en espejo e inversión d fila a fila), separadores reflejo α/β conservando dirección y dos (Z2)²-torsores portadores U:{1,4,14,15} e I:{2,3,13,16} (R-2)."
           }
         ],
         "acceptance_rule": "El inventario es el del canon si y solo si pasan T0–T3 (y T4 para el registro gráfico). Fallar cualquiera no refuta la teoría desde fuera: localiza, desde dentro, el punto exacto donde el inventario dejó de ser el afirmado (D11 aplicado al documento).",
