@@ -38,7 +38,33 @@ Regeneración de etiquetas desde `(fase, pos)`; validación LOO por cada una de 
 
 Muestran que la regla ya se halla embebida en las *features*; se conservan como referencia metodológica y no constituyen validez semántica mundana.
 
-## 5. Referencias
+## 5. Anclaje de huellas (R-10) — ejecutado
+
+Consecuencia del protocolo de verificación T0–T4 y del criterio R-10 (toda huella reportada debe declarar su objeto, su formato canónico y su versión):
+
+1. **Barrido de anclaje [V]:** se calculó SHA-256 de los **862 blobs** de la historia completa del repositorio y del working tree. Ninguno coincide con los dos digests reportados por las fuentes del corpus:
+   - `78c241d0fdb92e1891c4e679368cc75c6bf8de0244df979fc8b08fafb68e43d2` (atribuido a `MANIFEST.sha256` sobre `tcaau_core.json`)
+   - `a58d6c8e8eb8e655fd0da025af2e02808b9007f6f3318d31d8d074b36561693e` (atribuido por el corpus §11.4 a `measure_invariance.py` y por la Espec. §5.1 a `pass1Hash`=`pass2Hash`)
+
+   Ambos permanecen **[R] con referente no corroborado**: mientras la fuente no publique el objeto exacto hasheado y su serialización, no son comparables con las huellas del repositorio ni entre sí.
+
+2. **Referente regenerado [V]:** la ejecución del código real (`npx tsx` sobre `src/tcaauCore.ts` → `verifyTcaauCore`) produce:
+
+   ```
+   corePass1Hash = corePass2Hash =
+   0aa15b6576841ffdb9f15aefb8b15e4caf4de1054bd6251edd586472156781fb
+   coreHashIdempotent = true · valid = true
+   ```
+
+   La idempotencia se cumple **por construcción** (`digestPayload` con los campos de digest excluidos, conforme a R-4): `corePass1Hash === corePass2Hash` al hashear dos veces el mismo payload. Este valor `0aa15b65…` queda registrado como **referente regenerable y reproducible** de la huella del núcleo v1.10.0 bajo la serialización del repositorio (`JSON.stringify`, orden de inserción). Reproducible con:
+
+   ```bash
+   npx tsx -e "import('./src/tcaauCore').then(m => { const v = m.verifyTcaauCore(m.loadTcaauCore(), {}); console.log(v.corePass1Hash, v.corePass2Hash, v.coreHashIdempotent); })"
+   ```
+
+3. **Desglose L0–L4 verificado [V]:** `expanded_categories` en [`data/iom_spec.json`](data/iom_spec.json) contiene `{L0: 1, L1: 4, L2: 6, L3: 6, L4: 4}` → `1+4+6+6+4 = 21`, coherente con `expanded_categories_count: 21` (§11.5). El desglose por nivel queda verificado contra la fuente, no solo el total.
+
+## 6. Referencias
 
 - Texto canónico PDF restituido (28 nov 2026, 41 pp.): [`public/assets/aistudio/PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf`](public/assets/aistudio/PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf) (ediciones previas preservadas en `§7.6.5`: [`Teor_a_completa_TCAAU_416a7cc5.pdf`](public/assets/aistudio/Teor_a_completa_TCAAU_416a7cc5.pdf), [`teoria-completa-tcaau__2__47bdc33d.pdf`](public/assets/aistudio/teoria-completa-tcaau__2__47bdc33d.pdf) y [`Teor_a_completa_TCAAU__3__1390bf98.pdf`](public/assets/aistudio/Teor_a_completa_TCAAU__3__1390bf98.pdf))
 - Núcleo legible por máquina: [`data/tcaau_core.json`](data/tcaau_core.json) (`src/tcaauCore.ts`)
