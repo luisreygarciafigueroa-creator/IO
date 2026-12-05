@@ -101,17 +101,23 @@ export interface T0T4ProtocolReport {
     status: 'VERIFICADO [V]';
     passed: boolean;
     cellsCount: number;
-    linesCount: number;
+    sidesCount: number;
     continuaCount: number;
     superpuestaCount: number;
     forwardDirCount: number;
     backwardDirCount: number;
-    fixedPolarityExact: boolean;
-    blocks2And3Identical: boolean;
-    globalDirectionInvolutionDExact: boolean;
-    partialStyleInvolutionSExact: boolean;
-    carrierTorsorFreeAndTransitive: boolean;
-    espejoSwapsCarriersFixesDomains: boolean;
+    rectaRowCount: number;
+    bucleRowCount: number;
+    allLabelsExactlyFourTimes: boolean;
+    rowOppositesExact: boolean;
+    carriersFixedSenseExact: boolean;
+    domainsFixedLineAndStyleExact: boolean;
+    colSwapHExact: boolean;
+    espejoExact: boolean;
+    reflejoSeparatorsExact: boolean;
+    carrierOrbitsExact: boolean;
+    domainOrbitsExact: boolean;
+    cubeDualAlignmentExact: boolean;
     mictlanAbsent: boolean;
   };
   allPassed: boolean;
@@ -548,21 +554,27 @@ export function runT0T4VerificationProtocol(params: {
     itemsScored === 14 &&
     annotatorsCount === 3;
 
-  // --- T4: Invariantes del diagrama de las dos líneas ---
+  // --- T4: Invariantes del diagrama bilateral IO de las dos líneas ---
   const tlv = tesseract.twoLinesDiagram.verification;
   const t4Passed =
     tlv.cellsCount === 16 &&
-    tlv.linesCount === 32 &&
-    tlv.continuaCount === 8 &&
-    tlv.superpuestaCount === 8 &&
-    tlv.forwardDirCount === 8 &&
-    tlv.backwardDirCount === 8 &&
-    tlv.fixedPolarityExact &&
-    tlv.blocks2And3Identical &&
-    tlv.globalDirectionInvolutionDExact &&
-    tlv.partialStyleInvolutionSExact &&
-    tlv.carrierTorsorFreeAndTransitive &&
-    tlv.espejoSwapsCarriersFixesDomains &&
+    tlv.sidesCount === 32 &&
+    tlv.continuaCount === 16 &&
+    tlv.superpuestaCount === 16 &&
+    tlv.forwardDirCount === 16 &&
+    tlv.backwardDirCount === 16 &&
+    tlv.rectaRowCount === 8 &&
+    tlv.bucleRowCount === 8 &&
+    tlv.allLabelsExactlyFourTimes &&
+    tlv.rowOppositesExact &&
+    tlv.carriersFixedSenseExact &&
+    tlv.domainsFixedLineAndStyleExact &&
+    tlv.colSwapHExact &&
+    tlv.espejoExact &&
+    tlv.reflejoSeparatorsExact &&
+    tlv.carrierOrbitsExact &&
+    tlv.domainOrbitsExact &&
+    tlv.cubeDualAlignmentExact &&
     !tlv.mictlanPresent &&
     tlv.verified;
 
@@ -638,17 +650,23 @@ export function runT0T4VerificationProtocol(params: {
       status: 'VERIFICADO [V]',
       passed: t4Passed,
       cellsCount: tlv.cellsCount,
-      linesCount: tlv.linesCount,
+      sidesCount: tlv.sidesCount,
       continuaCount: tlv.continuaCount,
       superpuestaCount: tlv.superpuestaCount,
       forwardDirCount: tlv.forwardDirCount,
       backwardDirCount: tlv.backwardDirCount,
-      fixedPolarityExact: tlv.fixedPolarityExact,
-      blocks2And3Identical: tlv.blocks2And3Identical,
-      globalDirectionInvolutionDExact: tlv.globalDirectionInvolutionDExact,
-      partialStyleInvolutionSExact: tlv.partialStyleInvolutionSExact,
-      carrierTorsorFreeAndTransitive: tlv.carrierTorsorFreeAndTransitive,
-      espejoSwapsCarriersFixesDomains: tlv.espejoSwapsCarriersFixesDomains,
+      rectaRowCount: tlv.rectaRowCount,
+      bucleRowCount: tlv.bucleRowCount,
+      allLabelsExactlyFourTimes: tlv.allLabelsExactlyFourTimes,
+      rowOppositesExact: tlv.rowOppositesExact,
+      carriersFixedSenseExact: tlv.carriersFixedSenseExact,
+      domainsFixedLineAndStyleExact: tlv.domainsFixedLineAndStyleExact,
+      colSwapHExact: tlv.colSwapHExact,
+      espejoExact: tlv.espejoExact,
+      reflejoSeparatorsExact: tlv.reflejoSeparatorsExact,
+      carrierOrbitsExact: tlv.carrierOrbitsExact,
+      domainOrbitsExact: tlv.domainOrbitsExact,
+      cubeDualAlignmentExact: tlv.cubeDualAlignmentExact,
       mictlanAbsent: !tlv.mictlanPresent,
     },
     allPassed: t0Passed && t1Passed && t2Passed && t3Passed && t4Passed,

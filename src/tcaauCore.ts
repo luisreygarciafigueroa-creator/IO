@@ -115,6 +115,7 @@ export interface TcaauCoreDocument {
     prior_lrgf13_pdf_path?: string;
     prior_morning_pdf_path?: string;
     canonical_diagram_path: string;
+    prior_mixed_diagram_path?: string;
     figure_3_diagram_path: string;
     prior_13lrgf_diagram_path: string;
     prior_canonical_diagram_path: string;
@@ -216,8 +217,25 @@ export interface TcaauCoreDocument {
       date: string;
       figure_label: string;
       asset_path: string;
+      prior_mixed_asset_path: string;
       tcd_source_tex_path: string;
       summary: string;
+      cube_duals: {
+        top: {
+          exterior_style: 'continua';
+          exterior_glyph: '⧠';
+          interior_style: 'superpuesta';
+          interior_glyph: '⿻';
+          note: string;
+        };
+        bottom: {
+          exterior_style: 'superpuesta';
+          exterior_glyph: '⿻';
+          interior_style: 'continua';
+          interior_glyph: '⧠';
+          note: string;
+        };
+      };
       notation: {
         continuous_glyph: '⧠';
         superimposed_glyph: '⿻';
@@ -226,14 +244,16 @@ export interface TcaauCoreDocument {
         modality_note: string;
       };
       polarity_registers: {
-        recta_entorno: string[];
-        bucle_habitante: string[];
+        carriers_forward: string[];
+        carriers_backward: string[];
+        domains_recta: string[];
+        domains_bucle: string[];
         minimal_pairs: Array<{
-          recta: string;
-          bucle: string;
+          left: string;
+          right: string;
           role: 'portador' | 'dominio_fijo';
           domain_note: string;
-          allowed_styles: Array<'continua' | 'superpuesta'>;
+          style_pattern: string;
         }>;
       };
       reading_rules: {
@@ -247,14 +267,28 @@ export interface TcaauCoreDocument {
         block_index: 1 | 2 | 3 | 4;
         block_label: string;
         pair_kind: 'portador' | 'dominio';
-        visual_order: 'recta-bucle' | 'bucle-recta';
-        straight_arrow: '⇾' | '⇽';
-        straight_label: string;
-        loop_arrow: '⟳' | '⟲';
-        loop_label: string;
-        direction: '→' | '←';
-        style: 'continua' | 'superpuesta';
-        style_glyph: '⧠' | '⿻';
+        line_type: 'recta' | 'bucle';
+        pair_key: 'cuerpo/internet' | 'universo/IA' | 'virtual/real' | 'materia/vacío';
+        left: {
+          label: string;
+          style: 'continua' | 'superpuesta';
+          style_glyph: '⧠' | '⿻';
+          arrow: '→' | '←' | '⟳' | '⟲';
+          sense: 'fwd' | 'bwd';
+        };
+        right: {
+          label: string;
+          style: 'continua' | 'superpuesta';
+          style_glyph: '⧠' | '⿻';
+          arrow: '→' | '←' | '⟳' | '⟲';
+          sense: 'fwd' | 'bwd';
+        };
+        partners: {
+          col_swap: number;
+          cross_partner: number;
+          espejo: number;
+          reflejo: number;
+        };
       }>;
       mixed_cells_2x4: Array<{
         id: 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H';
@@ -265,22 +299,22 @@ export interface TcaauCoreDocument {
         note: string;
       }>;
       operations: {
-        direction_inversion_d: string;
-        style_flip_s: string;
+        col_swap_h: string;
+        cross_partner: string;
         espejo_axis: string;
         reflejo_separator: string;
       };
-      style_by_pair_and_block?: Array<{
-        pair: string;
-        block_1: '⧠' | '⿻' | '—';
-        block_2: '⧠' | '⿻' | '—';
-        block_3: '⧠' | '⿻' | '—';
-        block_4: '⧠' | '⿻' | '—';
+      term_signatures: Array<{
+        term: string;
+        group: 'portador' | 'dominio';
+        line_type_rule: string;
+        style_rule: string;
+        sense_rule: string;
       }>;
-      registry_conjugations?: {
-        alpha: string;
-        beta: string;
-        alpha_beta: string;
+      registry_conjugations: {
+        carrier_orbits: string;
+        domain_orbits: string;
+        cube_dual_note: string;
         reflejo_rule: string;
         espejo_rule: string;
         alignment_note: string;
@@ -290,13 +324,23 @@ export interface TcaauCoreDocument {
       tcd_correspondence_table: Array<{ tcd_concept: string; source_figure: string }>;
       invariants: {
         cells_count: number;
-        lines_count: number;
+        sides_count: number;
         per_label_occurrences: number;
         continua_count: number;
         superpuesta_count: number;
         forward_dir_count: number;
         backward_dir_count: number;
-        blocks_2_and_3_identical: boolean;
+        recta_row_count: number;
+        bucle_row_count: number;
+        row_opposites_exact: boolean;
+        carriers_fixed_sense_exact: boolean;
+        domains_fixed_line_and_style_exact: boolean;
+        col_swap_h_exact: boolean;
+        espejo_exact: boolean;
+        reflejo_separators_exact: boolean;
+        carrier_orbits_exact: boolean;
+        domain_orbits_exact: boolean;
+        cube_dual_alignment_exact: boolean;
         mictlan_present: boolean;
       };
     };
@@ -628,18 +672,26 @@ export interface TcaauCoreVerification {
   };
   twoLinesDiagramVerified: {
     assetPathMatches: boolean;
+    priorMixedAssetMatches: boolean;
     cellsCount: number;
     mixedCellsCount: number;
-    linesCount: number;
+    sidesCount: number;
+    continuaCount: number;
+    superpuestaCount: number;
+    forwardDirCount: number;
+    backwardDirCount: number;
+    rectaRowCount: number;
+    bucleRowCount: number;
     allLabelsExactlyFourTimes: boolean;
-    fixedPolarityExact: boolean;
-    minimalPairsExact: boolean;
-    blocks2And3Identical: boolean;
-    styleByPairAndBlockExact: boolean;
-    globalDirectionInvolutionDExact: boolean;
-    partialStyleInvolutionSExact: boolean;
-    carrierTorsorFreeAndTransitive: boolean;
-    espejoSwapsCarriersFixesDomains: boolean;
+    rowOppositesExact: boolean;
+    carriersFixedSenseExact: boolean;
+    domainsFixedLineAndStyleExact: boolean;
+    colSwapHExact: boolean;
+    espejoExact: boolean;
+    reflejoSeparatorsExact: boolean;
+    carrierOrbitsExact: boolean;
+    domainOrbitsExact: boolean;
+    cubeDualAlignmentExact: boolean;
     mictlanAbsent: boolean;
     verified: boolean;
   };
@@ -909,6 +961,10 @@ export function verifyTcaauCore(
   const twoLinesAssetPathMatches =
     twoLines.asset_path === core.canonical_edition.canonical_diagram_path &&
     twoLines.asset_path === tesseract.twoLinesDiagram.assetPath;
+  const twoLinesPriorMixedMatches =
+    twoLines.prior_mixed_asset_path === tesseract.twoLinesDiagram.priorMixedAssetPath &&
+    (!core.canonical_edition.prior_mixed_diagram_path ||
+      twoLines.prior_mixed_asset_path === core.canonical_edition.prior_mixed_diagram_path);
   const twoLinesCellsMatchEngine =
     twoLines.cells.length === tesseract.twoLinesDiagram.cells.length &&
     twoLines.cells.every((cell, idx) => {
@@ -918,14 +974,22 @@ export function verifyTcaauCore(
           cell.id === live.id &&
           cell.block_index === live.blockIndex &&
           cell.pair_kind === live.pairKind &&
-          cell.visual_order === live.visualOrder &&
-          cell.straight_arrow === live.straightArrow &&
-          cell.straight_label === live.straightLabel &&
-          cell.loop_arrow === live.loopArrow &&
-          cell.loop_label === live.loopLabel &&
-          cell.direction === live.direction &&
-          cell.style === live.style &&
-          cell.style_glyph === live.styleGlyph
+          cell.line_type === live.lineType &&
+          cell.pair_key === live.pairKey &&
+          cell.left.label === live.left.label &&
+          cell.left.style === live.left.style &&
+          cell.left.style_glyph === live.left.styleGlyph &&
+          cell.left.arrow === live.left.arrow &&
+          cell.left.sense === live.left.sense &&
+          cell.right.label === live.right.label &&
+          cell.right.style === live.right.style &&
+          cell.right.style_glyph === live.right.styleGlyph &&
+          cell.right.arrow === live.right.arrow &&
+          cell.right.sense === live.right.sense &&
+          cell.partners.col_swap === live.partners.colSwap &&
+          cell.partners.cross_partner === live.partners.crossPartner &&
+          cell.partners.espejo === live.partners.espejo &&
+          cell.partners.reflejo === live.partners.reflejo
       );
     });
   const twoLinesMixedMatchEngine =
@@ -944,38 +1008,62 @@ export function verifyTcaauCore(
   const twoLinesV = tesseract.twoLinesDiagram.verification;
   const twoLinesDiagramVerified = {
     assetPathMatches: twoLinesAssetPathMatches,
+    priorMixedAssetMatches: twoLinesPriorMixedMatches,
     cellsCount: twoLines.cells.length,
     mixedCellsCount: twoLines.mixed_cells_2x4.length,
-    linesCount: twoLines.invariants.lines_count,
+    sidesCount: twoLines.invariants.sides_count,
+    continuaCount: twoLinesV.continuaCount,
+    superpuestaCount: twoLinesV.superpuestaCount,
+    forwardDirCount: twoLinesV.forwardDirCount,
+    backwardDirCount: twoLinesV.backwardDirCount,
+    rectaRowCount: twoLinesV.rectaRowCount,
+    bucleRowCount: twoLinesV.bucleRowCount,
     allLabelsExactlyFourTimes: twoLinesV.allLabelsExactlyFourTimes,
-    fixedPolarityExact: twoLinesV.fixedPolarityExact,
-    minimalPairsExact: twoLinesV.minimalPairsExact,
-    blocks2And3Identical: twoLinesV.blocks2And3Identical,
-    styleByPairAndBlockExact: twoLinesV.styleByPairAndBlockExact,
-    globalDirectionInvolutionDExact: twoLinesV.globalDirectionInvolutionDExact,
-    partialStyleInvolutionSExact: twoLinesV.partialStyleInvolutionSExact,
-    carrierTorsorFreeAndTransitive: twoLinesV.carrierTorsorFreeAndTransitive,
-    espejoSwapsCarriersFixesDomains: twoLinesV.espejoSwapsCarriersFixesDomains,
+    rowOppositesExact: twoLinesV.rowOppositesExact,
+    carriersFixedSenseExact: twoLinesV.carriersFixedSenseExact,
+    domainsFixedLineAndStyleExact: twoLinesV.domainsFixedLineAndStyleExact,
+    colSwapHExact: twoLinesV.colSwapHExact,
+    espejoExact: twoLinesV.espejoExact,
+    reflejoSeparatorsExact: twoLinesV.reflejoSeparatorsExact,
+    carrierOrbitsExact: twoLinesV.carrierOrbitsExact,
+    domainOrbitsExact: twoLinesV.domainOrbitsExact,
+    cubeDualAlignmentExact: twoLinesV.cubeDualAlignmentExact,
     mictlanAbsent: !twoLines.invariants.mictlan_present && !twoLinesV.mictlanPresent,
     verified:
       twoLinesAssetPathMatches &&
+      twoLinesPriorMixedMatches &&
       twoLinesCellsMatchEngine &&
       twoLinesMixedMatchEngine &&
       twoLines.notation.continuous_glyph === '⧠' &&
       twoLines.notation.superimposed_glyph === '⿻' &&
-      twoLines.style_by_pair_and_block?.length === 4 &&
-      Boolean(twoLines.registry_conjugations?.alpha_beta) &&
+      twoLines.cube_duals.top.exterior_glyph === '⧠' &&
+      twoLines.cube_duals.top.interior_glyph === '⿻' &&
+      twoLines.cube_duals.bottom.exterior_glyph === '⿻' &&
+      twoLines.cube_duals.bottom.interior_glyph === '⧠' &&
+      twoLines.term_signatures.length === 8 &&
+      Boolean(twoLines.registry_conjugations.carrier_orbits) &&
+      Boolean(twoLines.registry_conjugations.domain_orbits) &&
       twoLines.rectifications_3_4.length === 3 &&
       twoLines.tcd_axioms.length === 5 &&
       twoLines.tcd_correspondence_table.length === 15 &&
       twoLines.invariants.cells_count === 16 &&
-      twoLines.invariants.lines_count === 32 &&
+      twoLines.invariants.sides_count === 32 &&
       twoLines.invariants.per_label_occurrences === 4 &&
-      twoLines.invariants.continua_count === 8 &&
-      twoLines.invariants.superpuesta_count === 8 &&
-      twoLines.invariants.forward_dir_count === 8 &&
-      twoLines.invariants.backward_dir_count === 8 &&
-      twoLines.invariants.blocks_2_and_3_identical &&
+      twoLines.invariants.continua_count === 16 &&
+      twoLines.invariants.superpuesta_count === 16 &&
+      twoLines.invariants.forward_dir_count === 16 &&
+      twoLines.invariants.backward_dir_count === 16 &&
+      twoLines.invariants.recta_row_count === 8 &&
+      twoLines.invariants.bucle_row_count === 8 &&
+      twoLines.invariants.row_opposites_exact &&
+      twoLines.invariants.carriers_fixed_sense_exact &&
+      twoLines.invariants.domains_fixed_line_and_style_exact &&
+      twoLines.invariants.col_swap_h_exact &&
+      twoLines.invariants.espejo_exact &&
+      twoLines.invariants.reflejo_separators_exact &&
+      twoLines.invariants.carrier_orbits_exact &&
+      twoLines.invariants.domain_orbits_exact &&
+      twoLines.invariants.cube_dual_alignment_exact &&
       !twoLines.invariants.mictlan_present &&
       twoLinesV.verified,
   };
@@ -1061,6 +1149,10 @@ export function verifyTcaauCore(
     : nodeFileExists(
         `public/${core.canonical_edition.canonical_diagram_path.replace(/^\/+/, '')}`
       ) &&
+      (!core.canonical_edition.prior_mixed_diagram_path ||
+        nodeFileExists(
+          `public/${core.canonical_edition.prior_mixed_diagram_path.replace(/^\/+/, '')}`
+        )) &&
       nodeFileExists(
         `public/${core.canonical_edition.figure_3_diagram_path.replace(/^\/+/, '')}`
       ) &&

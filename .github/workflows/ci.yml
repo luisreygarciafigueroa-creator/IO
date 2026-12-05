@@ -67,11 +67,18 @@ jobs:
             assert.equal(t.verification.cleanFormAllHorizontalMirrorsExact, true);
             assert.equal(t.verification.cleanFormAllVerticalMirrorsExact, true);
             assert.equal(t.verification.cleanFormVerified, true);
+            assert.equal(t.twoLinesDiagram.assetPath, '/assets/aistudio/IO_c803d324.png');
+            assert.equal(t.twoLinesDiagram.verification.sidesCount, 32);
+            assert.equal(t.twoLinesDiagram.verification.carrierOrbitsExact, true);
+            assert.equal(t.twoLinesDiagram.verification.domainOrbitsExact, true);
+            assert.equal(t.twoLinesDiagram.verification.cubeDualAlignmentExact, true);
+            assert.equal(t.twoLinesDiagram.verification.verified, true);
             const tcaau = verifyTcaauCore();
             assert.equal(tcaau.valid, true);
             assert.equal(tcaau.coreHashIdempotent, true);
             assert.equal(tcaau.c1CoreHashIdempotent, true);
             assert.equal(tcaau.countsMatchLiveEngine, true);
+            assert.equal(tcaau.twoLinesDiagramVerified.verified, true);
             assert.equal(tcaau.diagram2x4Verified.assetPathMatches, true);
             assert.equal(tcaau.diagram2x4Verified.eachArrowBalancedByDomain, true);
             assert.equal(tcaau.diagram2x4Verified.checkerboardDomainMatches, true);

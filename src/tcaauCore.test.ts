@@ -83,6 +83,10 @@ test('tcaauCore extracts complete canonical formal core (A1–A8, D10–D13, Cor
   );
   assert.equal(
     core.canonical_edition.canonical_diagram_path,
+    '/assets/aistudio/IO_c803d324.png'
+  );
+  assert.equal(
+    core.canonical_edition.prior_mixed_diagram_path,
     '/assets/aistudio/Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png'
   );
   assert.equal(core.canonical_edition.figure_3_diagram_path, '/assets/aistudio/LR_e59ef9ae.jpg');
@@ -172,18 +176,26 @@ test('verifyTcaauCore confirms live agreement with iomEngine 78/390/39(26+13) an
   assert.equal(v.mirrorPairsVerified.actsForVerD12, 78);
 
   assert.equal(v.twoLinesDiagramVerified.assetPathMatches, true);
+  assert.equal(v.twoLinesDiagramVerified.priorMixedAssetMatches, true);
   assert.equal(v.twoLinesDiagramVerified.cellsCount, 16);
   assert.equal(v.twoLinesDiagramVerified.mixedCellsCount, 8);
-  assert.equal(v.twoLinesDiagramVerified.linesCount, 32);
+  assert.equal(v.twoLinesDiagramVerified.sidesCount, 32);
+  assert.equal(v.twoLinesDiagramVerified.continuaCount, 16);
+  assert.equal(v.twoLinesDiagramVerified.superpuestaCount, 16);
+  assert.equal(v.twoLinesDiagramVerified.forwardDirCount, 16);
+  assert.equal(v.twoLinesDiagramVerified.backwardDirCount, 16);
+  assert.equal(v.twoLinesDiagramVerified.rectaRowCount, 8);
+  assert.equal(v.twoLinesDiagramVerified.bucleRowCount, 8);
   assert.equal(v.twoLinesDiagramVerified.allLabelsExactlyFourTimes, true);
-  assert.equal(v.twoLinesDiagramVerified.fixedPolarityExact, true);
-  assert.equal(v.twoLinesDiagramVerified.minimalPairsExact, true);
-  assert.equal(v.twoLinesDiagramVerified.blocks2And3Identical, true);
-  assert.equal(v.twoLinesDiagramVerified.styleByPairAndBlockExact, true);
-  assert.equal(v.twoLinesDiagramVerified.globalDirectionInvolutionDExact, true);
-  assert.equal(v.twoLinesDiagramVerified.partialStyleInvolutionSExact, true);
-  assert.equal(v.twoLinesDiagramVerified.carrierTorsorFreeAndTransitive, true);
-  assert.equal(v.twoLinesDiagramVerified.espejoSwapsCarriersFixesDomains, true);
+  assert.equal(v.twoLinesDiagramVerified.rowOppositesExact, true);
+  assert.equal(v.twoLinesDiagramVerified.carriersFixedSenseExact, true);
+  assert.equal(v.twoLinesDiagramVerified.domainsFixedLineAndStyleExact, true);
+  assert.equal(v.twoLinesDiagramVerified.colSwapHExact, true);
+  assert.equal(v.twoLinesDiagramVerified.espejoExact, true);
+  assert.equal(v.twoLinesDiagramVerified.reflejoSeparatorsExact, true);
+  assert.equal(v.twoLinesDiagramVerified.carrierOrbitsExact, true);
+  assert.equal(v.twoLinesDiagramVerified.domainOrbitsExact, true);
+  assert.equal(v.twoLinesDiagramVerified.cubeDualAlignmentExact, true);
   assert.equal(v.twoLinesDiagramVerified.mictlanAbsent, true);
   assert.equal(v.twoLinesDiagramVerified.verified, true);
   assert.equal(
@@ -204,8 +216,8 @@ test('verifyTcaauCore confirms live agreement with iomEngine 78/390/39(26+13) an
     15
   );
   assert.equal(
-    snapshot.core.tesseract_and_projections.two_lines_diagram_16.style_by_pair_and_block?.length,
-    4
+    snapshot.core.tesseract_and_projections.two_lines_diagram_16.term_signatures.length,
+    8
   );
 
   assert.equal(v.diagram2x4Verified.assetPathMatches, true);

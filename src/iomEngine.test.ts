@@ -146,58 +146,70 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
   assert.equal(model.verification.twoLinesMixedCellCount, 8);
   assert.equal(model.verification.twoLinesVerified, true);
 
-  assert.equal(model.twoLinesDiagram.date, '2026-12-04');
+  assert.equal(model.twoLinesDiagram.date, '2026-12-05');
+  assert.equal(model.twoLinesDiagram.assetPath, '/assets/aistudio/IO_c803d324.png');
   assert.equal(
-    model.twoLinesDiagram.assetPath,
+    model.twoLinesDiagram.priorMixedAssetPath,
     '/assets/aistudio/Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png'
   );
   assert.equal(model.twoLinesDiagram.tcdSourceTexPath, 'docs/tcd_dos_lineas.tex');
   assert.equal(model.twoLinesDiagram.notation.continuousGlyph, '⧠');
   assert.equal(model.twoLinesDiagram.notation.superimposedGlyph, '⿻');
+  assert.equal(model.twoLinesDiagram.cubeDuals.top.exteriorGlyph, '⧠');
+  assert.equal(model.twoLinesDiagram.cubeDuals.top.interiorGlyph, '⿻');
+  assert.equal(model.twoLinesDiagram.cubeDuals.bottom.exteriorGlyph, '⿻');
+  assert.equal(model.twoLinesDiagram.cubeDuals.bottom.interiorGlyph, '⧠');
   assert.equal(model.twoLinesDiagram.cells.length, 16);
   assert.equal(model.twoLinesDiagram.mixedCells.length, 8);
   assert.equal(model.twoLinesDiagram.tcdAxioms.length, 5);
   assert.equal(model.twoLinesDiagram.rectifications34.length, 3);
   assert.equal(model.twoLinesDiagram.tcdCorrespondenceTable.length, 15);
-  assert.equal(model.twoLinesDiagram.styleByPairAndBlock.length, 4);
-  assert.equal(model.twoLinesDiagram.registryConjugations.alphaBeta, 'αβ = (U I)(V M)');
-  assert.equal(model.twoLinesDiagram.verification.linesCount, 32);
-  assert.equal(model.twoLinesDiagram.verification.continuaCount, 8);
-  assert.equal(model.twoLinesDiagram.verification.superpuestaCount, 8);
-  assert.equal(model.twoLinesDiagram.verification.forwardDirCount, 8);
-  assert.equal(model.twoLinesDiagram.verification.backwardDirCount, 8);
+  assert.equal(model.twoLinesDiagram.termSignatures.length, 8);
+  assert.equal(model.twoLinesDiagram.verification.sidesCount, 32);
+  assert.equal(model.twoLinesDiagram.verification.continuaCount, 16);
+  assert.equal(model.twoLinesDiagram.verification.superpuestaCount, 16);
+  assert.equal(model.twoLinesDiagram.verification.forwardDirCount, 16);
+  assert.equal(model.twoLinesDiagram.verification.backwardDirCount, 16);
+  assert.equal(model.twoLinesDiagram.verification.rectaRowCount, 8);
+  assert.equal(model.twoLinesDiagram.verification.bucleRowCount, 8);
   assert.equal(model.twoLinesDiagram.verification.allLabelsExactlyFourTimes, true);
-  assert.equal(model.twoLinesDiagram.verification.fixedPolarityExact, true);
-  assert.equal(model.twoLinesDiagram.verification.minimalPairsExact, true);
-  assert.equal(model.twoLinesDiagram.verification.blocks2And3Identical, true);
-  assert.equal(model.twoLinesDiagram.verification.styleByPairAndBlockExact, true);
-  assert.equal(model.twoLinesDiagram.verification.globalDirectionInvolutionDExact, true);
-  assert.equal(model.twoLinesDiagram.verification.partialStyleInvolutionSExact, true);
-  assert.equal(model.twoLinesDiagram.verification.carrierTorsorFreeAndTransitive, true);
-  assert.equal(model.twoLinesDiagram.verification.espejoSwapsCarriersFixesDomains, true);
+  assert.equal(model.twoLinesDiagram.verification.rowOppositesExact, true);
+  assert.equal(model.twoLinesDiagram.verification.carriersFixedSenseExact, true);
+  assert.equal(model.twoLinesDiagram.verification.domainsFixedLineAndStyleExact, true);
+  assert.equal(model.twoLinesDiagram.verification.colSwapHExact, true);
+  assert.equal(model.twoLinesDiagram.verification.espejoExact, true);
+  assert.equal(model.twoLinesDiagram.verification.reflejoSeparatorsExact, true);
+  assert.equal(model.twoLinesDiagram.verification.carrierOrbitsExact, true);
+  assert.equal(model.twoLinesDiagram.verification.domainOrbitsExact, true);
+  assert.equal(model.twoLinesDiagram.verification.cubeDualAlignmentExact, true);
   assert.equal(model.twoLinesDiagram.verification.mictlanPresent, false);
   assert.equal(model.twoLinesDiagram.verification.mixedCellsComplete, true);
   assert.equal(model.twoLinesDiagram.verification.verified, true);
-  // Verify exact 16-cell order and partner maps (2026-12-04 revision)
+  // Verify exact 16-row bilateral IO order and partner maps (2026-12-05)
   assert.deepEqual(
-    model.twoLinesDiagram.cells.map((c) => [c.id, c.straightLabel, c.loopLabel, c.direction, c.styleGlyph]),
+    model.twoLinesDiagram.cells.map((c) => [
+      c.id,
+      c.lineType,
+      `${c.left.label}:${c.left.styleGlyph}:${c.left.arrow}`,
+      `${c.right.label}:${c.right.styleGlyph}:${c.right.arrow}`,
+    ]),
     [
-      [1, 'universo', 'cuerpo', '→', '⧠'],
-      [2, 'internet', 'IA', '←', '⿻'],
-      [3, 'internet', 'IA', '→', '⿻'],
-      [4, 'universo', 'cuerpo', '←', '⧠'],
-      [5, 'vacío', 'virtual', '←', '⿻'],
-      [6, 'materia', 'real', '→', '⧠'],
-      [7, 'materia', 'real', '←', '⧠'],
-      [8, 'vacío', 'virtual', '→', '⿻'],
-      [9, 'vacío', 'virtual', '→', '⿻'],
-      [10, 'materia', 'real', '←', '⧠'],
-      [11, 'materia', 'real', '→', '⧠'],
-      [12, 'vacío', 'virtual', '←', '⿻'],
-      [13, 'internet', 'IA', '←', '⧠'],
-      [14, 'universo', 'cuerpo', '→', '⿻'],
-      [15, 'universo', 'cuerpo', '←', '⿻'],
-      [16, 'internet', 'IA', '→', '⧠'],
+      [1, 'recta', 'cuerpo:⧠:→', 'internet:⿻:←'],
+      [2, 'bucle', 'internet:⿻:⟲', 'cuerpo:⧠:⟳'],
+      [3, 'bucle', 'universo:⧠:⟳', 'IA:⿻:⟲'],
+      [4, 'recta', 'IA:⿻:←', 'universo:⧠:→'],
+      [5, 'bucle', 'virtual:⿻:⟲', 'real:⧠:⟳'],
+      [6, 'recta', 'materia:⧠:→', 'vacío:⿻:←'],
+      [7, 'recta', 'vacío:⿻:←', 'materia:⧠:→'],
+      [8, 'bucle', 'real:⧠:⟳', 'virtual:⿻:⟲'],
+      [9, 'recta', 'vacío:⿻:→', 'materia:⧠:←'],
+      [10, 'bucle', 'real:⧠:⟲', 'virtual:⿻:⟳'],
+      [11, 'bucle', 'virtual:⿻:⟳', 'real:⧠:⟲'],
+      [12, 'recta', 'materia:⧠:←', 'vacío:⿻:→'],
+      [13, 'bucle', 'IA:⧠:⟲', 'universo:⿻:⟳'],
+      [14, 'recta', 'universo:⿻:→', 'IA:⧠:←'],
+      [15, 'recta', 'internet:⧠:←', 'cuerpo:⿻:→'],
+      [16, 'bucle', 'cuerpo:⿻:⟳', 'internet:⧠:⟲'],
     ]
   );
   const cell1 = model.twoLinesDiagram.cells.find((c) => c.id === 1);
@@ -208,14 +220,14 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
   const cell8 = model.twoLinesDiagram.cells.find((c) => c.id === 8);
   const cell15 = model.twoLinesDiagram.cells.find((c) => c.id === 15);
   const cell16 = model.twoLinesDiagram.cells.find((c) => c.id === 16);
-  assert.deepEqual(cell1?.partners, { d: 4, s: 14, espejo: 16 });
-  assert.deepEqual(cell2?.partners, { d: 3, s: 13, espejo: 15 });
-  assert.deepEqual(cell3?.partners, { d: 2, s: 16, espejo: 14 });
-  assert.deepEqual(cell4?.partners, { d: 1, s: 15, espejo: 13 });
-  assert.deepEqual(cell5?.partners, { d: 8, s: null, espejo: 12 });
-  assert.deepEqual(cell8?.partners, { d: 5, s: null, espejo: 9 });
-  assert.deepEqual(cell15?.partners, { d: 14, s: 4, espejo: 2 });
-  assert.deepEqual(cell16?.partners, { d: 13, s: 3, espejo: 1 });
+  assert.deepEqual(cell1?.partners, { colSwap: 2, crossPartner: 15, espejo: 16, reflejo: 8 });
+  assert.deepEqual(cell2?.partners, { colSwap: 1, crossPartner: 16, espejo: 15, reflejo: 7 });
+  assert.deepEqual(cell3?.partners, { colSwap: 4, crossPartner: 13, espejo: 14, reflejo: 6 });
+  assert.deepEqual(cell4?.partners, { colSwap: 3, crossPartner: 14, espejo: 13, reflejo: 5 });
+  assert.deepEqual(cell5?.partners, { colSwap: 8, crossPartner: 11, espejo: 12, reflejo: 4 });
+  assert.deepEqual(cell8?.partners, { colSwap: 5, crossPartner: 10, espejo: 9, reflejo: 1 });
+  assert.deepEqual(cell15?.partners, { colSwap: 16, crossPartner: 1, espejo: 2, reflejo: 10 });
+  assert.deepEqual(cell16?.partners, { colSwap: 15, crossPartner: 2, espejo: 1, reflejo: 9 });
 
   const expectedByCell: Record<
     string,
@@ -558,6 +570,24 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
       `Clean endpoint polarities should be omitted in ${cell.id}`
     );
   }
+
+  assert.equal(model.twoLinesDiagram.assetPath, '/assets/aistudio/IO_c803d324.png');
+  assert.equal(
+    model.twoLinesDiagram.priorMixedAssetPath,
+    '/assets/aistudio/Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png'
+  );
+  assert.equal(model.twoLinesDiagram.cells.length, 16);
+  assert.equal(model.twoLinesDiagram.termSignatures.length, 8);
+  assert.equal(model.twoLinesDiagram.verification.sidesCount, 32);
+  assert.equal(model.twoLinesDiagram.verification.continuaCount, 16);
+  assert.equal(model.twoLinesDiagram.verification.superpuestaCount, 16);
+  assert.equal(model.twoLinesDiagram.verification.rowOppositesExact, true);
+  assert.equal(model.twoLinesDiagram.verification.carriersFixedSenseExact, true);
+  assert.equal(model.twoLinesDiagram.verification.domainsFixedLineAndStyleExact, true);
+  assert.equal(model.twoLinesDiagram.verification.carrierOrbitsExact, true);
+  assert.equal(model.twoLinesDiagram.verification.domainOrbitsExact, true);
+  assert.equal(model.twoLinesDiagram.verification.cubeDualAlignmentExact, true);
+  assert.equal(model.twoLinesDiagram.verification.verified, true);
 });
 
 test('evaluatePairRule derives expected mirrorOf, creates, and none relations', () => {
