@@ -67,10 +67,12 @@ jobs:
             assert.equal(t.verification.cleanFormAllHorizontalMirrorsExact, true);
             assert.equal(t.verification.cleanFormAllVerticalMirrorsExact, true);
             assert.equal(t.verification.cleanFormVerified, true);
-            assert.equal(t.twoLinesDiagram.assetPath, '/assets/aistudio/IO_c803d324.png');
+            assert.equal(t.twoLinesDiagram.assetPath, '/assets/aistudio/1796507028106_21cb82f4.png');
+            assert.equal(t.twoLinesDiagram.priorIoAssetPath, '/assets/aistudio/IO_c803d324.png');
             assert.equal(t.twoLinesDiagram.verification.sidesCount, 32);
             assert.equal(t.twoLinesDiagram.verification.carrierOrbitsExact, true);
             assert.equal(t.twoLinesDiagram.verification.domainOrbitsExact, true);
+            assert.equal(t.twoLinesDiagram.verification.arrowPlacementAlternationExact, true);
             assert.equal(t.twoLinesDiagram.verification.cubeDualAlignmentExact, true);
             assert.equal(t.twoLinesDiagram.verification.verified, true);
             const tcaau = verifyTcaauCore();
