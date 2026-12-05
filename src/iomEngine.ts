@@ -885,6 +885,7 @@ export interface TwoLineCell {
   blockLabel: string;
   pairKind: 'portador' | 'dominio';
   lineType: 'recta' | 'bucle';
+  arrowPlacement: 'inner' | 'outer';
   pairKey: 'cuerpo/internet' | 'universo/IA' | 'virtual/real' | 'materia/vacío';
   left: TwoLineSide;
   right: TwoLineSide;
@@ -909,6 +910,7 @@ export interface TwoLinesDiagramModel {
   date: string;
   figureLabel: string;
   assetPath: string;
+  priorIoAssetPath: string;
   priorMixedAssetPath: string;
   canonicalPdfPath: string;
   tcdSourceTexPath: string;
@@ -1000,6 +1002,7 @@ export interface TwoLinesDiagramModel {
     carrierOrbitsExact: boolean;
     domainOrbitsExact: boolean;
     cubeDualAlignmentExact: boolean;
+    arrowPlacementAlternationExact: boolean;
     mictlanPresent: boolean;
     mixedCellsComplete: boolean;
     verified: boolean;
@@ -2335,13 +2338,14 @@ export function buildTesseractModel() {
   });
 
   const rawTwoLineCells: Array<Omit<TwoLineCell, 'partners'>> = [
-    // Bloque 1 · Portadores sup.
+    // Bloque 1 · Portadores sup. (recta -> inner, bucle -> outer)
     {
       id: 1,
       blockIndex: 1,
       blockLabel: 'Bloque 1 · Portadores sup.',
       pairKind: 'portador',
       lineType: 'recta',
+      arrowPlacement: 'inner',
       pairKey: 'cuerpo/internet',
       left: mkSide('cuerpo', '⧠', '→'),
       right: mkSide('internet', '⿻', '←'),
@@ -2352,6 +2356,7 @@ export function buildTesseractModel() {
       blockLabel: 'Bloque 1 · Portadores sup.',
       pairKind: 'portador',
       lineType: 'bucle',
+      arrowPlacement: 'outer',
       pairKey: 'cuerpo/internet',
       left: mkSide('internet', '⿻', '⟲'),
       right: mkSide('cuerpo', '⧠', '⟳'),
@@ -2362,6 +2367,7 @@ export function buildTesseractModel() {
       blockLabel: 'Bloque 1 · Portadores sup.',
       pairKind: 'portador',
       lineType: 'bucle',
+      arrowPlacement: 'outer',
       pairKey: 'universo/IA',
       left: mkSide('universo', '⧠', '⟳'),
       right: mkSide('IA', '⿻', '⟲'),
@@ -2372,58 +2378,64 @@ export function buildTesseractModel() {
       blockLabel: 'Bloque 1 · Portadores sup.',
       pairKind: 'portador',
       lineType: 'recta',
+      arrowPlacement: 'inner',
       pairKey: 'universo/IA',
       left: mkSide('IA', '⿻', '←'),
       right: mkSide('universo', '⧠', '→'),
     },
-    // Bloque 2 · Dominios sup.
+    // Bloque 2 · Dominios sup. (recta -> outer, bucle -> inner)
     {
       id: 5,
       blockIndex: 2,
       blockLabel: 'Bloque 2 · Dominios sup.',
       pairKind: 'dominio',
-      lineType: 'bucle',
-      pairKey: 'virtual/real',
-      left: mkSide('virtual', '⿻', '⟲'),
-      right: mkSide('real', '⧠', '⟳'),
+      lineType: 'recta',
+      arrowPlacement: 'outer',
+      pairKey: 'materia/vacío',
+      left: mkSide('materia', '⧠', '→'),
+      right: mkSide('vacío', '⿻', '←'),
     },
     {
       id: 6,
       blockIndex: 2,
       blockLabel: 'Bloque 2 · Dominios sup.',
       pairKind: 'dominio',
-      lineType: 'recta',
-      pairKey: 'materia/vacío',
-      left: mkSide('materia', '⧠', '→'),
-      right: mkSide('vacío', '⿻', '←'),
+      lineType: 'bucle',
+      arrowPlacement: 'inner',
+      pairKey: 'virtual/real',
+      left: mkSide('virtual', '⿻', '⟲'),
+      right: mkSide('real', '⧠', '⟳'),
     },
     {
       id: 7,
       blockIndex: 2,
       blockLabel: 'Bloque 2 · Dominios sup.',
       pairKind: 'dominio',
-      lineType: 'recta',
-      pairKey: 'materia/vacío',
-      left: mkSide('vacío', '⿻', '←'),
-      right: mkSide('materia', '⧠', '→'),
+      lineType: 'bucle',
+      arrowPlacement: 'inner',
+      pairKey: 'virtual/real',
+      left: mkSide('real', '⧠', '⟳'),
+      right: mkSide('virtual', '⿻', '⟲'),
     },
     {
       id: 8,
       blockIndex: 2,
       blockLabel: 'Bloque 2 · Dominios sup.',
       pairKind: 'dominio',
-      lineType: 'bucle',
-      pairKey: 'virtual/real',
-      left: mkSide('real', '⧠', '⟳'),
-      right: mkSide('virtual', '⿻', '⟲'),
+      lineType: 'recta',
+      arrowPlacement: 'outer',
+      pairKey: 'materia/vacío',
+      left: mkSide('vacío', '⿻', '←'),
+      right: mkSide('materia', '⧠', '→'),
     },
-    // Bloque 3 · Dominios inf.
+    // Bloque 3 · Dominios inf. (recta -> inner, bucle -> outer)
     {
       id: 9,
       blockIndex: 3,
       blockLabel: 'Bloque 3 · Dominios inf.',
       pairKind: 'dominio',
       lineType: 'recta',
+      arrowPlacement: 'inner',
       pairKey: 'materia/vacío',
       left: mkSide('vacío', '⿻', '→'),
       right: mkSide('materia', '⧠', '←'),
@@ -2434,6 +2446,7 @@ export function buildTesseractModel() {
       blockLabel: 'Bloque 3 · Dominios inf.',
       pairKind: 'dominio',
       lineType: 'bucle',
+      arrowPlacement: 'outer',
       pairKey: 'virtual/real',
       left: mkSide('real', '⧠', '⟲'),
       right: mkSide('virtual', '⿻', '⟳'),
@@ -2444,6 +2457,7 @@ export function buildTesseractModel() {
       blockLabel: 'Bloque 3 · Dominios inf.',
       pairKind: 'dominio',
       lineType: 'bucle',
+      arrowPlacement: 'outer',
       pairKey: 'virtual/real',
       left: mkSide('virtual', '⿻', '⟳'),
       right: mkSide('real', '⧠', '⟲'),
@@ -2454,50 +2468,55 @@ export function buildTesseractModel() {
       blockLabel: 'Bloque 3 · Dominios inf.',
       pairKind: 'dominio',
       lineType: 'recta',
+      arrowPlacement: 'inner',
       pairKey: 'materia/vacío',
       left: mkSide('materia', '⧠', '←'),
       right: mkSide('vacío', '⿻', '→'),
     },
-    // Bloque 4 · Portadores inf.
+    // Bloque 4 · Portadores inf. (recta -> outer, bucle -> inner)
     {
       id: 13,
       blockIndex: 4,
       blockLabel: 'Bloque 4 · Portadores inf.',
       pairKind: 'portador',
-      lineType: 'bucle',
-      pairKey: 'universo/IA',
-      left: mkSide('IA', '⧠', '⟲'),
-      right: mkSide('universo', '⿻', '⟳'),
+      lineType: 'recta',
+      arrowPlacement: 'outer',
+      pairKey: 'cuerpo/internet',
+      left: mkSide('cuerpo', '⿻', '→'),
+      right: mkSide('internet', '⧠', '←'),
     },
     {
       id: 14,
       blockIndex: 4,
       blockLabel: 'Bloque 4 · Portadores inf.',
       pairKind: 'portador',
-      lineType: 'recta',
-      pairKey: 'universo/IA',
-      left: mkSide('universo', '⿻', '→'),
-      right: mkSide('IA', '⧠', '←'),
+      lineType: 'bucle',
+      arrowPlacement: 'inner',
+      pairKey: 'cuerpo/internet',
+      left: mkSide('internet', '⧠', '⟲'),
+      right: mkSide('cuerpo', '⿻', '⟳'),
     },
     {
       id: 15,
       blockIndex: 4,
       blockLabel: 'Bloque 4 · Portadores inf.',
       pairKind: 'portador',
-      lineType: 'recta',
-      pairKey: 'cuerpo/internet',
-      left: mkSide('internet', '⧠', '←'),
-      right: mkSide('cuerpo', '⿻', '→'),
+      lineType: 'bucle',
+      arrowPlacement: 'inner',
+      pairKey: 'universo/IA',
+      left: mkSide('universo', '⿻', '⟳'),
+      right: mkSide('IA', '⧠', '⟲'),
     },
     {
       id: 16,
       blockIndex: 4,
       blockLabel: 'Bloque 4 · Portadores inf.',
       pairKind: 'portador',
-      lineType: 'bucle',
-      pairKey: 'cuerpo/internet',
-      left: mkSide('cuerpo', '⿻', '⟳'),
-      right: mkSide('internet', '⧠', '⟲'),
+      lineType: 'recta',
+      arrowPlacement: 'outer',
+      pairKey: 'universo/IA',
+      left: mkSide('IA', '⧠', '←'),
+      right: mkSide('universo', '⿻', '→'),
     },
   ];
 
@@ -2512,16 +2531,16 @@ export function buildTesseractModel() {
     15: 16, 16: 15,
   };
   const crossPartnerMap: Record<number, number> = {
-    // Portadores s_c = h ∘ espejo: intercambia B1↔B4, L↔R y ⧠↔⿻ preservando lineType y sentido
-    1: 15, 15: 1,
-    2: 16, 16: 2,
-    3: 13, 13: 3,
-    4: 14, 14: 4,
-    // Dominios d_D: intercambia B2↔B3 volteando sentido (+↔−) preservando L/R, lineType y estilo
-    5: 11, 11: 5,
-    8: 10, 10: 8,
-    6: 12, 12: 6,
-    7: 9, 9: 7,
+    // Portadores d_P (k <-> k+12): intercambia B1<->B4 preservando L/R, lineType y sentido, invirtiendo ⧠<->⿻ e inner<->outer
+    1: 13, 13: 1,
+    2: 14, 14: 2,
+    3: 15, 15: 3,
+    4: 16, 16: 4,
+    // Dominios d_D (= espejo k <-> 17-k en B2<->B3): intercambia B2<->B3 volteando sentido (+<->-) e inner<->outer, preservando L/R, lineType y estilo
+    5: 12, 12: 5,
+    6: 11, 11: 6,
+    7: 10, 10: 7,
+    8: 9, 9: 8,
   };
   const espejoMap: Record<number, number> = {
     1: 16, 16: 1,
@@ -2681,30 +2700,32 @@ export function buildTesseractModel() {
         h.right.style === c.left.style &&
         h.left.sense === c.right.sense &&
         h.right.sense === c.left.sense &&
-        (c.pairKind === 'portador' ? h.lineType !== c.lineType : h.lineType === c.lineType)
+        (c.pairKind === 'portador'
+          ? h.lineType !== c.lineType && h.arrowPlacement !== c.arrowPlacement
+          : h.lineType === c.lineType && h.arrowPlacement === c.arrowPlacement)
     );
   });
 
+  // Central dashed mirror axis (k <-> 17-k): preserves lineType and column styles (⧠/⿻), flips senses (+/-) and arrowPlacement (inner<->outer).
   const espejoExact = twoLineCells.every((c) => {
     const ep = twoLineById.get(c.partners.espejo);
     if (!ep || ep.id !== 17 - c.id || ep.partners.espejo !== c.id) return false;
     const baseOk =
-      ep.lineType !== c.lineType &&
-      ep.left.sense === c.left.sense &&
-      ep.right.sense === c.right.sense &&
-      ep.left.style !== c.left.style &&
-      ep.right.style !== c.right.style;
+      ep.lineType === c.lineType &&
+      ep.arrowPlacement !== c.arrowPlacement &&
+      ep.left.style === c.left.style &&
+      ep.right.style === c.right.style &&
+      ep.left.sense !== c.left.sense &&
+      ep.right.sense !== c.right.sense;
     if (!baseOk) return false;
     if (c.pairKind === 'portador') {
-      return (
-        ep.pairKind === 'portador' &&
-        ep.left.label === c.left.label &&
-        ep.right.label === c.right.label
-      );
+      return ep.pairKind === 'portador' && ep.pairKey !== c.pairKey;
     }
-    return ep.pairKind === 'dominio' && ep.pairKey !== c.pairKey;
+    return ep.pairKind === 'dominio' && ep.pairKey === c.pairKey;
   });
 
+  // Blank separator reflection ((1,8)(2,7)(3,6)(4,5) and (9,16)(10,15)(11,14)(12,13)):
+  // pairs portador<->dominio, preserves lineType, swaps column styles & senses L<->R, and flips arrowPlacement (inner<->outer).
   const reflejoSeparatorsExact = twoLineCells.every((c) => {
     const expectedId = c.blockIndex <= 2 ? 9 - c.id : 25 - c.id;
     const rp = twoLineById.get(c.partners.reflejo);
@@ -2713,12 +2734,25 @@ export function buildTesseractModel() {
         rp.id === expectedId &&
         rp.partners.reflejo === c.id &&
         rp.pairKind !== c.pairKind &&
-        rp.lineType !== c.lineType &&
-        rp.left.style === c.left.style &&
-        rp.right.style === c.right.style &&
-        rp.left.sense === c.left.sense &&
-        rp.right.sense === c.right.sense
+        rp.lineType === c.lineType &&
+        rp.arrowPlacement !== c.arrowPlacement &&
+        rp.left.style === c.right.style &&
+        rp.right.style === c.left.style &&
+        rp.left.sense === c.right.sense &&
+        rp.right.sense === c.left.sense
     );
+  });
+
+  const arrowPlacementAlternationExact = twoLineCells.every((c) => {
+    const isOddBlock = c.blockIndex === 1 || c.blockIndex === 3;
+    const expectedPlacement = isOddBlock
+      ? c.lineType === 'recta'
+        ? 'inner'
+        : 'outer'
+      : c.lineType === 'recta'
+      ? 'outer'
+      : 'inner';
+    return c.arrowPlacement === expectedPlacement;
   });
 
   const checkFourOrbit = (
@@ -2732,23 +2766,28 @@ export function buildTesseractModel() {
       const x = twoLineById.get(c.partners.crossPartner);
       if (!h || !x || h.partners.colSwap !== c.id || x.partners.crossPartner !== c.id) return false;
       if (kind === 'portador') {
-        // s_c: swaps B1<->B4, L<->R, style flips, preserves lineType and senses
-        const sOk =
+        // d_P: swaps B1<->B4 preserving L/R labels, lineType and senses; flips style (⧠<->⿻) and arrowPlacement (inner<->outer)
+        const pOk =
           x.blockIndex !== c.blockIndex &&
           x.lineType === c.lineType &&
-          x.left.label === c.right.label &&
-          x.right.label === c.left.label &&
-          x.left.style !== c.right.style &&
-          x.left.sense === c.right.sense;
-        if (!sOk) return false;
+          x.arrowPlacement !== c.arrowPlacement &&
+          x.left.label === c.left.label &&
+          x.right.label === c.right.label &&
+          x.left.style !== c.left.style &&
+          x.right.style !== c.right.style &&
+          x.left.sense === c.left.sense &&
+          x.right.sense === c.right.sense;
+        if (!pOk) return false;
       } else {
-        // d_D: swaps B2<->B3, preserves column labels, lineType & style, flips senses
+        // d_D (= espejo on B2<->B3): swaps B2<->B3 preserving L/R labels, lineType and styles; flips senses (+/-) and arrowPlacement
         const dOk =
           x.blockIndex !== c.blockIndex &&
           x.lineType === c.lineType &&
+          x.arrowPlacement !== c.arrowPlacement &&
           x.left.label === c.left.label &&
           x.right.label === c.right.label &&
           x.left.style === c.left.style &&
+          x.right.style === c.right.style &&
           x.left.sense !== c.left.sense &&
           x.right.sense !== c.right.sense;
         if (!dOk) return false;
@@ -2804,6 +2843,7 @@ export function buildTesseractModel() {
     colSwapHExact &&
     espejoExact &&
     reflejoSeparatorsExact &&
+    arrowPlacementAlternationExact &&
     carrierOrbitsExact &&
     domainOrbitsExact &&
     cubeDualAlignmentExact &&
@@ -2813,14 +2853,15 @@ export function buildTesseractModel() {
   const twoLinesDiagram: TwoLinesDiagramModel = {
     date: '2026-12-05',
     figureLabel:
-      'Figura 2 · Diagrama bilateral IO de las dos líneas (16 filas × 2 columnas · cubos duales ⧠ / ⿻)',
-    assetPath: '/assets/aistudio/IO_c803d324.png',
+      'Figura 2 · Diagrama bilateral vigente de las dos líneas (16 filas × 2 columnas · ritmo R-B-B-R · cubos duales ⧠ / ⿻)',
+    assetPath: '/assets/aistudio/1796507028106_21cb82f4.png',
+    priorIoAssetPath: '/assets/aistudio/IO_c803d324.png',
     priorMixedAssetPath: '/assets/aistudio/Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png',
     canonicalPdfPath:
       '/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf',
     tcdSourceTexPath: 'docs/tcd_dos_lineas.tex',
     summary:
-      'Actualización general vigente (IO_c803d324.png · 5 dic 2026): diagrama bilateral de 16 filas × 2 columnas (32 trazas: 16 ⧠ + 16 ⿻ y 16 + / 16 −) flanqueado por dos proyecciones cúbicas duales {4,3,3} (cubo superior: exterior ⧠ continuo / interior ⿻ superpuesto; cubo inferior: exterior ⿻ / interior ⧠). Cada fila es homogénea en línea (8 recta →/← + 8 bucle ⟳/⟲) y opone simultáneamente estilo (⧠ frente a ⿻) y sentido (+ frente a −). Los portadores (B1/B4: cuerpo/internet y universo/IA) fijan sentido (+ para cuerpo/universo; − para internet/IA) y permutan estilo entre bloques; los dominios (B2/B3: real/virtual siempre bucle, materia/vacío siempre recta) fijan línea y estilo e invierten sentido entre B2 y B3. Cuatro órbitas libres de (Z₂)² de tamaño 4 organizan todo el cuadro bajo h, s_c/d_D, reflejo y espejo (k ↔ 17−k).',
+      'Actualización general vigente (1796507028106_21cb82f4.png · 5 dic 2026): diagrama bilateral de 16 filas × 2 columnas (32 trazas: 16 ⧠ + 16 ⿻ y 16 + / 16 −) encuadrado por dos proyecciones cúbicas duales {4,3,3} (cubo superior: exterior ⧠ continuo / interior ⿻ superpuesto; cubo inferior: exterior ⿻ / interior ⧠). Todos los bloques (B1–B4) comparten el mismo ritmo (recta, bucle, bucle, recta) y alternan posición de flecha (B1/B3: recta interior, bucle exterior; B2/B4: recta exterior, bucle interior). El eje central --- espejo --- (k ↔ 17−k) coincide en dominios B2↔B3 exactamente con d_D (materia/vacío en {5,8,9,12}; virtual/real en {6,7,10,11}), mientras d_P (k ↔ k+12) acopla portadores B1↔B4 preservando términos y sentidos e invirtiendo ⧠↔⿻ en paralelo con ambos cubos duales.',
     cubeDuals: {
       top: {
         exteriorStyle: 'continua',
@@ -2843,7 +2884,7 @@ export function buildTesseractModel() {
       straightArrows: ['→', '←'],
       loopArrows: ['⟳', '⟲'],
       modalityNote:
-        'Cada lado porta su propio estilo (⧠ continuo o ⿻ superpuesto) y dirección (+: →/⟳ o −: ←/⟲). Toda fila opone exactamente 1 ⧠ + 1 ⿻ y 1 sentido + con 1 sentido −.',
+        'Cada lado porta su propio estilo (⧠ continuo o ⿻ superpuesto), dirección (+: →/⟳ o −: ←/⟲) y posición de flecha (interior junto al eje central o exterior en el flanco, alternando entre bloques adyacentes).',
     },
     polarityRegisters: {
       carriersForward: ['cuerpo', 'universo'],
@@ -2856,131 +2897,131 @@ export function buildTesseractModel() {
           right: 'internet',
           role: 'portador',
           domainNote:
-            'Par portador ambivalente {1, 2, 15, 16}: cuerpo es siempre + (→/⟳) e internet es siempre − (←/⟲); en B1 cuerpo es ⧠ / internet ⿻ y en B4 invierten estilo (cuerpo ⿻ / internet ⧠).',
-          stylePattern: 'B1: cuerpo ⧠ | internet ⿻ · B4: internet ⧠ | cuerpo ⿻',
+            'Par portador ambivalente {1, 2, 13, 14}: cuerpo es siempre + (→/⟳) e internet es siempre − (←/⟲); en B1 cuerpo es ⧠ / internet ⿻ y en B4 invierten estilo (cuerpo ⿻ / internet ⧠) preservando orden lateral.',
+          stylePattern: 'B1: cuerpo ⧠ | internet ⿻ · B4: cuerpo ⿻ | internet ⧠',
         },
         {
           left: 'universo',
           right: 'IA',
           role: 'portador',
           domainNote:
-            'Par portador ambivalente {3, 4, 13, 14}: universo es siempre + (→/⟳) e IA es siempre − (←/⟲); en B1 universo es ⧠ / IA ⿻ y en B4 invierten estilo (IA ⧠ / universo ⿻).',
-          stylePattern: 'B1: universo ⧠ | IA ⿻ · B4: IA ⧠ | universo ⿻',
+            'Par portador ambivalente {3, 4, 15, 16}: universo es siempre + (→/⟳) e IA es siempre − (←/⟲); en B1 universo es ⧠ / IA ⿻ y en B4 invierten estilo (universo ⿻ / IA ⧠) preservando orden lateral.',
+          stylePattern: 'B1: universo ⧠ | IA ⿻ · B4: universo ⿻ | IA ⧠',
         },
         {
           left: 'real',
           right: 'virtual',
           role: 'dominio_fijo',
           domainNote:
-            'Par de dominio en bucle {5, 8, 10, 11}: siempre bucle (⟳/⟲), real siempre ⧠ (+ en B2, − en B3) y virtual siempre ⿻ (− en B2, + en B3).',
-          stylePattern: 'B2: real ⧠ (+) | virtual ⿻ (−) · B3: real ⧠ (−) | virtual ⿻ (+)',
+            'Par de dominio en bucle {6, 7, 10, 11}: siempre bucle (⟳/⟲), real siempre ⧠ (+ en B2, − en B3) y virtual siempre ⿻ (− en B2, + en B3); reflejo central exacto bajo espejo k ↔ 17−k (= d_D).',
+          stylePattern: 'B2: virtual ⿻ (−) | real ⧠ (+) (flecha int.) · B3: real ⧠ (−) | virtual ⿻ (+) (flecha ext.)',
         },
         {
           left: 'materia',
           right: 'vacío',
           role: 'dominio_fijo',
           domainNote:
-            'Par de dominio en recta {6, 7, 9, 12}: siempre recta (→/←), materia siempre ⧠ (+ en B2, − en B3) y vacío siempre ⿻ (− en B2, + en B3).',
-          stylePattern: 'B2: materia ⧠ (+) | vacío ⿻ (−) · B3: materia ⧠ (−) | vacío ⿻ (+)',
+            'Par de dominio en recta {5, 8, 9, 12}: siempre recta (→/←), materia siempre ⧠ (+ en B2, − en B3) y vacío siempre ⿻ (− en B2, + en B3); reflejo central exacto bajo espejo k ↔ 17−k (= d_D).',
+          stylePattern: 'B2: materia ⧠ (+) | vacío ⿻ (−) (flecha ext.) · B3: vacío ⿻ (+) | materia ⧠ (−) (flecha int.)',
         },
       ],
     },
     readingRules: {
       recta:
-        'Filas en recta (→ / ← · {1,4,6,7,9,12,14,15}): flecha orientada junto al eje central; reúne los portadores en su fase recta y el dominio fijo {materia, vacío}.',
+        'Filas en recta (→ / ← · {1,4,5,8,9,12,13,16}): dos por bloque en posiciones exteriores (#1,#4; #5,#8; #9,#12; #13,#16); flecha interior en B1/B3 y exterior en B2/B4; reúne portadores en fase recta y el dominio {materia, vacío}.',
       bucle:
-        'Filas en bucle (⟳ / ⟲ · {2,3,5,8,10,11,13,16}): flecha de giro en los flancos exteriores; reúne los portadores en su fase bucle y el dominio fijo {real, virtual}.',
+        'Filas en bucle (⟳ / ⟲ · {2,3,6,7,10,11,14,15}): dos por bloque en posiciones centrales (#2,#3; #6,#7; #10,#11; #14,#15); flecha exterior en B1/B3 e interior en B2/B4; reúne portadores en fase bucle y el dominio {real, virtual}.',
       superpuestas:
-        'Oposición bilateral por fila: cada fila enfrenta 1 ⧠ + 1 ⿻ y 1 sentido + con 1 sentido −. Los dos cubos duales (sup: ext ⧠ / int ⿻; inf: ext ⿻ / int ⧠) reflejan el intercambio de estilos en portadores B1↔B4.',
+        'Oposición bilateral por fila: cada fila enfrenta 1 ⧠ + 1 ⿻ y 1 sentido + con 1 sentido −. Los dos cubos duales (sup: ext ⧠ / int ⿻; inf: ext ⿻ / int ⧠) reflejan el intercambio d_P (⧠↔⿻) entre portadores B1↔B4.',
       openQuestions:
-        'El diagrama bilateral IO conserva intactas las rectificaciones R-1..R-10 del núcleo: las 4 órbitas libres de tamaño 4 bajo (Z₂)² se mantienen separadas del G-torsor grueso (Z₂)³ sobre T1–T8 (identificación 16 ↔ 8 y T12/P1–P7 siguen abiertos [A]).',
+        'El diagrama bilateral conserva intactas las rectificaciones R-1..R-10 del núcleo: las 4 órbitas libres de tamaño 4 bajo (Z₂)² se mantienen separadas del G-torsor grueso (Z₂)³ sobre T1–T8 (identificación 16 ↔ 8 y T12/P1–P7 siguen abiertos [A]).',
     },
     operations: {
       colSwapH:
-        'Involución h de intercambio lateral (L ↔ R) dentro de cada bloque: (1,2)(3,4)(5,8)(6,7)(9,12)(10,11)(13,14)(15,16). En portadores (B1, B4) intercambia recta ↔ bucle manteniendo estilos y sentidos; en dominios (B2, B3) preserva lineType, estilo y sentido de cada término.',
+        'Involución h de intercambio lateral (L ↔ R) dentro de cada bloque: (1,2)(3,4)(5,8)(6,7)(9,12)(10,11)(13,14)(15,16). En portadores (B1, B4) intercambia recta ↔ bucle e interior ↔ exterior manteniendo estilos y sentidos; en dominios (B2, B3) preserva lineType, posición de flecha, estilo y sentido de cada término.',
       crossPartner:
-        'Involución cruzada entre mitades: sobre portadores, s_c = h ∘ espejo ((1,15)(2,16)(3,13)(4,14)) intercambia B1 ↔ B4, L ↔ R y ⧠ ↔ ⿻ preservando recta/bucle y sentidos; sobre dominios, d_D ((5,11)(8,10)(6,12)(7,9)) intercambia B2 ↔ B3 invirtiendo sentidos (+ ↔ −) con columnas, línea y estilo fijos.',
+        'Involuciones entre bloques homólogos: sobre portadores (B1↔B4), d_P ((1,13)(2,14)(3,15)(4,16), k↔k+12) preserva L/R, recta/bucle y sentidos e invierte estilo (⧠↔⿻) y posición de flecha; sobre dominios (B2↔B3), d_D = espejo ((5,12)(6,11)(7,10)(8,9)) invierte sentidos (+↔−) y posición de flecha con L/R, línea y estilo fijos.',
       espejoAxis:
-        'El eje --- espejo --- (k ↔ 17−k) refleja toda la tabla conservando exactamente el sentido L/R (+/−) e invirtiendo simultáneamente lineType (recta ↔ bucle) y estilo (⧠ ↔ ⿻): conserva cada pareja portadora (1↔16..4↔13) e intercambia los pares de dominio (real,virtual) ↔ (materia,vacío) (5↔12..8↔9).',
+        'El eje central --- espejo --- (k ↔ 17−k) conserva exactamente lineType (recta/bucle) y estilos por columna (⧠/⿻) e invierte simultáneamente sentidos (+↔−) y posición de flecha (interior↔exterior): en B2↔B3 coincide con d_D sobre el mismo par, y en B1↔B4 intercambia (cuerpo/internet) ↔ (IA/universo).',
       reflejoSeparator:
-        'Los dos separadores --- reflejo --- ((1,8)(2,7)(3,6)(4,5) entre B1–B2 y (9,16)(10,15)(11,14)(12,13) entre B3–B4) invierten recta ↔ bucle conservando exactamente los estilos L/R (⧠/⿻) y los sentidos L/R (+/−).',
+        'Los dos espacios de reflejo B1↔B2 ((1,8)(2,7)(3,6)(4,5)) y B3↔B4 ((9,16)(10,15)(11,14)(12,13)) acoplan cada portador con su dominio manteniendo el mismo tipo de línea (recta/bucle), permutando L↔R (estilos y sentidos) e invirtiendo posición de flecha (interior↔exterior).',
     },
     termSignatures: [
       {
         term: 'cuerpo',
         group: 'portador',
         lineTypeRule: 'ambos (2× recta, 2× bucle)',
-        styleRule: '⧠ en B1 (1L, 2R) · ⿻ en B4 (15R, 16L)',
+        styleRule: '⧠ en B1 (1L, 2R) · ⿻ en B4 (13L, 14R)',
         senseRule: 'siempre + (→ / ⟳)',
       },
       {
         term: 'universo',
         group: 'portador',
         lineTypeRule: 'ambos (2× recta, 2× bucle)',
-        styleRule: '⧠ en B1 (3L, 4R) · ⿻ en B4 (13R, 14L)',
+        styleRule: '⧠ en B1 (3L, 4R) · ⿻ en B4 (15L, 16R)',
         senseRule: 'siempre + (→ / ⟳)',
       },
       {
         term: 'internet',
         group: 'portador',
         lineTypeRule: 'ambos (2× recta, 2× bucle)',
-        styleRule: '⿻ en B1 (1R, 2L) · ⧠ en B4 (15L, 16R)',
+        styleRule: '⿻ en B1 (1R, 2L) · ⧠ en B4 (13R, 14L)',
         senseRule: 'siempre − (← / ⟲)',
       },
       {
         term: 'IA',
         group: 'portador',
         lineTypeRule: 'ambos (2× recta, 2× bucle)',
-        styleRule: '⿻ en B1 (3R, 4L) · ⧠ en B4 (13L, 14R)',
+        styleRule: '⿻ en B1 (3R, 4L) · ⧠ en B4 (15R, 16L)',
         senseRule: 'siempre − (← / ⟲)',
       },
       {
         term: 'real',
         group: 'dominio',
-        lineTypeRule: 'siempre bucle (5R, 8L, 10L, 11R)',
+        lineTypeRule: 'siempre bucle (6R, 7L, 10L, 11R)',
         styleRule: 'siempre ⧠ (B2 y B3)',
         senseRule: '+ (⟳) en B2 · − (⟲) en B3',
       },
       {
         term: 'virtual',
         group: 'dominio',
-        lineTypeRule: 'siempre bucle (5L, 8R, 10R, 11L)',
+        lineTypeRule: 'siempre bucle (6L, 7R, 10R, 11L)',
         styleRule: 'siempre ⿻ (B2 y B3)',
         senseRule: '− (⟲) en B2 · + (⟳) en B3',
       },
       {
         term: 'materia',
         group: 'dominio',
-        lineTypeRule: 'siempre recta (6L, 7R, 9R, 12L)',
+        lineTypeRule: 'siempre recta (5L, 8R, 9R, 12L)',
         styleRule: 'siempre ⧠ (B2 y B3)',
         senseRule: '+ (→) en B2 · − (←) en B3',
       },
       {
         term: 'vacío',
         group: 'dominio',
-        lineTypeRule: 'siempre recta (6R, 7L, 9L, 12R)',
+        lineTypeRule: 'siempre recta (5R, 8L, 9L, 12R)',
         styleRule: 'siempre ⿻ (B2 y B3)',
         senseRule: '− (←) en B2 · + (→) en B3',
       },
     ],
     registryConjugations: {
       carrierOrbits:
-        '⟨h, s_c⟩ ≅ (Z₂)² actúa libremente sobre los 8 portadores en 2 órbitas de tamaño 4: {1, 2, 15, 16} (cuerpo/internet) y {3, 4, 13, 14} (universo/IA).',
+        '⟨h, d_P⟩ ≅ (Z₂)² actúa libremente sobre los 8 portadores en 2 órbitas de tamaño 4: {1, 2, 13, 14} (cuerpo/internet) y {3, 4, 15, 16} (universo/IA).',
       domainOrbits:
-        '⟨h, d_D⟩ ≅ (Z₂)² actúa libremente sobre los 8 dominios en 2 órbitas de tamaño 4: {5, 8, 10, 11} (real/virtual · bucle) y {6, 7, 9, 12} (materia/vacío · recta).',
+        '⟨h, d_D⟩ ≅ (Z₂)² (con d_D = espejo|_{B2,B3}) actúa libremente sobre los 8 dominios en 2 órbitas de tamaño 4: {5, 8, 9, 12} (materia/vacío · recta) y {6, 7, 10, 11} (virtual/real · bucle).',
       cubeDualNote:
-        'Los dos cubos duales {4,3,3} enmarcan el cuadro bilateral: el cubo superior (exterior ⧠ / interior ⿻) codifica el Bloque 1 ({cuerpo, universo} ⧠ vs {internet, IA} ⿻) y el cubo inferior (exterior ⿻ / interior ⧠) codifica el Bloque 4 ({cuerpo, universo} ⿻ vs {internet, IA} ⧠).',
+        'Los dos cubos duales {4,3,3} enmarcan el cuadro bilateral: el cubo superior (exterior ⧠ / interior ⿻) codifica el Bloque 1 ({cuerpo, universo} ⧠ vs {internet, IA} ⿻) y el cubo inferior (exterior ⿻ / interior ⧠) codifica el Bloque 4 ({cuerpo, universo} ⿻ vs {internet, IA} ⧠), exactamente relacionados por d_P (k ↔ k+12).',
       reflejoRule:
-        'Cada --- reflejo --- empareja portadores y dominios ((1,8)(2,7)(3,6)(4,5) en la mitad superior; (9,16)(10,15)(11,14)(12,13) en la inferior) conservando estilos L/R (⧠/⿻) y sentidos L/R (+/−) e invirtiendo recta ↔ bucle.',
+        'Los reflejos B1↔B2 ((1,8)(2,7)(3,6)(4,5)) y B3↔B4 ((9,16)(10,15)(11,14)(12,13)) conservan recta/bucle e invierten columnas L↔R y posición de flecha (interior↔exterior).',
       espejoRule:
-        'El eje --- espejo --- (k ↔ 17−k) conserva sentidos L/R e invierte simultáneamente recta ↔ bucle y ⧠ ↔ ⿻ (conserva pareja en B1↔B4; intercambia real/virtual ↔ materia/vacío en B2↔B3).',
+        'El eje --- espejo --- (k ↔ 17−k) conserva recta/bucle y estilos por columna (⧠/⿻), invierte sentidos (+↔−) y posición de flecha (interior↔exterior), y coincide en dominios B2↔B3 con d_D.',
       alignmentNote:
-        'Síntesis sin axioma nuevo: en IO toda fila enfrenta dos trazas de signo y modalidad opuestos, de modo que portadores fijan sentido (+/−) con estilo dual (B1 vs B4) y dominios fijan modalidad y línea (⧠/⿻ × recta/bucle) con inversión de sentido (B2 vs B3).',
+        'Todos los bloques B1–B4 comparten el ritmo simétrico (recta, bucle, bucle, recta) y alternan posición de flecha entre fronteras (B1/B3: recta int., bucle ext.; B2/B4: recta ext., bucle int.).',
     },
     rectifications34: [
-      'Actualización general IO (2026-12-05): cada una de las 16 filas contiene dos trazas bilaterales opuestas (1 ⧠ + 1 ⿻ y 1 sentido + con 1 sentido −; 32 trazas = 16 ⧠ + 16 ⿻ = 16 + + 16 −), acompañadas por los dos cubos duales {4,3,3} superior (⧠/⿻) e inferior (⿻/⧠).',
-      'Asimetría exacta entre portadores y dominios: cuerpo/universo fijan sentido + e internet/IA fijan sentido − alternando estilo entre B1 y B4; real (⧠ bucle), virtual (⿻ bucle), materia (⧠ recta) y vacío (⿻ recta) fijan línea y estilo invirtiendo sentido entre B2 y B3.',
-      'Conserva las rectificaciones R-1..R-10 (sin G-torsor de 16 ni Mictlán en 2 líneas): las 16 filas se descomponen en 4 órbitas libres de tamaño 4 bajo (Z₂)² (2 de portadores ⟨h, s_c⟩ y 2 de dominios ⟨h, d_D⟩), separadas del G-torsor (Z₂)³ sobre T1–T8 (16 ↔ 8 y T12/P1–P7 siguen abiertos [A]).',
+      'Actualización general (1796507028106_21cb82f4.png · 2026-12-05): los 4 bloques B1–B4 unifican el patrón (recta, bucle, bucle, recta) con 32 trazas (16 ⧠ + 16 ⿻ = 16 + + 16 −) y cubos duales sup (⧠/⿻) e inf (⿻/⧠).',
+      'Posición de flecha y simetría central: B1 y B3 llevan flechas interiores en recta y exteriores en bucle; B2 y B4 llevan flechas exteriores en recta e interiores en bucle, de modo que espejo (k ↔ 17−k) coincide en B2↔B3 con d_D.',
+      'Conserva las rectificaciones R-1..R-10 (sin G-torsor de 16 ni Mictlán en 2 líneas): 4 órbitas libres (Z₂)² de tamaño 4 (⟨h, d_P⟩ en {1,2,13,14}, {3,4,15,16} y ⟨h, d_D⟩ en {5,8,9,12}, {6,7,10,11}), separadas del G-torsor (Z₂)³ sobre T1–T8.',
     ],
     tcdAxioms: [
       { id: 'TCD-1', name: 'Clausura', statement: 'No hay posición exterior al campo. Toda operación que se presenta como salida produce una nueva posición interior.' },
@@ -2999,8 +3040,8 @@ export function buildTesseractModel() {
       { tcdConcept: 'Dos modos; cierre sin meta-sistema', sourceFigure: 'C15–C17' },
       { tcdConcept: 'Incompletud; inversión de fase; eigenformas de centro', sourceFigure: 'R1, R2; 13 pares de centro' },
       { tcdConcept: 'Inoperancia; libertad como nombre', sourceFigure: 'R4, R5' },
-      { tcdConcept: 'Bilateralidad por fila (1 ⧠ + 1 ⿻, 1 + / 1 −); cubos duales sup/inf', sourceFigure: 'Diagrama bilateral IO (5 dic)' },
-      { tcdConcept: '4 órbitas (Z₂)²: ⟨h, s_c⟩ portadores + ⟨h, d_D⟩ dominios; reflejo y espejo', sourceFigure: 'Bloques 1–4 de IO' },
+      { tcdConcept: 'Bilateralidad R-B-B-R (1 ⧠ + 1 ⿻, 1 + / 1 −); cubos duales sup/inf', sourceFigure: 'Lámina bilateral 1796507028106 (5 dic)' },
+      { tcdConcept: '4 órbitas (Z₂)²: ⟨h, d_P⟩ portadores + ⟨h, d_D⟩ dominios (d_D = espejo|_{B2,B3})', sourceFigure: 'Bloques 1–4 de lámina bilateral' },
       { tcdConcept: 'Conjugaciones posicionales; quiasmo; ciclo de cuatro', sourceFigure: 'R8; §7.7' },
       { tcdConcept: 'Mediación obligatoria; partición 78+104+208', sourceFigure: 'Teorema 3; creation_rules' },
       { tcdConcept: 'Torsor de ocho configuraciones; antípodas', sourceFigure: '§11.1; Teoremas 6, 8, 10' },
@@ -3027,6 +3068,7 @@ export function buildTesseractModel() {
       carrierOrbitsExact,
       domainOrbitsExact,
       cubeDualAlignmentExact,
+      arrowPlacementAlternationExact,
       mictlanPresent,
       mixedCellsComplete,
       verified: twoLinesVerified,
@@ -3046,10 +3088,11 @@ export function buildTesseractModel() {
 
   return {
     instruction: {
-      title: 'Un único teseracto ({4,3,3}) — Actualización general IO (5 dic) · TCD v1.10.0 (R-1..R-10 · C-1 · T0–T4) & Forma 2×4 (LR)',
+      title: 'Un único teseracto ({4,3,3}) — Actualización general (5 dic · 16×2 R-B-B-R) · TCD v1.10.0 (R-1..R-10 · C-1 · T0–T4) & Forma 2×4 (LR)',
       source:
-        'Diagrama bilateral IO_c803d324.png (5 dic 2026) + TCD Edición integrada v1.10.0 · Auditoría con diez rectificaciones (TCD_533bc746.txt · docs/tcd_dos_lineas.tex) + Edición de las dos líneas (3d434406 · Fig. 2 pp. 13–14) + Lámina mixta 2×4 Celdas A–H (Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png) + PDF restituido (0c337dfc) + Fig. 3 p. 15 LR (e59ef9ae · 28 nov 16:57) + Archivo §7.6.5 (647c514b 21:17, LRGF13, 13LRGF, LRGF, 6dr-1 y borradores) + 12 ayudas cromáticas (IMG-000207 + láminas individuales) · docs/TCAAU.md',
-      twoLinesIoAssetPath: '/assets/aistudio/IO_c803d324.png',
+        'Lámina bilateral 1796507028106_21cb82f4.png (5 dic 2026) + Diagrama previo IO_c803d324.png + TCD Edición integrada v1.10.0 · Auditoría con diez rectificaciones (TCD_533bc746.txt · docs/tcd_dos_lineas.tex) + Edición de las dos líneas (3d434406 · Fig. 2 pp. 13–14) + Lámina mixta 2×4 Celdas A–H (Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png) + PDF restituido (0c337dfc) + Fig. 3 p. 15 LR (e59ef9ae · 28 nov 16:57) + Archivo §7.6.5 (647c514b 21:17, LRGF13, 13LRGF, LRGF, 6dr-1 y borradores) + 12 ayudas cromáticas (IMG-000207 + láminas individuales) · docs/TCAAU.md',
+      twoLinesIoAssetPath: '/assets/aistudio/1796507028106_21cb82f4.png',
+      twoLinesPriorIoAssetPath: '/assets/aistudio/IO_c803d324.png',
       twoLinesMixedAssetPath: '/assets/aistudio/Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png',
       cleanAssetPath: '/assets/aistudio/LR_e59ef9ae.jpg',
       cleanFigura3AssetPath: '/assets/aistudio/Figura_3___imagen_del_28_de_noviembre__21_17__1__647c514b.jpg',
@@ -3093,8 +3136,8 @@ export function buildTesseractModel() {
         assetPath: c.assetPath,
       })),
       rules: [
-        'Figura 2 · Diagrama bilateral IO_c803d324.png (5 dic): 16 filas × 2 columnas (32 trazas: 16 ⧠ + 16 ⿻; 16 + + 16 −) encuadradas por dos cubos duales {4,3,3} (sup: exterior ⧠ / interior ⿻; inf: exterior ⿻ / interior ⧠).',
-        'Simetrías de IO (TCD §5.3–§5.4): 4 órbitas libres de tamaño 4 bajo (Z₂)² —dos portadoras ⟨h, s_c⟩ sobre cuerpo/internet y universo/IA (sentido fijo) y dos dominios ⟨h, d_D⟩ sobre real/virtual y materia/vacío (línea y estilo fijos)— más reflejo y espejo (k ↔ 17−k).',
+        'Figura 2 · Lámina bilateral vigente 1796507028106_21cb82f4.png (5 dic): 16 filas × 2 columnas en ritmo uniforme (recta, bucle, bucle, recta) con 32 trazas (16 ⧠ + 16 ⿻; 16 + + 16 −) encuadradas por dos cubos duales {4,3,3} (sup: exterior ⧠ / interior ⿻; inf: exterior ⿻ / interior ⧠).',
+        'Simetrías y flechas alternadas (TCD §5.3–§5.4): B1/B3 colocan recta interior y bucle exterior; B2/B4 colocan recta exterior y bucle interior; ⟨h, d_P⟩ ≅ (Z₂)² en {1,2,13,14} y {3,4,15,16}, ⟨h, d_D⟩ ≅ (Z₂)² en {5,8,9,12} y {6,7,10,11} con d_D = espejo|_{B2,B3}.',
         'Figura 3 · Diagrama 2×4 anterior (p. 15, LR · 28 nov 16:57): doble eje simétrico continuo/punteado ({T1,T4,T6,T7} real/virtual; {T2,T3,T5,T8} materia/vacío) y damero directo/inverso con una sola identidad fija por flecha en sus 4 apariciones (2 rectas + 2 bucles).',
         'Diez rectificaciones R-1..R-10, C-1 y protocolo T0–T4 (TCD §§9–Apéndice B): formato C-1 (RFC 8785 + UTF-8 + NFC + enteros discretos + exclusión digest R-4), anclaje R-10 y separación estricta [V] inventario / [R] trazabilidad / [A] clausura categórica (T12, P1–P7, 16↔8).',
       ],

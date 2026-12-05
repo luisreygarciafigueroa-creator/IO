@@ -118,6 +118,7 @@ export interface T0T4ProtocolReport {
     carrierOrbitsExact: boolean;
     domainOrbitsExact: boolean;
     cubeDualAlignmentExact: boolean;
+    arrowPlacementAlternationExact: boolean;
     mictlanAbsent: boolean;
   };
   allPassed: boolean;
@@ -575,6 +576,7 @@ export function runT0T4VerificationProtocol(params: {
     tlv.carrierOrbitsExact &&
     tlv.domainOrbitsExact &&
     tlv.cubeDualAlignmentExact &&
+    tlv.arrowPlacementAlternationExact &&
     !tlv.mictlanPresent &&
     tlv.verified;
 
@@ -667,6 +669,7 @@ export function runT0T4VerificationProtocol(params: {
       carrierOrbitsExact: tlv.carrierOrbitsExact,
       domainOrbitsExact: tlv.domainOrbitsExact,
       cubeDualAlignmentExact: tlv.cubeDualAlignmentExact,
+      arrowPlacementAlternationExact: tlv.arrowPlacementAlternationExact,
       mictlanAbsent: !tlv.mictlanPresent,
     },
     allPassed: t0Passed && t1Passed && t2Passed && t3Passed && t4Passed,

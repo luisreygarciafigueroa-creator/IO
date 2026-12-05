@@ -76,6 +76,7 @@
         "prior_lrgf13_pdf_path": { "type": "string" },
         "prior_morning_pdf_path": { "type": "string" },
         "canonical_diagram_path": { "type": "string" },
+        "prior_io_diagram_path": { "type": "string" },
         "prior_mixed_diagram_path": { "type": "string" },
         "figure_3_diagram_path": { "type": "string" },
         "prior_13lrgf_diagram_path": { "type": "string" },
@@ -476,6 +477,7 @@
             "date": { "type": "string" },
             "figure_label": { "type": "string" },
             "asset_path": { "type": "string" },
+            "prior_io_asset_path": { "type": "string" },
             "prior_mixed_asset_path": { "type": "string" },
             "tcd_source_tex_path": { "type": "string" },
             "summary": { "type": "string" },
@@ -573,6 +575,7 @@
                   "block_label",
                   "pair_kind",
                   "line_type",
+                  "arrow_placement",
                   "pair_key",
                   "left",
                   "right",
@@ -585,6 +588,7 @@
                   "block_label": { "type": "string" },
                   "pair_kind": { "type": "string", "enum": ["portador", "dominio"] },
                   "line_type": { "type": "string", "enum": ["recta", "bucle"] },
+                  "arrow_placement": { "type": "string", "enum": ["inner", "outer"] },
                   "pair_key": { "type": "string", "enum": ["cuerpo/internet", "universo/IA", "virtual/real", "materia/vacío"] },
                   "left": {
                     "type": "object",
@@ -746,6 +750,7 @@
                 "carrier_orbits_exact",
                 "domain_orbits_exact",
                 "cube_dual_alignment_exact",
+                "arrow_placement_alternation_exact",
                 "mictlan_present"
               ],
               "additionalProperties": false,
@@ -768,6 +773,7 @@
                 "carrier_orbits_exact": { "type": "boolean", "const": true },
                 "domain_orbits_exact": { "type": "boolean", "const": true },
                 "cube_dual_alignment_exact": { "type": "boolean", "const": true },
+                "arrow_placement_alternation_exact": { "type": "boolean", "const": true },
                 "mictlan_present": { "type": "boolean", "const": false }
               }
             }

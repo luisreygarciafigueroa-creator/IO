@@ -21,6 +21,8 @@
 \newcommand{\izq}{\leftarrow}
 \newcommand{\cw}{\circlearrowright}
 \newcommand{\ccw}{\circlearrowleft}
+\newcommand{\recta}{\texttt{recta}}
+\newcommand{\bucle}{\texttt{bucle}}
 \newcommand{\digestmanifest}{78c241d0fdb92e1891c4e679368cc75c6bf8de0244df979fc8b08fafb68e43d2}
 \newcommand{\digestidem}{a58d6c8e8eb8e655fd0da025af2e02808b9007f6f3318d31d8d074b36561693e}
 \newcommand{\digestcone}{debae19a54d49245871b476bcec0cd59454a8ee21afd903007d03674bce243ac}
@@ -41,8 +43,8 @@
 
 \title{\textbf{Teoría de la Clausura Distincional (TCD)}\\[2pt]
 \large Una ontología operacional de la realidad\\[6pt]
-\small Edición integrada v1.10.0 · Revisión bilateral IO (5 de diciembre de 2026)\\
-\small Diagrama bilateral de 16 filas × 2 columnas con cubos duales y cuatro órbitas $(\mathbb{Z}_2)^2$}
+\small Edición integrada v1.10.0 · Revisión bilateral (5 de diciembre de 2026)\\
+\small Diagrama bilateral de 16 filas $\times$ 2 columnas (ritmo R--B--B--R), cubos duales y cuatro órbitas $(\mathbb{Z}_2)^2$}
 \author{Elaboración formal a partir del corpus de Luis Rey García Figueroa (IOM/TCAAU)}
 \date{Diciembre de 2026}
 
@@ -232,66 +234,71 @@ no deben confundirse.
 % =====================================================================
 \section{El diagrama de las dos líneas y el torsor de ocho configuraciones}\label{sec:doslineas}
 
-\subsection{Transcripción verificada (lámina bilateral IO · 5 dic 2026)}
-La edición general vigente (\texttt{IO\_c803d324.png}) dispone el diagrama verticalmente en
-\textbf{16 filas $\times$ 2 columnas} ($32$ trazas individuales), encuadrado entre un \textbf{cubo
-dual superior} (exterior continuo $\sq$, interior superpuesto $\ov$) y un \textbf{cubo dual
-inferior} (exterior superpuesto $\ov$, interior continuo $\sq$). En cada fila se enfrentan dos
-términos opuestos de una misma pareja bilateral:
-$P_{\mathrm{ci}}=(\text{cuerpo}/\text{internet})$, $P_{\mathrm{ui}}=(\text{universo}/\text{IA})$,
-$D_{\mathrm{vr}}=(\text{virtual}/\text{real})$ y $D_{\mathrm{mv}}=(\text{materia}/\text{vacío})$.
-En las filas de tipo \texttt{recta} las flechas ($\der/\izq$) se orientan hacia el eje central; en
-las filas de tipo \texttt{bucle} ($\cw/\ccw$) se sitúan en los flancos exteriores. Sentido positivo
-($+$): $\der$ o $\cw$; sentido negativo ($-$): $\izq$ o $\ccw$.
+\subsection{Transcripción verificada (lámina bilateral vigente · 5 dic 2026)}
+La edición general vigente (\texttt{1796507028106\_21cb82f4.png}, que actualiza el borrador previo
+\texttt{IO\_c803d324.png}) dispone el diagrama verticalmente en \textbf{16 filas $\times$ 2
+columnas} ($32$ trazas individuales), con ritmo uniforme por bloque
+(\recta--\bucle--\bucle--\recta), encuadrado entre un \textbf{cubo dual superior} (exterior
+continuo $\sq$, interior superpuesto $\ov$) y un \textbf{cubo dual inferior} (exterior superpuesto
+$\ov$, interior continuo $\sq$). En cada fila se enfrentan dos términos opuestos de una misma pareja
+bilateral: $P_{\mathrm{ci}}=(\text{cuerpo}/\text{internet})$,
+$P_{\mathrm{ui}}=(\text{universo}/\text{IA})$, $D_{\mathrm{mv}}=(\text{materia}/\text{vacío})$
+y $D_{\mathrm{vr}}=(\text{virtual}/\text{real})$. La posición de flecha alterna exactamente según
+la paridad de bloque: en los bloques impares (B1, B3), \recta\ lleva la flecha hacia el eje central
+(\texttt{int.}) y \bucle\ en los flancos exteriores (\texttt{ext.}); en los bloques pares (B2, B4),
+\recta\ lleva la flecha en los flancos exteriores (\texttt{ext.}) y \bucle\ hacia el eje central
+(\texttt{int.}). Sentido positivo ($+$): $\der$ o $\cw$; sentido negativo ($-$): $\izq$ o $\ccw$.
 
 \begin{center}\small
-\begin{tabular}{c c c l l}
+\begin{tabular}{c c c c l l}
 \toprule
-Fila & Bloque & Tipo & Columna Izquierda & Columna Derecha\\
+Fila & Bloque & Tipo & Flecha & Columna Izquierda & Columna Derecha\\
 \midrule
-\multicolumn{5}{c}{\scriptsize\textbf{Cubo dual superior:} exterior continuo ($\sq$: \texttt{cuerpo, universo}) / interior superpuesto ($\ov$: \texttt{internet, IA})}\\
+\multicolumn{6}{c}{\scriptsize\textbf{Cubo dual superior:} exterior continuo ($\sq$: \texttt{cuerpo, universo}) / interior superpuesto ($\ov$: \texttt{internet, IA})}\\
 \midrule
-1  & 1 & \texttt{recta} & \texttt{cuerpo} $\sq$ $\der$ ($+$) & $\izq$ $\ov$ \texttt{internet} ($-$)\\
-2  & 1 & \texttt{bucle} & $\ccw$ $\ov$ \texttt{internet} ($-$) & \texttt{cuerpo} $\sq$ $\cw$ ($+$)\\
+1  & 1 & \texttt{recta} & \texttt{int.} & \texttt{cuerpo} $\sq$ $\der$ ($+$) & $\izq$ $\ov$ \texttt{internet} ($-$)\\
+2  & 1 & \texttt{bucle} & \texttt{ext.} & $\ccw$ $\ov$ \texttt{internet} ($-$) & \texttt{cuerpo} $\sq$ $\cw$ ($+$)\\
 \addlinespace[2pt]
-3  & 1 & \texttt{bucle} & $\cw$ $\sq$ \texttt{universo} ($+$) & \texttt{IA} $\ov$ $\ccw$ ($-$)\\
-4  & 1 & \texttt{recta} & \texttt{IA} $\ov$ $\izq$ ($-$) & $\der$ $\sq$ \texttt{universo} ($+$)\\
+3  & 1 & \texttt{bucle} & \texttt{ext.} & $\cw$ $\sq$ \texttt{universo} ($+$) & \texttt{IA} $\ov$ $\ccw$ ($-$)\\
+4  & 1 & \texttt{recta} & \texttt{int.} & \texttt{IA} $\ov$ $\izq$ ($-$) & $\der$ $\sq$ \texttt{universo} ($+$)\\
 \midrule
-\multicolumn{5}{c}{\scriptsize\texttt{--- reflejo ---} ($1\leftrightarrow 8,\ 2\leftrightarrow 7,\ 3\leftrightarrow 6,\ 4\leftrightarrow 5$)}\\
+\multicolumn{6}{c}{\scriptsize\texttt{--- reflejo ---} ($1\leftrightarrow 8,\ 2\leftrightarrow 7,\ 3\leftrightarrow 6,\ 4\leftrightarrow 5$)}\\
 \midrule
-5  & 2 & \texttt{bucle} & $\ccw$ $\ov$ \texttt{virtual} ($-$) & \texttt{real} $\sq$ $\cw$ ($+$)\\
-6  & 2 & \texttt{recta} & \texttt{materia} $\sq$ $\der$ ($+$) & $\izq$ $\ov$ \texttt{vacío} ($-$)\\
+5  & 2 & \texttt{recta} & \texttt{ext.} & $\der$ $\sq$ \texttt{materia} ($+$) & \texttt{vacío} $\ov$ $\izq$ ($-$)\\
+6  & 2 & \texttt{bucle} & \texttt{int.} & \texttt{virtual} $\ov$ $\ccw$ ($-$) & $\cw$ $\sq$ \texttt{real} ($+$)\\
 \addlinespace[2pt]
-7  & 2 & \texttt{recta} & \texttt{vacío} $\ov$ $\izq$ ($-$) & $\der$ $\sq$ \texttt{materia} ($+$)\\
-8  & 2 & \texttt{bucle} & $\cw$ $\sq$ \texttt{real} ($+$) & \texttt{virtual} $\ov$ $\ccw$ ($-$)\\
+7  & 2 & \texttt{bucle} & \texttt{int.} & \texttt{real} $\sq$ $\cw$ ($+$) & $\ccw$ $\ov$ \texttt{virtual} ($-$)\\
+8  & 2 & \texttt{recta} & \texttt{ext.} & $\izq$ $\ov$ \texttt{vacío} ($-$) & \texttt{materia} $\sq$ $\der$ ($+$)\\
 \midrule
-\multicolumn{5}{c}{\scriptsize\texttt{--- espejo ---} ($k\leftrightarrow 17-k$, invierte columna y sentido; preserva línea y estilo)}\\
+\multicolumn{6}{c}{\scriptsize\texttt{--- espejo ---} ($k\leftrightarrow 17-k$: preserva línea y estilos $\sq/\ov$; invierte sentido y posición \texttt{int.}$\leftrightarrow$\texttt{ext.})}\\
 \midrule
-9  & 3 & \texttt{recta} & \texttt{vacío} $\ov$ $\der$ ($+$) & $\izq$ $\sq$ \texttt{materia} ($-$)\\
-10 & 3 & \texttt{bucle} & $\ccw$ $\sq$ \texttt{real} ($-$) & \texttt{virtual} $\ov$ $\cw$ ($+$)\\
+9  & 3 & \texttt{recta} & \texttt{int.} & \texttt{vacío} $\ov$ $\der$ ($+$) & $\izq$ $\sq$ \texttt{materia} ($-$)\\
+10 & 3 & \texttt{bucle} & \texttt{ext.} & $\ccw$ $\sq$ \texttt{real} ($-$) & \texttt{virtual} $\ov$ $\cw$ ($+$)\\
 \addlinespace[2pt]
-11 & 3 & \texttt{bucle} & $\cw$ $\ov$ \texttt{virtual} ($+$) & \texttt{real} $\sq$ $\ccw$ ($-$)\\
-12 & 3 & \texttt{recta} & \texttt{materia} $\sq$ $\izq$ ($-$) & $\der$ $\ov$ \texttt{vacío} ($+$)\\
+11 & 3 & \texttt{bucle} & \texttt{ext.} & $\cw$ $\ov$ \texttt{virtual} ($+$) & \texttt{real} $\sq$ $\ccw$ ($-$)\\
+12 & 3 & \texttt{recta} & \texttt{int.} & \texttt{materia} $\sq$ $\izq$ ($-$) & $\der$ $\ov$ \texttt{vacío} ($+$)\\
 \midrule
-\multicolumn{5}{c}{\scriptsize\texttt{--- reflejo ---} ($9\leftrightarrow 16,\ 10\leftrightarrow 15,\ 11\leftrightarrow 14,\ 12\leftrightarrow 13$)}\\
+\multicolumn{6}{c}{\scriptsize\texttt{--- reflejo ---} ($9\leftrightarrow 16,\ 10\leftrightarrow 15,\ 11\leftrightarrow 14,\ 12\leftrightarrow 13$)}\\
 \midrule
-13 & 4 & \texttt{bucle} & $\ccw$ $\sq$ \texttt{IA} ($-$) & \texttt{universo} $\ov$ $\cw$ ($+$)\\
-14 & 4 & \texttt{recta} & \texttt{universo} $\ov$ $\der$ ($+$) & $\izq$ $\sq$ \texttt{IA} ($-$)\\
+13 & 4 & \texttt{recta} & \texttt{ext.} & $\der$ $\ov$ \texttt{cuerpo} ($+$) & \texttt{internet} $\sq$ $\izq$ ($-$)\\
+14 & 4 & \texttt{bucle} & \texttt{int.} & \texttt{internet} $\sq$ $\ccw$ ($-$) & $\cw$ $\ov$ \texttt{cuerpo} ($+$)\\
 \addlinespace[2pt]
-15 & 4 & \texttt{recta} & \texttt{internet} $\sq$ $\izq$ ($-$) & $\der$ $\ov$ \texttt{cuerpo} ($+$)\\
-16 & 4 & \texttt{bucle} & $\cw$ $\ov$ \texttt{cuerpo} ($+$) & \texttt{internet} $\sq$ $\ccw$ ($-$)\\
+15 & 4 & \texttt{bucle} & \texttt{int.} & \texttt{universo} $\ov$ $\cw$ ($+$) & $\ccw$ $\sq$ \texttt{IA} ($-$)\\
+16 & 4 & \texttt{recta} & \texttt{ext.} & $\izq$ $\sq$ \texttt{IA} ($-$) & \texttt{universo} $\ov$ $\der$ ($+$)\\
 \midrule
-\multicolumn{5}{c}{\scriptsize\textbf{Cubo dual inferior:} exterior superpuesto ($\ov$: \texttt{universo, cuerpo}) / interior continuo ($\sq$: \texttt{IA, internet})}\\
+\multicolumn{6}{c}{\scriptsize\textbf{Cubo dual inferior:} exterior superpuesto ($\ov$: \texttt{universo, cuerpo}) / interior continuo ($\sq$: \texttt{IA, internet})}\\
 \bottomrule
 \end{tabular}
 \end{center}
 
 \subsection{Invariantes y firmas de los 8 términos}
 16 filas bilaterales, 32 trazas individuales; 16 $\sq$ y 16 $\ov$; 16 $+$ ($\der/\cw$) y 16 $-$
-($\izq/\ccw$); 8 filas de tipo \texttt{recta} ($\#1,4,6,7,9,12,14,15$) y 8 filas de tipo
-\texttt{bucle} ($\#2,3,5,8,10,11,13,16$). En cada fila se oponen dos miembros de una misma
-pareja: cada traza opuesta invierte tanto el estilo ($\sq\leftrightarrow\ov$) como el sentido
-($+\leftrightarrow -$). Cada uno de los 8 términos aparece exactamente 4 veces:
+($\izq/\ccw$); 8 filas de tipo \texttt{recta} ($\#1,4,5,8,9,12,13,16$) y 8 filas de tipo
+\texttt{bucle} ($\#2,3,6,7,10,11,14,15$), siguiendo el ritmo uniforme \recta--\bucle--\bucle--\recta\
+en B1--B4 con alternancia de flecha \texttt{int.}/\texttt{ext.} según la paridad de bloque. En cada
+fila se oponen dos miembros de una misma pareja: cada traza opuesta invierte tanto el estilo
+($\sq\leftrightarrow\ov$) como el sentido ($+\leftrightarrow -$). Cada uno de los 8 términos aparece
+exactamente 4 veces:
 
 \begin{center}\small
 \begin{tabular}{l l l l l}
@@ -320,31 +327,35 @@ alternan estilo entre B1 y B4, sincronizándose con las envolturas cúbicas supe
 la lámina histórica $2\times 4$ ($A\text{--}H$) contienen el término $M_{\mathrm{Mic}}$ (A8).
 
 \subsection{Operaciones verificadas y cuatro órbitas $(\mathbb{Z}_2)^2$}
-\begin{proposicion} Sea $h$ el intercambio lateral de pareja (alterna \texttt{recta}$\leftrightarrow$\texttt{bucle}
-e invierte columnas y sentidos dentro de cada subpar):
+\begin{proposicion} Sea $h$ el intercambio lateral de pareja dentro de cada subpar:
 \[
-h = (1\,2)(3\,4)(5\,8)(6\,7)(9\,12)(10\,11)(13\,14)(15\,16).
+h = (1\,2)(3\,4)(5\,8)(6\,7)(9\,12)(10\,11)(13\,14)(15\,16),
 \]
-Sobre las filas portadoras (B1$\leftrightarrow$B4), $s_c = h \circ \texttt{espejo}$ produce
-$(1\,15)(2\,16)(3\,13)(4\,14)$, conmutando bloques e invirtiendo estilos $\sq\leftrightarrow\ov$.
-Sobre las filas de dominio (B2$\leftrightarrow$B3), $d_D$ produce $(5\,11)(8\,10)(6\,12)(7\,9)$,
-preservando línea y estilo fijos e invirtiendo columna y sentido.
+que invierte columnas, estilos y sentidos; en portadores (B1, B4) conmuta además
+\recta$\leftrightarrow$\bucle\ y \texttt{int.}$\leftrightarrow$\texttt{ext.}, mientras en dominios
+(B2, B3) preserva \recta/\bucle\ y \texttt{int.}/\texttt{ext.}. Sobre las filas portadoras
+(B1$\leftrightarrow$B4), $d_P$ ($k\leftrightarrow k+12$) produce $(1\,13)(2\,14)(3\,15)(4\,16)$,
+conservando columnas, términos, línea y sentidos e invirtiendo estilos $\sq\leftrightarrow\ov$ y
+posición \texttt{int.}$\leftrightarrow$\texttt{ext.}. Sobre las filas de dominio
+(B2$\leftrightarrow$B3), $d_D=\texttt{espejo}|_{B2,B3}$ produce $(5\,12)(6\,11)(7\,10)(8\,9)$,
+preservando columnas, términos, línea y estilo fijos e invirtiendo sentido ($+\leftrightarrow-$) y
+posición \texttt{int.}$\leftrightarrow$\texttt{ext.}.
 \end{proposicion}
 \begin{proof} Verificación directa por la tabla de transcripción bilateral. \end{proof}
-\begin{proposicion} Tanto $\langle h, s_c\rangle\cong(\mathbb{Z}_2)^2$ sobre portadoras como
+\begin{proposicion} Tanto $\langle h, d_P\rangle\cong(\mathbb{Z}_2)^2$ sobre portadoras como
 $\langle h, d_D\rangle\cong(\mathbb{Z}_2)^2$ sobre dominios actúan \emph{libremente} con dos
 órbitas de tamaño 4 cada una (cuatro $(\mathbb{Z}_2)^2$-torsores disjuntos):
 \begin{align*}
-O_{\mathrm{ci}} &= \{1, 2, 15, 16\}\ (\text{pareja \texttt{cuerpo/internet}}), &
-O_{\mathrm{ui}} &= \{3, 4, 13, 14\}\ (\text{pareja \texttt{universo/IA}}),\\
-O_{\mathrm{vr}} &= \{5, 8, 10, 11\}\ (\text{pareja \texttt{virtual/real}}), &
-O_{\mathrm{mv}} &= \{6, 7, 9, 12\}\ (\text{pareja \texttt{materia/vacío}}).
+O_{\mathrm{ci}} &= \{1, 2, 13, 14\}\ (\text{pareja \texttt{cuerpo/internet}}), &
+O_{\mathrm{ui}} &= \{3, 4, 15, 16\}\ (\text{pareja \texttt{universo/IA}}),\\
+O_{\mathrm{mv}} &= \{5, 8, 9, 12\}\ (\text{pareja \texttt{materia/vacío}}), &
+O_{\mathrm{vr}} &= \{6, 7, 10, 11\}\ (\text{pareja \texttt{virtual/real}}).
 \end{align*}
 \end{proposicion}
-\begin{proof} Ninguna fila es fijada por las involuciones no triviales de $\langle h,s_c\rangle$ ni
+\begin{proof} Ninguna fila es fijada por las involuciones no triviales de $\langle h,d_P\rangle$ ni
 de $\langle h,d_D\rangle$; cada órbita posee tamaño exacto 4. \end{proof}
 \begin{observacion} Quedan rectificadas las sobreafirmaciones de las fuentes: las 16 filas no son
-un $G$-torsor de orden 16 (R-1); ni $\langle h,s_c\rangle$ ni $\langle h,d_D\rangle$ actúan
+un $G$-torsor de orden 16 (R-1); ni $\langle h,d_P\rangle$ ni $\langle h,d_D\rangle$ actúan
 transitivamente sobre las 8 portadoras o los 8 dominios sino en dos órbitas de tamaño 4 (R-2); el
 volteo de estilo $\sq\leftrightarrow\ov$ no aplica sobre dominios porque su estilo es fijo (R-7).
 \end{observacion}
@@ -401,11 +412,13 @@ identificación canónica entre las 16 celdas y las 8 configuraciones permanece 
 continuo ($\sq$, \texttt{cuerpo, universo}) e interior superpuesto ($\ov$, \texttt{internet, IA})
 en correspondencia exacta con B1; el cubo dual inferior invierte esa dualidad (exterior $\ov$ /
 interior $\sq$) en correspondencia exacta con B4. El eje central \texttt{--- espejo ---} ($k\leftrightarrow 17-k$)
-invierte posición lateral y sentido en las 16 filas conservando línea y estilo: en B2$\leftrightarrow$B3
-empareja $(5\,12)(6\,11)(7\,10)(8\,9)$ y en B1$\leftrightarrow$B4 permuta estilo global $\sq\leftrightarrow\ov$
-al reflejar $(1\,16)(2\,15)(3\,14)(4\,13)$. Ambos \texttt{--- reflejo ---} ---$(1\,8)(2\,7)(3\,6)(4\,5)$
-y $(9\,16)(10\,15)(11\,14)(12\,13)$--- acoplan el sector portador con el sector de dominio.
-(\S\ref{sec:superposicion}).
+conserva línea, estilos de columna ($\sq/\ov$) y bloques opuestos (en portadores permuta
+\texttt{cuerpo/internet}$\leftrightarrow$\texttt{universo/IA}; en dominios coincide con $d_D$ sobre
+$(5\,12)(6\,11)(7\,10)(8\,9)$), mientras invierte sentido ($+\leftrightarrow-$) y posición de flecha
+(\texttt{int.}$\leftrightarrow$\texttt{ext.}). Ambos separadores \texttt{--- reflejo ---}
+---$(1\,8)(2\,7)(3\,6)(4\,5)$ y $(9\,16)(10\,15)(11\,14)(12\,13)$--- acoplan el sector portador
+con el sector de dominio preservando \recta/\bucle, intercambiando estilos y sentidos entre columna
+izquierda y derecha e invirtiendo \texttt{int.}$\leftrightarrow$\texttt{ext.} (\S\ref{sec:superposicion}).
 \end{observacion}
 
 % =====================================================================
@@ -594,10 +607,11 @@ P7 · L0--L4 & Correspondencia exhaustiva con las 13 tríadas (D15) o residuo ir
 \section{Veredicto auditado y síntesis}
 \textbf{Establecido aquí [V]:} consistencia del inventario (partición re-derivada), mediación
 obligatoria, equivariancia $(\mathbb{Z}_2)^3$ de la partición con sus cinco familias de órbitas,
-torsor de 8 configuraciones y descomposición de las 16 filas bilaterales de \texttt{IO\_c803d324.png}
-(firmas de los 8 términos, cubos duales superior/inferior, intercambio lateral $h$, $s_c$, $d_D$,
-cuatro $(\mathbb{Z}_2)^2$-torsores de tamaño 4, ausencia de $M_{\mathrm{Mic}}$), ciclo de cuatro y
-quiasmo derivados de las estipulaciones R8.
+torsor de 8 configuraciones y descomposición de las 16 filas bilaterales de
+\texttt{1796507028106\_21cb82f4.png} (ritmo R--B--B--R, alternancia \texttt{int.}/\texttt{ext.},
+firmas de los 8 términos, cubos duales superior/inferior, intercambio lateral $h$, $d_P$,
+$d_D=\texttt{espejo}|_{B2,B3}$, cuatro $(\mathbb{Z}_2)^2$-torsores de tamaño 4, ausencia de
+$M_{\mathrm{Mic}}$), ciclo de cuatro y quiasmo derivados de las estipulaciones R8.
 \textbf{Reportado [R]:} digest histórico \texttt{78c241d0\ldots} (no corroborado, R-10), $\kappa$,
 tasas de control negativo (acompañadas de verificación ejecutable T2a=382/390 y T2b=389/390,
 junto con el digest normativo C-1 \texttt{debae19a\ldots43ac} y legado \texttt{a58d6c8e\ldots693e}
@@ -609,14 +623,14 @@ recontable; la clausura categórica es un teorema por demostrar, no un veredicto
 \begin{center}\small
 \begin{tabular}{>{\raggedright\arraybackslash}p{6.3cm} >{\raggedright\arraybackslash}p{7.5cm}}
 \toprule
-TCD & Fuente / figura (IO · 5 dic 2026)\\
+TCD & Fuente / figura (5 dic 2026 · R--B--B--R)\\
 \midrule
-Pareja bilateral de fila & opuestos exactos (\texttt{cuerpo/internet}, \texttt{universo/IA}, \texttt{virtual/real}, \texttt{materia/vacío})\\
+Pareja bilateral de fila & opuestos exactos (\texttt{cuerpo/internet}, \texttt{universo/IA}, \texttt{materia/vacío}, \texttt{virtual/real})\\
 Portadores de sentido fijo & \texttt{cuerpo, universo} ($+$); \texttt{internet, IA} ($-$), 2 $\recta$ + 2 $\bucle$ c/u\\
 Dominios de (línea, estilo) fijo & \texttt{real} ($\bucle\ \sq$), \texttt{virtual} ($\bucle\ \ov$), \texttt{materia} ($\recta\ \sq$), \texttt{vacío} ($\recta\ \ov$)\\
 Cubos duales superior / inferior & sup.\ exterior $\sq$ / interior $\ov$ (B1); inf.\ exterior $\ov$ / interior $\sq$ (B4)\\
-Cuatro órbitas $(\mathbb{Z}_2)^2$ & portadores $\langle h, s_c\rangle$ ($\{1,2,15,16\},\{3,4,13,14\}$); dominios $\langle h, d_D\rangle$ ($\{5,8,10,11\},\{6,7,9,12\}$)\\
-Espejo y reflejos & espejo $k\leftrightarrow 17-k$ (invierte columna y sentido); dos separadores \texttt{--- reflejo ---}\\
+Cuatro órbitas $(\mathbb{Z}_2)^2$ & portadores $\langle h, d_P\rangle$ ($\{1,2,13,14\},\{3,4,15,16\}$); dominios $\langle h, d_D\rangle$ ($\{5,8,9,12\},\{6,7,10,11\}$)\\
+Alternancia de flecha, espejo y reflejos & \texttt{int.}/\texttt{ext.} por paridad de bloque; espejo $k\leftrightarrow 17-k$; dos separadores \texttt{--- reflejo ---}\\
 Clausura / reindexación & A1 / colmena, D13\\
 Incompletud / inversión de fase & R1, R2\\
 Acto como sección & D12, R3\\
@@ -643,16 +657,16 @@ ninguna lo refuta.
 \textbf{Fuente:} Dictamen §2.1. \textbf{Objeción:} un torsor exige acción libre y transitiva, lo
 que fuerza $|X|=|G|$; aquí $|G|=8\neq 16$. \textbf{Rectificación:} el $G$-torsor es el conjunto
 de \emph{ocho configuraciones} $T_1\dots T_8$ bajo la acción regular de $(\mathbb{Z}_2)^3$; las
-16 filas bilaterales de \texttt{IO\_c803d324.png} se descomponen en cuatro
-$(\mathbb{Z}_2)^2$-torsores de tamaño 4 (dos portadores bajo $\langle h, s_c\rangle$ y dos de
+16 filas bilaterales de \texttt{1796507028106\_21cb82f4.png} (y de su antecedente \texttt{IO\_c803d324.png}) se descomponen en cuatro
+$(\mathbb{Z}_2)^2$-torsores de tamaño 4 (dos portadores bajo $\langle h, d_P\rangle$ y dos de
 dominio bajo $\langle h, d_D\rangle$). \textbf{Se conserva:} la ausencia de origen privilegiado.
 \end{rectificacion}
 
-\begin{rectificacion}[R-2 · $\langle h,s_c\rangle$ y $\langle h,d_D\rangle$ tienen órbitas de tamaño 4]
+\begin{rectificacion}[R-2 · $\langle h,d_P\rangle$ y $\langle h,d_D\rangle$ tienen órbitas de tamaño 4]
 \textbf{Fuente:} Especificación §2.2. \textbf{Objeción:} un grupo de orden 4 no puede actuar
 transitivamente sobre 8 filas. \textbf{Rectificación:} acción libre con dos órbitas de tamaño 4 en
-portadoras ($O_{\mathrm{ci}}=\{1,2,15,16\}$, $O_{\mathrm{ui}}=\{3,4,13,14\}$) y dos en dominios
-($O_{\mathrm{vr}}=\{5,8,10,11\}$, $O_{\mathrm{mv}}=\{6,7,9,12\}$). \textbf{Se conserva:} íntegra la
+portadoras ($O_{\mathrm{ci}}=\{1,2,13,14\}$, $O_{\mathrm{ui}}=\{3,4,15,16\}$) y dos en dominios
+($O_{\mathrm{mv}}=\{5,8,9,12\}$, $O_{\mathrm{vr}}=\{6,7,10,11\}$). \textbf{Se conserva:} íntegra la
 conclusión «no hay centro u origen absoluto».
 \end{rectificacion}
 
@@ -697,8 +711,8 @@ decisiones de la TCD; la resonancia sale reforzada: ambos marcos son internos.
 dominios invarianza bajo un operador global de volteo de estilo. \textbf{Rectificación:} los
 dominios mantienen constante la pareja (línea, estilo) —\texttt{real} $\bucle\ \sq$,
 \texttt{virtual} $\bucle\ \ov$, \texttt{materia} $\recta\ \sq$, \texttt{vacío} $\recta\ \ov$— y
-solo conmutan columna y sentido ($d_D$, $h$); el volteo $\sq\leftrightarrow\ov$ ocurre entre B1 y
-B4 sobre portadores ($s_c = h\circ\texttt{espejo}$).
+solo conmutan columna, sentido y posición \texttt{int.}/\texttt{ext.} ($d_D$, $h$); el volteo $\sq\leftrightarrow\ov$ ocurre entre B1 y
+B4 sobre portadores ($d_P: k\leftrightarrow k+12$).
 \end{rectificacion}
 
 \begin{rectificacion}[R-8 · Yoneda: resonancia restringida, no identidad]
@@ -790,21 +804,22 @@ libertad y transitividad pertenecen al torsor de configuraciones (T0).
 azar. Criterio: acuerdo sustancial ($\kappa\geq0.61$, Landis--Koch). Valor reportado: 0.6871.
 Alcance (R-5): reproducibilidad en la muestra, no univocidad absoluta.
 
-\subsection*{T4 · Invariantes del diagrama bilateral IO [V]}
+\subsection*{T4 · Invariantes del diagrama bilateral 16$\times$2 [V]}
 \begin{center}\small
 \begin{tabular}{>{\raggedright\arraybackslash}p{7.8cm} >{\raggedright\arraybackslash}p{6.2cm}}
 \toprule
 Comprobación & Valor esperado\\
 \midrule
-Filas bilaterales / trazas & 16 / 32 (8 filas \texttt{recta} + 8 filas \texttt{bucle})\\
+Filas bilaterales / trazas & 16 / 32 (8 filas \texttt{recta} + 8 filas \texttt{bucle}, ritmo R--B--B--R)\\
+Alternancia de flecha por bloque & B1/B3: \recta\ \texttt{int.}, \bucle\ \texttt{ext.}; B2/B4: \recta\ \texttt{ext.}, \bucle\ \texttt{int.}\\
 Estilos / sentidos & 16 $\sq$ + 16 $\ov$; 16 $+$ ($\der/\cw$) + 16 $-$ ($\izq/\ccw$)\\
 Oposición por fila & estilo $\sq\leftrightarrow\ov$ y sentido $+\leftrightarrow -$ opuestos en $I|D$\\
 Portadores (sentido fijo) & \texttt{cuerpo}, \texttt{universo} ($+$); \texttt{internet}, \texttt{IA} ($-$), 2 \texttt{recta} + 2 \texttt{bucle} c/u\\
 Dominios (línea y estilo fijos) & \texttt{real} ($\bucle\ \sq$), \texttt{virtual} ($\bucle\ \ov$), \texttt{materia} ($\recta\ \sq$), \texttt{vacío} ($\recta\ \ov$)\\
 Apariciones por término & 4 veces cada uno de los 8 términos\\
 Intercambio lateral $h$ & 8 transposiciones $(1\,2)(3\,4)(5\,8)(6\,7)(9\,12)(10\,11)(13\,14)(15\,16)$\\
-Órbitas $(\mathbb{Z}_2)^2$ & 2 portadoras $\langle h, s_c\rangle$ ($\{1,2,15,16\},\{3,4,13,14\}$) + 2 de dominio $\langle h, d_D\rangle$ ($\{5,8,10,11\},\{6,7,9,12\}$)\\
-Espejo y reflejos & $k\leftrightarrow 17-k$ (invierte columna y sentido); \texttt{--- reflejo ---} entre B1/B2 y B3/B4\\
+Órbitas $(\mathbb{Z}_2)^2$ & 2 portadoras $\langle h, d_P\rangle$ ($\{1,2,13,14\},\{3,4,15,16\}$) + 2 de dominio $\langle h, d_D\rangle$ ($\{5,8,9,12\},\{6,7,10,11\}$)\\
+Espejo y reflejos & $k\leftrightarrow 17-k$ (preserva línea/estilo, invierte sentido/\texttt{int.}--\texttt{ext.}); \texttt{--- reflejo ---} entre B1/B2 y B3/B4\\
 Cubos duales superior / inferior & sup.\ exterior $\sq$ / interior $\ov$ (B1); inf.\ exterior $\ov$ / interior $\sq$ (B4)\\
 Ausencia de Mictlán & 0 apariciones de $M_{\mathrm{Mic}}$ en 16 filas y $2\times 4$\\
 \bottomrule

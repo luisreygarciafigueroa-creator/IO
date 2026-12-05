@@ -277,6 +277,7 @@ interface TesseractResponse {
     title: string;
     source: string;
     twoLinesIoAssetPath?: string;
+    twoLinesPriorIoAssetPath?: string;
     twoLinesMixedAssetPath?: string;
     cleanAssetPath?: string;
     cleanPrior13LrgfAssetPath?: string;
@@ -1538,9 +1539,20 @@ export default function App() {
                     target="_blank"
                     rel="noreferrer"
                     className="px-2 py-0.5 rounded border bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-200 border-cyan-400/50 font-semibold transition"
-                    title="Figura 2 · IO (5 dic 2026): Lámina bilateral canónica (16 filas × 2 columnas con cubos duales exterior/interior)"
+                    title="Figura 2 (5 dic 2026): Lámina bilateral canónica (16 filas × 2 columnas, ritmo R-B-B-R con cubos duales exterior/interior)"
                   >
-                    Fig. 2 · IO (5 dic)
+                    Fig. 2 · Bilateral (5 dic · R-B-B-R)
+                  </a>
+                )}
+                {tesseractData.instruction.twoLinesPriorIoAssetPath && (
+                  <a
+                    href={tesseractData.instruction.twoLinesPriorIoAssetPath}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="px-2 py-0.5 rounded border bg-slate-800/80 hover:bg-slate-700 text-slate-300 border-slate-700 transition"
+                    title="Lámina IO previa (5 dic 2026): diagrama bilateral 16×2 anterior con flechas opuestas"
+                  >
+                    IO previo (5 dic)
                   </a>
                 )}
                 {tesseractData.instruction.twoLinesMixedAssetPath && (
@@ -1723,7 +1735,7 @@ export default function App() {
                     <figure className="bg-slate-950/80 border border-cyan-400/50 rounded-xl p-3 space-y-2">
                       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                         <span className="font-mono font-semibold text-cyan-300">
-                          Figura 2 · IO (5 dic 2026) · 16×2 Bilateral
+                          Figura 2 · Lámina (5 dic) · 16×2 R-B-B-R
                         </span>
                         <a
                           href={tesseractData.instruction.twoLinesIoAssetPath}
@@ -1742,12 +1754,25 @@ export default function App() {
                       >
                         <img
                           src={tesseractData.instruction.twoLinesIoAssetPath}
-                          alt="Figura 2 bilateral IO — 16 filas por 2 columnas con cubos duales superior e inferior (5 de diciembre de 2026)"
+                          alt="Figura 2 bilateral — 16 filas por 2 columnas en ritmo uniforme R-B-B-R con cubos duales superior e inferior (5 de diciembre de 2026)"
                           className="w-full h-auto max-h-64 object-contain mx-auto rounded"
                         />
                       </a>
                       <figcaption className="text-[11px] text-slate-400 leading-relaxed">
-                        Lámina bilateral vigente: 16 filas × 2 columnas (32 trazas = 16 ⧠ + 16 ⿻) encuadradas entre cubo dual superior (⧠/⿻) e inferior (⿻/⧠).
+                        Lámina bilateral vigente: 16 filas × 2 columnas (32 trazas = 16 ⧠ + 16 ⿻) en ritmo uniforme R-B-B-R entre cubo dual superior (⧠/⿻) e inferior (⿻/⧠).
+                        {tesseractData.instruction.twoLinesPriorIoAssetPath && (
+                          <>
+                            {' '}
+                            <a
+                              href={tesseractData.instruction.twoLinesPriorIoAssetPath}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="font-mono text-slate-300 hover:text-cyan-300 underline"
+                            >
+                              IO previo ↗
+                            </a>
+                          </>
+                        )}
                       </figcaption>
                     </figure>
                   )}
@@ -1939,11 +1964,15 @@ export default function App() {
                   );
                 };
 
-                const renderSideContent = (side: TwoLineCell['left'], lineType: TwoLineCell['lineType'], column: 'left' | 'right') => {
+                const renderSideContent = (
+                  side: TwoLineCell['left'],
+                  arrowPlacement: TwoLineCell['arrowPlacement'],
+                  column: 'left' | 'right'
+                ) => {
                   const glyphClass = side.style === 'continua' ? 'text-slate-100' : 'text-cyan-300';
                   const arrowClass = side.sense === 'fwd' ? 'text-emerald-300' : 'text-amber-300';
                   if (column === 'left') {
-                    return lineType === 'recta' ? (
+                    return arrowPlacement === 'inner' ? (
                       <span className="inline-flex items-center justify-end gap-1 sm:gap-1.5 font-mono text-[11px] sm:text-[13px] tabular-nums w-full">
                         <span className="text-slate-100 font-medium">{side.label}</span>
                         <span className={glyphClass}>{side.styleGlyph}</span>
@@ -1957,7 +1986,7 @@ export default function App() {
                       </span>
                     );
                   }
-                  return lineType === 'recta' ? (
+                  return arrowPlacement === 'inner' ? (
                     <span className="inline-flex items-center justify-start gap-1 sm:gap-1.5 font-mono text-[11px] sm:text-[13px] tabular-nums w-full">
                       <span className={arrowClass}>{side.arrow}</span>
                       <span className={glyphClass}>{side.styleGlyph}</span>
@@ -1975,7 +2004,7 @@ export default function App() {
                 return (
                   <section
                     data-testid="two-lines-explorer"
-                    aria-label="Explorador de Figura 2 IO — Diagrama bilateral de 16 filas y 2 cubos duales"
+                    aria-label="Explorador de Figura 2 — Diagrama bilateral de 16 filas (R-B-B-R) y 2 cubos duales"
                     className="bg-slate-950/85 border border-cyan-500/35 rounded-xl p-4 sm:p-5 space-y-5"
                   >
                     <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4 border-b border-slate-800/80 pb-4">
@@ -1990,7 +2019,7 @@ export default function App() {
                           </span>
                           <span className="text-slate-600" aria-hidden="true">·</span>
                           <span className="text-slate-300">
-                            {twoLines.verification.verified ? 'h, reflejo, espejo y 4 órbitas (Z₂)² verificados' : 'En revisión'}
+                            {twoLines.verification.verified ? 'h, d_P/d_D, reflejo, espejo y alternancia verificados' : 'En revisión'}
                           </span>
                         </div>
                         <p className="text-xs text-slate-300 leading-relaxed">
@@ -2029,11 +2058,11 @@ export default function App() {
                     <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
                       <div className="xl:col-span-7 space-y-3 min-w-0">
                         <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-slate-400">
-                          <span>Diagrama bilateral IO (pulsa una fila para recorrer h, s_c / d_D, reflejo y espejo)</span>
+                          <span>Diagrama bilateral 16×2 (pulsa una fila para recorrer h, d_P / d_D, reflejo y espejo)</span>
                           <div className="flex flex-wrap items-center gap-3 text-[10.5px]">
                             <span className="text-cyan-300">Activa</span>
                             <span className="text-emerald-300">h lateral</span>
-                            <span className="text-amber-300">s_c / d_D</span>
+                            <span className="text-amber-300">d_P / d_D</span>
                             <span className="text-violet-300">Espejo</span>
                             <span className="text-sky-300">Reflejo</span>
                           </div>
@@ -2068,7 +2097,7 @@ export default function App() {
                             const roleTags: string[] = [];
                             if (isSelected) roleTags.push('Activa');
                             if (isH) roleTags.push('h');
-                            if (isCross) roleTags.push(cell.pairKind === 'portador' ? 's_c' : 'd_D');
+                            if (isCross) roleTags.push(cell.pairKind === 'portador' ? 'd_P' : 'd_D');
                             if (isEspejo) roleTags.push('Espejo');
                             if (isReflejo) roleTags.push('Reflejo');
 
@@ -2098,19 +2127,21 @@ export default function App() {
                                     #{String(cell.id).padStart(2, '0')}
                                   </span>
                                   <span className="min-w-0 pr-0.5 sm:pr-1">
-                                    {renderSideContent(cell.left, cell.lineType, 'left')}
+                                    {renderSideContent(cell.left, cell.arrowPlacement, 'left')}
                                   </span>
                                   <span className="h-5 w-px bg-slate-700/80" aria-hidden="true" />
                                   <span className="min-w-0 pl-0.5 sm:pl-1">
-                                    {renderSideContent(cell.right, cell.lineType, 'right')}
+                                    {renderSideContent(cell.right, cell.arrowPlacement, 'right')}
                                   </span>
-                                  <span className="hidden sm:inline-block font-mono text-[10px] text-right min-w-[3.75rem] whitespace-nowrap">
+                                  <span className="hidden sm:inline-block font-mono text-[10px] text-right min-w-[4.5rem] whitespace-nowrap">
                                     {roleTags.length > 0 ? (
                                       <span className={isSelected ? 'text-cyan-300 font-semibold' : isH ? 'text-emerald-300' : isCross ? 'text-amber-300' : isEspejo ? 'text-violet-300' : 'text-sky-300'}>
                                         {roleTags.join(' · ')}
                                       </span>
                                     ) : (
-                                      <span className="text-slate-600">{cell.lineType}</span>
+                                      <span className="text-slate-600">
+                                        {cell.lineType} · {cell.arrowPlacement === 'inner' ? 'int.' : 'ext.'}
+                                      </span>
                                     )}
                                   </span>
                                 </button>
@@ -2164,7 +2195,8 @@ export default function App() {
                             Fila #{activeCell.id} · {activeCell.blockLabel}
                           </span>
                           <span className="font-mono text-[10.5px] text-slate-300 whitespace-nowrap">
-                            {activeCell.lineType} · {activeCell.pairKind === 'portador' ? 'portador ⟨h, s_c⟩' : 'dominio ⟨h, d_D⟩'}
+                            {activeCell.lineType} ({activeCell.arrowPlacement === 'inner' ? 'flecha int.' : 'flecha ext.'}) ·{' '}
+                            {activeCell.pairKind === 'portador' ? 'portador ⟨h, d_P⟩' : 'dominio ⟨h, d_D⟩'}
                           </span>
                         </div>
 
@@ -2172,19 +2204,25 @@ export default function App() {
                           <div className="space-y-1">
                             <div className="text-[10px] text-slate-400">Columna izquierda</div>
                             <div className="text-white font-semibold">
-                              {activeCell.left.label} {activeCell.left.styleGlyph} {activeCell.left.arrow}
+                              {activeCell.arrowPlacement === 'inner'
+                                ? `${activeCell.left.label} ${activeCell.left.styleGlyph} ${activeCell.left.arrow}`
+                                : `${activeCell.left.arrow} ${activeCell.left.styleGlyph} ${activeCell.left.label}`}
                             </div>
                             <div className="text-[10.5px] text-slate-400">
-                              {activeCell.left.style} · sentido {activeCell.left.sense === 'fwd' ? '+' : '−'}
+                              {activeCell.left.style} · sentido {activeCell.left.sense === 'fwd' ? '+' : '−'} · flecha{' '}
+                              {activeCell.arrowPlacement === 'inner' ? 'interior' : 'exterior'}
                             </div>
                           </div>
                           <div className="space-y-1 border-l border-slate-800 pl-3">
                             <div className="text-[10px] text-slate-400">Columna derecha</div>
                             <div className="text-emerald-200 font-semibold">
-                              {activeCell.right.arrow} {activeCell.right.styleGlyph} {activeCell.right.label}
+                              {activeCell.arrowPlacement === 'inner'
+                                ? `${activeCell.right.arrow} ${activeCell.right.styleGlyph} ${activeCell.right.label}`
+                                : `${activeCell.right.label} ${activeCell.right.styleGlyph} ${activeCell.right.arrow}`}
                             </div>
                             <div className="text-[10.5px] text-slate-400">
-                              {activeCell.right.style} · sentido {activeCell.right.sense === 'fwd' ? '+' : '−'}
+                              {activeCell.right.style} · sentido {activeCell.right.sense === 'fwd' ? '+' : '−'} · flecha{' '}
+                              {activeCell.arrowPlacement === 'inner' ? 'interior' : 'exterior'}
                             </div>
                           </div>
                         </div>
@@ -2213,7 +2251,7 @@ export default function App() {
                             >
                               <div className="flex items-center justify-between gap-2">
                                 <span className="font-semibold">
-                                  {activeCell.pairKind === 'portador' ? 's_c = h ∘ espejo →' : 'd_D (dominios fijos) →'} #{crossTarget.id}
+                                  {activeCell.pairKind === 'portador' ? 'd_P (k ↔ k+12) →' : 'd_D (= espejo B2↔B3) →'} #{crossTarget.id}
                                 </span>
                                 <span className="tabular-nums">
                                   {crossTarget.left.label} {crossTarget.left.styleGlyph} | {crossTarget.right.styleGlyph} {crossTarget.right.label}
@@ -2279,7 +2317,7 @@ export default function App() {
                         className="bg-slate-900/75 border border-slate-800 rounded-xl p-3 space-y-2 overflow-x-auto min-w-0"
                       >
                         <div className="font-mono font-semibold text-sky-300">
-                          Firmas de los 8 términos en IO (§5.1 · Tabla TCD v1.10.0)
+                          Firmas de los 8 términos en la lámina bilateral (§5.1 · Tabla TCD v1.10.0)
                         </div>
                         <table className="w-full text-left font-mono text-[11px]">
                           <thead>
@@ -2314,7 +2352,11 @@ export default function App() {
                             4 órbitas libres (Z₂)² y cubos duales (§5.4)
                           </span>
                           <span className="font-mono text-[10px] text-emerald-300">
-                            {twoLines.verification.carrierOrbitsExact && twoLines.verification.domainOrbitsExact ? '4×4 exacto' : 'revisar'}
+                            {twoLines.verification.carrierOrbitsExact &&
+                            twoLines.verification.domainOrbitsExact &&
+                            twoLines.verification.arrowPlacementAlternationExact
+                              ? '4×4 exacto'
+                              : 'revisar'}
                           </span>
                         </div>
                         <div className="font-mono text-sky-200 [overflow-wrap:anywhere]">

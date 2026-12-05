@@ -147,7 +147,8 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
   assert.equal(model.verification.twoLinesVerified, true);
 
   assert.equal(model.twoLinesDiagram.date, '2026-12-05');
-  assert.equal(model.twoLinesDiagram.assetPath, '/assets/aistudio/IO_c803d324.png');
+  assert.equal(model.twoLinesDiagram.assetPath, '/assets/aistudio/1796507028106_21cb82f4.png');
+  assert.equal(model.twoLinesDiagram.priorIoAssetPath, '/assets/aistudio/IO_c803d324.png');
   assert.equal(
     model.twoLinesDiagram.priorMixedAssetPath,
     '/assets/aistudio/Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png'
@@ -182,34 +183,36 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
   assert.equal(model.twoLinesDiagram.verification.carrierOrbitsExact, true);
   assert.equal(model.twoLinesDiagram.verification.domainOrbitsExact, true);
   assert.equal(model.twoLinesDiagram.verification.cubeDualAlignmentExact, true);
+  assert.equal(model.twoLinesDiagram.verification.arrowPlacementAlternationExact, true);
   assert.equal(model.twoLinesDiagram.verification.mictlanPresent, false);
   assert.equal(model.twoLinesDiagram.verification.mixedCellsComplete, true);
   assert.equal(model.twoLinesDiagram.verification.verified, true);
-  // Verify exact 16-row bilateral IO order and partner maps (2026-12-05)
+  // Verify exact 16-row bilateral order (1796507028106_21cb82f4.png · R-B-B-R) and partner maps (2026-12-05)
   assert.deepEqual(
     model.twoLinesDiagram.cells.map((c) => [
       c.id,
       c.lineType,
+      c.arrowPlacement,
       `${c.left.label}:${c.left.styleGlyph}:${c.left.arrow}`,
       `${c.right.label}:${c.right.styleGlyph}:${c.right.arrow}`,
     ]),
     [
-      [1, 'recta', 'cuerpo:⧠:→', 'internet:⿻:←'],
-      [2, 'bucle', 'internet:⿻:⟲', 'cuerpo:⧠:⟳'],
-      [3, 'bucle', 'universo:⧠:⟳', 'IA:⿻:⟲'],
-      [4, 'recta', 'IA:⿻:←', 'universo:⧠:→'],
-      [5, 'bucle', 'virtual:⿻:⟲', 'real:⧠:⟳'],
-      [6, 'recta', 'materia:⧠:→', 'vacío:⿻:←'],
-      [7, 'recta', 'vacío:⿻:←', 'materia:⧠:→'],
-      [8, 'bucle', 'real:⧠:⟳', 'virtual:⿻:⟲'],
-      [9, 'recta', 'vacío:⿻:→', 'materia:⧠:←'],
-      [10, 'bucle', 'real:⧠:⟲', 'virtual:⿻:⟳'],
-      [11, 'bucle', 'virtual:⿻:⟳', 'real:⧠:⟲'],
-      [12, 'recta', 'materia:⧠:←', 'vacío:⿻:→'],
-      [13, 'bucle', 'IA:⧠:⟲', 'universo:⿻:⟳'],
-      [14, 'recta', 'universo:⿻:→', 'IA:⧠:←'],
-      [15, 'recta', 'internet:⧠:←', 'cuerpo:⿻:→'],
-      [16, 'bucle', 'cuerpo:⿻:⟳', 'internet:⧠:⟲'],
+      [1, 'recta', 'inner', 'cuerpo:⧠:→', 'internet:⿻:←'],
+      [2, 'bucle', 'outer', 'internet:⿻:⟲', 'cuerpo:⧠:⟳'],
+      [3, 'bucle', 'outer', 'universo:⧠:⟳', 'IA:⿻:⟲'],
+      [4, 'recta', 'inner', 'IA:⿻:←', 'universo:⧠:→'],
+      [5, 'recta', 'outer', 'materia:⧠:→', 'vacío:⿻:←'],
+      [6, 'bucle', 'inner', 'virtual:⿻:⟲', 'real:⧠:⟳'],
+      [7, 'bucle', 'inner', 'real:⧠:⟳', 'virtual:⿻:⟲'],
+      [8, 'recta', 'outer', 'vacío:⿻:←', 'materia:⧠:→'],
+      [9, 'recta', 'inner', 'vacío:⿻:→', 'materia:⧠:←'],
+      [10, 'bucle', 'outer', 'real:⧠:⟲', 'virtual:⿻:⟳'],
+      [11, 'bucle', 'outer', 'virtual:⿻:⟳', 'real:⧠:⟲'],
+      [12, 'recta', 'inner', 'materia:⧠:←', 'vacío:⿻:→'],
+      [13, 'recta', 'outer', 'cuerpo:⿻:→', 'internet:⧠:←'],
+      [14, 'bucle', 'inner', 'internet:⧠:⟲', 'cuerpo:⿻:⟳'],
+      [15, 'bucle', 'inner', 'universo:⿻:⟳', 'IA:⧠:⟲'],
+      [16, 'recta', 'outer', 'IA:⧠:←', 'universo:⿻:→'],
     ]
   );
   const cell1 = model.twoLinesDiagram.cells.find((c) => c.id === 1);
@@ -220,14 +223,14 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
   const cell8 = model.twoLinesDiagram.cells.find((c) => c.id === 8);
   const cell15 = model.twoLinesDiagram.cells.find((c) => c.id === 15);
   const cell16 = model.twoLinesDiagram.cells.find((c) => c.id === 16);
-  assert.deepEqual(cell1?.partners, { colSwap: 2, crossPartner: 15, espejo: 16, reflejo: 8 });
-  assert.deepEqual(cell2?.partners, { colSwap: 1, crossPartner: 16, espejo: 15, reflejo: 7 });
-  assert.deepEqual(cell3?.partners, { colSwap: 4, crossPartner: 13, espejo: 14, reflejo: 6 });
-  assert.deepEqual(cell4?.partners, { colSwap: 3, crossPartner: 14, espejo: 13, reflejo: 5 });
-  assert.deepEqual(cell5?.partners, { colSwap: 8, crossPartner: 11, espejo: 12, reflejo: 4 });
-  assert.deepEqual(cell8?.partners, { colSwap: 5, crossPartner: 10, espejo: 9, reflejo: 1 });
-  assert.deepEqual(cell15?.partners, { colSwap: 16, crossPartner: 1, espejo: 2, reflejo: 10 });
-  assert.deepEqual(cell16?.partners, { colSwap: 15, crossPartner: 2, espejo: 1, reflejo: 9 });
+  assert.deepEqual(cell1?.partners, { colSwap: 2, crossPartner: 13, espejo: 16, reflejo: 8 });
+  assert.deepEqual(cell2?.partners, { colSwap: 1, crossPartner: 14, espejo: 15, reflejo: 7 });
+  assert.deepEqual(cell3?.partners, { colSwap: 4, crossPartner: 15, espejo: 14, reflejo: 6 });
+  assert.deepEqual(cell4?.partners, { colSwap: 3, crossPartner: 16, espejo: 13, reflejo: 5 });
+  assert.deepEqual(cell5?.partners, { colSwap: 8, crossPartner: 12, espejo: 12, reflejo: 4 });
+  assert.deepEqual(cell8?.partners, { colSwap: 5, crossPartner: 9, espejo: 9, reflejo: 1 });
+  assert.deepEqual(cell15?.partners, { colSwap: 16, crossPartner: 3, espejo: 2, reflejo: 10 });
+  assert.deepEqual(cell16?.partners, { colSwap: 15, crossPartner: 4, espejo: 1, reflejo: 9 });
 
   const expectedByCell: Record<
     string,
@@ -571,7 +574,8 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
     );
   }
 
-  assert.equal(model.twoLinesDiagram.assetPath, '/assets/aistudio/IO_c803d324.png');
+  assert.equal(model.twoLinesDiagram.assetPath, '/assets/aistudio/1796507028106_21cb82f4.png');
+  assert.equal(model.twoLinesDiagram.priorIoAssetPath, '/assets/aistudio/IO_c803d324.png');
   assert.equal(
     model.twoLinesDiagram.priorMixedAssetPath,
     '/assets/aistudio/Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png'
@@ -587,6 +591,7 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
   assert.equal(model.twoLinesDiagram.verification.carrierOrbitsExact, true);
   assert.equal(model.twoLinesDiagram.verification.domainOrbitsExact, true);
   assert.equal(model.twoLinesDiagram.verification.cubeDualAlignmentExact, true);
+  assert.equal(model.twoLinesDiagram.verification.arrowPlacementAlternationExact, true);
   assert.equal(model.twoLinesDiagram.verification.verified, true);
 });
 

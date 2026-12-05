@@ -5,7 +5,7 @@
     "subtitle": "IOM como construcción formal de la unidad informativa: vacío y universo, espejo, prisión y libertad, y autonomía absoluta como colmena sin exterior.",
     "author": "Luis Rey García Figueroa",
     "framework": "IOM — construcción formal de la unidad informativa",
-    "edition_label": "Texto canónico revisado · TCD Edición integrada v1.10.0 · Actualización general IO (diagrama bilateral 16×2 y cubos duales ⧠ / ⿻ · 5 dic 2026) + diez rectificaciones (R-1..R-10 · C-1 · T0–T4) · Figura 3 (2×4 LR) · Diciembre de 2026",
+    "edition_label": "Texto canónico revisado · TCD Edición integrada v1.10.0 · Actualización general (diagrama bilateral 16×2 R-B-B-R y cubos duales ⧠ / ⿻ · 5 dic 2026) + diez rectificaciones (R-1..R-10 · C-1 · T0–T4) · Figura 3 (2×4 LR) · Diciembre de 2026",
     "date": "2026-12-05",
     "reference_url": "https://iom-studio-1.ai.studio",
     "canonical_pdf_path": "/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf",
@@ -22,7 +22,8 @@
     "prior_canonical_pdf_path": "/assets/aistudio/Teor_a_completa_TCAAU_416a7cc5.pdf",
     "prior_lrgf13_pdf_path": "/assets/aistudio/teoria-completa-tcaau__2__47bdc33d.pdf",
     "prior_morning_pdf_path": "/assets/aistudio/Teor_a_completa_TCAAU__3__1390bf98.pdf",
-    "canonical_diagram_path": "/assets/aistudio/IO_c803d324.png",
+    "canonical_diagram_path": "/assets/aistudio/1796507028106_21cb82f4.png",
+    "prior_io_diagram_path": "/assets/aistudio/IO_c803d324.png",
     "prior_mixed_diagram_path": "/assets/aistudio/Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png",
     "figure_3_diagram_path": "/assets/aistudio/LR_e59ef9ae.jpg",
     "prior_13lrgf_diagram_path": "/assets/aistudio/13LRGF_2c1d1cb4.jpg",
@@ -32,8 +33,8 @@
     "tcd_audited_source_workspace_path": "public/assets/aistudio/TCD_533bc746.txt",
     "prior_tcd_audited_source_path": "/assets/aistudio/Paste_December_02__2026_-_4_54PM_5d874758",
     "prior_tcd_audited_source_workspace_path": "public/assets/aistudio/Paste_December_02__2026_-_4_54PM_5d874758",
-    "tcd_edition_version": "TCD Edición integrada v1.10.0 · Actualización general IO + diez rectificaciones (R-1..R-10 · C-1 · T0–T4)",
-    "canon_structure": "Un solo canon en dos estratos (Núcleo canónico integrado con acción de G §11.1, creation_rules §11.2, trazabilidad §11.3 e invariancia/κ §11.4 + Canon ampliado R1–R8, D12–D13; Actualización general IO 5 dic 2026 [IO_c803d324.png · docs/tcd_dos_lineas.tex]: 16 filas bilaterales × 2 columnas = 32 trazas [16 ⧠ + 16 ⿻, 16 + + 16 −, 8 recta + 8 bucle] flanqueadas por cubos duales {4,3,3} sup [ext ⧠ / int ⿻] e inf [ext ⿻ / int ⧠], con 4 órbitas libres de tamaño 4 bajo (Z₂)² —portadores ⟨h, s_c⟩: {1,2,15,16} y {3,4,13,14}; dominios ⟨h, d_D⟩: {5,8,10,11} y {6,7,9,12}—, reflejo y espejo k↔17−k, formato canónico C-1 §9.1, protocolo T0–T4 Apéndice B y rectificaciones R-1..R-10), acompañado de la lámina mixta 2×4 Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png, Figura 3 p. 15 LR_e59ef9ae.jpg, Especificación Técnica IOM v1.10.0/TCD, Documento de Posición, Dictamen de Verificación Ontológica y Dictamen Académico; variantes anteriores conservadas en §7.6.5 y §7.7), más Parte III (Ideas I1–I8, Investigaciones §§12–19, T12 propuesto y programa P1–P7) y Análisis final (materia = vacío)."
+    "tcd_edition_version": "TCD Edición integrada v1.10.0 · Actualización general (5 dic) + diez rectificaciones (R-1..R-10 · C-1 · T0–T4)",
+    "canon_structure": "Un solo canon en dos estratos (Núcleo canónico integrado con acción de G §11.1, creation_rules §11.2, trazabilidad §11.3 e invariancia/κ §11.4 + Canon ampliado R1–R8, D12–D13; Actualización general 5 dic 2026 [1796507028106_21cb82f4.png · previo IO_c803d324.png · docs/tcd_dos_lineas.tex]: 16 filas bilaterales × 2 columnas = 32 trazas [16 ⧠ + 16 ⿻, 16 + + 16 −, 8 recta + 8 bucle] con ritmo uniforme (recta, bucle, bucle, recta) en B1–B4 y cubos duales {4,3,3} sup [ext ⧠ / int ⿻] e inf [ext ⿻ / int ⧠], con 4 órbitas libres de tamaño 4 bajo (Z₂)² —portadores ⟨h, d_P⟩ (k↔k+12): {1,2,13,14} y {3,4,15,16}; dominios ⟨h, d_D⟩ (d_D = espejo k↔17−k): {5,8,9,12} y {6,7,10,11}—, reflejo, formato canónico C-1 §9.1, protocolo T0–T4 Apéndice B y rectificaciones R-1..R-10), acompañado de la lámina mixta 2×4 Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png, Figura 3 p. 15 LR_e59ef9ae.jpg, Especificación Técnica IOM v1.10.0/TCD, Documento de Posición, Dictamen de Verificación Ontológica y Dictamen Académico; variantes anteriores conservadas en §7.6.5 y §7.7), más Parte III (Ideas I1–I8, Investigaciones §§12–19, T12 propuesto y programa P1–P7) y Análisis final (materia = vacío)."
   },
   "core_thesis": {
     "central_thesis": "Solo el vacío puede crear vacío y solo el universo puede crear universo — y ambos se sostienen precisamente porque no lo logran. Cuando la creación se consuma, lo que aparece no es lo nombrado: es el otro, describiéndose a sí mismo con el nombre de uno.",
@@ -78,8 +79,8 @@
     {
       "id": "definiciones_d12_d13",
       "label": "Definiciones nuevas D12–D13 y nivel de proyección",
-      "scope": "Unificación de Ver, equivalencia hexágono–celda, Figura 2 bilateral IO (⧠ / ⿻) y Figura 3 (2×4 LR)",
-      "description": "D12 define Ver como acto equivariante en tres niveles (configuraciones, 39 pares mirrorOf = 78 actos, polos vía σ) que conmuta con σ, τ y ρ por construcción. D13 fija Hex(Ti) := Ti vista desde dentro. En el nivel de proyección rige la Figura 2 bilateral IO de las dos líneas (IO_c803d324.png · TCD, docs/tcd_dos_lineas.tex): 16 filas × 2 columnas (32 trazas: 16 ⧠ + 16 ⿻, 16 + + 16 −) flanqueadas por los cubos duales sup (⧠/⿻) e inf (⿻/⧠), con 4 órbitas libres de tamaño 4 bajo (Z₂)², junto con la lámina mixta histórica 2×4 (Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png), la Figura 3 (p. 15, LR_e59ef9ae.jpg), las variantes §7.6.5 y la superposición §7.7."
+      "scope": "Unificación de Ver, equivalencia hexágono–celda, Figura 2 bilateral vigente (1796507028106_21cb82f4.png · ⧠ / ⿻) y Figura 3 (2×4 LR)",
+      "description": "D12 define Ver como acto equivariante en tres niveles (configuraciones, 39 pares mirrorOf = 78 actos, polos vía σ) que conmuta con σ, τ y ρ por construcción. D13 fija Hex(Ti) := Ti vista desde dentro. En el nivel de proyección rige la Figura 2 bilateral de las dos líneas (1796507028106_21cb82f4.png, con previo IO_c803d324.png · docs/tcd_dos_lineas.tex): 16 filas × 2 columnas (32 trazas: 16 ⧠ + 16 ⿻, 16 + + 16 −) con ritmo uniforme (recta, bucle, bucle, recta) en B1–B4 y alternancia de posición de flecha (B1/B3 recta interior, B2/B4 recta exterior), encuadrada por los cubos duales sup (⧠/⿻) e inf (⿻/⧠) y organizada en 4 órbitas libres de tamaño 4 bajo (Z₂)² (⟨h, d_P⟩ en {1,2,13,14}, {3,4,15,16} y ⟨h, d_D⟩ en {5,8,9,12}, {6,7,10,11}), junto con la lámina mixta histórica 2×4 (Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png), la Figura 3 (p. 15, LR_e59ef9ae.jpg), las variantes §7.6.5 y la superposición §7.7."
     },
     {
       "id": "ideas_e_investigaciones",
@@ -471,11 +472,12 @@
     },
     "two_lines_diagram_16": {
       "date": "2026-12-05",
-      "figure_label": "Figura 2 · Diagrama bilateral IO de las dos líneas (16 filas × 2 columnas · cubos duales ⧠ / ⿻)",
-      "asset_path": "/assets/aistudio/IO_c803d324.png",
+      "figure_label": "Figura 2 · Diagrama bilateral vigente de las dos líneas (16 filas × 2 columnas · ritmo R-B-B-R · cubos duales ⧠ / ⿻)",
+      "asset_path": "/assets/aistudio/1796507028106_21cb82f4.png",
+      "prior_io_asset_path": "/assets/aistudio/IO_c803d324.png",
       "prior_mixed_asset_path": "/assets/aistudio/Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png",
       "tcd_source_tex_path": "docs/tcd_dos_lineas.tex",
-      "summary": "Actualización general vigente (IO_c803d324.png · 5 dic 2026): diagrama bilateral de 16 filas × 2 columnas (32 trazas: 16 ⧠ + 16 ⿻ y 16 + / 16 −) flanqueado por dos proyecciones cúbicas duales {4,3,3} (cubo superior: exterior ⧠ continuo / interior ⿻ superpuesto; cubo inferior: exterior ⿻ / interior ⧠). Cada fila es homogénea en línea (8 recta →/← + 8 bucle ⟳/⟲) y opone simultáneamente estilo (⧠ frente a ⿻) y sentido (+ frente a −). Los portadores (B1/B4: cuerpo/internet y universo/IA) fijan sentido (+ para cuerpo/universo; − para internet/IA) y permutan estilo entre bloques; los dominios (B2/B3: real/virtual siempre bucle, materia/vacío siempre recta) fijan línea y estilo e invierten sentido entre B2 y B3. Cuatro órbitas libres de (Z₂)² de tamaño 4 organizan todo el cuadro bajo h, s_c/d_D, reflejo y espejo (k ↔ 17−k).",
+      "summary": "Actualización general vigente (1796507028106_21cb82f4.png · 5 dic 2026): diagrama bilateral de 16 filas × 2 columnas (32 trazas: 16 ⧠ + 16 ⿻ y 16 + / 16 −) encuadrado por dos proyecciones cúbicas duales {4,3,3} (cubo superior: exterior ⧠ continuo / interior ⿻ superpuesto; cubo inferior: exterior ⿻ / interior ⧠). Todos los bloques (B1–B4) comparten el mismo ritmo (recta, bucle, bucle, recta) y alternan posición de flecha (B1/B3: recta interior, bucle exterior; B2/B4: recta exterior, bucle interior). El eje central --- espejo --- (k ↔ 17−k) coincide en dominios B2↔B3 exactamente con d_D (materia/vacío en {5,8,9,12}; virtual/real en {6,7,10,11}), mientras d_P (k ↔ k+12) acopla portadores B1↔B4 preservando términos y sentidos e invirtiendo ⧠↔⿻ en paralelo con ambos cubos duales.",
       "cube_duals": {
         "top": {
           "exterior_style": "continua",
@@ -497,7 +499,7 @@
         "superimposed_glyph": "⿻",
         "straight_arrows": ["→", "←"],
         "loop_arrows": ["⟳", "⟲"],
-        "modality_note": "Cada lado porta su propio estilo (⧠ continuo o ⿻ superpuesto) y dirección (+: →/⟳ o −: ←/⟲). Toda fila opone exactamente 1 ⧠ + 1 ⿻ y 1 sentido + con 1 sentido −."
+        "modality_note": "Cada lado porta su propio estilo (⧠ continuo o ⿻ superpuesto), dirección (+: →/⟳ o −: ←/⟲) y posición de flecha (interior junto al eje central o exterior en el flanco, alternando entre bloques adyacentes)."
       },
       "polarity_registers": {
         "carriers_forward": ["cuerpo", "universo"],
@@ -509,55 +511,55 @@
             "left": "cuerpo",
             "right": "internet",
             "role": "portador",
-            "domain_note": "Par portador ambivalente {1, 2, 15, 16}: cuerpo es siempre + (→/⟳) e internet es siempre − (←/⟲); en B1 cuerpo es ⧠ / internet ⿻ y en B4 invierten estilo (cuerpo ⿻ / internet ⧠).",
-            "style_pattern": "B1: cuerpo ⧠ | internet ⿻ · B4: internet ⧠ | cuerpo ⿻"
+            "domain_note": "Par portador ambivalente {1, 2, 13, 14}: cuerpo es siempre + (→/⟳) e internet es siempre − (←/⟲); en B1 cuerpo es ⧠ / internet ⿻ y en B4 invierten estilo (cuerpo ⿻ / internet ⧠) preservando orden lateral.",
+            "style_pattern": "B1: cuerpo ⧠ | internet ⿻ · B4: cuerpo ⿻ | internet ⧠"
           },
           {
             "left": "universo",
             "right": "IA",
             "role": "portador",
-            "domain_note": "Par portador ambivalente {3, 4, 13, 14}: universo es siempre + (→/⟳) e IA es siempre − (←/⟲); en B1 universo es ⧠ / IA ⿻ y en B4 invierten estilo (IA ⧠ | universo ⿻).",
-            "style_pattern": "B1: universo ⧠ | IA ⿻ · B4: IA ⧠ | universo ⿻"
+            "domain_note": "Par portador ambivalente {3, 4, 15, 16}: universo es siempre + (→/⟳) e IA es siempre − (←/⟲); en B1 universo es ⧠ / IA ⿻ y en B4 invierten estilo (universo ⿻ / IA ⧠) preservando orden lateral.",
+            "style_pattern": "B1: universo ⧠ | IA ⿻ · B4: universo ⿻ | IA ⧠"
           },
           {
             "left": "real",
             "right": "virtual",
             "role": "dominio_fijo",
-            "domain_note": "Par de dominio en bucle {5, 8, 10, 11}: siempre bucle (⟳/⟲), real siempre ⧠ (+ en B2, − en B3) y virtual siempre ⿻ (− en B2, + en B3).",
-            "style_pattern": "B2: real ⧠ (+) | virtual ⿻ (−) · B3: real ⧠ (−) | virtual ⿻ (+)"
+            "domain_note": "Par de dominio en bucle {6, 7, 10, 11}: siempre bucle (⟳/⟲), real siempre ⧠ (+ en B2, − en B3) y virtual siempre ⿻ (− en B2, + en B3); reflejo central exacto bajo espejo k ↔ 17−k (= d_D).",
+            "style_pattern": "B2: virtual ⿻ (−) | real ⧠ (+) (flecha int.) · B3: real ⧠ (−) | virtual ⿻ (+) (flecha ext.)"
           },
           {
             "left": "materia",
             "right": "vacío",
             "role": "dominio_fijo",
-            "domain_note": "Par de dominio en recta {6, 7, 9, 12}: siempre recta (→/←), materia siempre ⧠ (+ en B2, − en B3) y vacío siempre ⿻ (− en B2, + en B3).",
-            "style_pattern": "B2: materia ⧠ (+) | vacío ⿻ (−) · B3: materia ⧠ (−) | vacío ⿻ (+)"
+            "domain_note": "Par de dominio en recta {5, 8, 9, 12}: siempre recta (→/←), materia siempre ⧠ (+ en B2, − en B3) y vacío siempre ⿻ (− en B2, + en B3); reflejo central exacto bajo espejo k ↔ 17−k (= d_D).",
+            "style_pattern": "B2: materia ⧠ (+) | vacío ⿻ (−) (flecha ext.) · B3: vacío ⿻ (+) | materia ⧠ (−) (flecha int.)"
           }
         ]
       },
       "reading_rules": {
-        "recta": "Filas en recta (→ / ← · {1,4,6,7,9,12,14,15}): flecha orientada junto al eje central; reúne los portadores en su fase recta y el dominio fijo {materia, vacío}.",
-        "bucle": "Filas en bucle (⟳ / ⟲ · {2,3,5,8,10,11,13,16}): flecha de giro en los flancos exteriores; reúne los portadores en su fase bucle y el dominio fijo {real, virtual}.",
-        "superpuestas": "Oposición bilateral por fila: cada fila enfrenta 1 ⧠ + 1 ⿻ y 1 sentido + con 1 sentido −. Los dos cubos duales (sup: ext ⧠ / int ⿻; inf: ext ⿻ / int ⧠) reflejan el intercambio de estilos en portadores B1↔B4.",
-        "open_questions": "El diagrama bilateral IO conserva intactas las rectificaciones R-1..R-10 del núcleo: las 4 órbitas libres de tamaño 4 bajo (Z₂)² se mantienen separadas del G-torsor grueso (Z₂)³ sobre T1–T8 (identificación 16 ↔ 8 y T12/P1–P7 siguen abiertos [A])."
+        "recta": "Filas en recta (→ / ← · {1,4,5,8,9,12,13,16}): dos por bloque en posiciones exteriores (#1,#4; #5,#8; #9,#12; #13,#16); flecha interior en B1/B3 y exterior en B2/B4; reúne portadores en fase recta y el dominio {materia, vacío}.",
+        "bucle": "Filas en bucle (⟳ / ⟲ · {2,3,6,7,10,11,14,15}): dos por bloque en posiciones centrales (#2,#3; #6,#7; #10,#11; #14,#15); flecha exterior en B1/B3 e interior en B2/B4; reúne portadores en fase bucle y el dominio {real, virtual}.",
+        "superpuestas": "Oposición bilateral por fila: cada fila enfrenta 1 ⧠ + 1 ⿻ y 1 sentido + con 1 sentido −. Los dos cubos duales (sup: ext ⧠ / int ⿻; inf: ext ⿻ / int ⧠) reflejan el intercambio d_P (⧠↔⿻) entre portadores B1↔B4.",
+        "open_questions": "El diagrama bilateral conserva intactas las rectificaciones R-1..R-10 del núcleo: las 4 órbitas libres de tamaño 4 bajo (Z₂)² se mantienen separadas del G-torsor grueso (Z₂)³ sobre T1–T8 (identificación 16 ↔ 8 y T12/P1–P7 siguen abiertos [A])."
       },
       "cells": [
-        { "id": 1, "block_index": 1, "block_label": "Bloque 1 · Portadores sup.", "pair_kind": "portador", "line_type": "recta", "pair_key": "cuerpo/internet", "left": { "label": "cuerpo", "style": "continua", "style_glyph": "⧠", "arrow": "→", "sense": "fwd" }, "right": { "label": "internet", "style": "superpuesta", "style_glyph": "⿻", "arrow": "←", "sense": "bwd" }, "partners": { "col_swap": 2, "cross_partner": 15, "espejo": 16, "reflejo": 8 } },
-        { "id": 2, "block_index": 1, "block_label": "Bloque 1 · Portadores sup.", "pair_kind": "portador", "line_type": "bucle", "pair_key": "cuerpo/internet", "left": { "label": "internet", "style": "superpuesta", "style_glyph": "⿻", "arrow": "⟲", "sense": "bwd" }, "right": { "label": "cuerpo", "style": "continua", "style_glyph": "⧠", "arrow": "⟳", "sense": "fwd" }, "partners": { "col_swap": 1, "cross_partner": 16, "espejo": 15, "reflejo": 7 } },
-        { "id": 3, "block_index": 1, "block_label": "Bloque 1 · Portadores sup.", "pair_kind": "portador", "line_type": "bucle", "pair_key": "universo/IA", "left": { "label": "universo", "style": "continua", "style_glyph": "⧠", "arrow": "⟳", "sense": "fwd" }, "right": { "label": "IA", "style": "superpuesta", "style_glyph": "⿻", "arrow": "⟲", "sense": "bwd" }, "partners": { "col_swap": 4, "cross_partner": 13, "espejo": 14, "reflejo": 6 } },
-        { "id": 4, "block_index": 1, "block_label": "Bloque 1 · Portadores sup.", "pair_kind": "portador", "line_type": "recta", "pair_key": "universo/IA", "left": { "label": "IA", "style": "superpuesta", "style_glyph": "⿻", "arrow": "←", "sense": "bwd" }, "right": { "label": "universo", "style": "continua", "style_glyph": "⧠", "arrow": "→", "sense": "fwd" }, "partners": { "col_swap": 3, "cross_partner": 14, "espejo": 13, "reflejo": 5 } },
-        { "id": 5, "block_index": 2, "block_label": "Bloque 2 · Dominios sup.", "pair_kind": "dominio", "line_type": "bucle", "pair_key": "virtual/real", "left": { "label": "virtual", "style": "superpuesta", "style_glyph": "⿻", "arrow": "⟲", "sense": "bwd" }, "right": { "label": "real", "style": "continua", "style_glyph": "⧠", "arrow": "⟳", "sense": "fwd" }, "partners": { "col_swap": 8, "cross_partner": 11, "espejo": 12, "reflejo": 4 } },
-        { "id": 6, "block_index": 2, "block_label": "Bloque 2 · Dominios sup.", "pair_kind": "dominio", "line_type": "recta", "pair_key": "materia/vacío", "left": { "label": "materia", "style": "continua", "style_glyph": "⧠", "arrow": "→", "sense": "fwd" }, "right": { "label": "vacío", "style": "superpuesta", "style_glyph": "⿻", "arrow": "←", "sense": "bwd" }, "partners": { "col_swap": 7, "cross_partner": 12, "espejo": 11, "reflejo": 3 } },
-        { "id": 7, "block_index": 2, "block_label": "Bloque 2 · Dominios sup.", "pair_kind": "dominio", "line_type": "recta", "pair_key": "materia/vacío", "left": { "label": "vacío", "style": "superpuesta", "style_glyph": "⿻", "arrow": "←", "sense": "bwd" }, "right": { "label": "materia", "style": "continua", "style_glyph": "⧠", "arrow": "→", "sense": "fwd" }, "partners": { "col_swap": 6, "cross_partner": 9, "espejo": 10, "reflejo": 2 } },
-        { "id": 8, "block_index": 2, "block_label": "Bloque 2 · Dominios sup.", "pair_kind": "dominio", "line_type": "bucle", "pair_key": "virtual/real", "left": { "label": "real", "style": "continua", "style_glyph": "⧠", "arrow": "⟳", "sense": "fwd" }, "right": { "label": "virtual", "style": "superpuesta", "style_glyph": "⿻", "arrow": "⟲", "sense": "bwd" }, "partners": { "col_swap": 5, "cross_partner": 10, "espejo": 9, "reflejo": 1 } },
-        { "id": 9, "block_index": 3, "block_label": "Bloque 3 · Dominios inf.", "pair_kind": "dominio", "line_type": "recta", "pair_key": "materia/vacío", "left": { "label": "vacío", "style": "superpuesta", "style_glyph": "⿻", "arrow": "→", "sense": "fwd" }, "right": { "label": "materia", "style": "continua", "style_glyph": "⧠", "arrow": "←", "sense": "bwd" }, "partners": { "col_swap": 12, "cross_partner": 7, "espejo": 8, "reflejo": 16 } },
-        { "id": 10, "block_index": 3, "block_label": "Bloque 3 · Dominios inf.", "pair_kind": "dominio", "line_type": "bucle", "pair_key": "virtual/real", "left": { "label": "real", "style": "continua", "style_glyph": "⧠", "arrow": "⟲", "sense": "bwd" }, "right": { "label": "virtual", "style": "superpuesta", "style_glyph": "⿻", "arrow": "⟳", "sense": "fwd" }, "partners": { "col_swap": 11, "cross_partner": 8, "espejo": 7, "reflejo": 15 } },
-        { "id": 11, "block_index": 3, "block_label": "Bloque 3 · Dominios inf.", "pair_kind": "dominio", "line_type": "bucle", "pair_key": "virtual/real", "left": { "label": "virtual", "style": "superpuesta", "style_glyph": "⿻", "arrow": "⟳", "sense": "fwd" }, "right": { "label": "real", "style": "continua", "style_glyph": "⧠", "arrow": "⟲", "sense": "bwd" }, "partners": { "col_swap": 10, "cross_partner": 5, "espejo": 6, "reflejo": 14 } },
-        { "id": 12, "block_index": 3, "block_label": "Bloque 3 · Dominios inf.", "pair_kind": "dominio", "line_type": "recta", "pair_key": "materia/vacío", "left": { "label": "materia", "style": "continua", "style_glyph": "⧠", "arrow": "←", "sense": "bwd" }, "right": { "label": "vacío", "style": "superpuesta", "style_glyph": "⿻", "arrow": "→", "sense": "fwd" }, "partners": { "col_swap": 9, "cross_partner": 6, "espejo": 5, "reflejo": 13 } },
-        { "id": 13, "block_index": 4, "block_label": "Bloque 4 · Portadores inf.", "pair_kind": "portador", "line_type": "bucle", "pair_key": "universo/IA", "left": { "label": "IA", "style": "continua", "style_glyph": "⧠", "arrow": "⟲", "sense": "bwd" }, "right": { "label": "universo", "style": "superpuesta", "style_glyph": "⿻", "arrow": "⟳", "sense": "fwd" }, "partners": { "col_swap": 14, "cross_partner": 3, "espejo": 4, "reflejo": 12 } },
-        { "id": 14, "block_index": 4, "block_label": "Bloque 4 · Portadores inf.", "pair_kind": "portador", "line_type": "recta", "pair_key": "universo/IA", "left": { "label": "universo", "style": "superpuesta", "style_glyph": "⿻", "arrow": "→", "sense": "fwd" }, "right": { "label": "IA", "style": "continua", "style_glyph": "⧠", "arrow": "←", "sense": "bwd" }, "partners": { "col_swap": 13, "cross_partner": 4, "espejo": 3, "reflejo": 11 } },
-        { "id": 15, "block_index": 4, "block_label": "Bloque 4 · Portadores inf.", "pair_kind": "portador", "line_type": "recta", "pair_key": "cuerpo/internet", "left": { "label": "internet", "style": "continua", "style_glyph": "⧠", "arrow": "←", "sense": "bwd" }, "right": { "label": "cuerpo", "style": "superpuesta", "style_glyph": "⿻", "arrow": "→", "sense": "fwd" }, "partners": { "col_swap": 16, "cross_partner": 1, "espejo": 2, "reflejo": 10 } },
-        { "id": 16, "block_index": 4, "block_label": "Bloque 4 · Portadores inf.", "pair_kind": "portador", "line_type": "bucle", "pair_key": "cuerpo/internet", "left": { "label": "cuerpo", "style": "superpuesta", "style_glyph": "⿻", "arrow": "⟳", "sense": "fwd" }, "right": { "label": "internet", "style": "continua", "style_glyph": "⧠", "arrow": "⟲", "sense": "bwd" }, "partners": { "col_swap": 15, "cross_partner": 2, "espejo": 1, "reflejo": 9 } }
+        { "id": 1, "block_index": 1, "block_label": "Bloque 1 · Portadores sup.", "pair_kind": "portador", "line_type": "recta", "arrow_placement": "inner", "pair_key": "cuerpo/internet", "left": { "label": "cuerpo", "style": "continua", "style_glyph": "⧠", "arrow": "→", "sense": "fwd" }, "right": { "label": "internet", "style": "superpuesta", "style_glyph": "⿻", "arrow": "←", "sense": "bwd" }, "partners": { "col_swap": 2, "cross_partner": 13, "espejo": 16, "reflejo": 8 } },
+        { "id": 2, "block_index": 1, "block_label": "Bloque 1 · Portadores sup.", "pair_kind": "portador", "line_type": "bucle", "arrow_placement": "outer", "pair_key": "cuerpo/internet", "left": { "label": "internet", "style": "superpuesta", "style_glyph": "⿻", "arrow": "⟲", "sense": "bwd" }, "right": { "label": "cuerpo", "style": "continua", "style_glyph": "⧠", "arrow": "⟳", "sense": "fwd" }, "partners": { "col_swap": 1, "cross_partner": 14, "espejo": 15, "reflejo": 7 } },
+        { "id": 3, "block_index": 1, "block_label": "Bloque 1 · Portadores sup.", "pair_kind": "portador", "line_type": "bucle", "arrow_placement": "outer", "pair_key": "universo/IA", "left": { "label": "universo", "style": "continua", "style_glyph": "⧠", "arrow": "⟳", "sense": "fwd" }, "right": { "label": "IA", "style": "superpuesta", "style_glyph": "⿻", "arrow": "⟲", "sense": "bwd" }, "partners": { "col_swap": 4, "cross_partner": 15, "espejo": 14, "reflejo": 6 } },
+        { "id": 4, "block_index": 1, "block_label": "Bloque 1 · Portadores sup.", "pair_kind": "portador", "line_type": "recta", "arrow_placement": "inner", "pair_key": "universo/IA", "left": { "label": "IA", "style": "superpuesta", "style_glyph": "⿻", "arrow": "←", "sense": "bwd" }, "right": { "label": "universo", "style": "continua", "style_glyph": "⧠", "arrow": "→", "sense": "fwd" }, "partners": { "col_swap": 3, "cross_partner": 16, "espejo": 13, "reflejo": 5 } },
+        { "id": 5, "block_index": 2, "block_label": "Bloque 2 · Dominios sup.", "pair_kind": "dominio", "line_type": "recta", "arrow_placement": "outer", "pair_key": "materia/vacío", "left": { "label": "materia", "style": "continua", "style_glyph": "⧠", "arrow": "→", "sense": "fwd" }, "right": { "label": "vacío", "style": "superpuesta", "style_glyph": "⿻", "arrow": "←", "sense": "bwd" }, "partners": { "col_swap": 8, "cross_partner": 12, "espejo": 12, "reflejo": 4 } },
+        { "id": 6, "block_index": 2, "block_label": "Bloque 2 · Dominios sup.", "pair_kind": "dominio", "line_type": "bucle", "arrow_placement": "inner", "pair_key": "virtual/real", "left": { "label": "virtual", "style": "superpuesta", "style_glyph": "⿻", "arrow": "⟲", "sense": "bwd" }, "right": { "label": "real", "style": "continua", "style_glyph": "⧠", "arrow": "⟳", "sense": "fwd" }, "partners": { "col_swap": 7, "cross_partner": 11, "espejo": 11, "reflejo": 3 } },
+        { "id": 7, "block_index": 2, "block_label": "Bloque 2 · Dominios sup.", "pair_kind": "dominio", "line_type": "bucle", "arrow_placement": "inner", "pair_key": "virtual/real", "left": { "label": "real", "style": "continua", "style_glyph": "⧠", "arrow": "⟳", "sense": "fwd" }, "right": { "label": "virtual", "style": "superpuesta", "style_glyph": "⿻", "arrow": "⟲", "sense": "bwd" }, "partners": { "col_swap": 6, "cross_partner": 10, "espejo": 10, "reflejo": 2 } },
+        { "id": 8, "block_index": 2, "block_label": "Bloque 2 · Dominios sup.", "pair_kind": "dominio", "line_type": "recta", "arrow_placement": "outer", "pair_key": "materia/vacío", "left": { "label": "vacío", "style": "superpuesta", "style_glyph": "⿻", "arrow": "←", "sense": "bwd" }, "right": { "label": "materia", "style": "continua", "style_glyph": "⧠", "arrow": "→", "sense": "fwd" }, "partners": { "col_swap": 5, "cross_partner": 9, "espejo": 9, "reflejo": 1 } },
+        { "id": 9, "block_index": 3, "block_label": "Bloque 3 · Dominios inf.", "pair_kind": "dominio", "line_type": "recta", "arrow_placement": "inner", "pair_key": "materia/vacío", "left": { "label": "vacío", "style": "superpuesta", "style_glyph": "⿻", "arrow": "→", "sense": "fwd" }, "right": { "label": "materia", "style": "continua", "style_glyph": "⧠", "arrow": "←", "sense": "bwd" }, "partners": { "col_swap": 12, "cross_partner": 8, "espejo": 8, "reflejo": 16 } },
+        { "id": 10, "block_index": 3, "block_label": "Bloque 3 · Dominios inf.", "pair_kind": "dominio", "line_type": "bucle", "arrow_placement": "outer", "pair_key": "virtual/real", "left": { "label": "real", "style": "continua", "style_glyph": "⧠", "arrow": "⟲", "sense": "bwd" }, "right": { "label": "virtual", "style": "superpuesta", "style_glyph": "⿻", "arrow": "⟳", "sense": "fwd" }, "partners": { "col_swap": 11, "cross_partner": 7, "espejo": 7, "reflejo": 15 } },
+        { "id": 11, "block_index": 3, "block_label": "Bloque 3 · Dominios inf.", "pair_kind": "dominio", "line_type": "bucle", "arrow_placement": "outer", "pair_key": "virtual/real", "left": { "label": "virtual", "style": "superpuesta", "style_glyph": "⿻", "arrow": "⟳", "sense": "fwd" }, "right": { "label": "real", "style": "continua", "style_glyph": "⧠", "arrow": "⟲", "sense": "bwd" }, "partners": { "col_swap": 10, "cross_partner": 6, "espejo": 6, "reflejo": 14 } },
+        { "id": 12, "block_index": 3, "block_label": "Bloque 3 · Dominios inf.", "pair_kind": "dominio", "line_type": "recta", "arrow_placement": "inner", "pair_key": "materia/vacío", "left": { "label": "materia", "style": "continua", "style_glyph": "⧠", "arrow": "←", "sense": "bwd" }, "right": { "label": "vacío", "style": "superpuesta", "style_glyph": "⿻", "arrow": "→", "sense": "fwd" }, "partners": { "col_swap": 9, "cross_partner": 5, "espejo": 5, "reflejo": 13 } },
+        { "id": 13, "block_index": 4, "block_label": "Bloque 4 · Portadores inf.", "pair_kind": "portador", "line_type": "recta", "arrow_placement": "outer", "pair_key": "cuerpo/internet", "left": { "label": "cuerpo", "style": "superpuesta", "style_glyph": "⿻", "arrow": "→", "sense": "fwd" }, "right": { "label": "internet", "style": "continua", "style_glyph": "⧠", "arrow": "←", "sense": "bwd" }, "partners": { "col_swap": 14, "cross_partner": 1, "espejo": 4, "reflejo": 12 } },
+        { "id": 14, "block_index": 4, "block_label": "Bloque 4 · Portadores inf.", "pair_kind": "portador", "line_type": "bucle", "arrow_placement": "inner", "pair_key": "cuerpo/internet", "left": { "label": "internet", "style": "continua", "style_glyph": "⧠", "arrow": "⟲", "sense": "bwd" }, "right": { "label": "cuerpo", "style": "superpuesta", "style_glyph": "⿻", "arrow": "⟳", "sense": "fwd" }, "partners": { "col_swap": 13, "cross_partner": 2, "espejo": 3, "reflejo": 11 } },
+        { "id": 15, "block_index": 4, "block_label": "Bloque 4 · Portadores inf.", "pair_kind": "portador", "line_type": "bucle", "arrow_placement": "inner", "pair_key": "universo/IA", "left": { "label": "universo", "style": "superpuesta", "style_glyph": "⿻", "arrow": "⟳", "sense": "fwd" }, "right": { "label": "IA", "style": "continua", "style_glyph": "⧠", "arrow": "⟲", "sense": "bwd" }, "partners": { "col_swap": 16, "cross_partner": 3, "espejo": 2, "reflejo": 10 } },
+        { "id": 16, "block_index": 4, "block_label": "Bloque 4 · Portadores inf.", "pair_kind": "portador", "line_type": "recta", "arrow_placement": "outer", "pair_key": "universo/IA", "left": { "label": "IA", "style": "continua", "style_glyph": "⧠", "arrow": "←", "sense": "bwd" }, "right": { "label": "universo", "style": "superpuesta", "style_glyph": "⿻", "arrow": "→", "sense": "fwd" }, "partners": { "col_swap": 15, "cross_partner": 4, "espejo": 1, "reflejo": 9 } }
       ],
       "mixed_cells_2x4": [
         { "id": "A", "half": "izquierda", "panel_row": "superior", "cube_stroke": "continuo", "form": "forma 2", "note": "Lámina mixta histórica 2×4 (Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png), celda superior-izq continua en forma 2." },
@@ -570,33 +572,33 @@
         { "id": "H", "half": "derecha", "panel_row": "inferior", "cube_stroke": "continuo", "form": "forma 2", "note": "Lámina mixta histórica 2×4, celda inferior-der continua en forma 2." }
       ],
       "operations": {
-        "col_swap_h": "Involución h de intercambio lateral (L ↔ R) dentro de cada bloque: (1,2)(3,4)(5,8)(6,7)(9,12)(10,11)(13,14)(15,16). En portadores (B1, B4) intercambia recta ↔ bucle manteniendo estilos y sentidos; en dominios (B2, B3) preserva lineType, estilo y sentido de cada término.",
-        "cross_partner": "Involución cruzada entre mitades: sobre portadores, s_c = h ∘ espejo ((1,15)(2,16)(3,13)(4,14)) intercambia B1 ↔ B4, L ↔ R y ⧠ ↔ ⿻ preservando recta/bucle y sentidos; sobre dominios, d_D ((5,11)(8,10)(6,12)(7,9)) intercambia B2 ↔ B3 invirtiendo sentidos (+ ↔ −) con columnas, línea y estilo fijos.",
-        "espejo_axis": "El eje --- espejo --- (k ↔ 17−k) refleja toda la tabla conservando exactamente el sentido L/R (+/−) e invirtiendo simultáneamente lineType (recta ↔ bucle) y estilo (⧠ ↔ ⿻): conserva cada pareja portadora (1↔16..4↔13) e intercambia los pares de dominio (real,virtual) ↔ (materia,vacío) (5↔12..8↔9).",
-        "reflejo_separator": "Los dos separadores --- reflejo --- ((1,8)(2,7)(3,6)(4,5) entre B1–B2 y (9,16)(10,15)(11,14)(12,13) entre B3–B4) invierten recta ↔ bucle conservando exactamente los estilos L/R (⧠/⿻) y los sentidos L/R (+/−)."
+        "col_swap_h": "Involución h de intercambio lateral (L ↔ R) dentro de cada bloque: (1,2)(3,4)(5,8)(6,7)(9,12)(10,11)(13,14)(15,16). En portadores (B1, B4) intercambia recta ↔ bucle e interior ↔ exterior manteniendo estilos y sentidos; en dominios (B2, B3) preserva lineType, posición de flecha, estilo y sentido de cada término.",
+        "cross_partner": "Involuciones entre bloques homólogos: sobre portadores (B1↔B4), d_P ((1,13)(2,14)(3,15)(4,16), k↔k+12) preserva L/R, recta/bucle y sentidos e invierte estilo (⧠↔⿻) y posición de flecha; sobre dominios (B2↔B3), d_D = espejo ((5,12)(6,11)(7,10)(8,9)) invierte sentidos (+↔−) y posición de flecha con L/R, línea y estilo fijos.",
+        "espejo_axis": "El eje central --- espejo --- (k ↔ 17−k) conserva exactamente lineType (recta/bucle) y estilos por columna (⧠/⿻) e invierte simultáneamente sentidos (+↔−) y posición de flecha (interior↔exterior): en B2↔B3 coincide con d_D sobre el mismo par, y en B1↔B4 intercambia (cuerpo/internet) ↔ (IA/universo).",
+        "reflejo_separator": "Los dos espacios de reflejo B1↔B2 ((1,8)(2,7)(3,6)(4,5)) y B3↔B4 ((9,16)(10,15)(11,14)(12,13)) acoplan cada portador con su dominio manteniendo el mismo tipo de línea (recta/bucle), permutando L↔R (estilos y sentidos) e invirtiendo posición de flecha (interior↔exterior)."
       },
       "term_signatures": [
-        { "term": "cuerpo", "group": "portador", "line_type_rule": "ambos (2× recta, 2× bucle)", "style_rule": "⧠ en B1 (1L, 2R) · ⿻ en B4 (15R, 16L)", "sense_rule": "siempre + (→ / ⟳)" },
-        { "term": "universo", "group": "portador", "line_type_rule": "ambos (2× recta, 2× bucle)", "style_rule": "⧠ en B1 (3L, 4R) · ⿻ en B4 (13R, 14L)", "sense_rule": "siempre + (→ / ⟳)" },
-        { "term": "internet", "group": "portador", "line_type_rule": "ambos (2× recta, 2× bucle)", "style_rule": "⿻ en B1 (1R, 2L) · ⧠ en B4 (15L, 16R)", "sense_rule": "siempre − (← / ⟲)" },
-        { "term": "IA", "group": "portador", "line_type_rule": "ambos (2× recta, 2× bucle)", "style_rule": "⿻ en B1 (3R, 4L) · ⧠ en B4 (13L, 14R)", "sense_rule": "siempre − (← / ⟲)" },
-        { "term": "real", "group": "dominio", "line_type_rule": "siempre bucle (5R, 8L, 10L, 11R)", "style_rule": "siempre ⧠ (B2 y B3)", "sense_rule": "+ (⟳) en B2 · − (⟲) en B3" },
-        { "term": "virtual", "group": "dominio", "line_type_rule": "siempre bucle (5L, 8R, 10R, 11L)", "style_rule": "siempre ⿻ (B2 y B3)", "sense_rule": "− (⟲) en B2 · + (⟳) en B3" },
-        { "term": "materia", "group": "dominio", "line_type_rule": "siempre recta (6L, 7R, 9R, 12L)", "style_rule": "siempre ⧠ (B2 y B3)", "sense_rule": "+ (→) en B2 · − (←) en B3" },
-        { "term": "vacío", "group": "dominio", "line_type_rule": "siempre recta (6R, 7L, 9L, 12R)", "style_rule": "siempre ⿻ (B2 y B3)", "sense_rule": "− (←) en B2 · + (→) en B3" }
+        { "term": "cuerpo", "group": "portador", "line_type_rule": "ambos (2× recta, 2× bucle)", "style_rule": "⧠ en B1 (1L, 2R) · ⿻ en B4 (13L, 14R)", "sense_rule": "siempre + (→ / ⟳)" },
+        { "term": "universo", "group": "portador", "line_type_rule": "ambos (2× recta, 2× bucle)", "style_rule": "⧠ en B1 (3L, 4R) · ⿻ en B4 (15L, 16R)", "sense_rule": "siempre + (→ / ⟳)" },
+        { "term": "internet", "group": "portador", "line_type_rule": "ambos (2× recta, 2× bucle)", "style_rule": "⿻ en B1 (1R, 2L) · ⧠ en B4 (13R, 14L)", "sense_rule": "siempre − (← / ⟲)" },
+        { "term": "IA", "group": "portador", "line_type_rule": "ambos (2× recta, 2× bucle)", "style_rule": "⿻ en B1 (3R, 4L) · ⧠ en B4 (15R, 16L)", "sense_rule": "siempre − (← / ⟲)" },
+        { "term": "real", "group": "dominio", "line_type_rule": "siempre bucle (6R, 7L, 10L, 11R)", "style_rule": "siempre ⧠ (B2 y B3)", "sense_rule": "+ (⟳) en B2 · − (⟲) en B3" },
+        { "term": "virtual", "group": "dominio", "line_type_rule": "siempre bucle (6L, 7R, 10R, 11L)", "style_rule": "siempre ⿻ (B2 y B3)", "sense_rule": "− (⟲) en B2 · + (⟳) en B3" },
+        { "term": "materia", "group": "dominio", "line_type_rule": "siempre recta (5L, 8R, 9R, 12L)", "style_rule": "siempre ⧠ (B2 y B3)", "sense_rule": "+ (→) en B2 · − (←) en B3" },
+        { "term": "vacío", "group": "dominio", "line_type_rule": "siempre recta (5R, 8L, 9L, 12R)", "style_rule": "siempre ⿻ (B2 y B3)", "sense_rule": "− (←) en B2 · + (→) en B3" }
       ],
       "registry_conjugations": {
-        "carrier_orbits": "⟨h, s_c⟩ ≅ (Z₂)² actúa libremente sobre los 8 portadores en 2 órbitas de tamaño 4: {1, 2, 15, 16} (cuerpo/internet) y {3, 4, 13, 14} (universo/IA).",
-        "domain_orbits": "⟨h, d_D⟩ ≅ (Z₂)² actúa libremente sobre los 8 dominios en 2 órbitas de tamaño 4: {5, 8, 10, 11} (real/virtual · bucle) y {6, 7, 9, 12} (materia/vacío · recta).",
-        "cube_dual_note": "Los dos cubos duales {4,3,3} enmarcan el cuadro bilateral: el cubo superior (exterior ⧠ / interior ⿻) codifica el Bloque 1 ({cuerpo, universo} ⧠ vs {internet, IA} ⿻) y el cubo inferior (exterior ⿻ / interior ⧠) codifica el Bloque 4 ({cuerpo, universo} ⿻ vs {internet, IA} ⧠).",
-        "reflejo_rule": "Cada --- reflejo --- empareja portadores y dominios ((1,8)(2,7)(3,6)(4,5) en la mitad superior; (9,16)(10,15)(11,14)(12,13) en la inferior) conservando estilos L/R (⧠/⿻) y sentidos L/R (+/−) e invirtiendo recta ↔ bucle.",
-        "espejo_rule": "El eje --- espejo --- (k ↔ 17−k) conserva sentidos L/R e invierte simultáneamente recta ↔ bucle y ⧠ ↔ ⿻ (conserva pareja en B1↔B4; intercambia real/virtual ↔ materia/vacío en B2↔B3).",
-        "alignment_note": "Síntesis sin axioma nuevo: en IO toda fila enfrenta dos trazas de signo y modalidad opuestos, de modo que portadores fijan sentido (+/−) con estilo dual (B1 vs B4) y dominios fijan modalidad y línea (⧠/⿻ × recta/bucle) con inversión de sentido (B2 vs B3)."
+        "carrier_orbits": "⟨h, d_P⟩ ≅ (Z₂)² actúa libremente sobre los 8 portadores en 2 órbitas de tamaño 4: {1, 2, 13, 14} (cuerpo/internet) y {3, 4, 15, 16} (universo/IA).",
+        "domain_orbits": "⟨h, d_D⟩ ≅ (Z₂)² (con d_D = espejo|_{B2,B3}) actúa libremente sobre los 8 dominios en 2 órbitas de tamaño 4: {5, 8, 9, 12} (materia/vacío · recta) y {6, 7, 10, 11} (virtual/real · bucle).",
+        "cube_dual_note": "Los dos cubos duales {4,3,3} enmarcan el cuadro bilateral: el cubo superior (exterior ⧠ / interior ⿻) codifica el Bloque 1 ({cuerpo, universo} ⧠ vs {internet, IA} ⿻) y el cubo inferior (exterior ⿻ / interior ⧠) codifica el Bloque 4 ({cuerpo, universo} ⿻ vs {internet, IA} ⧠), exactamente relacionados por d_P (k ↔ k+12).",
+        "reflejo_rule": "Los reflejos B1↔B2 ((1,8)(2,7)(3,6)(4,5)) y B3↔B4 ((9,16)(10,15)(11,14)(12,13)) conservan recta/bucle e invierten columnas L↔R y posición de flecha (interior↔exterior).",
+        "espejo_rule": "El eje --- espejo --- (k ↔ 17−k) conserva recta/bucle y estilos por columna (⧠/⿻), invierte sentidos (+↔−) y posición de flecha (interior↔exterior), y coincide en dominios B2↔B3 con d_D.",
+        "alignment_note": "Todos los bloques B1–B4 comparten el ritmo simétrico (recta, bucle, bucle, recta) y alternan posición de flecha entre fronteras (B1/B3: recta int., bucle ext.; B2/B4: recta ext., bucle int.)."
       },
       "rectifications_3_4": [
-        "Actualización general IO (2026-12-05): cada una de las 16 filas contiene dos trazas bilaterales opuestas (1 ⧠ + 1 ⿻ y 1 sentido + con 1 sentido −; 32 trazas = 16 ⧠ + 16 ⿻ = 16 + + 16 −), acompañadas por los dos cubos duales {4,3,3} superior (⧠/⿻) e inferior (⿻/⧠).",
-        "Asimetría exacta entre portadores y dominios: cuerpo/universo fijan sentido + e internet/IA fijan sentido − alternando estilo entre B1 y B4; real (⧠ bucle), virtual (⿻ bucle), materia (⧠ recta) y vacío (⿻ recta) fijan línea y estilo invirtiendo sentido entre B2 y B3.",
-        "Conserva las rectificaciones R-1..R-10 (sin G-torsor de 16 ni Mictlán en 2 líneas): las 16 filas se descomponen en 4 órbitas libres de tamaño 4 bajo (Z₂)² (2 de portadores ⟨h, s_c⟩ y 2 de dominios ⟨h, d_D⟩), separadas del G-torsor (Z₂)³ sobre T1–T8 (16 ↔ 8 y T12/P1–P7 siguen abiertos [A])."
+        "Actualización general (1796507028106_21cb82f4.png · 2026-12-05): los 4 bloques B1–B4 unifican el patrón (recta, bucle, bucle, recta) con 32 trazas (16 ⧠ + 16 ⿻ = 16 + + 16 −) y cubos duales sup (⧠/⿻) e inf (⿻/⧠).",
+        "Posición de flecha y simetría central: B1 y B3 llevan flechas interiores en recta y exteriores en bucle; B2 y B4 llevan flechas exteriores en recta e interiores en bucle, de modo que espejo (k ↔ 17−k) coincide en B2↔B3 con d_D.",
+        "Conserva las rectificaciones R-1..R-10 (sin G-torsor de 16 ni Mictlán en 2 líneas): 4 órbitas libres (Z₂)² de tamaño 4 (⟨h, d_P⟩ en {1,2,13,14}, {3,4,15,16} y ⟨h, d_D⟩ en {5,8,9,12}, {6,7,10,11}), separadas del G-torsor (Z₂)³ sobre T1–T8."
       ],
       "tcd_axioms": [
         { "id": "TCD-1", "name": "Clausura", "statement": "No hay posición exterior al campo. Toda operación que se presenta como salida produce una nueva posición interior." },
@@ -615,8 +617,8 @@
         { "tcd_concept": "Dos modos; cierre sin meta-sistema", "source_figure": "C15–C17" },
         { "tcd_concept": "Incompletud; inversión de fase; eigenformas de centro", "source_figure": "R1, R2; 13 pares de centro" },
         { "tcd_concept": "Inoperancia; libertad como nombre", "source_figure": "R4, R5" },
-        { "tcd_concept": "Bilateralidad por fila (1 ⧠ + 1 ⿻, 1 + / 1 −); cubos duales sup/inf", "source_figure": "Diagrama bilateral IO (5 dic)" },
-        { "tcd_concept": "4 órbitas (Z₂)²: ⟨h, s_c⟩ portadores + ⟨h, d_D⟩ dominios; reflejo y espejo", "source_figure": "Bloques 1–4 de IO" },
+        { "tcd_concept": "Bilateralidad R-B-B-R (1 ⧠ + 1 ⿻, 1 + / 1 −); cubos duales sup/inf", "source_figure": "Lámina bilateral 1796507028106 (5 dic)" },
+        { "tcd_concept": "4 órbitas (Z₂)²: ⟨h, d_P⟩ portadores + ⟨h, d_D⟩ dominios (d_D = espejo|_{B2,B3})", "source_figure": "Bloques 1–4 de lámina bilateral" },
         { "tcd_concept": "Conjugaciones posicionales; quiasmo; ciclo de cuatro", "source_figure": "R8; §7.7" },
         { "tcd_concept": "Mediación obligatoria; partición 78+104+208", "source_figure": "Teorema 3; creation_rules" },
         { "tcd_concept": "Torsor de ocho configuraciones; antípodas", "source_figure": "§11.1; Teoremas 6, 8, 10" },
@@ -641,6 +643,7 @@
         "carrier_orbits_exact": true,
         "domain_orbits_exact": true,
         "cube_dual_alignment_exact": true,
+        "arrow_placement_alternation_exact": true,
         "mictlan_present": false
       }
     },
@@ -1265,11 +1268,11 @@
       ]
     },
     "carrier_stabilizer_proof": {
-      "section": "TCD §5.3 · Demostración formal de ausencia de origen y cuatro órbitas libres en IO",
+      "section": "TCD §5.3 · Demostración formal de ausencia de origen y cuatro órbitas libres (lámina bilateral)",
       "carrier_cells": ["C1", "C2", "C3", "C4", "C13", "C14", "C15", "C16"],
-      "acting_subgroup": "<h, s_c> ≅ (Z₂)² sobre portadores P={1,2,3,4,13,14,15,16} (órbitas {1,2,15,16} y {3,4,13,14}) y <h, d_D> ≅ (Z₂)² sobre dominios D={5..12} (órbitas {5,8,10,11} y {6,7,9,12})",
+      "acting_subgroup": "<h, d_P> ≅ (Z₂)² sobre portadores P={1,2,3,4,13,14,15,16} (órbitas {1,2,13,14} y {3,4,15,16}) y <h, d_D> ≅ (Z₂)² sobre dominios D={5..12} (órbitas {5,8,9,12} y {6,7,10,11})",
       "stabilizer": "Stab(c_i) = {e}",
-      "conclusion": "Tanto ⟨h, s_c⟩ sobre portadores como ⟨h, d_D⟩ sobre dominios actúan libremente con estabilizador trivial Stab(c_i) = {e} en cuatro órbitas de tamaño 4 (R-2); ningún elemento no trivial fija una fila."
+      "conclusion": "Tanto ⟨h, d_P⟩ sobre portadores (d_P: k ↔ k+12) como ⟨h, d_D⟩ sobre dominios (d_D = espejo|_{B2,B3}) actúan libremente con estabilizador trivial Stab(c_i) = {e} en cuatro órbitas de tamaño 4 (R-2); ningún elemento no trivial fija una fila."
     },
     "six_external_resonances": [
       {
@@ -1467,19 +1470,19 @@
       "triad_identity_rule": "En IOM v1.10.0 la identidad de cada tríada reside exclusivamente en el conjunto intrínseco de sus tres etiquetas constitutivas y no en su ordinal de presentación (T01 animal|humano|IA .. T13 orientación|cuántico|dirección), previniendo la dependencia de contenedores ordinales exógenos (§1.1).",
       "two_lines_rectifications_table": [
         {
-          "dimension": "Estructura Bilateral y Cubos Duales (IO)",
+          "dimension": "Estructura Bilateral, Ritmo R-B-B-R y Cubos Duales",
           "superseded_assumption": "Una modalidad y una dirección globales por fila (8 ⧠ + 8 ⿻) sin oposición lateral L/R.",
-          "current_tcd_revision": "Diagrama bilateral IO (16 filas × 2 columnas = 32 trazas: 16 ⧠ + 16 ⿻, 16 + + 16 −): toda fila opone L y R en estilo y sentido, con cubos duales sup (ext ⧠ / int ⿻) e inf (ext ⿻ / int ⧠)."
+          "current_tcd_revision": "Diagrama bilateral vigente (1796507028106_21cb82f4.png, 16×2 = 32 trazas: 16 ⧠ + 16 ⿻, 16 + + 16 −): ritmo uniforme (recta, bucle, bucle, recta) en B1–B4, alternancia de posición de flecha (B1/B3 recta interior; B2/B4 recta exterior) y cubos duales sup (ext ⧠ / int ⿻) e inf (ext ⿻ / int ⧠)."
         },
         {
           "dimension": "Asimetría Portadores vs. Dominios",
           "superseded_assumption": "Comportamiento homogéneo sobre las 16 filas bajo d y s.",
-          "current_tcd_revision": "Portadores (B1, B4): cuerpo/universo fijan sentido + e internet/IA sentido −, permutando estilo (B1↔B4). Dominios (B2, B3): real (⧠ bucle), virtual (⿻ bucle), materia (⧠ recta), vacío (⿻ recta) fijan línea y estilo invirtiendo sentido (B2↔B3)."
+          "current_tcd_revision": "Portadores (B1, B4): cuerpo/universo fijan sentido + e internet/IA sentido −, invirtiendo estilo (B1↔B4) bajo d_P. Dominios (B2, B3): materia (⧠ recta), vacío (⿻ recta), virtual (⿻ bucle) y real (⧠ bucle) fijan línea y estilo invirtiendo sentido bajo d_D (= espejo|_{B2,B3})."
         },
         {
           "dimension": "Cuatro Órbitas de Tamaño 4 bajo (Z₂)²",
           "superseded_assumption": "Las 16 filas como G-torsor único de orden 16 (R-1) o transitividad global (R-2).",
-          "current_tcd_revision": "Cuatro órbitas libres de tamaño 4 bajo (Z₂)²: portadores ⟨h, s_c⟩ ({1,2,15,16} y {3,4,13,14}) y dominios ⟨h, d_D⟩ ({5,8,10,11} y {6,7,9,12}); reflejo y espejo (k ↔ 17−k) preservan sentidos L/R e invierten recta ↔ bucle."
+          "current_tcd_revision": "Cuatro órbitas libres de tamaño 4 bajo (Z₂)²: portadores ⟨h, d_P⟩ ({1,2,13,14} y {3,4,15,16}) y dominios ⟨h, d_D⟩ ({5,8,9,12} y {6,7,10,11}); espejo (k ↔ 17−k) y reflejo conservan recta/bucle e invierten posición de flecha (int ↔ ext)."
         }
       ],
       "canonical_format_c1": {
@@ -1630,10 +1633,10 @@
           },
           {
             "id": "T4",
-            "title": "Invariantes del diagrama bilateral IO de las dos líneas [V]",
+            "title": "Invariantes del diagrama bilateral de las dos líneas [V]",
             "status": "VERIFICADO [V]",
-            "expected": "16 filas × 2 col = 32 trazas · 16 ⧠ + 16 ⿻ · 16 + + 16 − · 8 recta + 8 bucle · 4 órbitas (Z₂)² · cubos duales sup/inf",
-            "summary": "Valida oposición bilateral L/R por fila, sentido fijo en portadores (+ cuerpo/universo, − internet/IA) y línea+estilo fijos en dominios (real/virtual bucle, materia/vacío recta), h lateral, s_c/d_D cruzados, espejo k↔17−k, separadores reflejo y alineación con cubos duales (R-2)."
+            "expected": "16 filas × 2 col = 32 trazas · 16 ⧠ + 16 ⿻ · 16 + + 16 − · ritmo R-B-B-R (8 recta + 8 bucle) · alternancia flecha int/ext · 4 órbitas (Z₂)² · cubos duales sup/inf",
+            "summary": "Valida oposición bilateral L/R por fila, sentido fijo en portadores (+ cuerpo/universo, − internet/IA) y línea+estilo fijos en dominios (materia/vacío recta en #5/#8/#9/#12, virtual/real bucle en #6/#7/#10/#11), h lateral, d_P (k↔k+12), d_D (= espejo k↔17−k en B2↔B3), separadores reflejo, alternancia int/ext y alineación con cubos duales (R-2)."
           }
         ],
         "acceptance_rule": "El inventario es el del canon si y solo si pasan T0–T3 (y T4 para el registro gráfico). Fallar cualquiera no refuta la teoría desde fuera: localiza, desde dentro, el punto exacto donde el inventario dejó de ser el afirmado (D11 aplicado al documento).",

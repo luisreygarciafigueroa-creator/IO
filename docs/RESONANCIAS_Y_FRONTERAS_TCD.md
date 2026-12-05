@@ -34,13 +34,13 @@ Quedan protegidos sin modificación:
 
 Modalidad de trazo: `-- / ⧠` (continua, completamente trazable) y `/\!/ / ⿻` (superpuesta, reemplaza la notación punteada previa y rige invariablemente en `(vacío, virtual)`).
 
-### 2.2 Demostración formal de ausencia de origen en los portadores (`TCD §5.1–§5.4`, `R-1`, `R-2`, `R-7`)
+### 2.2 Demostración formal de ausencia de origen en la lámina bilateral (`TCD §5.1–§5.4`, `R-1`, `R-2`, `R-7`)
 
-Sobre el conjunto de las 8 celdas portadoras `P = {1, 2, 3, 4, 13, 14, 15, 16}`, el estilo queda determinado por `(pareja, bloque)` (`U: ⧠ B1 / ⿻ B4`; `I: ⿻ B1 / ⧠ B4`; `V: ⿻ B2/B3`; `M: ⧠ B2/B3`). El grupo de Klein `<d, s> ≅ (Z2)²` —donde `d` es involución **global local a bloque** que invierte dirección y orden de renglón manteniendo estilo `(1 4)(2 3)(5 8)(6 7)(9 12)(10 11)(13 16)(14 15)`, y `s` es involución **parcial en portadoras** que permuta `B1 ↔ B4` preservando pareja y dirección `(1 14)(4 15)(2 13)(3 16)`— actúa **libremente sobre `P` con dos órbitas de tamaño 4**, siendo transitivo en cada órbita (`(Z2)²`-torsor), no sobre las 8 portadoras a la vez (`R-2`):
+Sobre las 16 filas bilaterales del diagrama vigente (`1796507028106_21cb82f4.png`, ritmo uniforme `R-B-B-R` en los 4 bloques y alternancia exacta de posición de flecha `int./ext.` según la paridad de bloque; borrador previo preservado `IO_c803d324.png`), los dominios fijan `(línea, estilo)` (`real` `bucle ⧠`, `virtual` `bucle ⿻`, `materia` `recta ⧠`, `vacío` `recta ⿻`) y los portadores fijan el sentido (`cuerpo, universo` `+`; `internet, IA` `−`, con `U: ⧠ B1 / ⿻ B4` e `I: ⿻ B1 / ⧠ B4`). El intercambio lateral `h = (1 2)(3 4)(5 8)(6 7)(9 12)(10 11)(13 14)(15 16)`, combinado con `d_P = (1 13)(2 14)(3 15)(4 16)` (`B1 ↔ B4`, `k ↔ k+12`) en portadores y `d_D = espejo|_{B2,B3} = (5 12)(6 11)(7 10)(8 9)` en dominios, genera **cuatro órbitas libres $(\mathbb{Z}_2)^2$-torsor de tamaño 4** sin estabilizador no trivial (`Stab(c_i) = {e}` para toda fila `1..16`):
 
-$$\mathcal{O}_U = \{1, 4, 14, 15\}, \qquad \mathcal{O}_I = \{2, 3, 13, 16\}, \qquad \mathrm{Stab}(c_i) = \{e\} \quad (\forall c_i \in P).$$
+$$O_{\mathrm{ci}} = \{1, 2, 13, 14\}, \quad O_{\mathrm{ui}} = \{3, 4, 15, 16\} \ (\text{bajo } \langle h, d_P\rangle); \qquad O_{\mathrm{mv}} = \{5, 8, 9, 12\}, \quad O_{\mathrm{vr}} = \{6, 7, 10, 11\} \ (\text{bajo } \langle h, d_D\rangle).$$
 
-Al no existir ninguna celda portadora fija, la estructura carece de origen privilegiado. Por su parte, la reflexión posicional `espejo` permuta `B1 ↔ B4` preservando estilo e invirtiendo dirección e intercambia `U ↔ I` (`1↔16, 2↔15, 3↔14, 4↔13`), en concordancia con la composición de conjugaciones de registro `αβ = (U I)(V M)` y el quiasmo `R8` (`§5.4`), mientras identifica celda a celda los dominios `B2 ↔ B3` (`5↔9, 6↔10, 7↔11, 8↔12`).
+Al no existir ninguna fila fija, la estructura carece de origen privilegiado (`R-1`, `R-2`). Por su parte, la reflexión central `espejo` (`k ↔ 17-k`) conserva línea y estilos de columna (`⧠/⿻`), invierte sentido (`+ ↔ −`) y posición `int. ↔ ext.`, coincide con `d_D` sobre `B2 ↔ B3` (`(5 12)(6 11)(7 10)(8 9)`) y permuta `cuerpo/internet ↔ universo/IA` entre `B1 ↔ B4` (`(1 16)(2 15)(3 14)(4 13)`).
 
 ### 2.3 Formato canónico (`C-1`), criterios de clausura y protocolo (`T0–T4`)
 
@@ -64,7 +64,7 @@ Al no existir ninguna celda portadora fija, la estructura carece de origen privi
 | **Naturaleza de *Ver*** | Bucle de realimentación recursivo extendido en el tiempo | Acto idempotente, no involutivo y equivariante en un solo paso formal (`D12`) |
 | **Estructura del espejo** | Reflejo como proceso adaptativo de ajuste de fase | `mirrorOf(a, b)` simétrica; *Ver* como sección asimétrica sobre `{a, b}` (`R3`) |
 
-4. **Geometría `{4,3,3}` y Grupo Hiperoctaédrico `B4` (`D13, R6, T6, T8, I4, R-1`):** Característica de Euler $\chi = 16 - 32 + 24 - 8 = 0$ y dual 16-celdas `{3,3,4}` con `4` pares antipodales. **Frontera (`R-1`):** se separa el grupo completo `B4` (orden `384`) del `G`-torsor operativo de las 8 configuraciones `T1–T8` (`G ≅ (Z2)³`, orden `8`) y de la descomposición de las 16 celdas de la Figura 2 en dos `(Z2)²`-torsores portadores + pares `Z2` de dominio duplicados.
+4. **Geometría `{4,3,3}` y Grupo Hiperoctaédrico `B4` (`D13, R6, T6, T8, I4, R-1`):** Característica de Euler $\chi = 16 - 32 + 24 - 8 = 0$ y dual 16-celdas `{3,3,4}` con `4` pares antipodales. **Frontera (`R-1`):** se separa el grupo completo `B4` (orden `384`) del `G`-torsor operativo de las 8 configuraciones `T1–T8` (`G ≅ (Z2)³`, orden `8`) y de la descomposición de las 16 filas de la Figura 2 en cuatro `(Z2)²`-torsores libres (`⟨h, d_P⟩` en `{1,2,13,14}` y `{3,4,15,16}`; `⟨h, d_D⟩` en `{5,8,9,12}` y `{6,7,10,11}`).
 5. **Vacío Cuántico y Efecto Casimir Dinámico (`P11, I5`):** Referencia de contraste sobre fluctuación en fronteras (Moore 1970, Wilson et al. 2011, Josephson 2013) como analogía meramente ilustrativa, sin introducir cifras empíricas exógenas ni sustituir *partícula virtual* (QFT) por el dominio *virtual* de IOM/TCD (`LEX-1 / I5`).
 6. **Jean Baudrillard y Gilles Deleuze (`R4, R5, I5`):** Referencias de contraste frente a distinciones autorreferenciales. **Frontera:** la TCD mantiene simetría especular entre *real* (`⧠`) y *virtual* (`⿻`), frente a la asimetría genética deleuziana, y prohíbe sustituir acepciones sin apellido.
 
@@ -92,11 +92,11 @@ Al no existir ninguna celda portadora fija, la estructura carece de origen privi
 - **Identidad intrínseca de tríadas (`§1.1`):** En `IOM v1.10.0`, la identidad de cada tríada reside exclusivamente en el conjunto intrínseco de sus tres etiquetas constitutivas (`T01` `animal|humano|IA` .. `T13` `orientación|cuántico|dirección`) y no en su ordinal de presentación.
 - **Tabla de rectificaciones del diagrama de las dos líneas (`§5.3`):**
 
-| Dimensión | Supuesto Superado (Versiones Previas) | Revisión TCD v1.10.0 Auditada (Diciembre 2026) |
+| Dimensión | Supuesto Superado (Versiones Previas) | Revisión TCD v1.10.0 Auditada (5 de diciembre de 2026) |
 |---|---|---|
-| **Polaridad de Términos** | Polaridad variable: dos líneas rectas y dos bucles por término | Polaridad fija: Recta entorno `{universo, internet, vacío, materia}` y Bucle habitante `{cuerpo, IA, virtual, real}` en 4 parejas mínimas fijas |
-| **Estilo y Acción de Operaciones** | Acción uniforme de Klein sobre 16 celdas o `s` global | Estilo determinado por `(pareja, bloque)`; `d` global local a bloque; `s` parcial solo en portadoras `1 ↔ 4` |
-| **Estructura de Torsor** | «16 celdas como G-torsor» o única órbita transitiva en `P` | `G`-torsor de 8 configuraciones `T1–T8`; en las 16 celdas, dos torsores `⟨d, s⟩ ≅ (Z2)²` de orden 4 en `P` (`U:{1,4,14,15}`, `I:{2,3,13,16}`) + pares `Z2` duplicados en `B2/B3` |
+| **Polaridad y Ritmo** | Polaridad variable o ritmo distinto entre bloques B1–B4 | Ritmo uniforme `R-B-B-R` con alternancia exacta de flecha `int./ext.` según paridad de bloque; portadores fijan sentido (`+`/`−`), dominios fijan `(línea, estilo)` |
+| **Estilo y Acción de Operaciones** | Volteo de estilo sobre dominios o acción uniforme de Klein sobre 16 filas | `h` lateral de subpar; `d_P` (`k ↔ k+12`) voltea estilo e `int.↔ext.` en portadores (`B1↔B4`); `d_D = espejo|_{B2,B3}` voltea sentido e `int.↔ext.` en dominios manteniendo `(línea, estilo)` |
+| **Estructura de Torsor** | «16 filas como G-torsor» o única órbita transitiva en `P` | `G`-torsor de 8 configuraciones `T1–T8`; en las 16 filas bilaterales, cuatro `(Z2)²`-torsores libres de tamaño 4: `⟨h, d_P⟩` (`{1,2,13,14}`, `{3,4,15,16}`) y `⟨h, d_D⟩` (`{5,8,9,12}`, `{6,7,10,11}`) |
 
 - **Criterios de adecuación formal (`§9`, con rectificaciones `R-1..R-10`, `C-1` y protocolo `T0–T4`):**
   1. **`DICT-1` Consistencia Combinatoria del Inventario (`VERIFICADA [V]`):** `78 + 104 + 208 = 390` candidatos intra-tríada (`13 × 6 × 5`, `R-3` excluye pares inter-tríada por `sameTriad`) e invariancia `390/390` bajo `G ≅ (Z2)³` (`T0`, `T2`, `T4`).
@@ -110,7 +110,7 @@ Al no existir ninguna celda portadora fija, la estructura carece de origen privi
 
 El **Dictamen Académico y Evaluación Crítica del Programa de Investigación TCD (`IOM V1.10.0`, 8 pp.)** desglosa la agenda abierta `[A]` del programa `P1–P7` en criterios explícitos de **prueba** vs. **refutación** (`§5.1–§5.2`) y fija tres directivas ejecutivas (`§6.2`):
 
-1. **Nota metodológica de auditoría (v1.10.0):** en `§3.1`, el Dictamen Académico reproduce la formulación previa («`d` global / `⟨d, s⟩` torsor de orden 4»); prevalece el canon auditado **TCD v1.10.0 (`R-1..R-10`, `C-1`, `T0–T4`)**: `d` es involución global local a bloque, `⟨d, s⟩ ≅ (Z2)²` actúa libremente con dos órbitas de portadores de tamaño 4 (`U:{1,4,14,15}`, `I:{2,3,13,16}`) y se sostiene el triple estatus `[V]` / `[R]` / `[A]` con anclaje pendiente `R-10`.
+1. **Nota metodológica de auditoría (v1.10.0):** en `§3.1`, el Dictamen Académico reproduce la formulación previa («`d` global / `⟨d, s⟩` torsor de orden 4»); prevalece el canon auditado **TCD v1.10.0 (`R-1..R-10`, `C-1`, `T0–T4`)** sobre la lámina bilateral vigente (`1796507028106_21cb82f4.png`, preservando `IO_c803d324.png`): ritmo `R-B-B-R`, alternancia `int./ext.`, `⟨h, d_P⟩` (`{1,2,13,14}`, `{3,4,15,16}`), `⟨h, d_D⟩` (`{5,8,9,12}`, `{6,7,10,11}`) y triple estatus `[V]` / `[R]` / `[A]` con digest `C-1` (`debae19a...43ac`) junto al anclaje pendiente `R-10` de `78c241d0...`.
 2. **Hoja de Ruta de Prueba y Refutación (`P1–P7`):** cada problema del canon conserva su doble criterio verificable (en particular `P1 (T12)` en tres pasos sobre `G ≅ (Z2)³` y `P5` con eliminación o reindexación definición por definición asegurando que las configuraciones operan como `G`-torsor estricto sin elemento neutro privilegiado).
 3. **Directivas Finales de Obligada Ejecución (`§6.2`):**
    - **Directiva Prioritaria 1:** Formalizar y ejecutar prueba/refutación de `P1 (T12)` sobre el torsor finito `G`.

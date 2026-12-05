@@ -115,6 +115,7 @@ export interface TcaauCoreDocument {
     prior_lrgf13_pdf_path?: string;
     prior_morning_pdf_path?: string;
     canonical_diagram_path: string;
+    prior_io_diagram_path?: string;
     prior_mixed_diagram_path?: string;
     figure_3_diagram_path: string;
     prior_13lrgf_diagram_path: string;
@@ -217,6 +218,7 @@ export interface TcaauCoreDocument {
       date: string;
       figure_label: string;
       asset_path: string;
+      prior_io_asset_path?: string;
       prior_mixed_asset_path: string;
       tcd_source_tex_path: string;
       summary: string;
@@ -268,6 +270,7 @@ export interface TcaauCoreDocument {
         block_label: string;
         pair_kind: 'portador' | 'dominio';
         line_type: 'recta' | 'bucle';
+        arrow_placement: 'inner' | 'outer';
         pair_key: 'cuerpo/internet' | 'universo/IA' | 'virtual/real' | 'materia/vacío';
         left: {
           label: string;
@@ -341,6 +344,7 @@ export interface TcaauCoreDocument {
         carrier_orbits_exact: boolean;
         domain_orbits_exact: boolean;
         cube_dual_alignment_exact: boolean;
+        arrow_placement_alternation_exact: boolean;
         mictlan_present: boolean;
       };
     };
@@ -692,6 +696,8 @@ export interface TcaauCoreVerification {
     carrierOrbitsExact: boolean;
     domainOrbitsExact: boolean;
     cubeDualAlignmentExact: boolean;
+    arrowPlacementAlternationExact: boolean;
+    priorIoAssetMatches: boolean;
     mictlanAbsent: boolean;
     verified: boolean;
   };
@@ -961,6 +967,11 @@ export function verifyTcaauCore(
   const twoLinesAssetPathMatches =
     twoLines.asset_path === core.canonical_edition.canonical_diagram_path &&
     twoLines.asset_path === tesseract.twoLinesDiagram.assetPath;
+  const twoLinesPriorIoMatches =
+    (!core.canonical_edition.prior_io_diagram_path ||
+      core.canonical_edition.prior_io_diagram_path === tesseract.twoLinesDiagram.priorIoAssetPath) &&
+    (!twoLines.prior_io_asset_path ||
+      twoLines.prior_io_asset_path === tesseract.twoLinesDiagram.priorIoAssetPath);
   const twoLinesPriorMixedMatches =
     twoLines.prior_mixed_asset_path === tesseract.twoLinesDiagram.priorMixedAssetPath &&
     (!core.canonical_edition.prior_mixed_diagram_path ||
@@ -975,6 +986,7 @@ export function verifyTcaauCore(
           cell.block_index === live.blockIndex &&
           cell.pair_kind === live.pairKind &&
           cell.line_type === live.lineType &&
+          cell.arrow_placement === live.arrowPlacement &&
           cell.pair_key === live.pairKey &&
           cell.left.label === live.left.label &&
           cell.left.style === live.left.style &&
@@ -1008,6 +1020,7 @@ export function verifyTcaauCore(
   const twoLinesV = tesseract.twoLinesDiagram.verification;
   const twoLinesDiagramVerified = {
     assetPathMatches: twoLinesAssetPathMatches,
+    priorIoAssetMatches: twoLinesPriorIoMatches,
     priorMixedAssetMatches: twoLinesPriorMixedMatches,
     cellsCount: twoLines.cells.length,
     mixedCellsCount: twoLines.mixed_cells_2x4.length,
@@ -1028,9 +1041,11 @@ export function verifyTcaauCore(
     carrierOrbitsExact: twoLinesV.carrierOrbitsExact,
     domainOrbitsExact: twoLinesV.domainOrbitsExact,
     cubeDualAlignmentExact: twoLinesV.cubeDualAlignmentExact,
+    arrowPlacementAlternationExact: twoLinesV.arrowPlacementAlternationExact,
     mictlanAbsent: !twoLines.invariants.mictlan_present && !twoLinesV.mictlanPresent,
     verified:
       twoLinesAssetPathMatches &&
+      twoLinesPriorIoMatches &&
       twoLinesPriorMixedMatches &&
       twoLinesCellsMatchEngine &&
       twoLinesMixedMatchEngine &&
@@ -1064,6 +1079,7 @@ export function verifyTcaauCore(
       twoLines.invariants.carrier_orbits_exact &&
       twoLines.invariants.domain_orbits_exact &&
       twoLines.invariants.cube_dual_alignment_exact &&
+      twoLines.invariants.arrow_placement_alternation_exact &&
       !twoLines.invariants.mictlan_present &&
       twoLinesV.verified,
   };
@@ -1149,6 +1165,10 @@ export function verifyTcaauCore(
     : nodeFileExists(
         `public/${core.canonical_edition.canonical_diagram_path.replace(/^\/+/, '')}`
       ) &&
+      (!core.canonical_edition.prior_io_diagram_path ||
+        nodeFileExists(
+          `public/${core.canonical_edition.prior_io_diagram_path.replace(/^\/+/, '')}`
+        )) &&
       (!core.canonical_edition.prior_mixed_diagram_path ||
         nodeFileExists(
           `public/${core.canonical_edition.prior_mixed_diagram_path.replace(/^\/+/, '')}`

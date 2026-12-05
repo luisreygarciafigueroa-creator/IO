@@ -179,7 +179,7 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
           </div>
         </div>
         <div className="bg-slate-950/70 border border-slate-800 rounded-lg p-2.5">
-          <div className="text-[11px] text-slate-400">Fig. 2 · IO (5 dic) &amp; §7.7</div>
+          <div className="text-[11px] text-slate-400">Fig. 2 (5 dic · R-B-B-R) &amp; §7.7</div>
           <div className="font-mono text-amber-300 font-semibold mt-0.5">
             {verification.twoLinesDiagramVerified.cellsCount} filas ·{' '}
             {verification.twoLinesDiagramVerified.sidesCount} trazas ·{' '}
@@ -408,7 +408,7 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="font-semibold text-white flex items-center gap-1.5">
                   <Compass className="w-3.5 h-3.5 text-amber-400" />
-                  Fig. 2 · IO ({core.tesseract_and_projections.two_lines_diagram_16.date}), Fig. 3 (LR · {core.tesseract_and_projections.diagram_2x4_definitive.date}) y §7.7
+                  Fig. 2 ({core.tesseract_and_projections.two_lines_diagram_16.date} · R-B-B-R), Fig. 3 (LR · {core.tesseract_and_projections.diagram_2x4_definitive.date}) y §7.7
                 </div>
                 <div className="flex flex-wrap items-center gap-2 text-[10.5px] font-mono">
                   <a
@@ -417,8 +417,18 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                     rel="noreferrer"
                     className="text-sky-300 hover:underline"
                   >
-                    Fig. 2 · IO (5 dic)
+                    Fig. 2 (5 dic · R-B-B-R)
                   </a>
+                  {core.canonical_edition.prior_io_diagram_path && (
+                    <a
+                      href={core.canonical_edition.prior_io_diagram_path}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-slate-300 hover:underline"
+                    >
+                      IO previo (5 dic)
+                    </a>
+                  )}
                   {core.canonical_edition.prior_mixed_diagram_path && (
                     <a
                       href={core.canonical_edition.prior_mixed_diagram_path}
@@ -461,11 +471,12 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                   {verification.twoLinesDiagramVerified.cellsCount} filas · {verification.twoLinesDiagramVerified.sidesCount} trazas · {verification.twoLinesDiagramVerified.continuaCount} ⧠ + {verification.twoLinesDiagramVerified.superpuestaCount} ⿻
                 </span>
                 <span className="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-200">
-                  h lateral · (Z₂)² portadores / dominios · cubos duales:{' '}
+                  h lateral · d_P/d_D · alternancia int./ext. · cubos duales:{' '}
                   {verification.twoLinesDiagramVerified.verified &&
                   verification.twoLinesDiagramVerified.colSwapHExact &&
                   verification.twoLinesDiagramVerified.carrierOrbitsExact &&
                   verification.twoLinesDiagramVerified.domainOrbitsExact &&
+                  verification.twoLinesDiagramVerified.arrowPlacementAlternationExact &&
                   verification.twoLinesDiagramVerified.cubeDualAlignmentExact
                     ? 'verificados'
                     : 'revisar'}
@@ -487,12 +498,12 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                   <div className="bg-slate-950 rounded p-1.5 h-28 flex items-center justify-center overflow-hidden">
                     <img
                       src={core.canonical_edition.canonical_diagram_path}
-                      alt="Figura 2 bilateral IO — 16 filas × 2 columnas con cubos duales superior e inferior (5 dic 2026)"
+                      alt="Figura 2 bilateral — 16 filas × 2 columnas en ritmo R-B-B-R con cubos duales superior e inferior (5 dic 2026)"
                       className="w-full h-full object-contain mx-auto"
                     />
                   </div>
                   <div className="font-mono text-[10.5px] text-sky-300 leading-snug">
-                    Figura 2 · IO (5 dic · 16×2 + cubos)
+                    Figura 2 · 5 dic (16×2 R-B-B-R + cubos)
                   </div>
                 </a>
                 {core.canonical_edition.prior_mixed_diagram_path && (
@@ -1000,10 +1011,11 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                     T4 · {verification.protocolT0T4.t4.passed ? 'OK' : 'FAIL'}
                   </div>
                   <div className="text-slate-300">
-                    {verification.protocolT0T4.t4.cellsCount}f/{verification.protocolT0T4.t4.sidesCount}t · h+(Z₂)²{' '}
+                    {verification.protocolT0T4.t4.cellsCount}f/{verification.protocolT0T4.t4.sidesCount}t · h+d_P/d_D{' '}
                     {verification.protocolT0T4.t4.colSwapHExact &&
                     verification.protocolT0T4.t4.carrierOrbitsExact &&
                     verification.protocolT0T4.t4.domainOrbitsExact &&
+                    verification.protocolT0T4.t4.arrowPlacementAlternationExact &&
                     verification.protocolT0T4.t4.cubeDualAlignmentExact
                       ? 'exacto'
                       : 'error'}

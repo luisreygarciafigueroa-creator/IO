@@ -83,6 +83,10 @@ test('tcaauCore extracts complete canonical formal core (A1–A8, D10–D13, Cor
   );
   assert.equal(
     core.canonical_edition.canonical_diagram_path,
+    '/assets/aistudio/1796507028106_21cb82f4.png'
+  );
+  assert.equal(
+    core.canonical_edition.prior_io_diagram_path,
     '/assets/aistudio/IO_c803d324.png'
   );
   assert.equal(
@@ -176,6 +180,7 @@ test('verifyTcaauCore confirms live agreement with iomEngine 78/390/39(26+13) an
   assert.equal(v.mirrorPairsVerified.actsForVerD12, 78);
 
   assert.equal(v.twoLinesDiagramVerified.assetPathMatches, true);
+  assert.equal(v.twoLinesDiagramVerified.priorIoAssetMatches, true);
   assert.equal(v.twoLinesDiagramVerified.priorMixedAssetMatches, true);
   assert.equal(v.twoLinesDiagramVerified.cellsCount, 16);
   assert.equal(v.twoLinesDiagramVerified.mixedCellsCount, 8);
@@ -196,6 +201,7 @@ test('verifyTcaauCore confirms live agreement with iomEngine 78/390/39(26+13) an
   assert.equal(v.twoLinesDiagramVerified.carrierOrbitsExact, true);
   assert.equal(v.twoLinesDiagramVerified.domainOrbitsExact, true);
   assert.equal(v.twoLinesDiagramVerified.cubeDualAlignmentExact, true);
+  assert.equal(v.twoLinesDiagramVerified.arrowPlacementAlternationExact, true);
   assert.equal(v.twoLinesDiagramVerified.mictlanAbsent, true);
   assert.equal(v.twoLinesDiagramVerified.verified, true);
   assert.equal(
