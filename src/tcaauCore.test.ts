@@ -55,10 +55,30 @@ test('tcaauCore extracts complete canonical formal core (A1–A8, D10–D13, Cor
   );
   assert.equal(
     core.canonical_edition.table_edition_pdf_path,
-    '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_de_la_tabla_6b9dbf46.pdf'
+    '/assets/aistudio/teoria-completa-tcaau_1f44ae1d.pdf'
   );
   assert.equal(
     fs.existsSync(path.join(process.cwd(), core.canonical_edition.table_edition_workspace_path!)),
+    true
+  );
+  assert.equal(
+    core.canonical_edition.prior_table_edition_pdf_path,
+    '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_de_la_tabla_6b9dbf46.pdf'
+  );
+  assert.equal(
+    fs.existsSync(
+      path.join(process.cwd(), core.canonical_edition.prior_table_edition_workspace_path!)
+    ),
+    true
+  );
+  assert.equal(
+    core.canonical_edition.companion_html_site_path,
+    '/assets/aistudio/TCAAU___Teor_a_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo_5161916a.html'
+  );
+  assert.equal(
+    fs.existsSync(
+      path.join(process.cwd(), core.canonical_edition.companion_html_site_workspace_path!)
+    ),
     true
   );
   assert.equal(
@@ -275,6 +295,8 @@ test('verifyTcaauCore confirms live agreement with iomEngine 78/390/39(26+13) an
   assert.equal(v.resonancesAndBordersVerified.ontologicalDictamenPdfExists, true);
   assert.equal(v.resonancesAndBordersVerified.academicDictamenPdfExists, true);
   assert.equal(v.resonancesAndBordersVerified.tableEditionPdfExists, true);
+  assert.equal(v.resonancesAndBordersVerified.priorTableEditionPdfExists, true);
+  assert.equal(v.resonancesAndBordersVerified.companionHtmlSiteExists, true);
   assert.equal(v.resonancesAndBordersVerified.r11ToR16Count, 6);
   assert.equal(v.resonancesAndBordersVerified.dictamenVerified, true);
   assert.equal(v.resonancesAndBordersVerified.academicDictamenVerified, true);
@@ -290,7 +312,7 @@ test('verifyTcaauCore confirms live agreement with iomEngine 78/390/39(26+13) an
     { cell: 'T7', coordinates: [1, 1, 1] },
     { cell: 'T8', coordinates: [0, 1, 0] },
   ]);
-  assert.equal(snapshot.core.external_resonances_and_borders.source_documents.length, 7);
+  assert.equal(snapshot.core.external_resonances_and_borders.source_documents.length, 9);
   assert.equal(
     snapshot.core.external_resonances_and_borders.academic_dictamen?.final_directives.length,
     3

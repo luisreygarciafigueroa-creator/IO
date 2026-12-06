@@ -73,11 +73,35 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
               href={core.canonical_edition.table_edition_pdf_path}
               target="_blank"
               rel="noreferrer"
-              title="Teoría completa TCAAU — Edición de la tabla (5 dic 2026 · 41 pp., auditada R-11..R-16 en docs/AUDITORIA_EDICION_TABLA_20261205.md)"
+              title="Teoría completa TCAAU — Edición de la tabla actualizada (6 dic 2026 · 41 pp., Fig. 2 blanca/negra R-B-B-R, auditada R-11..R-16 en docs/AUDITORIA_EDICION_TABLA_20261205.md)"
               className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/40 text-rose-200 text-xs font-medium transition"
             >
               <FileText className="w-3.5 h-3.5" />
-              Edición de la tabla (PDF · auditada R-11..R-16)
+              Edición de la tabla (PDF · 6 dic · R-11..R-16)
+            </a>
+          )}
+          {core.canonical_edition.companion_html_site_path && (
+            <a
+              href={core.canonical_edition.companion_html_site_path}
+              target="_blank"
+              rel="noreferrer"
+              title="Sitio HTML compañero TCAAU (1.033 líneas, embebe Figura 2 blanca/negra R-B-B-R; auditado R-11..R-16 incl. JS COORDS)"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-teal-500/15 hover:bg-teal-500/25 border border-teal-400/40 text-teal-200 text-xs font-medium transition"
+            >
+              <FileText className="w-3.5 h-3.5" />
+              Sitio HTML TCAAU (5161916a)
+            </a>
+          )}
+          {core.canonical_edition.prior_table_edition_pdf_path && (
+            <a
+              href={core.canonical_edition.prior_table_edition_pdf_path}
+              target="_blank"
+              rel="noreferrer"
+              title="Borrador cromático archivado del 5 dic 2026 (6b9dbf46.pdf · Fig. 2 en color B-R-R-B)"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs font-mono transition"
+            >
+              <FileText className="w-3.5 h-3.5" />
+              Tabla color (5 dic)
             </a>
           )}
           <a
@@ -984,18 +1008,40 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="font-semibold text-rose-200">
-                  Apéndice A.2 · Auditoría de la Edición de la tabla (R-11 a R-16 · Prop. 5.2 · 5 dic 2026)
+                  Apéndice A.2 · Auditoría de la Edición de la tabla actualizada, Sitio HTML y borrador cromático (R-11 a R-16 · Prop. 5.2 · 6 dic 2026)
                 </span>
-                {core.canonical_edition.table_edition_pdf_path && (
-                  <a
-                    href={core.canonical_edition.table_edition_pdf_path}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="font-mono text-[10.5px] text-rose-300 hover:text-rose-200 underline underline-offset-2"
-                  >
-                    PDF Edición de la tabla (41 pp.)
-                  </a>
-                )}
+                <div className="flex flex-wrap items-center gap-3">
+                  {core.canonical_edition.table_edition_pdf_path && (
+                    <a
+                      href={core.canonical_edition.table_edition_pdf_path}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="font-mono text-[10.5px] text-rose-300 hover:text-rose-200 underline underline-offset-2"
+                    >
+                      PDF Edición actualizada (6 dic · 41 pp.)
+                    </a>
+                  )}
+                  {core.canonical_edition.companion_html_site_path && (
+                    <a
+                      href={core.canonical_edition.companion_html_site_path}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="font-mono text-[10.5px] text-teal-300 hover:text-teal-200 underline underline-offset-2"
+                    >
+                      Sitio HTML compañero
+                    </a>
+                  )}
+                  {core.canonical_edition.prior_table_edition_pdf_path && (
+                    <a
+                      href={core.canonical_edition.prior_table_edition_pdf_path}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="font-mono text-[10.5px] text-slate-400 hover:text-slate-200 underline underline-offset-2"
+                    >
+                      Tabla color archivada (5 dic)
+                    </a>
+                  )}
+                </div>
               </div>
               <div className="space-y-2 md:hidden">
                 {erb.ontological_dictamen.audit_rectifications_r11_r16.map((item) => (

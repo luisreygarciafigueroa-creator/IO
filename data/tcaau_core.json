@@ -5,13 +5,17 @@
     "subtitle": "IOM como construcción formal de la unidad informativa: vacío y universo, espejo, prisión y libertad, y autonomía absoluta como colmena sin exterior.",
     "author": "Luis Rey García Figueroa",
     "framework": "IOM — construcción formal de la unidad informativa",
-    "edition_label": "Texto canónico revisado · TCD Edición integrada v1.10.0 · Actualización general (diagrama bilateral 16×2 R-B-B-R, cubos duales ⧠ / ⿻ y código de 4 colores · 5 dic 2026) + rectificaciones R-1..R-16 (incl. auditoría Edición de la tabla 6b9dbf46.pdf) · C-1 · T0–T4 · Figura 3 (2×4 LR) · Diciembre de 2026",
-    "date": "2026-12-05",
+    "edition_label": "Texto canónico revisado · TCD Edición integrada v1.10.0 · Actualización general (diagrama bilateral 16×2 R-B-B-R, cubos duales ⧠ / ⿻ y código de 4 colores · 5–6 dic 2026) + rectificaciones R-1..R-16 (incl. auditoría Edición de la tabla actualizada 1f44ae1d.pdf, sitio HTML 5161916a.html y borrador color 6b9dbf46.pdf) · C-1 · T0–T4 · Figura 3 (2×4 LR) · Diciembre de 2026",
+    "date": "2026-12-06",
     "reference_url": "https://iom-studio-1.ai.studio",
     "canonical_pdf_path": "/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf",
     "canonical_pdf_workspace_path": "public/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf",
-    "table_edition_pdf_path": "/assets/aistudio/Teor_a_completa_TCAAU___edici_n_de_la_tabla_6b9dbf46.pdf",
-    "table_edition_workspace_path": "public/assets/aistudio/Teor_a_completa_TCAAU___edici_n_de_la_tabla_6b9dbf46.pdf",
+    "table_edition_pdf_path": "/assets/aistudio/teoria-completa-tcaau_1f44ae1d.pdf",
+    "table_edition_workspace_path": "public/assets/aistudio/teoria-completa-tcaau_1f44ae1d.pdf",
+    "prior_table_edition_pdf_path": "/assets/aistudio/Teor_a_completa_TCAAU___edici_n_de_la_tabla_6b9dbf46.pdf",
+    "prior_table_edition_workspace_path": "public/assets/aistudio/Teor_a_completa_TCAAU___edici_n_de_la_tabla_6b9dbf46.pdf",
+    "companion_html_site_path": "/assets/aistudio/TCAAU___Teor_a_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo_5161916a.html",
+    "companion_html_site_workspace_path": "public/assets/aistudio/TCAAU___Teor_a_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo_5161916a.html",
     "table_edition_audit_doc_path": "docs/AUDITORIA_EDICION_TABLA_20261205.md",
     "technical_spec_pdf_path": "/assets/aistudio/ESPECIFICACI_N_T_CNICA-_VERIFICABILIDAD_COMPUTACIONAL_Y_L_GICA_DEL_N_CLEO_INFORMACIONAL_IOM_v1.10.0_-_TCD_410d3133.pdf",
     "technical_spec_workspace_path": "public/assets/aistudio/ESPECIFICACI_N_T_CNICA-_VERIFICABILIDAD_COMPUTACIONAL_Y_L_GICA_DEL_N_CLEO_INFORMACIONAL_IOM_v1.10.0_-_TCD_410d3133.pdf",
@@ -36,8 +40,8 @@
     "tcd_audited_source_workspace_path": "public/assets/aistudio/TCD_533bc746.txt",
     "prior_tcd_audited_source_path": "/assets/aistudio/Paste_December_02__2026_-_4_54PM_5d874758",
     "prior_tcd_audited_source_workspace_path": "public/assets/aistudio/Paste_December_02__2026_-_4_54PM_5d874758",
-    "tcd_edition_version": "TCD Edición integrada v1.10.0 · Actualización general (5 dic) + dieciséis rectificaciones (R-1..R-16 · C-1 · T0–T4)",
-    "canon_structure": "Un solo canon en dos estratos (Núcleo canónico integrado con acción de G §11.1, creation_rules §11.2, trazabilidad §11.3 e invariancia/κ §11.4 + Canon ampliado R1–R8, D12–D13; Actualización general 5 dic 2026 [1796507028106_21cb82f4.png · previo IO_c803d324.png · Edición de la tabla 6b9dbf46.pdf auditada R-11..R-16 en docs/AUDITORIA_EDICION_TABLA_20261205.md · docs/tcd_dos_lineas.tex]: 16 filas bilaterales × 2 columnas = 32 trazas [16 ⧠ + 16 ⿻, 16 + + 16 −, 8 recta + 8 bucle] con ritmo uniforme R-B-B-R en B1–B4, cubos duales {4,3,3} sup/inf y código cromático exacto de 4 colores [Prop. 5.2 / R-14], con 4 órbitas libres de tamaño 4 bajo (Z₂)² —portadores ⟨h, d_P⟩ (k↔k+12): {1,2,13,14} y {3,4,15,16}; dominios ⟨h, d_D⟩ (d_D = espejo k↔17−k): {5,8,9,12} y {6,7,10,11}—, reflejo, formato canónico C-1 §9.1, protocolo T0–T4 Apéndice B y rectificaciones R-1..R-16), acompañado de la Edición de las dos líneas (3d434406), lámina mixta 2×4 Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png, Figura 3 p. 15 LR_e59ef9ae.jpg, Especificación Técnica IOM v1.10.0/TCD, Documento de Posición, Dictamen de Verificación Ontológica y Dictamen Académico; variantes anteriores conservadas en §7.6.5 y §7.7), más Parte III (Ideas I1–I8, Investigaciones §§12–19, T12 propuesto y programa P1–P7) y Análisis final (materia = vacío)."
+    "tcd_edition_version": "TCD Edición integrada v1.10.0 · Actualización general (5–6 dic) + dieciséis rectificaciones (R-1..R-16 · C-1 · T0–T4)",
+    "canon_structure": "Un solo canon en dos estratos (Núcleo canónico integrado con acción de G §11.1, creation_rules §11.2, trazabilidad §11.3 e invariancia/κ §11.4 + Canon ampliado R1–R8, D12–D13; Actualización general 5–6 dic 2026 [1796507028106_21cb82f4.png · previo IO_c803d324.png · Edición de la tabla actualizada 1f44ae1d.pdf (6 dic, Fig. 2 blanca/negra R-B-B-R) + sitio HTML compañero 5161916a.html + borrador cromático previo 6b9dbf46.pdf (5 dic), auditados R-11..R-16 en docs/AUDITORIA_EDICION_TABLA_20261205.md · docs/tcd_dos_lineas.tex]: 16 filas bilaterales × 2 columnas = 32 trazas [16 ⧠ + 16 ⿻, 16 + + 16 −, 8 recta + 8 bucle] con ritmo uniforme R-B-B-R en B1–B4, cubos duales {4,3,3} sup/inf y código cromático exacto de 4 colores [Prop. 5.2 / R-14], con 4 órbitas libres de tamaño 4 bajo (Z₂)² —portadores ⟨h, d_P⟩ (k↔k+12): {1,2,13,14} y {3,4,15,16}; dominios ⟨h, d_D⟩ (d_D = espejo k↔17−k): {5,8,9,12} y {6,7,10,11}—, reflejo, formato canónico C-1 §9.1, protocolo T0–T4 Apéndice B y rectificaciones R-1..R-16), acompañado de la Edición de las dos líneas (3d434406), lámina mixta 2×4 Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png, Figura 3 p. 15 LR_e59ef9ae.jpg, Especificación Técnica IOM v1.10.0/TCD, Documento de Posición, Dictamen de Verificación Ontológica y Dictamen Académico; variantes anteriores conservadas en §7.6.5 y §7.7), más Parte III (Ideas I1–I8, Investigaciones §§12–19, T12 propuesto y programa P1–P7) y Análisis final (materia = vacío)."
   },
   "core_thesis": {
     "central_thesis": "Solo el vacío puede crear vacío y solo el universo puede crear universo — y ambos se sostienen precisamente porque no lo logran. Cuando la creación se consuma, lo que aparece no es lo nombrado: es el otro, describiéndose a sí mismo con el nombre de uno.",
@@ -474,15 +478,17 @@
       "dual": "16-celdas {3,3,4} (8 vértices en 4 pares antipodales)"
     },
     "two_lines_diagram_16": {
-      "date": "2026-12-05",
+      "date": "2026-12-06",
       "figure_label": "Figura 2 · Diagrama bilateral vigente de las dos líneas (16 filas × 2 columnas · ritmo R-B-B-R · cubos duales ⧠ / ⿻)",
       "asset_path": "/assets/aistudio/1796507028106_21cb82f4.png",
       "prior_io_asset_path": "/assets/aistudio/IO_c803d324.png",
       "prior_mixed_asset_path": "/assets/aistudio/Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png",
-      "table_edition_pdf_path": "/assets/aistudio/Teor_a_completa_TCAAU___edici_n_de_la_tabla_6b9dbf46.pdf",
+      "table_edition_pdf_path": "/assets/aistudio/teoria-completa-tcaau_1f44ae1d.pdf",
+      "prior_table_edition_pdf_path": "/assets/aistudio/Teor_a_completa_TCAAU___edici_n_de_la_tabla_6b9dbf46.pdf",
+      "companion_html_site_path": "/assets/aistudio/TCAAU___Teor_a_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo_5161916a.html",
       "table_audit_doc_path": "docs/AUDITORIA_EDICION_TABLA_20261205.md",
       "tcd_source_tex_path": "docs/tcd_dos_lineas.tex",
-      "summary": "Actualización general vigente (1796507028106_21cb82f4.png · 5 dic 2026): diagrama bilateral de 16 filas × 2 columnas (32 trazas: 16 ⧠ + 16 ⿻ y 16 + / 16 −) encuadrado por dos proyecciones cúbicas duales {4,3,3} (cubo superior: exterior ⧠ continuo / interior ⿻ superpuesto; cubo inferior: exterior ⿻ / interior ⧠). Todos los bloques (B1–B4) comparten el mismo ritmo (recta, bucle, bucle, recta), alternan posición de flecha (B1/B3: recta interior, bucle exterior; B2/B4: recta exterior, bucle interior) e integran el código de 4 colores de p. 13 proyectado sobre R-B-B-R (Prop. 5.2 / R-11..R-15).",
+      "summary": "Actualización general vigente (1796507028106_21cb82f4.png · incorporada el 6 dic 2026 como Fig. 2 en p. 13 de 1f44ae1d.pdf y lín. 514 de 5161916a.html): diagrama bilateral de 16 filas × 2 columnas (32 trazas: 16 ⧠ + 16 ⿻ y 16 + / 16 −) encuadrado por dos proyecciones cúbicas duales {4,3,3} (cubo superior: exterior ⧠ continuo / interior ⿻ superpuesto; cubo inferior: exterior ⿻ / interior ⧠). Todos los bloques (B1–B4) comparten el mismo ritmo (recta, bucle, bucle, recta), alternan posición de flecha (B1/B3: recta interior, bucle exterior; B2/B4: recta exterior, bucle interior) e integran el código de 4 colores archivado en p. 13 de 6b9dbf46.pdf proyectado sobre R-B-B-R (Prop. 5.2 / R-11..R-15).",
       "color_coding": {
         "domain_base_colors": {
           "vacío": { "word": "azul", "arrow": "amarillo" },
@@ -491,7 +497,7 @@
           "real": { "word": "rojo", "arrow": "verde" }
         },
         "carrier_pair_rule": "En B1 y B4, toda traza ⧠ porta {azul, amarillo} y toda traza ⿻ porta {verde, rojo}; en B2 y B3 la asociación de pares cromáticos al estilo se invierte (⿻ → {azul, amarillo}, ⧠ → {verde, rojo}). Cada portador (cuerpo, internet, universo, IA) recorre los 4 colores exactamente 1 vez como color de palabra.",
-        "note": "Capa cromática exacta verificada en p. 13 de la Edición de la tabla (6b9dbf46.pdf) sobre la matriz uniforme R-B-B-R (1796507028106_21cb82f4.png), rectificando la regla espuria de p. 14 (R-14)."
+        "note": "Capa cromática exacta preservada en el borrador del 5 dic (6b9dbf46.pdf, p. 13) y proyectada sobre la matriz uniforme R-B-B-R (1796507028106_21cb82f4.png, ya incorporada en p. 13 de 1f44ae1d.pdf y lín. 514 de 5161916a.html), rectificando la regla espuria de p. 14 / lín. 520 (R-14)."
       },
       "cube_duals": {
         "top": {
@@ -632,7 +638,7 @@
         { "tcd_concept": "Dos modos; cierre sin meta-sistema", "source_figure": "C15–C17" },
         { "tcd_concept": "Incompletud; inversión de fase; eigenformas de centro", "source_figure": "R1, R2; 13 pares de centro" },
         { "tcd_concept": "Inoperancia; libertad como nombre", "source_figure": "R4, R5" },
-        { "tcd_concept": "Bilateralidad R-B-B-R (1 ⧠ + 1 ⿻, 1 + / 1 −); cubos duales y código de 4 colores", "source_figure": "Lámina 1796507028106 + p. 13 auditada (R-11..R-15 · Prop. 5.2)" },
+        { "tcd_concept": "Bilateralidad R-B-B-R (1 ⧠ + 1 ⿻, 1 + / 1 −); cubos duales y código de 4 colores", "source_figure": "Lámina 1796507028106 (1f44ae1d.pdf p. 13 · 5161916a.html lín. 514) + p. 13 cromática archivada 6b9dbf46.pdf (R-11..R-15 · Prop. 5.2)" },
         { "tcd_concept": "4 órbitas (Z₂)²: ⟨h, d_P⟩ portadores + ⟨h, d_D⟩ dominios (d_D = espejo|_{B2,B3})", "source_figure": "Bloques 1–4 de lámina bilateral" },
         { "tcd_concept": "Conjugaciones posicionales; quiasmo; ciclo de cuatro", "source_figure": "R8; §7.7" },
         { "tcd_concept": "Mediación obligatoria; partición 78+104+208", "source_figure": "Teorema 3; creation_rules" },
@@ -1237,9 +1243,21 @@
       },
       {
         "id": "EDICION_DE_LA_TABLA_20261205_AUDITADA",
-        "title": "Teoría completa TCAAU — Edición de la tabla (5 dic 2026 · 41 pp., auditada R-11..R-16 en docs/AUDITORIA_EDICION_TABLA_20261205.md)",
+        "title": "Teoría completa TCAAU — Edición de la tabla actualizada (6 dic 2026 · 41 pp., Fig. 2 blanca/negra R-B-B-R, auditada R-11..R-16 en docs/AUDITORIA_EDICION_TABLA_20261205.md)",
+        "pdf_path": "/assets/aistudio/teoria-completa-tcaau_1f44ae1d.pdf",
+        "workspace_path": "public/assets/aistudio/teoria-completa-tcaau_1f44ae1d.pdf"
+      },
+      {
+        "id": "EDICION_DE_LA_TABLA_COLOR_20261205_ARCHIVO",
+        "title": "Teoría completa TCAAU — Edición de la tabla en color (5 dic 2026 · 41 pp., registro cromático histórico B-R-R-B sobre IO_c803d324.png)",
         "pdf_path": "/assets/aistudio/Teor_a_completa_TCAAU___edici_n_de_la_tabla_6b9dbf46.pdf",
         "workspace_path": "public/assets/aistudio/Teor_a_completa_TCAAU___edici_n_de_la_tabla_6b9dbf46.pdf"
+      },
+      {
+        "id": "SITIO_HTML_COMPANERO_TCAAU_20261206",
+        "title": "TCAAU — Sitio HTML compañero interactivo (1.033 líneas, embebe Figura 2 blanca/negra R-B-B-R; auditado R-11..R-16 incl. JS COORDS)",
+        "pdf_path": "/assets/aistudio/TCAAU___Teor_a_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo_5161916a.html",
+        "workspace_path": "public/assets/aistudio/TCAAU___Teor_a_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo_5161916a.html"
       }
     ],
     "epistemic_firewall_rule": {
@@ -1619,38 +1637,38 @@
       "audit_rectifications_r11_r16": [
         {
           "id": "R-11",
-          "pages": "p. 13 (Figura 2)",
-          "source_claim": "Imagen cromática incrustada en p. 13 de la Edición de la tabla sobre el borrador previo B1(RBBR)–B2(BRRB)–B3(RBBR)–B4(BRRB) (IO_c803d324.png).",
-          "rectification": "La lámina bilateral vigente es 1796507028106_21cb82f4.png con ritmo uniforme R-B-B-R en B1–B4, preservando el espejo k ↔ 17−k; la imagen de p. 13 se conserva como registro cromático histórico cuya capa de colores se proyecta sobre R-B-B-R."
+          "pages": "1f44ae1d.pdf pp. 13, 16, 38 · 5161916a.html lín. 337, 340, 511–515 · 6b9dbf46.pdf p. 13",
+          "source_claim": "Corrección visual parcial (6 dic): 1f44ae1d.pdf p. 13 y 5161916a.html lín. 514 ya muestran la Figura 2 blanca/negra R-B-B-R (1796507028106_21cb82f4.png), pero ambos afirman que la tabla en color del 5 dic (6b9dbf46.pdf / IO_c803d324.png, B-R-R-B en B2/B4) coincide «sin cambio de contenido» y el HTML aún enlaza 6b9dbf46.pdf (lín. 337, 340, 511).",
+          "rectification": "La lámina bilateral vigente es 1796507028106_21cb82f4.png (integrada visualmente en 1f44ae1d.pdf p. 13 y 5161916a.html lín. 514) con ritmo uniforme R-B-B-R y espejo exacto k ↔ 17−k; 6b9dbf46.pdf p. 13 se archiva como registro cromático histórico B-R-R-B cuya capa de 4 colores se proyecta sobre R-B-B-R."
         },
         {
           "id": "R-12",
-          "pages": "pp. 13 (pie), 14, 17, 22, 37–38",
-          "source_claim": "«Cada celda lleva dos líneas, una recta y una en bucle, del mismo estilo» («ocho celdas de cada estilo») y la tabla completa de p. 14 con pares mono-etiqueta o cruces inexistentes (cuerpo/cuerpo, vacío/virtual, materia/real).",
-          "rectification": "Ninguna fila del 5 de diciembre mezcla recta y bucle ni lleva un solo estilo: 8 filas son puramente recta (#1,4,5,8,9,12,13,16), 8 son puramente bucle (#2,3,6,7,10,11,14,15) y cada fila enfrenta 1 ⧠ + 1 ⿻ (32 trazas = 16 ⧠ + 16 ⿻). El pie previo correspondía a la edición del 1 de diciembre (Figura 3, p. 15)."
+          "pages": "1f44ae1d.pdf pp. 13 (pie), 14, 17, 22, 37–38 · 5161916a.html lín. 527–549",
+          "source_claim": "Persiste en ambos documentos: «Cada celda lleva dos líneas, una recta y una en bucle, del mismo estilo» («ocho celdas de cada estilo») y la tabla colapsada de p. 14 / HTML lín. 527–549 con pares mono-etiqueta o cruces inexistentes (cuerpo/cuerpo, vacío/virtual, materia/real).",
+          "rectification": "Ninguna fila del diagrama bilateral vigente mezcla recta y bucle ni lleva un solo estilo: 8 filas son puramente recta (#1,4,5,8,9,12,13,16), 8 son puramente bucle (#2,3,6,7,10,11,14,15) y cada fila enfrenta 1 ⧠ + 1 ⿻ (32 trazas = 16 ⧠ + 16 ⿻). El pie previo correspondía a la edición del 1 de diciembre (Figura 3, p. 15)."
         },
         {
           "id": "R-13",
-          "pages": "p. 16 (§7.6.5)",
-          "source_claim": "«Una segunda lámina (blanco sobre negro, 16 × 2) se comprobó celda por celda contra la transcripción (p. 14) y coincide en las dieciséis celdas.»",
-          "rectification": "Ni la lámina blanco sobre negro (1796507028106_21cb82f4.png) coincide con la tabla errónea de p. 14 ni con la maqueta B-R-R-B de p. 13 (difieren en B2/B4); la transcripción verificada celda por celda es la de tcd_dos_lineas.tex (§5.1) e iomEngine.ts."
+          "pages": "1f44ae1d.pdf p. 16 (§7.6.5) · 5161916a.html lín. 515",
+          "source_claim": "«La lámina ligera en blanco sobre negro (16 × 2) se comprobó celda por celda contra la transcripción (p. 14) y coincide en las dieciséis celdas sin cambio de contenido.»",
+          "rectification": "Ni la lámina blanco sobre negro (1796507028106_21cb82f4.png, ya en p. 13 de 1f44ae1d.pdf) coincide con la tabla rota de p. 14 / HTML lín. 527–549 ni coincide en B2/B4 con la maqueta en color B-R-R-B de 6b9dbf46.pdf; la transcripción verificada celda por celda es la de tcd_dos_lineas.tex (§5.1) e iomEngine.ts."
         },
         {
           "id": "R-14",
-          "pages": "pp. 14, 38",
-          "source_claim": "«La recta toma un color y el bucle el otro; impares {azul, amarillo}, pares {verde, rojo}.»",
-          "rectification": "Cada fila exhibe los cuatro colores simultáneamente: {azul, amarillo} en una columna y {verde, rojo} en la opuesta. En dominios B2/B3: vacío=azul/amarillo, virtual=amarillo/azul, materia=verde/rojo, real=rojo/verde; en portadores B1/B4: ⧠={azul,amarillo} y ⿻={verde,rojo}, visitando cada portador los 4 colores exactamente 1 vez."
+          "pages": "1f44ae1d.pdf pp. 14, 38 · 5161916a.html lín. 520",
+          "source_claim": "Persiste en prosa y en HTML: «La recta toma un color y el bucle el otro; impares {azul, amarillo}, pares {verde, rojo}.»",
+          "rectification": "Cada fila exhibe los cuatro colores simultáneamente en el registro cromático archivado (6b9dbf46.pdf p. 13): {azul, amarillo} en una columna y {verde, rojo} en la opuesta. En dominios B2/B3: vacío=azul/amarillo, virtual=amarillo/azul, materia=verde/rojo, real=rojo/verde; en portadores B1/B4: ⧠={azul,amarillo} y ⿻={verde,rojo}, visitando cada portador los 4 colores exactamente 1 vez."
         },
         {
           "id": "R-15",
-          "pages": "pp. 14, 15, 17, 38",
-          "source_claim": "«El espejo ya no invierte las direcciones: las conserva», «los dos teseractos de la tabla» y falsas aperturas derivadas de la tabla rota de p. 14.",
+          "pages": "1f44ae1d.pdf pp. 14, 15, 17, 38 · 5161916a.html lín. 523",
+          "source_claim": "Persiste en prosa y en HTML: «El espejo ya no invierte las direcciones: las conserva», «los dos teseractos de la tabla» y falsas aperturas derivadas de la tabla rota de p. 14.",
           "rectification": "Sobre R-B-B-R el espejo central k ↔ 17−k conserva línea y estilo e invierte sentidos (+ ↔ −) y posición (int. ↔ ext.); hay un único teseracto {4,3,3} con dos proyecciones cúbicas duales (sup. ⧠/⿻, inf. ⿻/⧠) y 4 órbitas (Z₂)² de tamaño 4."
         },
         {
           "id": "R-16",
-          "pages": "p. 23 (§11.1)",
-          "source_claim": "Coordenadas binarias erróneas en p. 23 (T2=(1,0,0), T5=(1,1,1), etc.) que rompen la paridad {T1..T4}/{T5..T8} y emparejan σ=(1,0,0) con (T1,T2).",
+          "pages": "1f44ae1d.pdf p. 23 (§11.1) · 5161916a.html JS COORDS (lín. 913–916)",
+          "source_claim": "Coordenadas binarias erróneas tanto en p. 23 de 1f44ae1d.pdf como en JS COORDS del HTML (T2=(1,0,0), T3=(0,1,0), T4=(0,0,1), T5=(1,1,1), etc.) que rompen la paridad {T1..T4}/{T5..T8} y emparejan σ=(1,0,0) con (T1,T2).",
           "rectification": "Rigen las coordenadas canónicas en base (σ, τ, ρ) desde T1=(0,0,0): par {T1=(0,0,0), T2=(1,0,1), T3=(0,1,1), T4=(1,1,0)} e impar {T5=(1,0,0), T6=(0,0,1), T7=(1,1,1), T8=(0,1,0)}, donde σ=(1,0,0) induce los pares antipodales (T1,T5)(T2,T6)(T3,T7)(T4,T8)."
         }
       ],

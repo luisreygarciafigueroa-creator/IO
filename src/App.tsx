@@ -300,6 +300,8 @@ interface TesseractResponse {
     pdfPath?: string;
     canonicalPdfPath?: string;
     tableEditionPdfPath?: string;
+    priorTableEditionPdfPath?: string;
+    companionHtmlSitePath?: string;
     technicalSpecPdfPath?: string;
     positionPaperPdfPath?: string;
     ontologicalDictamenPdfPath?: string;
@@ -1407,14 +1409,14 @@ export default function App() {
                     1 teseracto · {tesseractData.geometry.cubicCells} proyecciones (2 × 4)
                   </span>
                   <span className="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-                    Fig. 2 · IO (5 dic · 16×2) · Fig. 3 (LR · 28 nov) · {allColorings.length} ayudas cromáticas ·{' '}
+                    Fig. 2 · IO (5–6 dic · 16×2) · Fig. 3 (LR · 28 nov) · {allColorings.length} ayudas cromáticas ·{' '}
                     {tesseractData.verification.totalRelations} transiciones
                   </span>
                 </div>
               </div>
 
               <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-mono">
-                <span className="text-slate-500 mr-1">Láminas fuente (29):</span>
+                <span className="text-slate-500 mr-1">Láminas fuente (31):</span>
                 {tesseractData.instruction.canonicalPdfPath && (
                   <a
                     href={tesseractData.instruction.canonicalPdfPath}
@@ -1433,10 +1435,34 @@ export default function App() {
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-1 px-2 py-0.5 rounded border bg-rose-500/15 hover:bg-rose-500/25 text-rose-200 border-rose-400/40 font-semibold transition"
-                    title="Edición de la tabla (5 dic 2026, 41 pp.) · Auditada R-11..R-16 con código de 4 colores de p. 13 proyectado sobre R-B-B-R"
+                    title="Edición de la tabla actualizada (6 dic 2026, 41 pp., Fig. 2 blanca/negra R-B-B-R) · Auditada R-11..R-16 con código de 4 colores de 6b9dbf46.pdf p. 13"
                   >
                     <FileText className="w-3 h-3" />
-                    Edición de la tabla (PDF · R-11..R-16)
+                    Edición de la tabla (PDF · 6 dic · R-11..R-16)
+                  </a>
+                )}
+                {tesseractData.instruction.companionHtmlSitePath && (
+                  <a
+                    href={tesseractData.instruction.companionHtmlSitePath}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded border bg-teal-500/15 hover:bg-teal-500/25 text-teal-200 border-teal-400/40 font-semibold transition"
+                    title="Sitio HTML compañero TCAAU (1.033 líneas, embebe Figura 2 blanca/negra R-B-B-R; auditado R-11..R-16 incl. JS COORDS)"
+                  >
+                    <FileText className="w-3 h-3" />
+                    Sitio HTML TCAAU (5161916a)
+                  </a>
+                )}
+                {tesseractData.instruction.priorTableEditionPdfPath && (
+                  <a
+                    href={tesseractData.instruction.priorTableEditionPdfPath}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded border bg-slate-800/80 hover:bg-slate-700 text-slate-300 border-slate-700 transition"
+                    title="Borrador cromático previo del 5 dic 2026 (41 pp., 6b9dbf46.pdf · Fig. 2 en color sobre maqueta B-R-R-B)"
+                  >
+                    <FileText className="w-3 h-3" />
+                    Tabla color (PDF 5 dic)
                   </a>
                 )}
                 {tesseractData.instruction.technicalSpecPdfPath && (

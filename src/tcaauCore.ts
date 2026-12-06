@@ -104,6 +104,10 @@ export interface TcaauCoreDocument {
     canonical_pdf_workspace_path: string;
     table_edition_pdf_path?: string;
     table_edition_workspace_path?: string;
+    prior_table_edition_pdf_path?: string;
+    prior_table_edition_workspace_path?: string;
+    companion_html_site_path?: string;
+    companion_html_site_workspace_path?: string;
     table_edition_audit_doc_path?: string;
     technical_spec_pdf_path: string;
     technical_spec_workspace_path: string;
@@ -224,6 +228,8 @@ export interface TcaauCoreDocument {
       prior_io_asset_path?: string;
       prior_mixed_asset_path: string;
       table_edition_pdf_path?: string;
+      prior_table_edition_pdf_path?: string;
+      companion_html_site_path?: string;
       table_audit_doc_path?: string;
       tcd_source_tex_path: string;
       summary: string;
@@ -770,6 +776,8 @@ export interface TcaauCoreVerification {
     ontologicalDictamenPdfExists: boolean;
     academicDictamenPdfExists: boolean;
     tableEditionPdfExists: boolean;
+    priorTableEditionPdfExists: boolean;
+    companionHtmlSiteExists: boolean;
     r11ToR16Count: number;
     dictamenVerified: boolean;
     academicDictamenVerified: boolean;
@@ -787,6 +795,8 @@ export interface TcaauCoreVerification {
 export interface TcaauCoreFilePresence {
   canonicalPdf: boolean;
   tableEditionPdf?: boolean;
+  priorTableEditionPdf?: boolean;
+  companionHtmlSite?: boolean;
   technicalSpecPdf?: boolean;
   positionPaperPdf?: boolean;
   ontologicalDictamenPdf?: boolean;
@@ -1087,6 +1097,10 @@ export function verifyTcaauCore(
       twoLinesMixedMatchEngine &&
       (!twoLines.table_edition_pdf_path ||
         twoLines.table_edition_pdf_path === tesseract.twoLinesDiagram.tableEditionPdfPath) &&
+      (!twoLines.prior_table_edition_pdf_path ||
+        twoLines.prior_table_edition_pdf_path === tesseract.twoLinesDiagram.priorTableEditionPdfPath) &&
+      (!twoLines.companion_html_site_path ||
+        twoLines.companion_html_site_path === tesseract.twoLinesDiagram.companionHtmlSitePath) &&
       (!twoLines.table_audit_doc_path ||
         twoLines.table_audit_doc_path === tesseract.twoLinesDiagram.tableAuditDocPath) &&
       twoLines.notation.continuous_glyph === '⧠' &&
@@ -1165,6 +1179,14 @@ export function verifyTcaauCore(
     ? (options.filePresence.tableEditionPdf ?? Boolean(options.filePresence.canonicalPdf))
     : (!core.canonical_edition.table_edition_workspace_path ||
         nodeFileExists(core.canonical_edition.table_edition_workspace_path));
+  const priorTableEditionPdfExists = options?.filePresence
+    ? (options.filePresence.priorTableEditionPdf ?? Boolean(options.filePresence.canonicalPdf))
+    : (!core.canonical_edition.prior_table_edition_workspace_path ||
+        nodeFileExists(core.canonical_edition.prior_table_edition_workspace_path));
+  const companionHtmlSiteExists = options?.filePresence
+    ? (options.filePresence.companionHtmlSite ?? Boolean(options.filePresence.canonicalPdf))
+    : (!core.canonical_edition.companion_html_site_workspace_path ||
+        nodeFileExists(core.canonical_edition.companion_html_site_workspace_path));
   const tcdAuditedSourceExists = options?.filePresence
     ? (options.filePresence.tcdAuditedSource ?? Boolean(options.filePresence.canonicalPdf))
     : (!core.canonical_edition.tcd_audited_source_workspace_path ||
@@ -1177,6 +1199,8 @@ export function verifyTcaauCore(
   const canonicalPdfExists = options?.filePresence
     ? Boolean(options.filePresence.canonicalPdf) &&
       tableEditionPdfExists &&
+      priorTableEditionPdfExists &&
+      companionHtmlSiteExists &&
       technicalSpecPdfExists &&
       positionPaperPdfExists &&
       ontologicalDictamenPdfExists &&
@@ -1185,6 +1209,8 @@ export function verifyTcaauCore(
       priorTcdAuditedSourceExists
     : nodeFileExists(core.canonical_edition.canonical_pdf_workspace_path) &&
       tableEditionPdfExists &&
+      priorTableEditionPdfExists &&
+      companionHtmlSiteExists &&
       technicalSpecPdfExists &&
       positionPaperPdfExists &&
       ontologicalDictamenPdfExists &&
@@ -1380,12 +1406,14 @@ export function verifyTcaauCore(
     ontologicalDictamenPdfExists,
     academicDictamenPdfExists,
     tableEditionPdfExists,
+    priorTableEditionPdfExists,
+    companionHtmlSiteExists,
     r11ToR16Count,
     dictamenVerified,
     academicDictamenVerified,
     verified: Boolean(
       erb &&
-        erb.source_documents?.length >= 7 &&
+        erb.source_documents?.length >= 9 &&
         firewallPresent &&
         circuitTotalSteps === 20 &&
         trajectoriesCount === 4 &&
@@ -1402,6 +1430,8 @@ export function verifyTcaauCore(
         ontologicalDictamenPdfExists &&
         academicDictamenPdfExists &&
         tableEditionPdfExists &&
+        priorTableEditionPdfExists &&
+        companionHtmlSiteExists &&
         dictamenVerified &&
         academicDictamenVerified &&
         erb.audit_digests?.g_invariance_nominal === '390/390' &&

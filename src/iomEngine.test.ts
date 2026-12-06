@@ -85,7 +85,15 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
   );
   assert.equal(
     model.instruction.tableEditionPdfPath,
+    '/assets/aistudio/teoria-completa-tcaau_1f44ae1d.pdf'
+  );
+  assert.equal(
+    model.instruction.priorTableEditionPdfPath,
     '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_de_la_tabla_6b9dbf46.pdf'
+  );
+  assert.equal(
+    model.instruction.companionHtmlSitePath,
+    '/assets/aistudio/TCAAU___Teor_a_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo_5161916a.html'
   );
   assert.equal(
     model.instruction.technicalSpecPdfPath,
@@ -150,7 +158,7 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
   assert.equal(model.verification.twoLinesMixedCellCount, 8);
   assert.equal(model.verification.twoLinesVerified, true);
 
-  assert.equal(model.twoLinesDiagram.date, '2026-12-05');
+  assert.equal(model.twoLinesDiagram.date, '2026-12-06');
   assert.equal(model.twoLinesDiagram.assetPath, '/assets/aistudio/1796507028106_21cb82f4.png');
   assert.equal(model.twoLinesDiagram.priorIoAssetPath, '/assets/aistudio/IO_c803d324.png');
   assert.equal(
@@ -194,7 +202,15 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
   assert.equal(model.twoLinesDiagram.verification.verified, true);
   assert.equal(
     model.twoLinesDiagram.tableEditionPdfPath,
+    '/assets/aistudio/teoria-completa-tcaau_1f44ae1d.pdf'
+  );
+  assert.equal(
+    model.twoLinesDiagram.priorTableEditionPdfPath,
     '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_de_la_tabla_6b9dbf46.pdf'
+  );
+  assert.equal(
+    model.twoLinesDiagram.companionHtmlSitePath,
+    '/assets/aistudio/TCAAU___Teor_a_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo_5161916a.html'
   );
   assert.equal(model.twoLinesDiagram.tableAuditDocPath, 'docs/AUDITORIA_EDICION_TABLA_20261205.md');
   assert.deepEqual(model.twoLinesDiagram.colorCoding.domainBaseColors, {

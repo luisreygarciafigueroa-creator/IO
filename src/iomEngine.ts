@@ -917,6 +917,8 @@ export interface TwoLinesDiagramModel {
   priorMixedAssetPath: string;
   canonicalPdfPath: string;
   tableEditionPdfPath: string;
+  priorTableEditionPdfPath: string;
+  companionHtmlSitePath: string;
   tableAuditDocPath: string;
   tcdSourceTexPath: string;
   summary: string;
@@ -2920,7 +2922,7 @@ export function buildTesseractModel() {
     mixedCellsComplete;
 
   const twoLinesDiagram: TwoLinesDiagramModel = {
-    date: '2026-12-05',
+    date: '2026-12-06',
     figureLabel:
       'Figura 2 · Diagrama bilateral vigente de las dos líneas (16 filas × 2 columnas · ritmo R-B-B-R · cubos duales ⧠ / ⿻)',
     assetPath: '/assets/aistudio/1796507028106_21cb82f4.png',
@@ -2928,12 +2930,15 @@ export function buildTesseractModel() {
     priorMixedAssetPath: '/assets/aistudio/Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png',
     canonicalPdfPath:
       '/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf',
-    tableEditionPdfPath:
+    tableEditionPdfPath: '/assets/aistudio/teoria-completa-tcaau_1f44ae1d.pdf',
+    priorTableEditionPdfPath:
       '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_de_la_tabla_6b9dbf46.pdf',
+    companionHtmlSitePath:
+      '/assets/aistudio/TCAAU___Teor_a_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo_5161916a.html',
     tableAuditDocPath: 'docs/AUDITORIA_EDICION_TABLA_20261205.md',
     tcdSourceTexPath: 'docs/tcd_dos_lineas.tex',
     summary:
-      'Actualización general vigente (1796507028106_21cb82f4.png · 5 dic 2026): diagrama bilateral de 16 filas × 2 columnas (32 trazas: 16 ⧠ + 16 ⿻ y 16 + / 16 −) encuadrado por dos proyecciones cúbicas duales {4,3,3} (cubo superior: exterior ⧠ continuo / interior ⿻ superpuesto; cubo inferior: exterior ⿻ / interior ⧠). Todos los bloques (B1–B4) comparten el mismo ritmo (recta, bucle, bucle, recta), alternan posición de flecha (B1/B3: recta interior, bucle exterior; B2/B4: recta exterior, bucle interior) e integran la capa cromática de 4 colores de p. 13 (R-11/R-14 · Prop. 5.2: vacío azul/amarillo, virtual amarillo/azul, materia verde/rojo, real rojo/verde; portadores ⧠={azul,amarillo}, ⿻={verde,rojo}).',
+      'Actualización general vigente (1796507028106_21cb82f4.png · incorporada el 6 dic 2026 como Fig. 2 en p. 13 de 1f44ae1d.pdf y lín. 514 de 5161916a.html): diagrama bilateral de 16 filas × 2 columnas (32 trazas: 16 ⧠ + 16 ⿻ y 16 + / 16 −) encuadrado por dos proyecciones cúbicas duales {4,3,3} (cubo superior: exterior ⧠ continuo / interior ⿻ superpuesto; cubo inferior: exterior ⿻ / interior ⧠). Todos los bloques (B1–B4) comparten el mismo ritmo (recta, bucle, bucle, recta), alternan posición de flecha (B1/B3: recta interior, bucle exterior; B2/B4: recta exterior, bucle interior) e integran la capa cromática de 4 colores preservada en 6b9dbf46.pdf (p. 13) proyectada sobre R-B-B-R (R-11..R-15 · Prop. 5.2: vacío azul/amarillo, virtual amarillo/azul, materia verde/rojo, real rojo/verde; portadores ⧠={azul,amarillo}, ⿻={verde,rojo}).',
     colorCoding: {
       domainBaseColors: {
         vacío: { word: 'azul', arrow: 'amarillo' },
@@ -2943,7 +2948,7 @@ export function buildTesseractModel() {
       },
       carrierPairRule:
         'En B1 y B4, toda traza ⧠ porta {azul, amarillo} y toda traza ⿻ porta {verde, rojo}; en B2 y B3 la asociación al estilo se invierte (⿻ → {azul, amarillo}, ⧠ → {verde, rojo}). Cada portador (cuerpo, internet, universo, IA) recorre los 4 colores exactamente 1 vez como palabra.',
-      note: 'Código cromático extraído de p. 13 de la Edición de la tabla (6b9dbf46.pdf) y proyectado sobre R-B-B-R (1796507028106_21cb82f4.png), rectificando la regla espuria de p. 14 (R-14).',
+      note: 'Código cromático preservado de p. 13 del borrador del 5 dic (6b9dbf46.pdf) y proyectado sobre R-B-B-R (1796507028106_21cb82f4.png, integrado el 6 dic en p. 13 de 1f44ae1d.pdf y lín. 514 de 5161916a.html), rectificando la regla espuria de p. 14 / lín. 520 (R-14).',
     },
     cubeDuals: {
       top: {
@@ -3172,9 +3177,9 @@ export function buildTesseractModel() {
 
   return {
     instruction: {
-      title: 'Un único teseracto ({4,3,3}) — Actualización general (5 dic · 16×2 R-B-B-R · 4 colores Prop. 5.2) · TCD v1.10.0 (R-1..R-16 · C-1 · T0–T4) & Forma 2×4 (LR)',
+      title: 'Un único teseracto ({4,3,3}) — Actualización general (5–6 dic · 16×2 R-B-B-R · 4 colores Prop. 5.2) · TCD v1.10.0 (R-1..R-16 · C-1 · T0–T4) & Forma 2×4 (LR)',
       source:
-        'Lámina bilateral 1796507028106_21cb82f4.png (5 dic 2026) + Edición de la tabla auditada R-11..R-16 (6b9dbf46.pdf · docs/AUDITORIA_EDICION_TABLA_20261205.md) + Diagrama previo IO_c803d324.png + TCD Edición integrada v1.10.0 (TCD_533bc746.txt · docs/tcd_dos_lineas.tex) + Edición de las dos líneas (3d434406 · Fig. 2 pp. 13–14) + Lámina mixta 2×4 Celdas A–H (Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png) + PDF restituido (0c337dfc) + Fig. 3 p. 15 LR (e59ef9ae · 28 nov 16:57) + Archivo §7.6.5 (647c514b 21:17, LRGF13, 13LRGF, LRGF, 6dr-1 y borradores) + 12 ayudas cromáticas (IMG-000207 + láminas individuales) · docs/TCAAU.md',
+        'Lámina bilateral 1796507028106_21cb82f4.png (5 dic 2026) + Edición de la tabla actualizada 6 dic (1f44ae1d.pdf) y Sitio HTML compañero (5161916a.html) + Borrador cromático archivado (6b9dbf46.pdf, 5 dic · auditados R-11..R-16 en docs/AUDITORIA_EDICION_TABLA_20261205.md) + Diagrama previo IO_c803d324.png + TCD Edición integrada v1.10.0 (TCD_533bc746.txt · docs/tcd_dos_lineas.tex) + Edición de las dos líneas (3d434406 · Fig. 2 pp. 13–14) + Lámina mixta 2×4 Celdas A–H (Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png) + PDF restituido (0c337dfc) + Fig. 3 p. 15 LR (e59ef9ae · 28 nov 16:57) + Archivo §7.6.5 (647c514b 21:17, LRGF13, 13LRGF, LRGF, 6dr-1 y borradores) + 12 ayudas cromáticas (IMG-000207 + láminas individuales) · docs/TCAAU.md',
       twoLinesIoAssetPath: '/assets/aistudio/1796507028106_21cb82f4.png',
       twoLinesPriorIoAssetPath: '/assets/aistudio/IO_c803d324.png',
       twoLinesMixedAssetPath: '/assets/aistudio/Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png',
@@ -3199,8 +3204,11 @@ export function buildTesseractModel() {
       pdfPath: '/assets/aistudio/1000000566_f7cafcef.pdf',
       canonicalPdfPath:
         '/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf',
-      tableEditionPdfPath:
+      tableEditionPdfPath: '/assets/aistudio/teoria-completa-tcaau_1f44ae1d.pdf',
+      priorTableEditionPdfPath:
         '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_de_la_tabla_6b9dbf46.pdf',
+      companionHtmlSitePath:
+        '/assets/aistudio/TCAAU___Teor_a_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo_5161916a.html',
       technicalSpecPdfPath:
         '/assets/aistudio/ESPECIFICACI_N_T_CNICA-_VERIFICABILIDAD_COMPUTACIONAL_Y_L_GICA_DEL_N_CLEO_INFORMACIONAL_IOM_v1.10.0_-_TCD_410d3133.pdf',
       positionPaperPdfPath:
@@ -3222,8 +3230,8 @@ export function buildTesseractModel() {
         assetPath: c.assetPath,
       })),
       rules: [
-        'Figura 2 · Lámina bilateral vigente 1796507028106_21cb82f4.png (5 dic): 16 filas × 2 columnas en ritmo uniforme (recta, bucle, bucle, recta) con 32 trazas (16 ⧠ + 16 ⿻; 16 + + 16 −) encuadradas por dos cubos duales {4,3,3} (sup: exterior ⧠ / interior ⿻; inf: exterior ⿻ / interior ⧠).',
-        'Código de 4 colores y auditoría Edición de la tabla (6b9dbf46.pdf · R-11..R-16 · Prop. 5.2): cada fila reúne los cuatro colores ({azul, amarillo} vs {verde, rojo}); en B2/B3 vacío=azul/amarillo, virtual=amarillo/azul, materia=verde/rojo, real=rojo/verde; en B1/B4 ⧠={azul, amarillo} y ⿻={verde, rojo}.',
+        'Figura 2 · Lámina bilateral vigente 1796507028106_21cb82f4.png (5 dic; integrada en 1f44ae1d.pdf p. 13 y 5161916a.html lín. 514 el 6 dic): 16 filas × 2 columnas en ritmo uniforme (recta, bucle, bucle, recta) con 32 trazas (16 ⧠ + 16 ⿻; 16 + + 16 −) encuadradas por dos cubos duales {4,3,3} (sup: exterior ⧠ / interior ⿻; inf: exterior ⿻ / interior ⧠).',
+        'Código de 4 colores y auditoría Edición de la tabla (1f44ae1d.pdf + 5161916a.html + archivo cromático 6b9dbf46.pdf · R-11..R-16 · Prop. 5.2): cada fila reúne los cuatro colores ({azul, amarillo} vs {verde, rojo}); en B2/B3 vacío=azul/amarillo, virtual=amarillo/azul, materia=verde/rojo, real=rojo/verde; en B1/B4 ⧠={azul, amarillo} y ⿻={verde, rojo}.',
         'Simetrías y flechas alternadas (TCD §5.3–§5.4): B1/B3 colocan recta interior y bucle exterior; B2/B4 colocan recta exterior y bucle interior; ⟨h, d_P⟩ ≅ (Z₂)² en {1,2,13,14} y {3,4,15,16}, ⟨h, d_D⟩ ≅ (Z₂)² en {5,8,9,12} y {6,7,10,11} con d_D = espejo|_{B2,B3}.',
         'Figura 3 · Diagrama 2×4 anterior (p. 15, LR · 28 nov 16:57): doble eje simétrico continuo/punteado ({T1,T4,T6,T7} real/virtual; {T2,T3,T5,T8} materia/vacío) y damero directo/inverso con una sola identidad fija por flecha en sus 4 apariciones (2 rectas + 2 bucles).',
         'Rectificaciones R-1..R-16, formato C-1 y protocolo T0–T4 (TCD §§9–Apéndice B): formato C-1 (RFC 8785 + UTF-8 + NFC + enteros discretos + exclusión digest R-4), anclaje R-10 y separación estricta [V] inventario / [R] trazabilidad / [A] clausura categórica (T12, P1–P7, 16↔8).',
