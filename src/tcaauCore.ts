@@ -102,6 +102,9 @@ export interface TcaauCoreDocument {
     reference_url: string;
     canonical_pdf_path: string;
     canonical_pdf_workspace_path: string;
+    table_edition_pdf_path?: string;
+    table_edition_workspace_path?: string;
+    table_edition_audit_doc_path?: string;
     technical_spec_pdf_path: string;
     technical_spec_workspace_path: string;
     position_paper_pdf_path: string;
@@ -220,8 +223,21 @@ export interface TcaauCoreDocument {
       asset_path: string;
       prior_io_asset_path?: string;
       prior_mixed_asset_path: string;
+      table_edition_pdf_path?: string;
+      table_audit_doc_path?: string;
       tcd_source_tex_path: string;
       summary: string;
+      color_coding?: {
+        domain_base_colors: Record<
+          'vacío' | 'virtual' | 'materia' | 'real',
+          {
+            word: 'azul' | 'amarillo' | 'verde' | 'rojo';
+            arrow: 'azul' | 'amarillo' | 'verde' | 'rojo';
+          }
+        >;
+        carrier_pair_rule: string;
+        note: string;
+      };
       cube_duals: {
         top: {
           exterior_style: 'continua';
@@ -278,6 +294,8 @@ export interface TcaauCoreDocument {
           style_glyph: '⧠' | '⿻';
           arrow: '→' | '←' | '⟳' | '⟲';
           sense: 'fwd' | 'bwd';
+          word_color: 'azul' | 'amarillo' | 'verde' | 'rojo';
+          arrow_color: 'azul' | 'amarillo' | 'verde' | 'rojo';
         };
         right: {
           label: string;
@@ -285,6 +303,8 @@ export interface TcaauCoreDocument {
           style_glyph: '⧠' | '⿻';
           arrow: '→' | '←' | '⟳' | '⟲';
           sense: 'fwd' | 'bwd';
+          word_color: 'azul' | 'amarillo' | 'verde' | 'rojo';
+          arrow_color: 'azul' | 'amarillo' | 'verde' | 'rojo';
         };
         partners: {
           col_swap: number;
@@ -345,6 +365,7 @@ export interface TcaauCoreDocument {
         domain_orbits_exact: boolean;
         cube_dual_alignment_exact: boolean;
         arrow_placement_alternation_exact: boolean;
+        color_coding_exact: boolean;
         mictlan_present: boolean;
       };
     };
@@ -614,6 +635,12 @@ export interface TcaauCoreDocument {
         source_claim: string;
         rectification: string;
       }>;
+      audit_rectifications_r11_r16?: Array<{
+        id: string;
+        pages: string;
+        source_claim: string;
+        rectification: string;
+      }>;
       verification_protocol_t0_t4?: {
         title: string;
         preconditions: string[];
@@ -697,6 +724,7 @@ export interface TcaauCoreVerification {
     domainOrbitsExact: boolean;
     cubeDualAlignmentExact: boolean;
     arrowPlacementAlternationExact: boolean;
+    colorCodingExact: boolean;
     priorIoAssetMatches: boolean;
     mictlanAbsent: boolean;
     verified: boolean;
@@ -741,6 +769,8 @@ export interface TcaauCoreVerification {
     positionPaperPdfExists: boolean;
     ontologicalDictamenPdfExists: boolean;
     academicDictamenPdfExists: boolean;
+    tableEditionPdfExists: boolean;
+    r11ToR16Count: number;
     dictamenVerified: boolean;
     academicDictamenVerified: boolean;
     verified: boolean;
@@ -756,6 +786,7 @@ export interface TcaauCoreVerification {
 
 export interface TcaauCoreFilePresence {
   canonicalPdf: boolean;
+  tableEditionPdf?: boolean;
   technicalSpecPdf?: boolean;
   positionPaperPdf?: boolean;
   ontologicalDictamenPdf?: boolean;
@@ -993,11 +1024,15 @@ export function verifyTcaauCore(
           cell.left.style_glyph === live.left.styleGlyph &&
           cell.left.arrow === live.left.arrow &&
           cell.left.sense === live.left.sense &&
+          cell.left.word_color === live.left.wordColor &&
+          cell.left.arrow_color === live.left.arrowColor &&
           cell.right.label === live.right.label &&
           cell.right.style === live.right.style &&
           cell.right.style_glyph === live.right.styleGlyph &&
           cell.right.arrow === live.right.arrow &&
           cell.right.sense === live.right.sense &&
+          cell.right.word_color === live.right.wordColor &&
+          cell.right.arrow_color === live.right.arrowColor &&
           cell.partners.col_swap === live.partners.colSwap &&
           cell.partners.cross_partner === live.partners.crossPartner &&
           cell.partners.espejo === live.partners.espejo &&
@@ -1042,6 +1077,7 @@ export function verifyTcaauCore(
     domainOrbitsExact: twoLinesV.domainOrbitsExact,
     cubeDualAlignmentExact: twoLinesV.cubeDualAlignmentExact,
     arrowPlacementAlternationExact: twoLinesV.arrowPlacementAlternationExact,
+    colorCodingExact: twoLinesV.colorCodingExact,
     mictlanAbsent: !twoLines.invariants.mictlan_present && !twoLinesV.mictlanPresent,
     verified:
       twoLinesAssetPathMatches &&
@@ -1049,6 +1085,10 @@ export function verifyTcaauCore(
       twoLinesPriorMixedMatches &&
       twoLinesCellsMatchEngine &&
       twoLinesMixedMatchEngine &&
+      (!twoLines.table_edition_pdf_path ||
+        twoLines.table_edition_pdf_path === tesseract.twoLinesDiagram.tableEditionPdfPath) &&
+      (!twoLines.table_audit_doc_path ||
+        twoLines.table_audit_doc_path === tesseract.twoLinesDiagram.tableAuditDocPath) &&
       twoLines.notation.continuous_glyph === '⧠' &&
       twoLines.notation.superimposed_glyph === '⿻' &&
       twoLines.cube_duals.top.exterior_glyph === '⧠' &&
@@ -1080,6 +1120,7 @@ export function verifyTcaauCore(
       twoLines.invariants.domain_orbits_exact &&
       twoLines.invariants.cube_dual_alignment_exact &&
       twoLines.invariants.arrow_placement_alternation_exact &&
+      twoLines.invariants.color_coding_exact &&
       !twoLines.invariants.mictlan_present &&
       twoLinesV.verified,
   };
@@ -1120,6 +1161,10 @@ export function verifyTcaauCore(
     ? (options.filePresence.academicDictamenPdf ?? Boolean(options.filePresence.canonicalPdf))
     : (!core.canonical_edition.academic_dictamen_workspace_path ||
         nodeFileExists(core.canonical_edition.academic_dictamen_workspace_path));
+  const tableEditionPdfExists = options?.filePresence
+    ? (options.filePresence.tableEditionPdf ?? Boolean(options.filePresence.canonicalPdf))
+    : (!core.canonical_edition.table_edition_workspace_path ||
+        nodeFileExists(core.canonical_edition.table_edition_workspace_path));
   const tcdAuditedSourceExists = options?.filePresence
     ? (options.filePresence.tcdAuditedSource ?? Boolean(options.filePresence.canonicalPdf))
     : (!core.canonical_edition.tcd_audited_source_workspace_path ||
@@ -1131,6 +1176,7 @@ export function verifyTcaauCore(
 
   const canonicalPdfExists = options?.filePresence
     ? Boolean(options.filePresence.canonicalPdf) &&
+      tableEditionPdfExists &&
       technicalSpecPdfExists &&
       positionPaperPdfExists &&
       ontologicalDictamenPdfExists &&
@@ -1138,6 +1184,7 @@ export function verifyTcaauCore(
       tcdAuditedSourceExists &&
       priorTcdAuditedSourceExists
     : nodeFileExists(core.canonical_edition.canonical_pdf_workspace_path) &&
+      tableEditionPdfExists &&
       technicalSpecPdfExists &&
       positionPaperPdfExists &&
       ontologicalDictamenPdfExists &&
@@ -1302,10 +1349,12 @@ export function verifyTcaauCore(
   const fixedPointC1MatchesEngine = erb?.audit_digests?.fixed_point_c1_hash
     ? erb.audit_digests.fixed_point_c1_hash === artifacts.fixedPoint.c1Pass1Hash
     : artifacts.fixedPoint.c1Idempotent;
+  const r11ToR16Count = erb?.ontological_dictamen?.audit_rectifications_r11_r16?.length ?? 0;
   const dictamenVerified = Boolean(
     erb?.ontological_dictamen?.canonical_format_c1?.rules?.length === 6 &&
       erb?.ontological_dictamen?.formal_adequacy_criteria?.length >= 3 &&
       erb?.ontological_dictamen?.audit_rectifications_r1_r10?.length === 10 &&
+      r11ToR16Count === 6 &&
       erb?.ontological_dictamen?.verification_protocol_t0_t4?.tests?.length === 5 &&
       erb?.ontological_dictamen?.final_verdict
   );
@@ -1330,11 +1379,13 @@ export function verifyTcaauCore(
     positionPaperPdfExists,
     ontologicalDictamenPdfExists,
     academicDictamenPdfExists,
+    tableEditionPdfExists,
+    r11ToR16Count,
     dictamenVerified,
     academicDictamenVerified,
     verified: Boolean(
       erb &&
-        erb.source_documents?.length >= 6 &&
+        erb.source_documents?.length >= 7 &&
         firewallPresent &&
         circuitTotalSteps === 20 &&
         trajectoriesCount === 4 &&
@@ -1350,6 +1401,7 @@ export function verifyTcaauCore(
         positionPaperPdfExists &&
         ontologicalDictamenPdfExists &&
         academicDictamenPdfExists &&
+        tableEditionPdfExists &&
         dictamenVerified &&
         academicDictamenVerified &&
         erb.audit_digests?.g_invariance_nominal === '390/390' &&

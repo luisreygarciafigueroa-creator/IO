@@ -119,6 +119,7 @@ export interface T0T4ProtocolReport {
     domainOrbitsExact: boolean;
     cubeDualAlignmentExact: boolean;
     arrowPlacementAlternationExact: boolean;
+    colorCodingExact: boolean;
     mictlanAbsent: boolean;
   };
   allPassed: boolean;
@@ -577,6 +578,7 @@ export function runT0T4VerificationProtocol(params: {
     tlv.domainOrbitsExact &&
     tlv.cubeDualAlignmentExact &&
     tlv.arrowPlacementAlternationExact &&
+    tlv.colorCodingExact &&
     !tlv.mictlanPresent &&
     tlv.verified;
 
@@ -670,6 +672,7 @@ export function runT0T4VerificationProtocol(params: {
       domainOrbitsExact: tlv.domainOrbitsExact,
       cubeDualAlignmentExact: tlv.cubeDualAlignmentExact,
       arrowPlacementAlternationExact: tlv.arrowPlacementAlternationExact,
+      colorCodingExact: tlv.colorCodingExact,
       mictlanAbsent: !tlv.mictlanPresent,
     },
     allPassed: t0Passed && t1Passed && t2Passed && t3Passed && t4Passed,

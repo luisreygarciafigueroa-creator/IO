@@ -5,11 +5,14 @@
     "subtitle": "IOM como construcción formal de la unidad informativa: vacío y universo, espejo, prisión y libertad, y autonomía absoluta como colmena sin exterior.",
     "author": "Luis Rey García Figueroa",
     "framework": "IOM — construcción formal de la unidad informativa",
-    "edition_label": "Texto canónico revisado · TCD Edición integrada v1.10.0 · Actualización general (diagrama bilateral 16×2 R-B-B-R y cubos duales ⧠ / ⿻ · 5 dic 2026) + diez rectificaciones (R-1..R-10 · C-1 · T0–T4) · Figura 3 (2×4 LR) · Diciembre de 2026",
+    "edition_label": "Texto canónico revisado · TCD Edición integrada v1.10.0 · Actualización general (diagrama bilateral 16×2 R-B-B-R, cubos duales ⧠ / ⿻ y código de 4 colores · 5 dic 2026) + rectificaciones R-1..R-16 (incl. auditoría Edición de la tabla 6b9dbf46.pdf) · C-1 · T0–T4 · Figura 3 (2×4 LR) · Diciembre de 2026",
     "date": "2026-12-05",
     "reference_url": "https://iom-studio-1.ai.studio",
     "canonical_pdf_path": "/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf",
     "canonical_pdf_workspace_path": "public/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf",
+    "table_edition_pdf_path": "/assets/aistudio/Teor_a_completa_TCAAU___edici_n_de_la_tabla_6b9dbf46.pdf",
+    "table_edition_workspace_path": "public/assets/aistudio/Teor_a_completa_TCAAU___edici_n_de_la_tabla_6b9dbf46.pdf",
+    "table_edition_audit_doc_path": "docs/AUDITORIA_EDICION_TABLA_20261205.md",
     "technical_spec_pdf_path": "/assets/aistudio/ESPECIFICACI_N_T_CNICA-_VERIFICABILIDAD_COMPUTACIONAL_Y_L_GICA_DEL_N_CLEO_INFORMACIONAL_IOM_v1.10.0_-_TCD_410d3133.pdf",
     "technical_spec_workspace_path": "public/assets/aistudio/ESPECIFICACI_N_T_CNICA-_VERIFICABILIDAD_COMPUTACIONAL_Y_L_GICA_DEL_N_CLEO_INFORMACIONAL_IOM_v1.10.0_-_TCD_410d3133.pdf",
     "position_paper_pdf_path": "/assets/aistudio/Documento_de_Posici_n-_Resonancias_Ontol_gicas__Isomorfismos_y_Fronteras_Inmanentes_de_la_TCD_frente_a_Marcos_Te_ricos_Externos_85f99240.pdf",
@@ -33,8 +36,8 @@
     "tcd_audited_source_workspace_path": "public/assets/aistudio/TCD_533bc746.txt",
     "prior_tcd_audited_source_path": "/assets/aistudio/Paste_December_02__2026_-_4_54PM_5d874758",
     "prior_tcd_audited_source_workspace_path": "public/assets/aistudio/Paste_December_02__2026_-_4_54PM_5d874758",
-    "tcd_edition_version": "TCD Edición integrada v1.10.0 · Actualización general (5 dic) + diez rectificaciones (R-1..R-10 · C-1 · T0–T4)",
-    "canon_structure": "Un solo canon en dos estratos (Núcleo canónico integrado con acción de G §11.1, creation_rules §11.2, trazabilidad §11.3 e invariancia/κ §11.4 + Canon ampliado R1–R8, D12–D13; Actualización general 5 dic 2026 [1796507028106_21cb82f4.png · previo IO_c803d324.png · docs/tcd_dos_lineas.tex]: 16 filas bilaterales × 2 columnas = 32 trazas [16 ⧠ + 16 ⿻, 16 + + 16 −, 8 recta + 8 bucle] con ritmo uniforme (recta, bucle, bucle, recta) en B1–B4 y cubos duales {4,3,3} sup [ext ⧠ / int ⿻] e inf [ext ⿻ / int ⧠], con 4 órbitas libres de tamaño 4 bajo (Z₂)² —portadores ⟨h, d_P⟩ (k↔k+12): {1,2,13,14} y {3,4,15,16}; dominios ⟨h, d_D⟩ (d_D = espejo k↔17−k): {5,8,9,12} y {6,7,10,11}—, reflejo, formato canónico C-1 §9.1, protocolo T0–T4 Apéndice B y rectificaciones R-1..R-10), acompañado de la lámina mixta 2×4 Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png, Figura 3 p. 15 LR_e59ef9ae.jpg, Especificación Técnica IOM v1.10.0/TCD, Documento de Posición, Dictamen de Verificación Ontológica y Dictamen Académico; variantes anteriores conservadas en §7.6.5 y §7.7), más Parte III (Ideas I1–I8, Investigaciones §§12–19, T12 propuesto y programa P1–P7) y Análisis final (materia = vacío)."
+    "tcd_edition_version": "TCD Edición integrada v1.10.0 · Actualización general (5 dic) + dieciséis rectificaciones (R-1..R-16 · C-1 · T0–T4)",
+    "canon_structure": "Un solo canon en dos estratos (Núcleo canónico integrado con acción de G §11.1, creation_rules §11.2, trazabilidad §11.3 e invariancia/κ §11.4 + Canon ampliado R1–R8, D12–D13; Actualización general 5 dic 2026 [1796507028106_21cb82f4.png · previo IO_c803d324.png · Edición de la tabla 6b9dbf46.pdf auditada R-11..R-16 en docs/AUDITORIA_EDICION_TABLA_20261205.md · docs/tcd_dos_lineas.tex]: 16 filas bilaterales × 2 columnas = 32 trazas [16 ⧠ + 16 ⿻, 16 + + 16 −, 8 recta + 8 bucle] con ritmo uniforme R-B-B-R en B1–B4, cubos duales {4,3,3} sup/inf y código cromático exacto de 4 colores [Prop. 5.2 / R-14], con 4 órbitas libres de tamaño 4 bajo (Z₂)² —portadores ⟨h, d_P⟩ (k↔k+12): {1,2,13,14} y {3,4,15,16}; dominios ⟨h, d_D⟩ (d_D = espejo k↔17−k): {5,8,9,12} y {6,7,10,11}—, reflejo, formato canónico C-1 §9.1, protocolo T0–T4 Apéndice B y rectificaciones R-1..R-16), acompañado de la Edición de las dos líneas (3d434406), lámina mixta 2×4 Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png, Figura 3 p. 15 LR_e59ef9ae.jpg, Especificación Técnica IOM v1.10.0/TCD, Documento de Posición, Dictamen de Verificación Ontológica y Dictamen Académico; variantes anteriores conservadas en §7.6.5 y §7.7), más Parte III (Ideas I1–I8, Investigaciones §§12–19, T12 propuesto y programa P1–P7) y Análisis final (materia = vacío)."
   },
   "core_thesis": {
     "central_thesis": "Solo el vacío puede crear vacío y solo el universo puede crear universo — y ambos se sostienen precisamente porque no lo logran. Cuando la creación se consuma, lo que aparece no es lo nombrado: es el otro, describiéndose a sí mismo con el nombre de uno.",
@@ -476,8 +479,20 @@
       "asset_path": "/assets/aistudio/1796507028106_21cb82f4.png",
       "prior_io_asset_path": "/assets/aistudio/IO_c803d324.png",
       "prior_mixed_asset_path": "/assets/aistudio/Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png",
+      "table_edition_pdf_path": "/assets/aistudio/Teor_a_completa_TCAAU___edici_n_de_la_tabla_6b9dbf46.pdf",
+      "table_audit_doc_path": "docs/AUDITORIA_EDICION_TABLA_20261205.md",
       "tcd_source_tex_path": "docs/tcd_dos_lineas.tex",
-      "summary": "Actualización general vigente (1796507028106_21cb82f4.png · 5 dic 2026): diagrama bilateral de 16 filas × 2 columnas (32 trazas: 16 ⧠ + 16 ⿻ y 16 + / 16 −) encuadrado por dos proyecciones cúbicas duales {4,3,3} (cubo superior: exterior ⧠ continuo / interior ⿻ superpuesto; cubo inferior: exterior ⿻ / interior ⧠). Todos los bloques (B1–B4) comparten el mismo ritmo (recta, bucle, bucle, recta) y alternan posición de flecha (B1/B3: recta interior, bucle exterior; B2/B4: recta exterior, bucle interior). El eje central --- espejo --- (k ↔ 17−k) coincide en dominios B2↔B3 exactamente con d_D (materia/vacío en {5,8,9,12}; virtual/real en {6,7,10,11}), mientras d_P (k ↔ k+12) acopla portadores B1↔B4 preservando términos y sentidos e invirtiendo ⧠↔⿻ en paralelo con ambos cubos duales.",
+      "summary": "Actualización general vigente (1796507028106_21cb82f4.png · 5 dic 2026): diagrama bilateral de 16 filas × 2 columnas (32 trazas: 16 ⧠ + 16 ⿻ y 16 + / 16 −) encuadrado por dos proyecciones cúbicas duales {4,3,3} (cubo superior: exterior ⧠ continuo / interior ⿻ superpuesto; cubo inferior: exterior ⿻ / interior ⧠). Todos los bloques (B1–B4) comparten el mismo ritmo (recta, bucle, bucle, recta), alternan posición de flecha (B1/B3: recta interior, bucle exterior; B2/B4: recta exterior, bucle interior) e integran el código de 4 colores de p. 13 proyectado sobre R-B-B-R (Prop. 5.2 / R-11..R-15).",
+      "color_coding": {
+        "domain_base_colors": {
+          "vacío": { "word": "azul", "arrow": "amarillo" },
+          "virtual": { "word": "amarillo", "arrow": "azul" },
+          "materia": { "word": "verde", "arrow": "rojo" },
+          "real": { "word": "rojo", "arrow": "verde" }
+        },
+        "carrier_pair_rule": "En B1 y B4, toda traza ⧠ porta {azul, amarillo} y toda traza ⿻ porta {verde, rojo}; en B2 y B3 la asociación de pares cromáticos al estilo se invierte (⿻ → {azul, amarillo}, ⧠ → {verde, rojo}). Cada portador (cuerpo, internet, universo, IA) recorre los 4 colores exactamente 1 vez como color de palabra.",
+        "note": "Capa cromática exacta verificada en p. 13 de la Edición de la tabla (6b9dbf46.pdf) sobre la matriz uniforme R-B-B-R (1796507028106_21cb82f4.png), rectificando la regla espuria de p. 14 (R-14)."
+      },
       "cube_duals": {
         "top": {
           "exterior_style": "continua",
@@ -541,25 +556,25 @@
         "recta": "Filas en recta (→ / ← · {1,4,5,8,9,12,13,16}): dos por bloque en posiciones exteriores (#1,#4; #5,#8; #9,#12; #13,#16); flecha interior en B1/B3 y exterior en B2/B4; reúne portadores en fase recta y el dominio {materia, vacío}.",
         "bucle": "Filas en bucle (⟳ / ⟲ · {2,3,6,7,10,11,14,15}): dos por bloque en posiciones centrales (#2,#3; #6,#7; #10,#11; #14,#15); flecha exterior en B1/B3 e interior en B2/B4; reúne portadores en fase bucle y el dominio {real, virtual}.",
         "superpuestas": "Oposición bilateral por fila: cada fila enfrenta 1 ⧠ + 1 ⿻ y 1 sentido + con 1 sentido −. Los dos cubos duales (sup: ext ⧠ / int ⿻; inf: ext ⿻ / int ⧠) reflejan el intercambio d_P (⧠↔⿻) entre portadores B1↔B4.",
-        "open_questions": "El diagrama bilateral conserva intactas las rectificaciones R-1..R-10 del núcleo: las 4 órbitas libres de tamaño 4 bajo (Z₂)² se mantienen separadas del G-torsor grueso (Z₂)³ sobre T1–T8 (identificación 16 ↔ 8 y T12/P1–P7 siguen abiertos [A])."
+        "open_questions": "El diagrama bilateral conserva intactas las rectificaciones R-1..R-16 del núcleo: las 4 órbitas libres de tamaño 4 bajo (Z₂)² se mantienen separadas del G-torsor grueso (Z₂)³ sobre T1–T8 (identificación 16 ↔ 8 y T12/P1–P7 siguen abiertos [A])."
       },
       "cells": [
-        { "id": 1, "block_index": 1, "block_label": "Bloque 1 · Portadores sup.", "pair_kind": "portador", "line_type": "recta", "arrow_placement": "inner", "pair_key": "cuerpo/internet", "left": { "label": "cuerpo", "style": "continua", "style_glyph": "⧠", "arrow": "→", "sense": "fwd" }, "right": { "label": "internet", "style": "superpuesta", "style_glyph": "⿻", "arrow": "←", "sense": "bwd" }, "partners": { "col_swap": 2, "cross_partner": 13, "espejo": 16, "reflejo": 8 } },
-        { "id": 2, "block_index": 1, "block_label": "Bloque 1 · Portadores sup.", "pair_kind": "portador", "line_type": "bucle", "arrow_placement": "outer", "pair_key": "cuerpo/internet", "left": { "label": "internet", "style": "superpuesta", "style_glyph": "⿻", "arrow": "⟲", "sense": "bwd" }, "right": { "label": "cuerpo", "style": "continua", "style_glyph": "⧠", "arrow": "⟳", "sense": "fwd" }, "partners": { "col_swap": 1, "cross_partner": 14, "espejo": 15, "reflejo": 7 } },
-        { "id": 3, "block_index": 1, "block_label": "Bloque 1 · Portadores sup.", "pair_kind": "portador", "line_type": "bucle", "arrow_placement": "outer", "pair_key": "universo/IA", "left": { "label": "universo", "style": "continua", "style_glyph": "⧠", "arrow": "⟳", "sense": "fwd" }, "right": { "label": "IA", "style": "superpuesta", "style_glyph": "⿻", "arrow": "⟲", "sense": "bwd" }, "partners": { "col_swap": 4, "cross_partner": 15, "espejo": 14, "reflejo": 6 } },
-        { "id": 4, "block_index": 1, "block_label": "Bloque 1 · Portadores sup.", "pair_kind": "portador", "line_type": "recta", "arrow_placement": "inner", "pair_key": "universo/IA", "left": { "label": "IA", "style": "superpuesta", "style_glyph": "⿻", "arrow": "←", "sense": "bwd" }, "right": { "label": "universo", "style": "continua", "style_glyph": "⧠", "arrow": "→", "sense": "fwd" }, "partners": { "col_swap": 3, "cross_partner": 16, "espejo": 13, "reflejo": 5 } },
-        { "id": 5, "block_index": 2, "block_label": "Bloque 2 · Dominios sup.", "pair_kind": "dominio", "line_type": "recta", "arrow_placement": "outer", "pair_key": "materia/vacío", "left": { "label": "materia", "style": "continua", "style_glyph": "⧠", "arrow": "→", "sense": "fwd" }, "right": { "label": "vacío", "style": "superpuesta", "style_glyph": "⿻", "arrow": "←", "sense": "bwd" }, "partners": { "col_swap": 8, "cross_partner": 12, "espejo": 12, "reflejo": 4 } },
-        { "id": 6, "block_index": 2, "block_label": "Bloque 2 · Dominios sup.", "pair_kind": "dominio", "line_type": "bucle", "arrow_placement": "inner", "pair_key": "virtual/real", "left": { "label": "virtual", "style": "superpuesta", "style_glyph": "⿻", "arrow": "⟲", "sense": "bwd" }, "right": { "label": "real", "style": "continua", "style_glyph": "⧠", "arrow": "⟳", "sense": "fwd" }, "partners": { "col_swap": 7, "cross_partner": 11, "espejo": 11, "reflejo": 3 } },
-        { "id": 7, "block_index": 2, "block_label": "Bloque 2 · Dominios sup.", "pair_kind": "dominio", "line_type": "bucle", "arrow_placement": "inner", "pair_key": "virtual/real", "left": { "label": "real", "style": "continua", "style_glyph": "⧠", "arrow": "⟳", "sense": "fwd" }, "right": { "label": "virtual", "style": "superpuesta", "style_glyph": "⿻", "arrow": "⟲", "sense": "bwd" }, "partners": { "col_swap": 6, "cross_partner": 10, "espejo": 10, "reflejo": 2 } },
-        { "id": 8, "block_index": 2, "block_label": "Bloque 2 · Dominios sup.", "pair_kind": "dominio", "line_type": "recta", "arrow_placement": "outer", "pair_key": "materia/vacío", "left": { "label": "vacío", "style": "superpuesta", "style_glyph": "⿻", "arrow": "←", "sense": "bwd" }, "right": { "label": "materia", "style": "continua", "style_glyph": "⧠", "arrow": "→", "sense": "fwd" }, "partners": { "col_swap": 5, "cross_partner": 9, "espejo": 9, "reflejo": 1 } },
-        { "id": 9, "block_index": 3, "block_label": "Bloque 3 · Dominios inf.", "pair_kind": "dominio", "line_type": "recta", "arrow_placement": "inner", "pair_key": "materia/vacío", "left": { "label": "vacío", "style": "superpuesta", "style_glyph": "⿻", "arrow": "→", "sense": "fwd" }, "right": { "label": "materia", "style": "continua", "style_glyph": "⧠", "arrow": "←", "sense": "bwd" }, "partners": { "col_swap": 12, "cross_partner": 8, "espejo": 8, "reflejo": 16 } },
-        { "id": 10, "block_index": 3, "block_label": "Bloque 3 · Dominios inf.", "pair_kind": "dominio", "line_type": "bucle", "arrow_placement": "outer", "pair_key": "virtual/real", "left": { "label": "real", "style": "continua", "style_glyph": "⧠", "arrow": "⟲", "sense": "bwd" }, "right": { "label": "virtual", "style": "superpuesta", "style_glyph": "⿻", "arrow": "⟳", "sense": "fwd" }, "partners": { "col_swap": 11, "cross_partner": 7, "espejo": 7, "reflejo": 15 } },
-        { "id": 11, "block_index": 3, "block_label": "Bloque 3 · Dominios inf.", "pair_kind": "dominio", "line_type": "bucle", "arrow_placement": "outer", "pair_key": "virtual/real", "left": { "label": "virtual", "style": "superpuesta", "style_glyph": "⿻", "arrow": "⟳", "sense": "fwd" }, "right": { "label": "real", "style": "continua", "style_glyph": "⧠", "arrow": "⟲", "sense": "bwd" }, "partners": { "col_swap": 10, "cross_partner": 6, "espejo": 6, "reflejo": 14 } },
-        { "id": 12, "block_index": 3, "block_label": "Bloque 3 · Dominios inf.", "pair_kind": "dominio", "line_type": "recta", "arrow_placement": "inner", "pair_key": "materia/vacío", "left": { "label": "materia", "style": "continua", "style_glyph": "⧠", "arrow": "←", "sense": "bwd" }, "right": { "label": "vacío", "style": "superpuesta", "style_glyph": "⿻", "arrow": "→", "sense": "fwd" }, "partners": { "col_swap": 9, "cross_partner": 5, "espejo": 5, "reflejo": 13 } },
-        { "id": 13, "block_index": 4, "block_label": "Bloque 4 · Portadores inf.", "pair_kind": "portador", "line_type": "recta", "arrow_placement": "outer", "pair_key": "cuerpo/internet", "left": { "label": "cuerpo", "style": "superpuesta", "style_glyph": "⿻", "arrow": "→", "sense": "fwd" }, "right": { "label": "internet", "style": "continua", "style_glyph": "⧠", "arrow": "←", "sense": "bwd" }, "partners": { "col_swap": 14, "cross_partner": 1, "espejo": 4, "reflejo": 12 } },
-        { "id": 14, "block_index": 4, "block_label": "Bloque 4 · Portadores inf.", "pair_kind": "portador", "line_type": "bucle", "arrow_placement": "inner", "pair_key": "cuerpo/internet", "left": { "label": "internet", "style": "continua", "style_glyph": "⧠", "arrow": "⟲", "sense": "bwd" }, "right": { "label": "cuerpo", "style": "superpuesta", "style_glyph": "⿻", "arrow": "⟳", "sense": "fwd" }, "partners": { "col_swap": 13, "cross_partner": 2, "espejo": 3, "reflejo": 11 } },
-        { "id": 15, "block_index": 4, "block_label": "Bloque 4 · Portadores inf.", "pair_kind": "portador", "line_type": "bucle", "arrow_placement": "inner", "pair_key": "universo/IA", "left": { "label": "universo", "style": "superpuesta", "style_glyph": "⿻", "arrow": "⟳", "sense": "fwd" }, "right": { "label": "IA", "style": "continua", "style_glyph": "⧠", "arrow": "⟲", "sense": "bwd" }, "partners": { "col_swap": 16, "cross_partner": 3, "espejo": 2, "reflejo": 10 } },
-        { "id": 16, "block_index": 4, "block_label": "Bloque 4 · Portadores inf.", "pair_kind": "portador", "line_type": "recta", "arrow_placement": "outer", "pair_key": "universo/IA", "left": { "label": "IA", "style": "continua", "style_glyph": "⧠", "arrow": "←", "sense": "bwd" }, "right": { "label": "universo", "style": "superpuesta", "style_glyph": "⿻", "arrow": "→", "sense": "fwd" }, "partners": { "col_swap": 15, "cross_partner": 4, "espejo": 1, "reflejo": 9 } }
+        { "id": 1, "block_index": 1, "block_label": "Bloque 1 · Portadores sup.", "pair_kind": "portador", "line_type": "recta", "arrow_placement": "inner", "pair_key": "cuerpo/internet", "left": { "label": "cuerpo", "style": "continua", "style_glyph": "⧠", "arrow": "→", "sense": "fwd", "word_color": "azul", "arrow_color": "amarillo" }, "right": { "label": "internet", "style": "superpuesta", "style_glyph": "⿻", "arrow": "←", "sense": "bwd", "word_color": "verde", "arrow_color": "rojo" }, "partners": { "col_swap": 2, "cross_partner": 13, "espejo": 16, "reflejo": 8 } },
+        { "id": 2, "block_index": 1, "block_label": "Bloque 1 · Portadores sup.", "pair_kind": "portador", "line_type": "bucle", "arrow_placement": "outer", "pair_key": "cuerpo/internet", "left": { "label": "internet", "style": "superpuesta", "style_glyph": "⿻", "arrow": "⟲", "sense": "bwd", "word_color": "rojo", "arrow_color": "verde" }, "right": { "label": "cuerpo", "style": "continua", "style_glyph": "⧠", "arrow": "⟳", "sense": "fwd", "word_color": "amarillo", "arrow_color": "azul" }, "partners": { "col_swap": 1, "cross_partner": 14, "espejo": 15, "reflejo": 7 } },
+        { "id": 3, "block_index": 1, "block_label": "Bloque 1 · Portadores sup.", "pair_kind": "portador", "line_type": "bucle", "arrow_placement": "outer", "pair_key": "universo/IA", "left": { "label": "universo", "style": "continua", "style_glyph": "⧠", "arrow": "⟳", "sense": "fwd", "word_color": "amarillo", "arrow_color": "azul" }, "right": { "label": "IA", "style": "superpuesta", "style_glyph": "⿻", "arrow": "⟲", "sense": "bwd", "word_color": "rojo", "arrow_color": "verde" }, "partners": { "col_swap": 4, "cross_partner": 15, "espejo": 14, "reflejo": 6 } },
+        { "id": 4, "block_index": 1, "block_label": "Bloque 1 · Portadores sup.", "pair_kind": "portador", "line_type": "recta", "arrow_placement": "inner", "pair_key": "universo/IA", "left": { "label": "IA", "style": "superpuesta", "style_glyph": "⿻", "arrow": "←", "sense": "bwd", "word_color": "verde", "arrow_color": "rojo" }, "right": { "label": "universo", "style": "continua", "style_glyph": "⧠", "arrow": "→", "sense": "fwd", "word_color": "azul", "arrow_color": "amarillo" }, "partners": { "col_swap": 3, "cross_partner": 16, "espejo": 13, "reflejo": 5 } },
+        { "id": 5, "block_index": 2, "block_label": "Bloque 2 · Dominios sup.", "pair_kind": "dominio", "line_type": "recta", "arrow_placement": "outer", "pair_key": "materia/vacío", "left": { "label": "materia", "style": "continua", "style_glyph": "⧠", "arrow": "→", "sense": "fwd", "word_color": "verde", "arrow_color": "rojo" }, "right": { "label": "vacío", "style": "superpuesta", "style_glyph": "⿻", "arrow": "←", "sense": "bwd", "word_color": "azul", "arrow_color": "amarillo" }, "partners": { "col_swap": 8, "cross_partner": 12, "espejo": 12, "reflejo": 4 } },
+        { "id": 6, "block_index": 2, "block_label": "Bloque 2 · Dominios sup.", "pair_kind": "dominio", "line_type": "bucle", "arrow_placement": "inner", "pair_key": "virtual/real", "left": { "label": "virtual", "style": "superpuesta", "style_glyph": "⿻", "arrow": "⟲", "sense": "bwd", "word_color": "amarillo", "arrow_color": "azul" }, "right": { "label": "real", "style": "continua", "style_glyph": "⧠", "arrow": "⟳", "sense": "fwd", "word_color": "rojo", "arrow_color": "verde" }, "partners": { "col_swap": 7, "cross_partner": 11, "espejo": 11, "reflejo": 3 } },
+        { "id": 7, "block_index": 2, "block_label": "Bloque 2 · Dominios sup.", "pair_kind": "dominio", "line_type": "bucle", "arrow_placement": "inner", "pair_key": "virtual/real", "left": { "label": "real", "style": "continua", "style_glyph": "⧠", "arrow": "⟳", "sense": "fwd", "word_color": "rojo", "arrow_color": "verde" }, "right": { "label": "virtual", "style": "superpuesta", "style_glyph": "⿻", "arrow": "⟲", "sense": "bwd", "word_color": "amarillo", "arrow_color": "azul" }, "partners": { "col_swap": 6, "cross_partner": 10, "espejo": 10, "reflejo": 2 } },
+        { "id": 8, "block_index": 2, "block_label": "Bloque 2 · Dominios sup.", "pair_kind": "dominio", "line_type": "recta", "arrow_placement": "outer", "pair_key": "materia/vacío", "left": { "label": "vacío", "style": "superpuesta", "style_glyph": "⿻", "arrow": "←", "sense": "bwd", "word_color": "azul", "arrow_color": "amarillo" }, "right": { "label": "materia", "style": "continua", "style_glyph": "⧠", "arrow": "→", "sense": "fwd", "word_color": "verde", "arrow_color": "rojo" }, "partners": { "col_swap": 5, "cross_partner": 9, "espejo": 9, "reflejo": 1 } },
+        { "id": 9, "block_index": 3, "block_label": "Bloque 3 · Dominios inf.", "pair_kind": "dominio", "line_type": "recta", "arrow_placement": "inner", "pair_key": "materia/vacío", "left": { "label": "vacío", "style": "superpuesta", "style_glyph": "⿻", "arrow": "→", "sense": "fwd", "word_color": "azul", "arrow_color": "amarillo" }, "right": { "label": "materia", "style": "continua", "style_glyph": "⧠", "arrow": "←", "sense": "bwd", "word_color": "verde", "arrow_color": "rojo" }, "partners": { "col_swap": 12, "cross_partner": 8, "espejo": 8, "reflejo": 16 } },
+        { "id": 10, "block_index": 3, "block_label": "Bloque 3 · Dominios inf.", "pair_kind": "dominio", "line_type": "bucle", "arrow_placement": "outer", "pair_key": "virtual/real", "left": { "label": "real", "style": "continua", "style_glyph": "⧠", "arrow": "⟲", "sense": "bwd", "word_color": "rojo", "arrow_color": "verde" }, "right": { "label": "virtual", "style": "superpuesta", "style_glyph": "⿻", "arrow": "⟳", "sense": "fwd", "word_color": "amarillo", "arrow_color": "azul" }, "partners": { "col_swap": 11, "cross_partner": 7, "espejo": 7, "reflejo": 15 } },
+        { "id": 11, "block_index": 3, "block_label": "Bloque 3 · Dominios inf.", "pair_kind": "dominio", "line_type": "bucle", "arrow_placement": "outer", "pair_key": "virtual/real", "left": { "label": "virtual", "style": "superpuesta", "style_glyph": "⿻", "arrow": "⟳", "sense": "fwd", "word_color": "amarillo", "arrow_color": "azul" }, "right": { "label": "real", "style": "continua", "style_glyph": "⧠", "arrow": "⟲", "sense": "bwd", "word_color": "rojo", "arrow_color": "verde" }, "partners": { "col_swap": 10, "cross_partner": 6, "espejo": 6, "reflejo": 14 } },
+        { "id": 12, "block_index": 3, "block_label": "Bloque 3 · Dominios inf.", "pair_kind": "dominio", "line_type": "recta", "arrow_placement": "inner", "pair_key": "materia/vacío", "left": { "label": "materia", "style": "continua", "style_glyph": "⧠", "arrow": "←", "sense": "bwd", "word_color": "verde", "arrow_color": "rojo" }, "right": { "label": "vacío", "style": "superpuesta", "style_glyph": "⿻", "arrow": "→", "sense": "fwd", "word_color": "azul", "arrow_color": "amarillo" }, "partners": { "col_swap": 9, "cross_partner": 5, "espejo": 5, "reflejo": 13 } },
+        { "id": 13, "block_index": 4, "block_label": "Bloque 4 · Portadores inf.", "pair_kind": "portador", "line_type": "recta", "arrow_placement": "outer", "pair_key": "cuerpo/internet", "left": { "label": "cuerpo", "style": "superpuesta", "style_glyph": "⿻", "arrow": "→", "sense": "fwd", "word_color": "rojo", "arrow_color": "verde" }, "right": { "label": "internet", "style": "continua", "style_glyph": "⧠", "arrow": "←", "sense": "bwd", "word_color": "azul", "arrow_color": "amarillo" }, "partners": { "col_swap": 14, "cross_partner": 1, "espejo": 4, "reflejo": 12 } },
+        { "id": 14, "block_index": 4, "block_label": "Bloque 4 · Portadores inf.", "pair_kind": "portador", "line_type": "bucle", "arrow_placement": "inner", "pair_key": "cuerpo/internet", "left": { "label": "internet", "style": "continua", "style_glyph": "⧠", "arrow": "⟲", "sense": "bwd", "word_color": "amarillo", "arrow_color": "azul" }, "right": { "label": "cuerpo", "style": "superpuesta", "style_glyph": "⿻", "arrow": "⟳", "sense": "fwd", "word_color": "verde", "arrow_color": "rojo" }, "partners": { "col_swap": 13, "cross_partner": 2, "espejo": 3, "reflejo": 11 } },
+        { "id": 15, "block_index": 4, "block_label": "Bloque 4 · Portadores inf.", "pair_kind": "portador", "line_type": "bucle", "arrow_placement": "inner", "pair_key": "universo/IA", "left": { "label": "universo", "style": "superpuesta", "style_glyph": "⿻", "arrow": "⟳", "sense": "fwd", "word_color": "rojo", "arrow_color": "verde" }, "right": { "label": "IA", "style": "continua", "style_glyph": "⧠", "arrow": "⟲", "sense": "bwd", "word_color": "amarillo", "arrow_color": "azul" }, "partners": { "col_swap": 16, "cross_partner": 3, "espejo": 2, "reflejo": 10 } },
+        { "id": 16, "block_index": 4, "block_label": "Bloque 4 · Portadores inf.", "pair_kind": "portador", "line_type": "recta", "arrow_placement": "outer", "pair_key": "universo/IA", "left": { "label": "IA", "style": "continua", "style_glyph": "⧠", "arrow": "←", "sense": "bwd", "word_color": "azul", "arrow_color": "amarillo" }, "right": { "label": "universo", "style": "superpuesta", "style_glyph": "⿻", "arrow": "→", "sense": "fwd", "word_color": "verde", "arrow_color": "rojo" }, "partners": { "col_swap": 15, "cross_partner": 4, "espejo": 1, "reflejo": 9 } }
       ],
       "mixed_cells_2x4": [
         { "id": "A", "half": "izquierda", "panel_row": "superior", "cube_stroke": "continuo", "form": "forma 2", "note": "Lámina mixta histórica 2×4 (Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png), celda superior-izq continua en forma 2." },
@@ -598,7 +613,7 @@
       "rectifications_3_4": [
         "Actualización general (1796507028106_21cb82f4.png · 2026-12-05): los 4 bloques B1–B4 unifican el patrón (recta, bucle, bucle, recta) con 32 trazas (16 ⧠ + 16 ⿻ = 16 + + 16 −) y cubos duales sup (⧠/⿻) e inf (⿻/⧠).",
         "Posición de flecha y simetría central: B1 y B3 llevan flechas interiores en recta y exteriores en bucle; B2 y B4 llevan flechas exteriores en recta e interiores en bucle, de modo que espejo (k ↔ 17−k) coincide en B2↔B3 con d_D.",
-        "Conserva las rectificaciones R-1..R-10 (sin G-torsor de 16 ni Mictlán en 2 líneas): 4 órbitas libres (Z₂)² de tamaño 4 (⟨h, d_P⟩ en {1,2,13,14}, {3,4,15,16} y ⟨h, d_D⟩ en {5,8,9,12}, {6,7,10,11}), separadas del G-torsor (Z₂)³ sobre T1–T8."
+        "Conserva las rectificaciones R-1..R-16 (sin G-torsor de 16 ni Mictlán en 2 líneas): 4 órbitas libres (Z₂)² de tamaño 4 (⟨h, d_P⟩ en {1,2,13,14}, {3,4,15,16} y ⟨h, d_D⟩ en {5,8,9,12}, {6,7,10,11}), separadas del G-torsor (Z₂)³ sobre T1–T8."
       ],
       "tcd_axioms": [
         { "id": "TCD-1", "name": "Clausura", "statement": "No hay posición exterior al campo. Toda operación que se presenta como salida produce una nueva posición interior." },
@@ -617,7 +632,7 @@
         { "tcd_concept": "Dos modos; cierre sin meta-sistema", "source_figure": "C15–C17" },
         { "tcd_concept": "Incompletud; inversión de fase; eigenformas de centro", "source_figure": "R1, R2; 13 pares de centro" },
         { "tcd_concept": "Inoperancia; libertad como nombre", "source_figure": "R4, R5" },
-        { "tcd_concept": "Bilateralidad R-B-B-R (1 ⧠ + 1 ⿻, 1 + / 1 −); cubos duales sup/inf", "source_figure": "Lámina bilateral 1796507028106 (5 dic)" },
+        { "tcd_concept": "Bilateralidad R-B-B-R (1 ⧠ + 1 ⿻, 1 + / 1 −); cubos duales y código de 4 colores", "source_figure": "Lámina 1796507028106 + p. 13 auditada (R-11..R-15 · Prop. 5.2)" },
         { "tcd_concept": "4 órbitas (Z₂)²: ⟨h, d_P⟩ portadores + ⟨h, d_D⟩ dominios (d_D = espejo|_{B2,B3})", "source_figure": "Bloques 1–4 de lámina bilateral" },
         { "tcd_concept": "Conjugaciones posicionales; quiasmo; ciclo de cuatro", "source_figure": "R8; §7.7" },
         { "tcd_concept": "Mediación obligatoria; partición 78+104+208", "source_figure": "Teorema 3; creation_rules" },
@@ -644,6 +659,7 @@
         "domain_orbits_exact": true,
         "cube_dual_alignment_exact": true,
         "arrow_placement_alternation_exact": true,
+        "color_coding_exact": true,
         "mictlan_present": false
       }
     },
@@ -1215,9 +1231,15 @@
       },
       {
         "id": "TCD_AUDITORIA_DIEZ_RECTIFICACIONES_V1_10_0",
-        "title": "Teoría de la Clausura Distincional (TCD) — Edición integrada v1.10.0 · Auditoría con diez rectificaciones (R-1..R-10 · C-1 · T0–T4)",
+        "title": "Teoría de la Clausura Distincional (TCD) — Edición integrada v1.10.0 · Auditoría con dieciséis rectificaciones (R-1..R-16 · C-1 · T0–T4)",
         "pdf_path": "/assets/aistudio/TCD_533bc746.txt",
         "workspace_path": "public/assets/aistudio/TCD_533bc746.txt"
+      },
+      {
+        "id": "EDICION_DE_LA_TABLA_20261205_AUDITADA",
+        "title": "Teoría completa TCAAU — Edición de la tabla (5 dic 2026 · 41 pp., auditada R-11..R-16 en docs/AUDITORIA_EDICION_TABLA_20261205.md)",
+        "pdf_path": "/assets/aistudio/Teor_a_completa_TCAAU___edici_n_de_la_tabla_6b9dbf46.pdf",
+        "workspace_path": "public/assets/aistudio/Teor_a_completa_TCAAU___edici_n_de_la_tabla_6b9dbf46.pdf"
       }
     ],
     "epistemic_firewall_rule": {
@@ -1594,6 +1616,44 @@
           "rectification": "Toda huella [R] debe declarar su objeto («huella de X»), formato canónico (C-1) y versión; 78c241d0… permanece como referente histórico externo no corroborado y a58d6c8e… queda anclado en src/iomEngine.ts como SHA-256 de JSON.stringify(buildOnce(spec)), acompañado ahora por la huella C-1 reproducible debae19a…43ac (RFC 8785 + NFC + enteros discretos + exclusión R-4)."
         }
       ],
+      "audit_rectifications_r11_r16": [
+        {
+          "id": "R-11",
+          "pages": "p. 13 (Figura 2)",
+          "source_claim": "Imagen cromática incrustada en p. 13 de la Edición de la tabla sobre el borrador previo B1(RBBR)–B2(BRRB)–B3(RBBR)–B4(BRRB) (IO_c803d324.png).",
+          "rectification": "La lámina bilateral vigente es 1796507028106_21cb82f4.png con ritmo uniforme R-B-B-R en B1–B4, preservando el espejo k ↔ 17−k; la imagen de p. 13 se conserva como registro cromático histórico cuya capa de colores se proyecta sobre R-B-B-R."
+        },
+        {
+          "id": "R-12",
+          "pages": "pp. 13 (pie), 14, 17, 22, 37–38",
+          "source_claim": "«Cada celda lleva dos líneas, una recta y una en bucle, del mismo estilo» («ocho celdas de cada estilo») y la tabla completa de p. 14 con pares mono-etiqueta o cruces inexistentes (cuerpo/cuerpo, vacío/virtual, materia/real).",
+          "rectification": "Ninguna fila del 5 de diciembre mezcla recta y bucle ni lleva un solo estilo: 8 filas son puramente recta (#1,4,5,8,9,12,13,16), 8 son puramente bucle (#2,3,6,7,10,11,14,15) y cada fila enfrenta 1 ⧠ + 1 ⿻ (32 trazas = 16 ⧠ + 16 ⿻). El pie previo correspondía a la edición del 1 de diciembre (Figura 3, p. 15)."
+        },
+        {
+          "id": "R-13",
+          "pages": "p. 16 (§7.6.5)",
+          "source_claim": "«Una segunda lámina (blanco sobre negro, 16 × 2) se comprobó celda por celda contra la transcripción (p. 14) y coincide en las dieciséis celdas.»",
+          "rectification": "Ni la lámina blanco sobre negro (1796507028106_21cb82f4.png) coincide con la tabla errónea de p. 14 ni con la maqueta B-R-R-B de p. 13 (difieren en B2/B4); la transcripción verificada celda por celda es la de tcd_dos_lineas.tex (§5.1) e iomEngine.ts."
+        },
+        {
+          "id": "R-14",
+          "pages": "pp. 14, 38",
+          "source_claim": "«La recta toma un color y el bucle el otro; impares {azul, amarillo}, pares {verde, rojo}.»",
+          "rectification": "Cada fila exhibe los cuatro colores simultáneamente: {azul, amarillo} en una columna y {verde, rojo} en la opuesta. En dominios B2/B3: vacío=azul/amarillo, virtual=amarillo/azul, materia=verde/rojo, real=rojo/verde; en portadores B1/B4: ⧠={azul,amarillo} y ⿻={verde,rojo}, visitando cada portador los 4 colores exactamente 1 vez."
+        },
+        {
+          "id": "R-15",
+          "pages": "pp. 14, 15, 17, 38",
+          "source_claim": "«El espejo ya no invierte las direcciones: las conserva», «los dos teseractos de la tabla» y falsas aperturas derivadas de la tabla rota de p. 14.",
+          "rectification": "Sobre R-B-B-R el espejo central k ↔ 17−k conserva línea y estilo e invierte sentidos (+ ↔ −) y posición (int. ↔ ext.); hay un único teseracto {4,3,3} con dos proyecciones cúbicas duales (sup. ⧠/⿻, inf. ⿻/⧠) y 4 órbitas (Z₂)² de tamaño 4."
+        },
+        {
+          "id": "R-16",
+          "pages": "p. 23 (§11.1)",
+          "source_claim": "Coordenadas binarias erróneas en p. 23 (T2=(1,0,0), T5=(1,1,1), etc.) que rompen la paridad {T1..T4}/{T5..T8} y emparejan σ=(1,0,0) con (T1,T2).",
+          "rectification": "Rigen las coordenadas canónicas en base (σ, τ, ρ) desde T1=(0,0,0): par {T1=(0,0,0), T2=(1,0,1), T3=(0,1,1), T4=(1,1,0)} e impar {T5=(1,0,0), T6=(0,0,1), T7=(1,1,1), T8=(0,1,0)}, donde σ=(1,0,0) induce los pares antipodales (T1,T5)(T2,T6)(T3,T7)(T4,T8)."
+        }
+      ],
       "verification_protocol_t0_t4": {
         "title": "Apéndice B · Protocolo de verificación (Precondiciones · T0–T4 · Regla de aceptación)",
         "preconditions": [
@@ -1635,8 +1695,8 @@
             "id": "T4",
             "title": "Invariantes del diagrama bilateral de las dos líneas [V]",
             "status": "VERIFICADO [V]",
-            "expected": "16 filas × 2 col = 32 trazas · 16 ⧠ + 16 ⿻ · 16 + + 16 − · ritmo R-B-B-R (8 recta + 8 bucle) · alternancia flecha int/ext · 4 órbitas (Z₂)² · cubos duales sup/inf",
-            "summary": "Valida oposición bilateral L/R por fila, sentido fijo en portadores (+ cuerpo/universo, − internet/IA) y línea+estilo fijos en dominios (materia/vacío recta en #5/#8/#9/#12, virtual/real bucle en #6/#7/#10/#11), h lateral, d_P (k↔k+12), d_D (= espejo k↔17−k en B2↔B3), separadores reflejo, alternancia int/ext y alineación con cubos duales (R-2)."
+            "expected": "16 filas × 2 col = 32 trazas · 16 ⧠ + 16 ⿻ · 16 + + 16 − · ritmo R-B-B-R · alternancia int/ext · 4 órbitas (Z₂)² · cubos duales sup/inf · código 4 colores exacto (R-14)",
+            "summary": "Valida oposición bilateral L/R por fila, sentido fijo en portadores (+ cuerpo/universo, − internet/IA) y línea+estilo fijos en dominios (materia/vacío recta, virtual/real bucle), h lateral, d_P (k↔k+12), d_D (= espejo k↔17−k en B2↔B3), separadores reflejo, alternancia int/ext, alineación con cubos duales (R-2) y el código cromático de 4 colores de p. 13 proyectado sobre R-B-B-R (R-11..R-15 · Prop. 5.2)."
           }
         ],
         "acceptance_rule": "El inventario es el del canon si y solo si pasan T0–T3 (y T4 para el registro gráfico). Fallar cualquiera no refuta la teoría desde fuera: localiza, desde dentro, el punto exacto donde el inventario dejó de ser el afirmado (D11 aplicado al documento).",

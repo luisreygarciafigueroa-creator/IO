@@ -870,6 +870,7 @@ export type TwoLineCarrierLabel = 'cuerpo' | 'universo' | 'internet' | 'IA';
 export type TwoLineDomainLabel = 'real' | 'virtual' | 'materia' | 'vacío';
 export type TwoLineConceptLabel = TwoLineCarrierLabel | TwoLineDomainLabel;
 export type TwoLineArrow = '→' | '←' | '⟳' | '⟲';
+export type TwoLineTraceColor = 'azul' | 'amarillo' | 'verde' | 'rojo';
 
 export interface TwoLineSide {
   label: TwoLineConceptLabel;
@@ -877,6 +878,8 @@ export interface TwoLineSide {
   styleGlyph: '⧠' | '⿻';
   arrow: TwoLineArrow;
   sense: 'fwd' | 'bwd';
+  wordColor: TwoLineTraceColor;
+  arrowColor: TwoLineTraceColor;
 }
 
 export interface TwoLineCell {
@@ -913,8 +916,15 @@ export interface TwoLinesDiagramModel {
   priorIoAssetPath: string;
   priorMixedAssetPath: string;
   canonicalPdfPath: string;
+  tableEditionPdfPath: string;
+  tableAuditDocPath: string;
   tcdSourceTexPath: string;
   summary: string;
+  colorCoding: {
+    domainBaseColors: Record<TwoLineDomainLabel, { word: TwoLineTraceColor; arrow: TwoLineTraceColor }>;
+    carrierPairRule: string;
+    note: string;
+  };
   cubeDuals: {
     top: {
       exteriorStyle: 'continua';
@@ -1003,6 +1013,7 @@ export interface TwoLinesDiagramModel {
     domainOrbitsExact: boolean;
     cubeDualAlignmentExact: boolean;
     arrowPlacementAlternationExact: boolean;
+    colorCodingExact: boolean;
     mictlanPresent: boolean;
     mixedCellsComplete: boolean;
     verified: boolean;
@@ -2328,17 +2339,21 @@ export function buildTesseractModel() {
   const mkSide = (
     label: TwoLineConceptLabel,
     styleGlyph: '⧠' | '⿻',
-    arrow: TwoLineArrow
+    arrow: TwoLineArrow,
+    wordColor: TwoLineTraceColor,
+    arrowColor: TwoLineTraceColor
   ): TwoLineSide => ({
     label,
     style: styleGlyph === '⧠' ? 'continua' : 'superpuesta',
     styleGlyph,
     arrow,
     sense: arrow === '→' || arrow === '⟳' ? 'fwd' : 'bwd',
+    wordColor,
+    arrowColor,
   });
 
   const rawTwoLineCells: Array<Omit<TwoLineCell, 'partners'>> = [
-    // Bloque 1 · Portadores sup. (recta -> inner, bucle -> outer)
+    // Bloque 1 · Portadores sup. (recta -> inner, bucle -> outer; ⧠ -> {azul,amarillo}, ⿻ -> {verde,rojo})
     {
       id: 1,
       blockIndex: 1,
@@ -2347,8 +2362,8 @@ export function buildTesseractModel() {
       lineType: 'recta',
       arrowPlacement: 'inner',
       pairKey: 'cuerpo/internet',
-      left: mkSide('cuerpo', '⧠', '→'),
-      right: mkSide('internet', '⿻', '←'),
+      left: mkSide('cuerpo', '⧠', '→', 'azul', 'amarillo'),
+      right: mkSide('internet', '⿻', '←', 'verde', 'rojo'),
     },
     {
       id: 2,
@@ -2358,8 +2373,8 @@ export function buildTesseractModel() {
       lineType: 'bucle',
       arrowPlacement: 'outer',
       pairKey: 'cuerpo/internet',
-      left: mkSide('internet', '⿻', '⟲'),
-      right: mkSide('cuerpo', '⧠', '⟳'),
+      left: mkSide('internet', '⿻', '⟲', 'rojo', 'verde'),
+      right: mkSide('cuerpo', '⧠', '⟳', 'amarillo', 'azul'),
     },
     {
       id: 3,
@@ -2369,8 +2384,8 @@ export function buildTesseractModel() {
       lineType: 'bucle',
       arrowPlacement: 'outer',
       pairKey: 'universo/IA',
-      left: mkSide('universo', '⧠', '⟳'),
-      right: mkSide('IA', '⿻', '⟲'),
+      left: mkSide('universo', '⧠', '⟳', 'amarillo', 'azul'),
+      right: mkSide('IA', '⿻', '⟲', 'rojo', 'verde'),
     },
     {
       id: 4,
@@ -2380,10 +2395,10 @@ export function buildTesseractModel() {
       lineType: 'recta',
       arrowPlacement: 'inner',
       pairKey: 'universo/IA',
-      left: mkSide('IA', '⿻', '←'),
-      right: mkSide('universo', '⧠', '→'),
+      left: mkSide('IA', '⿻', '←', 'verde', 'rojo'),
+      right: mkSide('universo', '⧠', '→', 'azul', 'amarillo'),
     },
-    // Bloque 2 · Dominios sup. (recta -> outer, bucle -> inner)
+    // Bloque 2 · Dominios sup. (recta -> outer, bucle -> inner; vacío=azul/amarillo, virtual=amarillo/azul, materia=verde/rojo, real=rojo/verde)
     {
       id: 5,
       blockIndex: 2,
@@ -2392,8 +2407,8 @@ export function buildTesseractModel() {
       lineType: 'recta',
       arrowPlacement: 'outer',
       pairKey: 'materia/vacío',
-      left: mkSide('materia', '⧠', '→'),
-      right: mkSide('vacío', '⿻', '←'),
+      left: mkSide('materia', '⧠', '→', 'verde', 'rojo'),
+      right: mkSide('vacío', '⿻', '←', 'azul', 'amarillo'),
     },
     {
       id: 6,
@@ -2403,8 +2418,8 @@ export function buildTesseractModel() {
       lineType: 'bucle',
       arrowPlacement: 'inner',
       pairKey: 'virtual/real',
-      left: mkSide('virtual', '⿻', '⟲'),
-      right: mkSide('real', '⧠', '⟳'),
+      left: mkSide('virtual', '⿻', '⟲', 'amarillo', 'azul'),
+      right: mkSide('real', '⧠', '⟳', 'rojo', 'verde'),
     },
     {
       id: 7,
@@ -2414,8 +2429,8 @@ export function buildTesseractModel() {
       lineType: 'bucle',
       arrowPlacement: 'inner',
       pairKey: 'virtual/real',
-      left: mkSide('real', '⧠', '⟳'),
-      right: mkSide('virtual', '⿻', '⟲'),
+      left: mkSide('real', '⧠', '⟳', 'rojo', 'verde'),
+      right: mkSide('virtual', '⿻', '⟲', 'amarillo', 'azul'),
     },
     {
       id: 8,
@@ -2425,8 +2440,8 @@ export function buildTesseractModel() {
       lineType: 'recta',
       arrowPlacement: 'outer',
       pairKey: 'materia/vacío',
-      left: mkSide('vacío', '⿻', '←'),
-      right: mkSide('materia', '⧠', '→'),
+      left: mkSide('vacío', '⿻', '←', 'azul', 'amarillo'),
+      right: mkSide('materia', '⧠', '→', 'verde', 'rojo'),
     },
     // Bloque 3 · Dominios inf. (recta -> inner, bucle -> outer)
     {
@@ -2437,8 +2452,8 @@ export function buildTesseractModel() {
       lineType: 'recta',
       arrowPlacement: 'inner',
       pairKey: 'materia/vacío',
-      left: mkSide('vacío', '⿻', '→'),
-      right: mkSide('materia', '⧠', '←'),
+      left: mkSide('vacío', '⿻', '→', 'azul', 'amarillo'),
+      right: mkSide('materia', '⧠', '←', 'verde', 'rojo'),
     },
     {
       id: 10,
@@ -2448,8 +2463,8 @@ export function buildTesseractModel() {
       lineType: 'bucle',
       arrowPlacement: 'outer',
       pairKey: 'virtual/real',
-      left: mkSide('real', '⧠', '⟲'),
-      right: mkSide('virtual', '⿻', '⟳'),
+      left: mkSide('real', '⧠', '⟲', 'rojo', 'verde'),
+      right: mkSide('virtual', '⿻', '⟳', 'amarillo', 'azul'),
     },
     {
       id: 11,
@@ -2459,8 +2474,8 @@ export function buildTesseractModel() {
       lineType: 'bucle',
       arrowPlacement: 'outer',
       pairKey: 'virtual/real',
-      left: mkSide('virtual', '⿻', '⟳'),
-      right: mkSide('real', '⧠', '⟲'),
+      left: mkSide('virtual', '⿻', '⟳', 'amarillo', 'azul'),
+      right: mkSide('real', '⧠', '⟲', 'rojo', 'verde'),
     },
     {
       id: 12,
@@ -2470,10 +2485,10 @@ export function buildTesseractModel() {
       lineType: 'recta',
       arrowPlacement: 'inner',
       pairKey: 'materia/vacío',
-      left: mkSide('materia', '⧠', '←'),
-      right: mkSide('vacío', '⿻', '→'),
+      left: mkSide('materia', '⧠', '←', 'verde', 'rojo'),
+      right: mkSide('vacío', '⿻', '→', 'azul', 'amarillo'),
     },
-    // Bloque 4 · Portadores inf. (recta -> outer, bucle -> inner)
+    // Bloque 4 · Portadores inf. (recta -> outer, bucle -> inner; ⧠ -> {azul,amarillo}, ⿻ -> {verde,rojo})
     {
       id: 13,
       blockIndex: 4,
@@ -2482,8 +2497,8 @@ export function buildTesseractModel() {
       lineType: 'recta',
       arrowPlacement: 'outer',
       pairKey: 'cuerpo/internet',
-      left: mkSide('cuerpo', '⿻', '→'),
-      right: mkSide('internet', '⧠', '←'),
+      left: mkSide('cuerpo', '⿻', '→', 'rojo', 'verde'),
+      right: mkSide('internet', '⧠', '←', 'azul', 'amarillo'),
     },
     {
       id: 14,
@@ -2493,8 +2508,8 @@ export function buildTesseractModel() {
       lineType: 'bucle',
       arrowPlacement: 'inner',
       pairKey: 'cuerpo/internet',
-      left: mkSide('internet', '⧠', '⟲'),
-      right: mkSide('cuerpo', '⿻', '⟳'),
+      left: mkSide('internet', '⧠', '⟲', 'amarillo', 'azul'),
+      right: mkSide('cuerpo', '⿻', '⟳', 'verde', 'rojo'),
     },
     {
       id: 15,
@@ -2504,8 +2519,8 @@ export function buildTesseractModel() {
       lineType: 'bucle',
       arrowPlacement: 'inner',
       pairKey: 'universo/IA',
-      left: mkSide('universo', '⿻', '⟳'),
-      right: mkSide('IA', '⧠', '⟲'),
+      left: mkSide('universo', '⿻', '⟳', 'rojo', 'verde'),
+      right: mkSide('IA', '⧠', '⟲', 'amarillo', 'azul'),
     },
     {
       id: 16,
@@ -2515,8 +2530,8 @@ export function buildTesseractModel() {
       lineType: 'recta',
       arrowPlacement: 'outer',
       pairKey: 'universo/IA',
-      left: mkSide('IA', '⧠', '←'),
-      right: mkSide('universo', '⿻', '→'),
+      left: mkSide('IA', '⧠', '←', 'azul', 'amarillo'),
+      right: mkSide('universo', '⿻', '→', 'verde', 'rojo'),
     },
   ];
 
@@ -2821,6 +2836,59 @@ export function buildTesseractModel() {
         )
       );
 
+  const isBlueYellowPair = (s: TwoLineSide) =>
+    (s.wordColor === 'azul' && s.arrowColor === 'amarillo') ||
+    (s.wordColor === 'amarillo' && s.arrowColor === 'azul');
+  const isGreenRedPair = (s: TwoLineSide) =>
+    (s.wordColor === 'verde' && s.arrowColor === 'rojo') ||
+    (s.wordColor === 'rojo' && s.arrowColor === 'verde');
+
+  const domainExpectedColors: Record<TwoLineDomainLabel, [TwoLineTraceColor, TwoLineTraceColor]> = {
+    vacío: ['azul', 'amarillo'],
+    virtual: ['amarillo', 'azul'],
+    materia: ['verde', 'rojo'],
+    real: ['rojo', 'verde'],
+  };
+  const carrierWordColorSets = new Map<TwoLineCarrierLabel, Set<TwoLineTraceColor>>([
+    ['cuerpo', new Set()],
+    ['internet', new Set()],
+    ['universo', new Set()],
+    ['IA', new Set()],
+  ]);
+
+  const colorCodingExact =
+    twoLineCells.every((c) => {
+      const rowColors = new Set([
+        c.left.wordColor,
+        c.left.arrowColor,
+        c.right.wordColor,
+        c.right.arrowColor,
+      ]);
+      if (rowColors.size !== 4) return false;
+      const splitOk =
+        (isBlueYellowPair(c.left) && isGreenRedPair(c.right)) ||
+        (isGreenRedPair(c.left) && isBlueYellowPair(c.right));
+      if (!splitOk) return false;
+
+      for (const s of [c.left, c.right]) {
+        if (c.pairKind === 'portador') {
+          const pairMatchesStyle =
+            s.styleGlyph === '⧠' ? isBlueYellowPair(s) : isGreenRedPair(s);
+          if (!pairMatchesStyle) return false;
+          carrierWordColorSets.get(s.label as TwoLineCarrierLabel)?.add(s.wordColor);
+        } else {
+          const [expWord, expArrow] = domainExpectedColors[s.label as TwoLineDomainLabel];
+          const pairMatchesDomainStyle =
+            s.styleGlyph === '⿻' ? isBlueYellowPair(s) : isGreenRedPair(s);
+          if (!pairMatchesDomainStyle || s.wordColor !== expWord || s.arrowColor !== expArrow) {
+            return false;
+          }
+        }
+      }
+      return true;
+    }) &&
+    [...carrierWordColorSets.values()].every((set) => set.size === 4);
+
   const mictlanPresent = twoLineCells.some(
     (c) => (c.left.label as string) === 'Mictlán' || (c.right.label as string) === 'Mictlán'
   );
@@ -2847,6 +2915,7 @@ export function buildTesseractModel() {
     carrierOrbitsExact &&
     domainOrbitsExact &&
     cubeDualAlignmentExact &&
+    colorCodingExact &&
     !mictlanPresent &&
     mixedCellsComplete;
 
@@ -2859,9 +2928,23 @@ export function buildTesseractModel() {
     priorMixedAssetPath: '/assets/aistudio/Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png',
     canonicalPdfPath:
       '/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf',
+    tableEditionPdfPath:
+      '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_de_la_tabla_6b9dbf46.pdf',
+    tableAuditDocPath: 'docs/AUDITORIA_EDICION_TABLA_20261205.md',
     tcdSourceTexPath: 'docs/tcd_dos_lineas.tex',
     summary:
-      'Actualización general vigente (1796507028106_21cb82f4.png · 5 dic 2026): diagrama bilateral de 16 filas × 2 columnas (32 trazas: 16 ⧠ + 16 ⿻ y 16 + / 16 −) encuadrado por dos proyecciones cúbicas duales {4,3,3} (cubo superior: exterior ⧠ continuo / interior ⿻ superpuesto; cubo inferior: exterior ⿻ / interior ⧠). Todos los bloques (B1–B4) comparten el mismo ritmo (recta, bucle, bucle, recta) y alternan posición de flecha (B1/B3: recta interior, bucle exterior; B2/B4: recta exterior, bucle interior). El eje central --- espejo --- (k ↔ 17−k) coincide en dominios B2↔B3 exactamente con d_D (materia/vacío en {5,8,9,12}; virtual/real en {6,7,10,11}), mientras d_P (k ↔ k+12) acopla portadores B1↔B4 preservando términos y sentidos e invirtiendo ⧠↔⿻ en paralelo con ambos cubos duales.',
+      'Actualización general vigente (1796507028106_21cb82f4.png · 5 dic 2026): diagrama bilateral de 16 filas × 2 columnas (32 trazas: 16 ⧠ + 16 ⿻ y 16 + / 16 −) encuadrado por dos proyecciones cúbicas duales {4,3,3} (cubo superior: exterior ⧠ continuo / interior ⿻ superpuesto; cubo inferior: exterior ⿻ / interior ⧠). Todos los bloques (B1–B4) comparten el mismo ritmo (recta, bucle, bucle, recta), alternan posición de flecha (B1/B3: recta interior, bucle exterior; B2/B4: recta exterior, bucle interior) e integran la capa cromática de 4 colores de p. 13 (R-11/R-14 · Prop. 5.2: vacío azul/amarillo, virtual amarillo/azul, materia verde/rojo, real rojo/verde; portadores ⧠={azul,amarillo}, ⿻={verde,rojo}).',
+    colorCoding: {
+      domainBaseColors: {
+        vacío: { word: 'azul', arrow: 'amarillo' },
+        virtual: { word: 'amarillo', arrow: 'azul' },
+        materia: { word: 'verde', arrow: 'rojo' },
+        real: { word: 'rojo', arrow: 'verde' },
+      },
+      carrierPairRule:
+        'En B1 y B4, toda traza ⧠ porta {azul, amarillo} y toda traza ⿻ porta {verde, rojo}; en B2 y B3 la asociación al estilo se invierte (⿻ → {azul, amarillo}, ⧠ → {verde, rojo}). Cada portador (cuerpo, internet, universo, IA) recorre los 4 colores exactamente 1 vez como palabra.',
+      note: 'Código cromático extraído de p. 13 de la Edición de la tabla (6b9dbf46.pdf) y proyectado sobre R-B-B-R (1796507028106_21cb82f4.png), rectificando la regla espuria de p. 14 (R-14).',
+    },
     cubeDuals: {
       top: {
         exteriorStyle: 'continua',
@@ -2934,7 +3017,7 @@ export function buildTesseractModel() {
       superpuestas:
         'Oposición bilateral por fila: cada fila enfrenta 1 ⧠ + 1 ⿻ y 1 sentido + con 1 sentido −. Los dos cubos duales (sup: ext ⧠ / int ⿻; inf: ext ⿻ / int ⧠) reflejan el intercambio d_P (⧠↔⿻) entre portadores B1↔B4.',
       openQuestions:
-        'El diagrama bilateral conserva intactas las rectificaciones R-1..R-10 del núcleo: las 4 órbitas libres de tamaño 4 bajo (Z₂)² se mantienen separadas del G-torsor grueso (Z₂)³ sobre T1–T8 (identificación 16 ↔ 8 y T12/P1–P7 siguen abiertos [A]).',
+        'El diagrama bilateral conserva intactas las rectificaciones R-1..R-16 del núcleo: las 4 órbitas libres de tamaño 4 bajo (Z₂)² se mantienen separadas del G-torsor grueso (Z₂)³ sobre T1–T8 (identificación 16 ↔ 8 y T12/P1–P7 siguen abiertos [A]).',
     },
     operations: {
       colSwapH:
@@ -3021,7 +3104,7 @@ export function buildTesseractModel() {
     rectifications34: [
       'Actualización general (1796507028106_21cb82f4.png · 2026-12-05): los 4 bloques B1–B4 unifican el patrón (recta, bucle, bucle, recta) con 32 trazas (16 ⧠ + 16 ⿻ = 16 + + 16 −) y cubos duales sup (⧠/⿻) e inf (⿻/⧠).',
       'Posición de flecha y simetría central: B1 y B3 llevan flechas interiores en recta y exteriores en bucle; B2 y B4 llevan flechas exteriores en recta e interiores en bucle, de modo que espejo (k ↔ 17−k) coincide en B2↔B3 con d_D.',
-      'Conserva las rectificaciones R-1..R-10 (sin G-torsor de 16 ni Mictlán en 2 líneas): 4 órbitas libres (Z₂)² de tamaño 4 (⟨h, d_P⟩ en {1,2,13,14}, {3,4,15,16} y ⟨h, d_D⟩ en {5,8,9,12}, {6,7,10,11}), separadas del G-torsor (Z₂)³ sobre T1–T8.',
+      'Conserva las rectificaciones R-1..R-16 (sin G-torsor de 16 ni Mictlán en 2 líneas): 4 órbitas libres (Z₂)² de tamaño 4 (⟨h, d_P⟩ en {1,2,13,14}, {3,4,15,16} y ⟨h, d_D⟩ en {5,8,9,12}, {6,7,10,11}), separadas del G-torsor (Z₂)³ sobre T1–T8.',
     ],
     tcdAxioms: [
       { id: 'TCD-1', name: 'Clausura', statement: 'No hay posición exterior al campo. Toda operación que se presenta como salida produce una nueva posición interior.' },
@@ -3040,7 +3123,7 @@ export function buildTesseractModel() {
       { tcdConcept: 'Dos modos; cierre sin meta-sistema', sourceFigure: 'C15–C17' },
       { tcdConcept: 'Incompletud; inversión de fase; eigenformas de centro', sourceFigure: 'R1, R2; 13 pares de centro' },
       { tcdConcept: 'Inoperancia; libertad como nombre', sourceFigure: 'R4, R5' },
-      { tcdConcept: 'Bilateralidad R-B-B-R (1 ⧠ + 1 ⿻, 1 + / 1 −); cubos duales sup/inf', sourceFigure: 'Lámina bilateral 1796507028106 (5 dic)' },
+      { tcdConcept: 'Bilateralidad R-B-B-R (1 ⧠ + 1 ⿻, 1 + / 1 −); cubos duales y código de 4 colores', sourceFigure: 'Lámina 1796507028106 + p. 13 auditada (R-11..R-15 · Prop. 5.2)' },
       { tcdConcept: '4 órbitas (Z₂)²: ⟨h, d_P⟩ portadores + ⟨h, d_D⟩ dominios (d_D = espejo|_{B2,B3})', sourceFigure: 'Bloques 1–4 de lámina bilateral' },
       { tcdConcept: 'Conjugaciones posicionales; quiasmo; ciclo de cuatro', sourceFigure: 'R8; §7.7' },
       { tcdConcept: 'Mediación obligatoria; partición 78+104+208', sourceFigure: 'Teorema 3; creation_rules' },
@@ -3069,6 +3152,7 @@ export function buildTesseractModel() {
       domainOrbitsExact,
       cubeDualAlignmentExact,
       arrowPlacementAlternationExact,
+      colorCodingExact,
       mictlanPresent,
       mixedCellsComplete,
       verified: twoLinesVerified,
@@ -3088,9 +3172,9 @@ export function buildTesseractModel() {
 
   return {
     instruction: {
-      title: 'Un único teseracto ({4,3,3}) — Actualización general (5 dic · 16×2 R-B-B-R) · TCD v1.10.0 (R-1..R-10 · C-1 · T0–T4) & Forma 2×4 (LR)',
+      title: 'Un único teseracto ({4,3,3}) — Actualización general (5 dic · 16×2 R-B-B-R · 4 colores Prop. 5.2) · TCD v1.10.0 (R-1..R-16 · C-1 · T0–T4) & Forma 2×4 (LR)',
       source:
-        'Lámina bilateral 1796507028106_21cb82f4.png (5 dic 2026) + Diagrama previo IO_c803d324.png + TCD Edición integrada v1.10.0 · Auditoría con diez rectificaciones (TCD_533bc746.txt · docs/tcd_dos_lineas.tex) + Edición de las dos líneas (3d434406 · Fig. 2 pp. 13–14) + Lámina mixta 2×4 Celdas A–H (Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png) + PDF restituido (0c337dfc) + Fig. 3 p. 15 LR (e59ef9ae · 28 nov 16:57) + Archivo §7.6.5 (647c514b 21:17, LRGF13, 13LRGF, LRGF, 6dr-1 y borradores) + 12 ayudas cromáticas (IMG-000207 + láminas individuales) · docs/TCAAU.md',
+        'Lámina bilateral 1796507028106_21cb82f4.png (5 dic 2026) + Edición de la tabla auditada R-11..R-16 (6b9dbf46.pdf · docs/AUDITORIA_EDICION_TABLA_20261205.md) + Diagrama previo IO_c803d324.png + TCD Edición integrada v1.10.0 (TCD_533bc746.txt · docs/tcd_dos_lineas.tex) + Edición de las dos líneas (3d434406 · Fig. 2 pp. 13–14) + Lámina mixta 2×4 Celdas A–H (Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png) + PDF restituido (0c337dfc) + Fig. 3 p. 15 LR (e59ef9ae · 28 nov 16:57) + Archivo §7.6.5 (647c514b 21:17, LRGF13, 13LRGF, LRGF, 6dr-1 y borradores) + 12 ayudas cromáticas (IMG-000207 + láminas individuales) · docs/TCAAU.md',
       twoLinesIoAssetPath: '/assets/aistudio/1796507028106_21cb82f4.png',
       twoLinesPriorIoAssetPath: '/assets/aistudio/IO_c803d324.png',
       twoLinesMixedAssetPath: '/assets/aistudio/Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png',
@@ -3115,6 +3199,8 @@ export function buildTesseractModel() {
       pdfPath: '/assets/aistudio/1000000566_f7cafcef.pdf',
       canonicalPdfPath:
         '/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf',
+      tableEditionPdfPath:
+        '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_de_la_tabla_6b9dbf46.pdf',
       technicalSpecPdfPath:
         '/assets/aistudio/ESPECIFICACI_N_T_CNICA-_VERIFICABILIDAD_COMPUTACIONAL_Y_L_GICA_DEL_N_CLEO_INFORMACIONAL_IOM_v1.10.0_-_TCD_410d3133.pdf',
       positionPaperPdfPath:
@@ -3137,9 +3223,10 @@ export function buildTesseractModel() {
       })),
       rules: [
         'Figura 2 · Lámina bilateral vigente 1796507028106_21cb82f4.png (5 dic): 16 filas × 2 columnas en ritmo uniforme (recta, bucle, bucle, recta) con 32 trazas (16 ⧠ + 16 ⿻; 16 + + 16 −) encuadradas por dos cubos duales {4,3,3} (sup: exterior ⧠ / interior ⿻; inf: exterior ⿻ / interior ⧠).',
+        'Código de 4 colores y auditoría Edición de la tabla (6b9dbf46.pdf · R-11..R-16 · Prop. 5.2): cada fila reúne los cuatro colores ({azul, amarillo} vs {verde, rojo}); en B2/B3 vacío=azul/amarillo, virtual=amarillo/azul, materia=verde/rojo, real=rojo/verde; en B1/B4 ⧠={azul, amarillo} y ⿻={verde, rojo}.',
         'Simetrías y flechas alternadas (TCD §5.3–§5.4): B1/B3 colocan recta interior y bucle exterior; B2/B4 colocan recta exterior y bucle interior; ⟨h, d_P⟩ ≅ (Z₂)² en {1,2,13,14} y {3,4,15,16}, ⟨h, d_D⟩ ≅ (Z₂)² en {5,8,9,12} y {6,7,10,11} con d_D = espejo|_{B2,B3}.',
         'Figura 3 · Diagrama 2×4 anterior (p. 15, LR · 28 nov 16:57): doble eje simétrico continuo/punteado ({T1,T4,T6,T7} real/virtual; {T2,T3,T5,T8} materia/vacío) y damero directo/inverso con una sola identidad fija por flecha en sus 4 apariciones (2 rectas + 2 bucles).',
-        'Diez rectificaciones R-1..R-10, C-1 y protocolo T0–T4 (TCD §§9–Apéndice B): formato C-1 (RFC 8785 + UTF-8 + NFC + enteros discretos + exclusión digest R-4), anclaje R-10 y separación estricta [V] inventario / [R] trazabilidad / [A] clausura categórica (T12, P1–P7, 16↔8).',
+        'Rectificaciones R-1..R-16, formato C-1 y protocolo T0–T4 (TCD §§9–Apéndice B): formato C-1 (RFC 8785 + UTF-8 + NFC + enteros discretos + exclusión digest R-4), anclaje R-10 y separación estricta [V] inventario / [R] trazabilidad / [A] clausura categórica (T12, P1–P7, 16↔8).',
       ],
     },
     schlafli: '{4,3,3}',

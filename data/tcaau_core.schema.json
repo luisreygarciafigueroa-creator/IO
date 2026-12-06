@@ -63,6 +63,9 @@
         "reference_url": { "type": "string" },
         "canonical_pdf_path": { "type": "string" },
         "canonical_pdf_workspace_path": { "type": "string" },
+        "table_edition_pdf_path": { "type": "string" },
+        "table_edition_workspace_path": { "type": "string" },
+        "table_edition_audit_doc_path": { "type": "string" },
         "technical_spec_pdf_path": { "type": "string" },
         "technical_spec_workspace_path": { "type": "string" },
         "position_paper_pdf_path": { "type": "string" },
@@ -479,8 +482,62 @@
             "asset_path": { "type": "string" },
             "prior_io_asset_path": { "type": "string" },
             "prior_mixed_asset_path": { "type": "string" },
+            "table_edition_pdf_path": { "type": "string" },
+            "table_audit_doc_path": { "type": "string" },
             "tcd_source_tex_path": { "type": "string" },
             "summary": { "type": "string" },
+            "color_coding": {
+              "type": "object",
+              "required": ["domain_base_colors", "carrier_pair_rule", "note"],
+              "additionalProperties": false,
+              "properties": {
+                "domain_base_colors": {
+                  "type": "object",
+                  "required": ["vacío", "virtual", "materia", "real"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "vacío": {
+                      "type": "object",
+                      "required": ["word", "arrow"],
+                      "additionalProperties": false,
+                      "properties": {
+                        "word": { "type": "string", "enum": ["azul", "amarillo", "verde", "rojo"] },
+                        "arrow": { "type": "string", "enum": ["azul", "amarillo", "verde", "rojo"] }
+                      }
+                    },
+                    "virtual": {
+                      "type": "object",
+                      "required": ["word", "arrow"],
+                      "additionalProperties": false,
+                      "properties": {
+                        "word": { "type": "string", "enum": ["azul", "amarillo", "verde", "rojo"] },
+                        "arrow": { "type": "string", "enum": ["azul", "amarillo", "verde", "rojo"] }
+                      }
+                    },
+                    "materia": {
+                      "type": "object",
+                      "required": ["word", "arrow"],
+                      "additionalProperties": false,
+                      "properties": {
+                        "word": { "type": "string", "enum": ["azul", "amarillo", "verde", "rojo"] },
+                        "arrow": { "type": "string", "enum": ["azul", "amarillo", "verde", "rojo"] }
+                      }
+                    },
+                    "real": {
+                      "type": "object",
+                      "required": ["word", "arrow"],
+                      "additionalProperties": false,
+                      "properties": {
+                        "word": { "type": "string", "enum": ["azul", "amarillo", "verde", "rojo"] },
+                        "arrow": { "type": "string", "enum": ["azul", "amarillo", "verde", "rojo"] }
+                      }
+                    }
+                  }
+                },
+                "carrier_pair_rule": { "type": "string" },
+                "note": { "type": "string" }
+              }
+            },
             "cube_duals": {
               "type": "object",
               "required": ["top", "bottom"],
@@ -592,26 +649,30 @@
                   "pair_key": { "type": "string", "enum": ["cuerpo/internet", "universo/IA", "virtual/real", "materia/vacío"] },
                   "left": {
                     "type": "object",
-                    "required": ["label", "style", "style_glyph", "arrow", "sense"],
+                    "required": ["label", "style", "style_glyph", "arrow", "sense", "word_color", "arrow_color"],
                     "additionalProperties": false,
                     "properties": {
                       "label": { "type": "string" },
                       "style": { "type": "string", "enum": ["continua", "superpuesta"] },
                       "style_glyph": { "type": "string", "enum": ["⧠", "⿻"] },
                       "arrow": { "type": "string", "enum": ["→", "←", "⟳", "⟲"] },
-                      "sense": { "type": "string", "enum": ["fwd", "bwd"] }
+                      "sense": { "type": "string", "enum": ["fwd", "bwd"] },
+                      "word_color": { "type": "string", "enum": ["azul", "amarillo", "verde", "rojo"] },
+                      "arrow_color": { "type": "string", "enum": ["azul", "amarillo", "verde", "rojo"] }
                     }
                   },
                   "right": {
                     "type": "object",
-                    "required": ["label", "style", "style_glyph", "arrow", "sense"],
+                    "required": ["label", "style", "style_glyph", "arrow", "sense", "word_color", "arrow_color"],
                     "additionalProperties": false,
                     "properties": {
                       "label": { "type": "string" },
                       "style": { "type": "string", "enum": ["continua", "superpuesta"] },
                       "style_glyph": { "type": "string", "enum": ["⧠", "⿻"] },
                       "arrow": { "type": "string", "enum": ["→", "←", "⟳", "⟲"] },
-                      "sense": { "type": "string", "enum": ["fwd", "bwd"] }
+                      "sense": { "type": "string", "enum": ["fwd", "bwd"] },
+                      "word_color": { "type": "string", "enum": ["azul", "amarillo", "verde", "rojo"] },
+                      "arrow_color": { "type": "string", "enum": ["azul", "amarillo", "verde", "rojo"] }
                     }
                   },
                   "partners": {
@@ -751,6 +812,7 @@
                 "domain_orbits_exact",
                 "cube_dual_alignment_exact",
                 "arrow_placement_alternation_exact",
+                "color_coding_exact",
                 "mictlan_present"
               ],
               "additionalProperties": false,
@@ -774,6 +836,7 @@
                 "domain_orbits_exact": { "type": "boolean", "const": true },
                 "cube_dual_alignment_exact": { "type": "boolean", "const": true },
                 "arrow_placement_alternation_exact": { "type": "boolean", "const": true },
+                "color_coding_exact": { "type": "boolean", "const": true },
                 "mictlan_present": { "type": "boolean", "const": false }
               }
             }
@@ -1521,6 +1584,22 @@
                 "additionalProperties": false,
                 "properties": {
                   "id": { "type": "string", "pattern": "^R-(10|[1-9])$" },
+                  "source_claim": { "type": "string" },
+                  "rectification": { "type": "string" }
+                }
+              }
+            },
+            "audit_rectifications_r11_r16": {
+              "type": "array",
+              "minItems": 6,
+              "maxItems": 6,
+              "items": {
+                "type": "object",
+                "required": ["id", "pages", "source_claim", "rectification"],
+                "additionalProperties": false,
+                "properties": {
+                  "id": { "type": "string", "pattern": "^R-1[1-6]$" },
+                  "pages": { "type": "string" },
                   "source_claim": { "type": "string" },
                   "rectification": { "type": "string" }
                 }

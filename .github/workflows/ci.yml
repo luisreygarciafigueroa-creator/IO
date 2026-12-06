@@ -74,13 +74,17 @@ jobs:
             assert.equal(t.twoLinesDiagram.verification.domainOrbitsExact, true);
             assert.equal(t.twoLinesDiagram.verification.arrowPlacementAlternationExact, true);
             assert.equal(t.twoLinesDiagram.verification.cubeDualAlignmentExact, true);
+            assert.equal(t.twoLinesDiagram.verification.colorCodingExact, true);
             assert.equal(t.twoLinesDiagram.verification.verified, true);
             const tcaau = verifyTcaauCore();
             assert.equal(tcaau.valid, true);
             assert.equal(tcaau.coreHashIdempotent, true);
             assert.equal(tcaau.c1CoreHashIdempotent, true);
             assert.equal(tcaau.countsMatchLiveEngine, true);
+            assert.equal(tcaau.twoLinesDiagramVerified.colorCodingExact, true);
             assert.equal(tcaau.twoLinesDiagramVerified.verified, true);
+            assert.equal(tcaau.resonancesAndBordersVerified.tableEditionPdfExists, true);
+            assert.equal(tcaau.resonancesAndBordersVerified.r11ToR16Count, 6);
             assert.equal(tcaau.diagram2x4Verified.assetPathMatches, true);
             assert.equal(tcaau.diagram2x4Verified.eachArrowBalancedByDomain, true);
             assert.equal(tcaau.diagram2x4Verified.checkerboardDomainMatches, true);
@@ -92,6 +96,7 @@ jobs:
             assert.equal(tcaau.section11Verified.siteIntegrationComplete, true);
             assert.equal(tcaau.section11Verified.manifestFilePresent, true);
             assert.equal(tcaau.resonancesAndBordersVerified.fixedPointC1MatchesEngine, true);
+            assert.equal(tcaau.protocolT0T4.t4.colorCodingExact, true);
             assert.equal(tcaau.protocolT0T4.allPassed, true);
             assert.equal(tcaau.ideaCount, 8);
             assert.equal(tcaau.researchProblemCount, 7);

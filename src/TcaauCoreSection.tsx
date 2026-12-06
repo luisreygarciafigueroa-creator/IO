@@ -68,6 +68,18 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
             <FileText className="w-3.5 h-3.5" />
             Texto canónico TCAAU (PDF)
           </a>
+          {core.canonical_edition.table_edition_pdf_path && (
+            <a
+              href={core.canonical_edition.table_edition_pdf_path}
+              target="_blank"
+              rel="noreferrer"
+              title="Teoría completa TCAAU — Edición de la tabla (5 dic 2026 · 41 pp., auditada R-11..R-16 en docs/AUDITORIA_EDICION_TABLA_20261205.md)"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/40 text-rose-200 text-xs font-medium transition"
+            >
+              <FileText className="w-3.5 h-3.5" />
+              Edición de la tabla (PDF · auditada R-11..R-16)
+            </a>
+          )}
           <a
             href={core.canonical_edition.technical_spec_pdf_path}
             target="_blank"
@@ -122,7 +134,7 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
               className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/40 text-cyan-200 text-xs font-medium transition"
             >
               <FileText className="w-3.5 h-3.5" />
-              TCD v1.10.0 · 10 Rectif. (LaTeX)
+              TCD v1.10.0 · R-1..R-16 (LaTeX)
             </a>
           )}
           {core.canonical_edition.prior_restored_pdf_path && (
@@ -188,7 +200,7 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
           </div>
           <div className="text-[10.5px] text-slate-500">
             {verification.valid && verification.protocolT0T4.allPassed
-              ? 'protocolo T0–T4 y C-1 verificados en vivo'
+              ? 'protocolo T0–T4 · C-1 · 4 colores (R-14) verificados'
               : 'revisar'}
           </div>
         </div>
@@ -471,13 +483,14 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                   {verification.twoLinesDiagramVerified.cellsCount} filas · {verification.twoLinesDiagramVerified.sidesCount} trazas · {verification.twoLinesDiagramVerified.continuaCount} ⧠ + {verification.twoLinesDiagramVerified.superpuestaCount} ⿻
                 </span>
                 <span className="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-200">
-                  h lateral · d_P/d_D · alternancia int./ext. · cubos duales:{' '}
+                  h lateral · d_P/d_D · alt. int./ext. · cubos duales · 4 colores (R-14):{' '}
                   {verification.twoLinesDiagramVerified.verified &&
                   verification.twoLinesDiagramVerified.colSwapHExact &&
                   verification.twoLinesDiagramVerified.carrierOrbitsExact &&
                   verification.twoLinesDiagramVerified.domainOrbitsExact &&
                   verification.twoLinesDiagramVerified.arrowPlacementAlternationExact &&
-                  verification.twoLinesDiagramVerified.cubeDualAlignmentExact
+                  verification.twoLinesDiagramVerified.cubeDualAlignmentExact &&
+                  verification.twoLinesDiagramVerified.colorCodingExact
                     ? 'verificados'
                     : 'revisar'}
                 </span>
@@ -918,35 +931,117 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
           {erb.ontological_dictamen.audit_rectifications_r1_r10 && (
             <div
               data-testid="audit-rectifications-r1-r10"
-              className="bg-slate-950/75 border border-slate-800 rounded-lg p-3.5 overflow-x-auto space-y-2"
+              className="bg-slate-950/75 border border-slate-800 rounded-lg p-3.5 space-y-2.5"
             >
               <div className="font-semibold text-white">
                 Apéndice A · Diez Rectificaciones de Auditoría (R-1 a R-10 · TCD v1.10.0)
               </div>
-              <table className="w-full text-left text-[11px]">
-                <thead>
-                  <tr className="border-b border-slate-800 text-slate-400">
-                    <th className="py-1.5 pr-3">ID</th>
-                    <th className="py-1.5 px-3">Afirmación / Referente en fuente</th>
-                    <th className="py-1.5 pl-3">Rectificación TCD v1.10.0</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-800/60">
-                  {erb.ontological_dictamen.audit_rectifications_r1_r10.map((item) => (
-                    <tr key={item.id}>
-                      <td className="py-1.5 pr-3 font-mono font-semibold text-cyan-300 whitespace-nowrap">
-                        {item.id}
-                      </td>
-                      <td className="py-1.5 px-3 text-slate-400 [overflow-wrap:anywhere]">
-                        {item.source_claim}
-                      </td>
-                      <td className="py-1.5 pl-3 text-slate-200 [overflow-wrap:anywhere]">
-                        {item.rectification}
-                      </td>
+              <div className="space-y-2 md:hidden">
+                {erb.ontological_dictamen.audit_rectifications_r1_r10.map((item) => (
+                  <div
+                    key={item.id}
+                    className="bg-slate-900/70 border border-slate-800 rounded p-2.5 space-y-1 text-[11px]"
+                  >
+                    <div className="font-mono font-semibold text-cyan-300">{item.id}</div>
+                    <p className="text-slate-400 break-words leading-relaxed">{item.source_claim}</p>
+                    <p className="text-slate-200 break-words leading-relaxed">{item.rectification}</p>
+                  </div>
+                ))}
+              </div>
+              <div className="hidden md:block overflow-x-auto">
+                <table className="w-full text-left text-[11px]">
+                  <thead>
+                    <tr className="border-b border-slate-800 text-slate-400">
+                      <th className="py-1.5 pr-3">ID</th>
+                      <th className="py-1.5 px-3">Afirmación / Referente en fuente</th>
+                      <th className="py-1.5 pl-3">Rectificación TCD v1.10.0</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody className="divide-y divide-slate-800/60">
+                    {erb.ontological_dictamen.audit_rectifications_r1_r10.map((item) => (
+                      <tr key={item.id}>
+                        <td className="py-1.5 pr-3 font-mono font-semibold text-cyan-300 whitespace-nowrap align-top">
+                          {item.id}
+                        </td>
+                        <td className="py-1.5 px-3 text-slate-400 break-words align-top">
+                          {item.source_claim}
+                        </td>
+                        <td className="py-1.5 pl-3 text-slate-200 break-words align-top">
+                          {item.rectification}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+
+          {erb.ontological_dictamen.audit_rectifications_r11_r16 && (
+            <div
+              data-testid="audit-rectifications-r11-r16"
+              className="bg-slate-950/75 border border-rose-500/35 rounded-lg p-3.5 space-y-2.5"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-semibold text-rose-200">
+                  Apéndice A.2 · Auditoría de la Edición de la tabla (R-11 a R-16 · Prop. 5.2 · 5 dic 2026)
+                </span>
+                {core.canonical_edition.table_edition_pdf_path && (
+                  <a
+                    href={core.canonical_edition.table_edition_pdf_path}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="font-mono text-[10.5px] text-rose-300 hover:text-rose-200 underline underline-offset-2"
+                  >
+                    PDF Edición de la tabla (41 pp.)
+                  </a>
+                )}
+              </div>
+              <div className="space-y-2 md:hidden">
+                {erb.ontological_dictamen.audit_rectifications_r11_r16.map((item) => (
+                  <div
+                    key={item.id}
+                    className="bg-slate-900/70 border border-rose-500/25 rounded p-2.5 space-y-1.5 text-[11px]"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-mono font-semibold text-rose-300">{item.id}</span>
+                      <span className="font-mono text-[10px] text-slate-400">{item.pages}</span>
+                    </div>
+                    <p className="text-slate-400 break-words leading-relaxed">{item.source_claim}</p>
+                    <p className="text-slate-200 break-words leading-relaxed">{item.rectification}</p>
+                  </div>
+                ))}
+              </div>
+              <div className="hidden md:block overflow-x-auto">
+                <table className="w-full text-left text-[11px]">
+                  <thead>
+                    <tr className="border-b border-slate-800 text-slate-400">
+                      <th className="py-1.5 pr-3">ID</th>
+                      <th className="py-1.5 px-3">Páginas</th>
+                      <th className="py-1.5 px-3">Texto / lámina auditada</th>
+                      <th className="py-1.5 pl-3">Rectificación TCD v1.10.0 sobre R-B-B-R</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-800/60">
+                    {erb.ontological_dictamen.audit_rectifications_r11_r16.map((item) => (
+                      <tr key={item.id}>
+                        <td className="py-1.5 pr-3 font-mono font-semibold text-rose-300 whitespace-nowrap align-top">
+                          {item.id}
+                        </td>
+                        <td className="py-1.5 px-3 font-mono text-slate-400 whitespace-nowrap align-top">
+                          {item.pages}
+                        </td>
+                        <td className="py-1.5 px-3 text-slate-400 break-words align-top">
+                          {item.source_claim}
+                        </td>
+                        <td className="py-1.5 pl-3 text-slate-200 break-words align-top">
+                          {item.rectification}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </div>
           )}
 
@@ -1011,12 +1106,13 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                     T4 · {verification.protocolT0T4.t4.passed ? 'OK' : 'FAIL'}
                   </div>
                   <div className="text-slate-300">
-                    {verification.protocolT0T4.t4.cellsCount}f/{verification.protocolT0T4.t4.sidesCount}t · h+d_P/d_D{' '}
+                    {verification.protocolT0T4.t4.cellsCount}f/{verification.protocolT0T4.t4.sidesCount}t · h+d_P/d_D+4col{' '}
                     {verification.protocolT0T4.t4.colSwapHExact &&
                     verification.protocolT0T4.t4.carrierOrbitsExact &&
                     verification.protocolT0T4.t4.domainOrbitsExact &&
                     verification.protocolT0T4.t4.arrowPlacementAlternationExact &&
-                    verification.protocolT0T4.t4.cubeDualAlignmentExact
+                    verification.protocolT0T4.t4.cubeDualAlignmentExact &&
+                    verification.protocolT0T4.t4.colorCodingExact
                       ? 'exacto'
                       : 'error'}
                   </div>

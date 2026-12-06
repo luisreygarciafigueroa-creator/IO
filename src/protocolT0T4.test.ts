@@ -68,6 +68,7 @@ test('Protocolo T0-T4 verifica en vivo inventario, C-1, equivariancia (Z2)^3, ka
   assert.equal(report.t4.domainOrbitsExact, true);
   assert.equal(report.t4.cubeDualAlignmentExact, true);
   assert.equal(report.t4.arrowPlacementAlternationExact, true);
+  assert.equal(report.t4.colorCodingExact, true);
   assert.equal(report.t4.mictlanAbsent, true);
 
   assert.equal(report.allPassed, true);

@@ -54,6 +54,18 @@ test('tcaauCore extracts complete canonical formal core (A1–A8, D10–D13, Cor
     true
   );
   assert.equal(
+    core.canonical_edition.table_edition_pdf_path,
+    '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_de_la_tabla_6b9dbf46.pdf'
+  );
+  assert.equal(
+    fs.existsSync(path.join(process.cwd(), core.canonical_edition.table_edition_workspace_path!)),
+    true
+  );
+  assert.equal(
+    fs.existsSync(path.join(process.cwd(), core.canonical_edition.table_edition_audit_doc_path!)),
+    true
+  );
+  assert.equal(
     fs.existsSync(path.join(process.cwd(), core.canonical_edition.technical_spec_workspace_path)),
     true
   );
@@ -202,6 +214,7 @@ test('verifyTcaauCore confirms live agreement with iomEngine 78/390/39(26+13) an
   assert.equal(v.twoLinesDiagramVerified.domainOrbitsExact, true);
   assert.equal(v.twoLinesDiagramVerified.cubeDualAlignmentExact, true);
   assert.equal(v.twoLinesDiagramVerified.arrowPlacementAlternationExact, true);
+  assert.equal(v.twoLinesDiagramVerified.colorCodingExact, true);
   assert.equal(v.twoLinesDiagramVerified.mictlanAbsent, true);
   assert.equal(v.twoLinesDiagramVerified.verified, true);
   assert.equal(
@@ -261,6 +274,8 @@ test('verifyTcaauCore confirms live agreement with iomEngine 78/390/39(26+13) an
   assert.equal(v.resonancesAndBordersVerified.positionPaperPdfExists, true);
   assert.equal(v.resonancesAndBordersVerified.ontologicalDictamenPdfExists, true);
   assert.equal(v.resonancesAndBordersVerified.academicDictamenPdfExists, true);
+  assert.equal(v.resonancesAndBordersVerified.tableEditionPdfExists, true);
+  assert.equal(v.resonancesAndBordersVerified.r11ToR16Count, 6);
   assert.equal(v.resonancesAndBordersVerified.dictamenVerified, true);
   assert.equal(v.resonancesAndBordersVerified.academicDictamenVerified, true);
   assert.equal(v.resonancesAndBordersVerified.verified, true);
@@ -275,7 +290,7 @@ test('verifyTcaauCore confirms live agreement with iomEngine 78/390/39(26+13) an
     { cell: 'T7', coordinates: [1, 1, 1] },
     { cell: 'T8', coordinates: [0, 1, 0] },
   ]);
-  assert.equal(snapshot.core.external_resonances_and_borders.source_documents.length, 6);
+  assert.equal(snapshot.core.external_resonances_and_borders.source_documents.length, 7);
   assert.equal(
     snapshot.core.external_resonances_and_borders.academic_dictamen?.final_directives.length,
     3
@@ -298,6 +313,16 @@ test('verifyTcaauCore confirms live agreement with iomEngine 78/390/39(26+13) an
     snapshot.core.external_resonances_and_borders.ontological_dictamen.audit_rectifications_r1_r10?.[9]
       ?.id,
     'R-10'
+  );
+  assert.equal(
+    snapshot.core.external_resonances_and_borders.ontological_dictamen.audit_rectifications_r11_r16
+      ?.length,
+    6
+  );
+  assert.equal(
+    snapshot.core.external_resonances_and_borders.ontological_dictamen.audit_rectifications_r11_r16?.[5]
+      ?.id,
+    'R-16'
   );
   assert.equal(
     snapshot.core.external_resonances_and_borders.ontological_dictamen.verification_protocol_t0_t4
@@ -378,4 +403,71 @@ test('extractUnorderedMirrorPairs produces 13 center eigenform pairs (I3) and §
       `Missing academic_dictamen required key: ${key}`
     );
   }
+
+  type SchemaNode = {
+    type?: string | string[];
+    const?: unknown;
+    enum?: unknown[];
+    pattern?: string;
+    minimum?: number;
+    maximum?: number;
+    minItems?: number;
+    maxItems?: number;
+    items?: SchemaNode;
+    required?: string[];
+    additionalProperties?: boolean | SchemaNode;
+    properties?: Record<string, SchemaNode>;
+  };
+
+  const validateNode = (val: unknown, node: SchemaNode, ptr: string): void => {
+    if (node.const !== undefined) {
+      assert.deepEqual(val, node.const, `Schema const mismatch at ${ptr}`);
+    }
+    if (node.enum !== undefined) {
+      assert.ok(node.enum.includes(val), `Schema enum mismatch at ${ptr}: ${String(val)}`);
+    }
+    if (node.type !== undefined) {
+      const allowed = Array.isArray(node.type) ? node.type : [node.type];
+      const matchesType = allowed.some((t) => {
+        if (t === 'null') return val === null;
+        if (t === 'array') return Array.isArray(val);
+        if (t === 'integer') return typeof val === 'number' && Number.isInteger(val);
+        if (t === 'number') return typeof val === 'number' && Number.isFinite(val);
+        if (t === 'object') return typeof val === 'object' && val !== null && !Array.isArray(val);
+        return typeof val === t;
+      });
+      assert.ok(matchesType, `Schema type mismatch at ${ptr}: expected ${allowed.join('|')}`);
+    }
+    if (typeof val === 'string' && node.pattern) {
+      assert.ok(new RegExp(node.pattern).test(val), `Schema pattern mismatch at ${ptr}`);
+    }
+    if (typeof val === 'number') {
+      if (node.minimum !== undefined) assert.ok(val >= node.minimum, `Schema minimum at ${ptr}`);
+      if (node.maximum !== undefined) assert.ok(val <= node.maximum, `Schema maximum at ${ptr}`);
+    }
+    if (Array.isArray(val)) {
+      if (node.minItems !== undefined) assert.ok(val.length >= node.minItems, `Schema minItems at ${ptr}`);
+      if (node.maxItems !== undefined) assert.ok(val.length <= node.maxItems, `Schema maxItems at ${ptr}`);
+      if (node.items) {
+        val.forEach((item, idx) => validateNode(item, node.items!, `${ptr}[${idx}]`));
+      }
+    } else if (typeof val === 'object' && val !== null) {
+      const obj = val as Record<string, unknown>;
+      for (const reqKey of node.required ?? []) {
+        assert.ok(reqKey in obj, `Missing required property ${reqKey} at ${ptr}`);
+      }
+      const props = node.properties ?? {};
+      for (const [k, v] of Object.entries(obj)) {
+        if (k in props) {
+          validateNode(v, props[k], `${ptr}.${k}`);
+        } else if (node.additionalProperties === false) {
+          assert.fail(`Unexpected additionalProperty "${k}" at ${ptr}`);
+        } else if (typeof node.additionalProperties === 'object' && node.additionalProperties !== null) {
+          validateNode(v, node.additionalProperties, `${ptr}.${k}`);
+        }
+      }
+    }
+  };
+
+  validateNode(core, schema as SchemaNode, '$');
 });

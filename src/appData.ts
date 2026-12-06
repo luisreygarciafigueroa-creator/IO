@@ -51,6 +51,7 @@ async function assetExists(urlPath: string): Promise<boolean> {
 export async function resolveFilePresence(): Promise<TcaauCoreFilePresence> {
   const [
     canonicalPdf,
+    tableEditionPdf,
     technicalSpecPdf,
     positionPaperPdf,
     ontologicalDictamenPdf,
@@ -65,6 +66,7 @@ export async function resolveFilePresence(): Promise<TcaauCoreFilePresence> {
     assetExists(
       '/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf'
     ),
+    assetExists('/assets/aistudio/Teor_a_completa_TCAAU___edici_n_de_la_tabla_6b9dbf46.pdf'),
     assetExists(
       '/assets/aistudio/ESPECIFICACI_N_T_CNICA-_VERIFICABILIDAD_COMPUTACIONAL_Y_L_GICA_DEL_N_CLEO_INFORMACIONAL_IOM_v1.10.0_-_TCD_410d3133.pdf'
     ),
@@ -86,6 +88,7 @@ export async function resolveFilePresence(): Promise<TcaauCoreFilePresence> {
   ]);
   return {
     canonicalPdf,
+    tableEditionPdf,
     technicalSpecPdf,
     positionPaperPdf,
     ontologicalDictamenPdf,

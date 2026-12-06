@@ -299,6 +299,7 @@ interface TesseractResponse {
     monochromeAssetPath?: string;
     pdfPath?: string;
     canonicalPdfPath?: string;
+    tableEditionPdfPath?: string;
     technicalSpecPdfPath?: string;
     positionPaperPdfPath?: string;
     ontologicalDictamenPdfPath?: string;
@@ -493,6 +494,7 @@ export default function App() {
   const [tcaauCoreData, setTcaauCoreData] = useState<TcaauCorePayload | null>(null);
   const [selectedCellId, setSelectedCellId] = useState<string>('T1');
   const [selectedTwoLineCellId, setSelectedTwoLineCellId] = useState<number>(1);
+  const [showTwoLineColors, setShowTwoLineColors] = useState<boolean>(false);
   const [flowFilter, setFlowFilter] = useState<FlowFilter>('all');
   const [colorMode, setColorMode] = useState<TesseractColorMode>('clean');
   const [loading, setLoading] = useState(true);
@@ -1412,7 +1414,7 @@ export default function App() {
               </div>
 
               <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-mono">
-                <span className="text-slate-500 mr-1">Láminas fuente (28):</span>
+                <span className="text-slate-500 mr-1">Láminas fuente (29):</span>
                 {tesseractData.instruction.canonicalPdfPath && (
                   <a
                     href={tesseractData.instruction.canonicalPdfPath}
@@ -1423,6 +1425,18 @@ export default function App() {
                   >
                     <FileText className="w-3 h-3" />
                     Texto canónico TCAAU (PDF · 1 dic)
+                  </a>
+                )}
+                {tesseractData.instruction.tableEditionPdfPath && (
+                  <a
+                    href={tesseractData.instruction.tableEditionPdfPath}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded border bg-rose-500/15 hover:bg-rose-500/25 text-rose-200 border-rose-400/40 font-semibold transition"
+                    title="Edición de la tabla (5 dic 2026, 41 pp.) · Auditada R-11..R-16 con código de 4 colores de p. 13 proyectado sobre R-B-B-R"
+                  >
+                    <FileText className="w-3 h-3" />
+                    Edición de la tabla (PDF · R-11..R-16)
                   </a>
                 )}
                 {tesseractData.instruction.technicalSpecPdfPath && (
@@ -1479,11 +1493,11 @@ export default function App() {
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-1 px-2 py-0.5 rounded border bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-200 border-cyan-400/40 font-semibold transition"
-                    title="Teoría de la Clausura Distincional (TCD) — Edición integrada v1.10.0 · Auditoría con diez rectificaciones (R-1..R-10 · C-1 · T0–T4)"
-                  >
-                    <FileText className="w-3 h-3" />
-                    TCD v1.10.0 · 10 Rectif. (LaTeX)
-                  </a>
+                      title="Teoría de la Clausura Distincional (TCD) — Edición integrada v1.10.0 · Auditoría con dieciséis rectificaciones (R-1..R-16 · C-1 · T0–T4)"
+                    >
+                      <FileText className="w-3 h-3" />
+                      TCD v1.10.0 · R-1..R-16 (LaTeX)
+                    </a>
                 )}
                 {tesseractData.instruction.priorRestoredPdfPath && (
                   <a
@@ -1964,17 +1978,37 @@ export default function App() {
                   );
                 };
 
+                const traceColorTextClass = (color: TwoLineCell['left']['wordColor']): string => {
+                  switch (color) {
+                    case 'azul':
+                      return 'text-sky-400';
+                    case 'amarillo':
+                      return 'text-amber-300';
+                    case 'verde':
+                      return 'text-emerald-400';
+                    case 'rojo':
+                      return 'text-rose-400';
+                  }
+                };
+
                 const renderSideContent = (
                   side: TwoLineCell['left'],
                   arrowPlacement: TwoLineCell['arrowPlacement'],
                   column: 'left' | 'right'
                 ) => {
                   const glyphClass = side.style === 'continua' ? 'text-slate-100' : 'text-cyan-300';
-                  const arrowClass = side.sense === 'fwd' ? 'text-emerald-300' : 'text-amber-300';
+                  const arrowClass = showTwoLineColors
+                    ? traceColorTextClass(side.arrowColor)
+                    : side.sense === 'fwd'
+                    ? 'text-emerald-300'
+                    : 'text-amber-300';
+                  const wordClass = showTwoLineColors
+                    ? `${traceColorTextClass(side.wordColor)} font-semibold`
+                    : 'text-slate-100 font-medium';
                   if (column === 'left') {
                     return arrowPlacement === 'inner' ? (
                       <span className="inline-flex items-center justify-end gap-1 sm:gap-1.5 font-mono text-[11px] sm:text-[13px] tabular-nums w-full">
-                        <span className="text-slate-100 font-medium">{side.label}</span>
+                        <span className={wordClass}>{side.label}</span>
                         <span className={glyphClass}>{side.styleGlyph}</span>
                         <span className={arrowClass}>{side.arrow}</span>
                       </span>
@@ -1982,7 +2016,7 @@ export default function App() {
                       <span className="inline-flex items-center justify-end gap-1 sm:gap-1.5 font-mono text-[11px] sm:text-[13px] tabular-nums w-full">
                         <span className={arrowClass}>{side.arrow}</span>
                         <span className={glyphClass}>{side.styleGlyph}</span>
-                        <span className="text-slate-100 font-medium">{side.label}</span>
+                        <span className={wordClass}>{side.label}</span>
                       </span>
                     );
                   }
@@ -1990,11 +2024,11 @@ export default function App() {
                     <span className="inline-flex items-center justify-start gap-1 sm:gap-1.5 font-mono text-[11px] sm:text-[13px] tabular-nums w-full">
                       <span className={arrowClass}>{side.arrow}</span>
                       <span className={glyphClass}>{side.styleGlyph}</span>
-                      <span className="text-slate-100 font-medium">{side.label}</span>
+                      <span className={wordClass}>{side.label}</span>
                     </span>
                   ) : (
                     <span className="inline-flex items-center justify-start gap-1 sm:gap-1.5 font-mono text-[11px] sm:text-[13px] tabular-nums w-full">
-                      <span className="text-slate-100 font-medium">{side.label}</span>
+                      <span className={wordClass}>{side.label}</span>
                       <span className={glyphClass}>{side.styleGlyph}</span>
                       <span className={arrowClass}>{side.arrow}</span>
                     </span>
@@ -2057,15 +2091,44 @@ export default function App() {
 
                     <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
                       <div className="xl:col-span-7 space-y-3 min-w-0">
-                        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-slate-400">
-                          <span>Diagrama bilateral 16×2 (pulsa una fila para recorrer h, d_P / d_D, reflejo y espejo)</span>
-                          <div className="flex flex-wrap items-center gap-3 text-[10.5px]">
-                            <span className="text-cyan-300">Activa</span>
-                            <span className="text-emerald-300">h lateral</span>
-                            <span className="text-amber-300">d_P / d_D</span>
-                            <span className="text-violet-300">Espejo</span>
-                            <span className="text-sky-300">Reflejo</span>
+                        <div className="space-y-2">
+                          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-slate-400">
+                            <span>Diagrama bilateral 16×2 (pulsa una fila para recorrer h, d_P / d_D, reflejo y espejo)</span>
+                            <div className="flex flex-wrap items-center gap-2.5 text-[10.5px]">
+                              <button
+                                type="button"
+                                data-testid="toggle-two-line-colors"
+                                aria-pressed={showTwoLineColors}
+                                onClick={() => setShowTwoLineColors((prev) => !prev)}
+                                className={`px-2 py-0.5 rounded border font-mono transition cursor-pointer ${
+                                  showTwoLineColors
+                                    ? 'bg-sky-500/20 border-sky-400/60 text-sky-200 font-semibold'
+                                    : 'bg-slate-900 border-slate-700 text-slate-300 hover:border-slate-500'
+                                }`}
+                              >
+                                Capa 4 colores (p. 13 auditada)
+                              </button>
+                              <span className="text-cyan-300">Activa</span>
+                              <span className="text-emerald-300">h lateral</span>
+                              <span className="text-amber-300">d_P / d_D</span>
+                              <span className="text-violet-300">Espejo</span>
+                              <span className="text-sky-300">Reflejo</span>
+                            </div>
                           </div>
+                          {showTwoLineColors && (
+                            <div
+                              data-testid="two-line-color-legend"
+                              className="bg-slate-900/80 border border-slate-800 rounded-lg px-3 py-2 text-[10.5px] font-mono text-slate-300 flex flex-wrap items-center gap-x-3 gap-y-1"
+                            >
+                              <span className="text-slate-400">Dominios B2/B3:</span>
+                              <span>vacío (<span className="text-sky-400">azul</span>/<span className="text-amber-300">amarillo</span>)</span>
+                              <span>virtual (<span className="text-amber-300">amarillo</span>/<span className="text-sky-400">azul</span>)</span>
+                              <span>materia (<span className="text-emerald-400">verde</span>/<span className="text-rose-400">rojo</span>)</span>
+                              <span>real (<span className="text-rose-400">rojo</span>/<span className="text-emerald-400">verde</span>)</span>
+                              <span className="text-slate-500">|</span>
+                              <span className="text-slate-400">Portadores B1/B4: ⧠=&#123;azul,amarillo&#125; · ⿻=&#123;verde,rojo&#125;</span>
+                            </div>
+                          )}
                         </div>
 
                         <div
@@ -2204,25 +2267,69 @@ export default function App() {
                           <div className="space-y-1">
                             <div className="text-[10px] text-slate-400">Columna izquierda</div>
                             <div className="text-white font-semibold">
-                              {activeCell.arrowPlacement === 'inner'
-                                ? `${activeCell.left.label} ${activeCell.left.styleGlyph} ${activeCell.left.arrow}`
-                                : `${activeCell.left.arrow} ${activeCell.left.styleGlyph} ${activeCell.left.label}`}
+                              {activeCell.arrowPlacement === 'inner' ? (
+                                <>
+                                  <span className={showTwoLineColors ? traceColorTextClass(activeCell.left.wordColor) : undefined}>
+                                    {activeCell.left.label}
+                                  </span>{' '}
+                                  <span>{activeCell.left.styleGlyph}</span>{' '}
+                                  <span className={showTwoLineColors ? traceColorTextClass(activeCell.left.arrowColor) : undefined}>
+                                    {activeCell.left.arrow}
+                                  </span>
+                                </>
+                              ) : (
+                                <>
+                                  <span className={showTwoLineColors ? traceColorTextClass(activeCell.left.arrowColor) : undefined}>
+                                    {activeCell.left.arrow}
+                                  </span>{' '}
+                                  <span>{activeCell.left.styleGlyph}</span>{' '}
+                                  <span className={showTwoLineColors ? traceColorTextClass(activeCell.left.wordColor) : undefined}>
+                                    {activeCell.left.label}
+                                  </span>
+                                </>
+                              )}
                             </div>
                             <div className="text-[10.5px] text-slate-400">
                               {activeCell.left.style} · sentido {activeCell.left.sense === 'fwd' ? '+' : '−'} · flecha{' '}
                               {activeCell.arrowPlacement === 'inner' ? 'interior' : 'exterior'}
                             </div>
+                            <div className="text-[10px] text-slate-400">
+                              color: <span className={traceColorTextClass(activeCell.left.wordColor)}>{activeCell.left.wordColor}</span> · flecha{' '}
+                              <span className={traceColorTextClass(activeCell.left.arrowColor)}>{activeCell.left.arrowColor}</span>
+                            </div>
                           </div>
                           <div className="space-y-1 border-l border-slate-800 pl-3">
                             <div className="text-[10px] text-slate-400">Columna derecha</div>
                             <div className="text-emerald-200 font-semibold">
-                              {activeCell.arrowPlacement === 'inner'
-                                ? `${activeCell.right.arrow} ${activeCell.right.styleGlyph} ${activeCell.right.label}`
-                                : `${activeCell.right.label} ${activeCell.right.styleGlyph} ${activeCell.right.arrow}`}
+                              {activeCell.arrowPlacement === 'inner' ? (
+                                <>
+                                  <span className={showTwoLineColors ? traceColorTextClass(activeCell.right.arrowColor) : undefined}>
+                                    {activeCell.right.arrow}
+                                  </span>{' '}
+                                  <span>{activeCell.right.styleGlyph}</span>{' '}
+                                  <span className={showTwoLineColors ? traceColorTextClass(activeCell.right.wordColor) : undefined}>
+                                    {activeCell.right.label}
+                                  </span>
+                                </>
+                              ) : (
+                                <>
+                                  <span className={showTwoLineColors ? traceColorTextClass(activeCell.right.wordColor) : undefined}>
+                                    {activeCell.right.label}
+                                  </span>{' '}
+                                  <span>{activeCell.right.styleGlyph}</span>{' '}
+                                  <span className={showTwoLineColors ? traceColorTextClass(activeCell.right.arrowColor) : undefined}>
+                                    {activeCell.right.arrow}
+                                  </span>
+                                </>
+                              )}
                             </div>
                             <div className="text-[10.5px] text-slate-400">
                               {activeCell.right.style} · sentido {activeCell.right.sense === 'fwd' ? '+' : '−'} · flecha{' '}
                               {activeCell.arrowPlacement === 'inner' ? 'interior' : 'exterior'}
+                            </div>
+                            <div className="text-[10px] text-slate-400">
+                              color: <span className={traceColorTextClass(activeCell.right.wordColor)}>{activeCell.right.wordColor}</span> · flecha{' '}
+                              <span className={traceColorTextClass(activeCell.right.arrowColor)}>{activeCell.right.arrowColor}</span>
                             </div>
                           </div>
                         </div>

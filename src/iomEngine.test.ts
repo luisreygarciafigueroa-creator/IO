@@ -84,6 +84,10 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
     '/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf'
   );
   assert.equal(
+    model.instruction.tableEditionPdfPath,
+    '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_de_la_tabla_6b9dbf46.pdf'
+  );
+  assert.equal(
     model.instruction.technicalSpecPdfPath,
     '/assets/aistudio/ESPECIFICACI_N_T_CNICA-_VERIFICABILIDAD_COMPUTACIONAL_Y_L_GICA_DEL_N_CLEO_INFORMACIONAL_IOM_v1.10.0_-_TCD_410d3133.pdf'
   );
@@ -184,9 +188,25 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
   assert.equal(model.twoLinesDiagram.verification.domainOrbitsExact, true);
   assert.equal(model.twoLinesDiagram.verification.cubeDualAlignmentExact, true);
   assert.equal(model.twoLinesDiagram.verification.arrowPlacementAlternationExact, true);
+  assert.equal(model.twoLinesDiagram.verification.colorCodingExact, true);
   assert.equal(model.twoLinesDiagram.verification.mictlanPresent, false);
   assert.equal(model.twoLinesDiagram.verification.mixedCellsComplete, true);
   assert.equal(model.twoLinesDiagram.verification.verified, true);
+  assert.equal(
+    model.twoLinesDiagram.tableEditionPdfPath,
+    '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_de_la_tabla_6b9dbf46.pdf'
+  );
+  assert.equal(model.twoLinesDiagram.tableAuditDocPath, 'docs/AUDITORIA_EDICION_TABLA_20261205.md');
+  assert.deepEqual(model.twoLinesDiagram.colorCoding.domainBaseColors, {
+    vacío: { word: 'azul', arrow: 'amarillo' },
+    virtual: { word: 'amarillo', arrow: 'azul' },
+    materia: { word: 'verde', arrow: 'rojo' },
+    real: { word: 'rojo', arrow: 'verde' },
+  });
+  for (const c of model.twoLinesDiagram.cells) {
+    const rowColors = new Set([c.left.wordColor, c.left.arrowColor, c.right.wordColor, c.right.arrowColor]);
+    assert.equal(rowColors.size, 4, `Row ${c.id} must exhibit all 4 colors`);
+  }
   // Verify exact 16-row bilateral order (1796507028106_21cb82f4.png · R-B-B-R) and partner maps (2026-12-05)
   assert.deepEqual(
     model.twoLinesDiagram.cells.map((c) => [
@@ -457,7 +477,7 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
     '/assets/aistudio/DICTAMEN_ACAD_MICO_Y_EVALUACI_N_CR_TICA_DEL_PROGRAMA_DE_INVESTIGACI_N_TCD__IOM_V1.10.0__241cd8f5.pdf'
   );
   assert.equal(model.instruction.tcdAuditedSourcePath, '/assets/aistudio/TCD_533bc746.txt');
-  assert.ok(model.instruction.rules.some((r) => r.includes('R-1..R-10') && r.includes('T0–T4')));
+  assert.ok(model.instruction.rules.some((r) => r.includes('R-1..R-16') && r.includes('T0–T4')));
   assert.equal(model.cleanForm.assetPath, '/assets/aistudio/LR_e59ef9ae.jpg');
   assert.equal(
     model.cleanForm.figura3AssetPath,
@@ -592,6 +612,7 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
   assert.equal(model.twoLinesDiagram.verification.domainOrbitsExact, true);
   assert.equal(model.twoLinesDiagram.verification.cubeDualAlignmentExact, true);
   assert.equal(model.twoLinesDiagram.verification.arrowPlacementAlternationExact, true);
+  assert.equal(model.twoLinesDiagram.verification.colorCodingExact, true);
   assert.equal(model.twoLinesDiagram.verification.verified, true);
 });
 
