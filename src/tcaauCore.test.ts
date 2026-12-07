@@ -237,6 +237,24 @@ test('verifyTcaauCore confirms live agreement with iomEngine 78/390/39(26+13) an
   assert.equal(v.twoLinesDiagramVerified.colorCodingExact, true);
   assert.equal(v.twoLinesDiagramVerified.mictlanAbsent, true);
   assert.equal(v.twoLinesDiagramVerified.verified, true);
+
+  assert.equal(v.matrixBlocksDiagramVerified.assetPathMatches, true);
+  assert.equal(v.matrixBlocksDiagramVerified.blocksCount, 8);
+  assert.equal(v.matrixBlocksDiagramVerified.solidInvolutionCount, 4);
+  assert.equal(v.matrixBlocksDiagramVerified.dottedEvolutionCount, 4);
+  assert.equal(v.matrixBlocksDiagramVerified.straightBlocksCount, 4);
+  assert.equal(v.matrixBlocksDiagramVerified.loopBlocksCount, 4);
+  assert.equal(v.matrixBlocksDiagramVerified.arrowGlyphsTotal, 16);
+  assert.equal(v.matrixBlocksDiagramVerified.perspectivesPresent, true);
+  assert.equal(v.matrixBlocksDiagramVerified.dualCubeHalfAlignmentExact, true);
+  assert.equal(v.matrixBlocksDiagramVerified.cubeVectorCouplingExact, true);
+  assert.equal(v.matrixBlocksDiagramVerified.z2CubeTorsorExact, true);
+  assert.equal(v.matrixBlocksDiagramVerified.mictlanAbsent, true);
+  assert.equal(v.matrixBlocksDiagramVerified.verified, true);
+  assert.equal(
+    snapshot.core.canonical_edition.matrix_blocks_diagram_path,
+    '/assets/aistudio/IMG_20261207_144142_778e4253.jpg'
+  );
   assert.equal(
     snapshot.core.canonical_edition.tcd_audited_source_path,
     '/assets/aistudio/TCD_533bc746.txt'
@@ -312,7 +330,7 @@ test('verifyTcaauCore confirms live agreement with iomEngine 78/390/39(26+13) an
     { cell: 'T7', coordinates: [1, 1, 1] },
     { cell: 'T8', coordinates: [0, 1, 0] },
   ]);
-  assert.equal(snapshot.core.external_resonances_and_borders.source_documents.length, 9);
+  assert.equal(snapshot.core.external_resonances_and_borders.source_documents.length, 10);
   assert.equal(
     snapshot.core.external_resonances_and_borders.academic_dictamen?.final_directives.length,
     3

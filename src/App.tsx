@@ -33,7 +33,11 @@ import { buildEvalAuditFilename, serializeEvalAuditPayload } from './evalAuditEx
 import { SpecMetadataSidePanel } from './SpecMetadataSidePanel';
 import { TcaauCoreSection, type TcaauCorePayload } from './TcaauCoreSection';
 import { evaluatePairRule } from './formalRules';
-import type { TwoLineCell, TwoLinesDiagramModel } from './iomEngine';
+import type {
+  MatrixBlocksDiagramModel,
+  TwoLineCell,
+  TwoLinesDiagramModel,
+} from './iomEngine';
 import {
   loadDomainMappingPayload,
   loadIndependentEvalPayload,
@@ -276,6 +280,7 @@ interface TesseractResponse {
   instruction: {
     title: string;
     source: string;
+    matrixBlocksDiagramPath?: string;
     twoLinesIoAssetPath?: string;
     twoLinesPriorIoAssetPath?: string;
     twoLinesMixedAssetPath?: string;
@@ -330,6 +335,7 @@ interface TesseractResponse {
   };
   concepts: string[];
   cubeLabels: string[];
+  matrixBlocksDiagram?: MatrixBlocksDiagramModel;
   twoLinesDiagram?: TwoLinesDiagramModel;
   colorings?: TesseractColoringSpec[];
   cleanForm?: {
@@ -496,6 +502,7 @@ export default function App() {
   const [tcaauCoreData, setTcaauCoreData] = useState<TcaauCorePayload | null>(null);
   const [selectedCellId, setSelectedCellId] = useState<string>('T1');
   const [selectedTwoLineCellId, setSelectedTwoLineCellId] = useState<number>(1);
+  const [selectedMatrixBlockId, setSelectedMatrixBlockId] = useState<number>(1);
   const [showTwoLineColors, setShowTwoLineColors] = useState<boolean>(false);
   const [flowFilter, setFlowFilter] = useState<FlowFilter>('all');
   const [colorMode, setColorMode] = useState<TesseractColorMode>('clean');
@@ -1409,14 +1416,14 @@ export default function App() {
                     1 teseracto · {tesseractData.geometry.cubicCells} proyecciones (2 × 4)
                   </span>
                   <span className="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-                    Fig. 2 · IO (5–6 dic · 16×2) · Fig. 3 (LR · 28 nov) · {allColorings.length} ayudas cromáticas ·{' '}
+                    Actualización 8×(3×3) (7 dic) · Fig. 2 (16×2) · Fig. 3 (2×4) · {allColorings.length} cromáticas ·{' '}
                     {tesseractData.verification.totalRelations} transiciones
                   </span>
                 </div>
               </div>
 
               <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-mono">
-                <span className="text-slate-500 mr-1">Láminas fuente (31):</span>
+                <span className="text-slate-500 mr-1">Láminas fuente (32):</span>
                 {tesseractData.instruction.canonicalPdfPath && (
                   <a
                     href={tesseractData.instruction.canonicalPdfPath}
@@ -1571,6 +1578,17 @@ export default function App() {
                   >
                     <FileText className="w-3 h-3" />
                     PDF 28 nov AM
+                  </a>
+                )}
+                {tesseractData.instruction.matrixBlocksDiagramPath && (
+                  <a
+                    href={tesseractData.instruction.matrixBlocksDiagramPath}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="px-2 py-0.5 rounded border bg-violet-500/15 hover:bg-violet-500/25 text-violet-200 border-violet-400/50 font-semibold transition"
+                    title="Actualización (7 dic 2026): Matriz unificada 8 × (3×3) con cubos duales ⧠/⿻, perspectivas, vectores y torsor (Z₂)³"
+                  >
+                    Actualización 8×(3×3) (7 dic)
                   </a>
                 )}
                 {tesseractData.instruction.twoLinesIoAssetPath && (
@@ -1763,14 +1781,47 @@ export default function App() {
                 )}
               </div>
 
-              {(tesseractData.instruction.twoLinesIoAssetPath ||
+              {(tesseractData.instruction.matrixBlocksDiagramPath ||
+                tesseractData.instruction.twoLinesIoAssetPath ||
                 tesseractData.instruction.twoLinesMixedAssetPath ||
                 tesseractData.instruction.cleanAssetPath ||
                 tesseractData.instruction.cleanFigura3AssetPath) && (
                 <div
                   data-testid="canonical-diagrams-gallery"
-                  className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4"
+                  className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-4"
                 >
+                  {tesseractData.instruction.matrixBlocksDiagramPath && (
+                    <figure className="bg-slate-950/85 border border-violet-400/50 rounded-xl p-3 space-y-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <span className="font-mono font-semibold text-violet-300">
+                          Actualización (7 dic) · Matriz 8×(3×3)
+                        </span>
+                        <a
+                          href={tesseractData.instruction.matrixBlocksDiagramPath}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="font-mono text-[11px] text-violet-300 hover:underline whitespace-nowrap shrink-0"
+                        >
+                          Abrir lámina ↗
+                        </a>
+                      </div>
+                      <a
+                        href={tesseractData.instruction.matrixBlocksDiagramPath}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="block bg-slate-950 rounded-lg p-2 border border-slate-800 hover:border-violet-400 transition overflow-hidden"
+                      >
+                        <img
+                          src={tesseractData.instruction.matrixBlocksDiagramPath}
+                          alt="Actualización del 7 de diciembre de 2026 — Matriz unificada de 8 bloques 3×3 encuadrados por cubos duales superior e inferior"
+                          className="w-full h-auto max-h-64 object-contain mx-auto rounded"
+                        />
+                      </a>
+                      <figcaption className="text-[11px] text-slate-400 leading-relaxed">
+                        Síntesis en 8 bloques 3×3 (M1–M4 sup · M5–M8 inf) con perspectivas, vectores (involución ⧠ / evolución ⿻) y torsor libre (Z₂)³ entre ambos cubos duales.
+                      </figcaption>
+                    </figure>
+                  )}
                   {tesseractData.instruction.twoLinesIoAssetPath && (
                     <figure className="bg-slate-950/80 border border-cyan-400/50 rounded-xl p-3 space-y-2">
                       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -1918,23 +1969,13 @@ export default function App() {
                 </div>
               )}
 
-              {tesseractData.twoLinesDiagram && (() => {
-                const twoLines = tesseractData.twoLinesDiagram;
-                const activeCell =
-                  twoLines.cells.find((c) => c.id === selectedTwoLineCellId) ?? twoLines.cells[0];
-                const cellById = new Map(twoLines.cells.map((c) => [c.id, c]));
-                const hTarget = cellById.get(activeCell.partners.colSwap);
-                const crossTarget = cellById.get(activeCell.partners.crossPartner);
-                const espejoTarget = cellById.get(activeCell.partners.espejo);
-                const reflejoTarget = cellById.get(activeCell.partners.reflejo);
-
+              {(() => {
                 const renderCubeWireframe = (variant: 'top' | 'bottom') => {
                   const isTop = variant === 'top';
                   const outerColor = isTop ? '#f8fafc' : '#7dd3fc';
                   const innerColor = isTop ? '#7dd3fc' : '#f8fafc';
                   const outerDash = isTop ? undefined : '4.5 4';
                   const innerDash = isTop ? '3.5 3.5' : undefined;
-                  // 3D perspective wireframe cube-in-cube projection (Schlegel)
                   const outFront: Array<[number, number]> = [[28, 34], [108, 34], [108, 108], [28, 108]];
                   const outBack: Array<[number, number]> = [[52, 14], [132, 14], [132, 88], [52, 88]];
                   const inFront: Array<[number, number]> = [[54, 52], [96, 52], [96, 92], [54, 92]];
@@ -2004,7 +2045,343 @@ export default function App() {
                   );
                 };
 
-                const traceColorTextClass = (color: TwoLineCell['left']['wordColor']): string => {
+                return (
+                  <>
+                    {tesseractData.matrixBlocksDiagram && (() => {
+                      const matrixDiag = tesseractData.matrixBlocksDiagram;
+                      const activeBlock =
+                        matrixDiag.blocks.find((b) => b.id === selectedMatrixBlockId) ??
+                        matrixDiag.blocks[0];
+                      const blockById = new Map(matrixDiag.blocks.map((b) => [b.id, b]));
+                      const g1Target = blockById.get(activeBlock.partners.g1HalfCross);
+                      const g2Target = blockById.get(activeBlock.partners.g2WithinHalfSwap);
+                      const g3Target = blockById.get(activeBlock.partners.g3PairSenseFlip);
+                      const antiTarget = blockById.get(activeBlock.partners.antipodalMirror);
+
+                      const renderMatrixBlockCard = (block: (typeof matrixDiag.blocks)[number]) => {
+                        const isSelected = block.id === activeBlock.id;
+                        const isG1 = block.id === activeBlock.partners.g1HalfCross;
+                        const isG2 = block.id === activeBlock.partners.g2WithinHalfSwap;
+                        const isG3 = block.id === activeBlock.partners.g3PairSenseFlip;
+                        const isAnti = block.id === activeBlock.partners.antipodalMirror;
+
+                        let ringClass = 'border-slate-800 bg-slate-950/90 hover:border-slate-600';
+                        let badgeText: string | null = null;
+                        let badgeColor = '';
+                        if (isSelected) {
+                          ringClass = 'border-violet-400 bg-violet-500/15 ring-1 ring-violet-400/50';
+                          badgeText = 'Activo';
+                          badgeColor = 'text-violet-200';
+                        } else if (isG1) {
+                          ringClass = 'border-amber-400/60 bg-amber-500/10';
+                          badgeText = 'g₁ cruce';
+                          badgeColor = 'text-amber-300';
+                        } else if (isG2) {
+                          ringClass = 'border-emerald-400/60 bg-emerald-500/10';
+                          badgeText = 'g₂ intra';
+                          badgeColor = 'text-emerald-300';
+                        } else if (isG3) {
+                          ringClass = 'border-sky-400/60 bg-sky-500/10';
+                          badgeText = 'g₃ sentido';
+                          badgeColor = 'text-sky-300';
+                        } else if (isAnti) {
+                          ringClass = 'border-rose-400/60 bg-rose-500/10';
+                          badgeText = 'antípoda';
+                          badgeColor = 'text-rose-300';
+                        }
+
+                        return (
+                          <button
+                            key={block.id}
+                            type="button"
+                            aria-pressed={isSelected}
+                            data-testid={`matrix-block-${block.id}`}
+                            onClick={() => setSelectedMatrixBlockId(block.id)}
+                            className={`w-full text-left rounded-xl border p-2.5 transition cursor-pointer space-y-1.5 ${ringClass}`}
+                          >
+                            <div className="flex flex-wrap items-center justify-between gap-2 text-[10.5px] font-mono">
+                              <span className="font-semibold text-slate-200">
+                                M{block.id} · {block.half === 'superior' ? 'mitad sup.' : 'mitad inf.'} · {block.cubeGlyph} {block.vector} ({block.lineType})
+                              </span>
+                              {badgeText && (
+                                <span className={`font-semibold ${badgeColor}`}>{badgeText}</span>
+                              )}
+                            </div>
+                            <div className="grid grid-cols-3 border border-slate-700/80 rounded-lg overflow-hidden text-center font-mono text-[10.5px] sm:text-[11px]">
+                              {block.rows.map((row, rIdx) =>
+                                row.map((cellVal, cIdx) => {
+                                  const isCenterCube = rIdx === 1 && cIdx === 1;
+                                  const isArrowCell =
+                                    (block.perspectivesRow === 'top' && rIdx === 2 && (cIdx === 0 || cIdx === 2)) ||
+                                    (block.perspectivesRow === 'bottom' && rIdx === 0 && (cIdx === 0 || cIdx === 2));
+                                  return (
+                                    <div
+                                      key={`${block.id}-${rIdx}-${cIdx}`}
+                                      className={`px-1 sm:px-1.5 py-1.5 flex items-center justify-center border-slate-800/90 ${
+                                        rIdx < 2 ? 'border-b' : ''
+                                      } ${cIdx < 2 ? 'border-r' : ''} ${
+                                        isCenterCube
+                                          ? 'bg-slate-900 text-white font-bold'
+                                          : isArrowCell
+                                          ? 'text-cyan-300 font-semibold bg-slate-950/70'
+                                          : 'text-slate-100 bg-slate-950/40'
+                                      }`}
+                                    >
+                                      {isCenterCube ? (
+                                        <span
+                                          title={
+                                            block.cubeGlyph === '⧠'
+                                              ? 'Cubo continuo (⧠ · involución)'
+                                              : 'Cubo punteado/superpuesto (⿻ · evolución)'
+                                          }
+                                          className={`inline-flex items-center justify-center w-6 h-6 rounded-sm text-xs ${
+                                            block.cubeGlyph === '⧠'
+                                              ? 'border-2 border-solid border-white text-white'
+                                              : 'border-2 border-dashed border-sky-300 text-sky-200'
+                                          }`}
+                                        >
+                                          {cellVal}
+                                        </span>
+                                      ) : (
+                                        <span className="break-words leading-tight">{cellVal}</span>
+                                      )}
+                                    </div>
+                                  );
+                                })
+                              )}
+                            </div>
+                          </button>
+                        );
+                      };
+
+                      return (
+                        <section
+                          data-testid="matrix-blocks-8-explorer"
+                          className="bg-slate-950/80 border border-violet-500/35 rounded-xl p-4 space-y-4"
+                        >
+                          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2">
+                            <div className="space-y-1">
+                              <div className="flex flex-wrap items-center gap-2">
+                                <span className="font-mono text-xs font-semibold text-violet-300">
+                                  {matrixDiag.figureLabel}
+                                </span>
+                                <a
+                                  href={matrixDiag.assetPath}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="font-mono text-[11px] text-violet-200 hover:underline"
+                                >
+                                  Abrir lámina (7 dic) ↗
+                                </a>
+                              </div>
+                              <p className="text-xs text-slate-300 leading-relaxed max-w-4xl">
+                                {matrixDiag.summary}
+                              </p>
+                            </div>
+                            <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-mono shrink-0">
+                              <span className="px-2 py-0.5 rounded bg-violet-500/15 text-violet-200 border border-violet-500/30">
+                                {matrixDiag.verification.blocksCount} bloques × {matrixDiag.verification.cellsPerBlock} celdas
+                              </span>
+                              <span className="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                                {matrixDiag.verification.solidInvolutionCount} ⧠ involución · {matrixDiag.verification.dottedEvolutionCount} ⿻ evolución
+                              </span>
+                              <span className="px-2 py-0.5 rounded bg-sky-500/15 text-sky-200 border border-sky-500/30">
+                                {matrixDiag.verification.verified ? 'Torsor (Z₂)³ verificado' : 'Revisar'}
+                              </span>
+                              <span className="px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-700">
+                                Mictlán: {matrixDiag.verification.mictlanPresent ? 'presente' : 'ausente (canónico)'}
+                              </span>
+                            </div>
+                          </div>
+
+                          <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
+                            <div className="xl:col-span-7 space-y-2.5 min-w-0">
+                              <div
+                                data-testid="matrix-top-cube"
+                                className="bg-slate-950 border border-slate-800 rounded-xl px-3.5 sm:px-4 py-2.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4"
+                              >
+                                {renderCubeWireframe('top')}
+                                <div className="min-w-0 flex-1 space-y-1">
+                                  <div className="font-mono text-xs font-semibold text-slate-100">
+                                    Cubo dual superior · Exterior {matrixDiag.cubeDuals.top.exteriorGlyph} ({matrixDiag.cubeDuals.top.exteriorStyle}) · Interior {matrixDiag.cubeDuals.top.interiorGlyph} ({matrixDiag.cubeDuals.top.interiorStyle})
+                                  </div>
+                                  <p className="text-[11px] text-slate-400 leading-relaxed">
+                                    {matrixDiag.cubeDuals.top.note}
+                                  </p>
+                                </div>
+                              </div>
+
+                              <div className="space-y-2">
+                                {matrixDiag.blocks.slice(0, 4).map(renderMatrixBlockCard)}
+                              </div>
+
+                              <div
+                                data-testid="matrix-half-divider"
+                                className="bg-slate-900 px-3 sm:px-4 py-1.5 rounded-lg flex items-center justify-center gap-2 sm:gap-3 font-mono text-[10.5px] sm:text-[11px] font-semibold text-amber-300 border border-dashed border-amber-500/45"
+                              >
+                                <span className="h-px flex-1 border-t border-dashed border-amber-400/60" />
+                                <span className="whitespace-nowrap text-center">
+                                  <span className="hidden sm:inline">--- </span>
+                                  espejo (g₁: M1–M4 ↔ M5–M8)
+                                  <span className="hidden sm:inline"> ---</span>
+                                </span>
+                                <span className="h-px flex-1 border-t border-dashed border-amber-400/60" />
+                              </div>
+
+                              <div className="space-y-2">
+                                {matrixDiag.blocks.slice(4, 8).map(renderMatrixBlockCard)}
+                              </div>
+
+                              <div
+                                data-testid="matrix-bottom-cube"
+                                className="bg-slate-950 border border-slate-800 rounded-xl px-3.5 sm:px-4 py-2.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4"
+                              >
+                                {renderCubeWireframe('bottom')}
+                                <div className="min-w-0 flex-1 space-y-1">
+                                  <div className="font-mono text-xs font-semibold text-slate-100">
+                                    Cubo dual inferior · Exterior {matrixDiag.cubeDuals.bottom.exteriorGlyph} ({matrixDiag.cubeDuals.bottom.exteriorStyle}) · Interior {matrixDiag.cubeDuals.bottom.interiorGlyph} ({matrixDiag.cubeDuals.bottom.interiorStyle})
+                                  </div>
+                                  <p className="text-[11px] text-slate-400 leading-relaxed">
+                                    {matrixDiag.cubeDuals.bottom.note}
+                                  </p>
+                                </div>
+                              </div>
+                            </div>
+
+                            <div className="xl:col-span-5 bg-slate-900/80 border border-slate-800 rounded-xl p-4 space-y-3.5 text-xs min-w-0">
+                              <div className="flex flex-wrap items-center justify-between gap-2">
+                                <span className="font-mono font-semibold text-violet-300 tabular-nums">
+                                  Bloque M{activeBlock.id} · {activeBlock.half === 'superior' ? 'Mitad superior' : 'Mitad inferior'}
+                                </span>
+                                <span className="font-mono text-[10.5px] text-slate-300 whitespace-nowrap">
+                                  {activeBlock.cubeGlyph} {activeBlock.vector} · {activeBlock.lineType} ({activeBlock.arrow})
+                                </span>
+                              </div>
+
+                              <div className="grid grid-cols-3 gap-2 bg-slate-950/90 border border-slate-800 rounded-lg p-3 font-mono text-[11px]">
+                                <div>
+                                  <div className="text-[10px] text-slate-400">Vector y cubo</div>
+                                  <div className="text-white font-semibold mt-0.5">
+                                    {activeBlock.cubeGlyph} {activeBlock.vector}
+                                  </div>
+                                  <div className="text-[10px] text-slate-400 mt-0.5">
+                                    {activeBlock.cubeStyle}
+                                  </div>
+                                </div>
+                                <div className="border-l border-slate-800 pl-2">
+                                  <div className="text-[10px] text-slate-400">Portadores (L / R)</div>
+                                  <div className="text-emerald-200 font-semibold mt-0.5">
+                                    {activeBlock.carrierLeft} · {activeBlock.carrierRight}
+                                  </div>
+                                  <div className="text-[10px] text-slate-400 mt-0.5">
+                                    eje {activeBlock.perspectivesRow === 'top' ? 'sup' : 'inf'}
+                                  </div>
+                                </div>
+                                <div className="border-l border-slate-800 pl-2">
+                                  <div className="text-[10px] text-slate-400">Dominio y flecha</div>
+                                  <div className="text-cyan-200 font-semibold mt-0.5">
+                                    {activeBlock.domain} ({activeBlock.arrow})
+                                  </div>
+                                  <div className="text-[10px] text-slate-400 mt-0.5">
+                                    sentido {activeBlock.sense === 'fwd' ? '+' : '−'} · {activeBlock.lineType}
+                                  </div>
+                                </div>
+                              </div>
+
+                              <div className="space-y-1.5 text-[11px]" data-testid="matrix-blocks-inspector-ops">
+                                {g1Target && (
+                                  <button
+                                    type="button"
+                                    onClick={() => setSelectedMatrixBlockId(g1Target.id)}
+                                    className="w-full text-left rounded-lg border border-amber-500/35 bg-amber-500/10 text-amber-200 px-3 py-2 font-mono transition hover:brightness-110 cursor-pointer"
+                                  >
+                                    <div className="flex items-center justify-between gap-2">
+                                      <span className="font-semibold">g₁ (cruce de mitades) → M{g1Target.id}</span>
+                                      <span className="text-[10px] whitespace-nowrap">
+                                        {g1Target.cubeGlyph} {g1Target.vector} · {g1Target.domain}
+                                      </span>
+                                    </div>
+                                    <p className="text-[10.5px] font-sans text-slate-300 mt-0.5">
+                                      Invierte cubo, vector, dominio y eje individualidad↔totalidad preservando portadores y flechas.
+                                    </p>
+                                  </button>
+                                )}
+                                {g2Target && (
+                                  <button
+                                    type="button"
+                                    onClick={() => setSelectedMatrixBlockId(g2Target.id)}
+                                    className="w-full text-left rounded-lg border border-emerald-500/35 bg-emerald-500/10 text-emerald-200 px-3 py-2 font-mono transition hover:brightness-110 cursor-pointer"
+                                  >
+                                    <div className="flex items-center justify-between gap-2">
+                                      <span className="font-semibold">g₂ (reflexión intra-mitad) → M{g2Target.id}</span>
+                                      <span className="text-[10px] whitespace-nowrap">
+                                        {g2Target.lineType} · {g2Target.domain}
+                                      </span>
+                                    </div>
+                                    <p className="text-[10.5px] font-sans text-slate-300 mt-0.5">
+                                      Intercambia portadores L↔R y recta↔bucle manteniendo cubo, vector y sentido ({activeBlock.sense === 'fwd' ? '+' : '−'}).
+                                    </p>
+                                  </button>
+                                )}
+                                {g3Target && (
+                                  <button
+                                    type="button"
+                                    onClick={() => setSelectedMatrixBlockId(g3Target.id)}
+                                    className="w-full text-left rounded-lg border border-sky-500/35 bg-sky-500/10 text-sky-200 px-3 py-2 font-mono transition hover:brightness-110 cursor-pointer"
+                                  >
+                                    <div className="flex items-center justify-between gap-2">
+                                      <span className="font-semibold">g₃ (par y sentido) → M{g3Target.id}</span>
+                                      <span className="text-[10px] whitespace-nowrap">
+                                        {g3Target.carrierLeft}/{g3Target.carrierRight} · {g3Target.arrow}
+                                      </span>
+                                    </div>
+                                    <p className="text-[10.5px] font-sans text-slate-300 mt-0.5">
+                                      Permuta parejas portadoras e invierte sentido (+↔−), cubo, vector y dominio dentro del mismo tipo de línea.
+                                    </p>
+                                  </button>
+                                )}
+                                {antiTarget && (
+                                  <button
+                                    type="button"
+                                    onClick={() => setSelectedMatrixBlockId(antiTarget.id)}
+                                    className="w-full text-left rounded-lg border border-rose-500/35 bg-rose-500/10 text-rose-200 px-3 py-2 font-mono transition hover:brightness-110 cursor-pointer"
+                                  >
+                                    <div className="flex items-center justify-between gap-2">
+                                      <span className="font-semibold">Antípoda central g₁∘g₂ (k ↔ 9−k) → M{antiTarget.id}</span>
+                                      <span className="text-[10px] whitespace-nowrap">
+                                        {antiTarget.cubeGlyph} {antiTarget.domain} · {antiTarget.arrow}
+                                      </span>
+                                    </div>
+                                    <p className="text-[10.5px] font-sans text-slate-300 mt-0.5">
+                                      Refleja todos los registros de borde a borde preservando el sentido ({activeBlock.sense === 'fwd' ? '+' : '−'}).
+                                    </p>
+                                  </button>
+                                )}
+                              </div>
+
+                              <div className="bg-slate-950/75 border border-slate-800 rounded-lg p-3 space-y-1 text-[11px] text-slate-300 leading-relaxed">
+                                <div className="font-mono font-semibold text-violet-300">
+                                  Grupo generador ⟨g₁, g₂, g₃⟩ ≅ (Z₂)³
+                                </div>
+                                <p>{matrixDiag.involutionGenerators.groupNote}</p>
+                              </div>
+                            </div>
+                          </div>
+                        </section>
+                      );
+                    })()}
+
+                    {tesseractData.twoLinesDiagram && (() => {
+                      const twoLines = tesseractData.twoLinesDiagram;
+                      const activeCell =
+                        twoLines.cells.find((c) => c.id === selectedTwoLineCellId) ?? twoLines.cells[0];
+                      const cellById = new Map(twoLines.cells.map((c) => [c.id, c]));
+                      const hTarget = cellById.get(activeCell.partners.colSwap);
+                      const crossTarget = cellById.get(activeCell.partners.crossPartner);
+                      const espejoTarget = cellById.get(activeCell.partners.espejo);
+                      const reflejoTarget = cellById.get(activeCell.partners.reflejo);
+
+                      const traceColorTextClass = (color: TwoLineCell['left']['wordColor']): string => {
                   switch (color) {
                     case 'azul':
                       return 'text-sky-400';
@@ -2534,6 +2911,9 @@ export default function App() {
                       </div>
                     </details>
                   </section>
+                );
+              })()}
+                  </>
                 );
               })()}
 

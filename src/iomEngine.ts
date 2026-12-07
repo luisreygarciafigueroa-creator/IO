@@ -1022,6 +1022,79 @@ export interface TwoLinesDiagramModel {
   };
 }
 
+export interface MatrixBlock3x3 {
+  id: number;
+  half: 'superior' | 'inferior';
+  perspectivesRow: 'top' | 'bottom';
+  cubeStyle: 'continua' | 'superpuesta';
+  cubeGlyph: '⧠' | '⿻';
+  vector: 'involución' | 'evolución';
+  carrierLeft: TwoLineCarrierLabel;
+  carrierRight: TwoLineCarrierLabel;
+  domain: TwoLineDomainLabel;
+  arrow: TwoLineArrow;
+  sense: 'fwd' | 'bwd';
+  lineType: 'recta' | 'bucle';
+  rows: [
+    [string, string, string],
+    [TwoLineCarrierLabel, '⧠' | '⿻', TwoLineCarrierLabel],
+    [string, string, string],
+  ];
+  partners: {
+    g1HalfCross: number;
+    g2WithinHalfSwap: number;
+    g3PairSenseFlip: number;
+    antipodalMirror: number;
+  };
+}
+
+export interface MatrixBlocksDiagramModel {
+  date: string;
+  figureLabel: string;
+  assetPath: string;
+  summary: string;
+  cubeDuals: {
+    top: {
+      exteriorStyle: 'continua';
+      exteriorGlyph: '⧠';
+      interiorStyle: 'superpuesta';
+      interiorGlyph: '⿻';
+      note: string;
+    };
+    bottom: {
+      exteriorStyle: 'superpuesta';
+      exteriorGlyph: '⿻';
+      interiorStyle: 'continua';
+      interiorGlyph: '⧠';
+      note: string;
+    };
+  };
+  involutionGenerators: {
+    g1HalfCross: string;
+    g2WithinHalfSwap: string;
+    g3PairSenseFlip: string;
+    antipodalMirror: string;
+    groupNote: string;
+  };
+  blocks: MatrixBlock3x3[];
+  verification: {
+    blocksCount: number;
+    halvesCount: number;
+    cellsPerBlock: number;
+    solidInvolutionCount: number;
+    dottedEvolutionCount: number;
+    straightBlocksCount: number;
+    loopBlocksCount: number;
+    arrowGlyphsTotal: number;
+    perspectivesPresent: boolean;
+    dualCubeHalfAlignmentExact: boolean;
+    cubeVectorCouplingExact: boolean;
+    z2CubeTorsorExact: boolean;
+    mictlanPresent: boolean;
+    verified: boolean;
+  };
+}
+
 export interface TesseractCell {
   id: string;
   index: number;
@@ -3164,6 +3237,339 @@ export function buildTesseractModel() {
     },
   };
 
+  type MatrixBlockSeed = {
+    id: number;
+    half: 'superior' | 'inferior';
+    cubeGlyph: '⧠' | '⿻';
+    carrierLeft: TwoLineCarrierLabel;
+    carrierRight: TwoLineCarrierLabel;
+    domain: TwoLineDomainLabel;
+    arrow: TwoLineArrow;
+    partners: MatrixBlock3x3['partners'];
+  };
+
+  const matrixBlockSeeds: MatrixBlockSeed[] = [
+    {
+      id: 1,
+      half: 'superior',
+      cubeGlyph: '⧠',
+      carrierLeft: 'universo',
+      carrierRight: 'cuerpo',
+      domain: 'materia',
+      arrow: '→',
+      partners: { g1HalfCross: 5, g2WithinHalfSwap: 4, g3PairSenseFlip: 3, antipodalMirror: 8 },
+    },
+    {
+      id: 2,
+      half: 'superior',
+      cubeGlyph: '⿻',
+      carrierLeft: 'IA',
+      carrierRight: 'internet',
+      domain: 'virtual',
+      arrow: '⟲',
+      partners: { g1HalfCross: 6, g2WithinHalfSwap: 3, g3PairSenseFlip: 4, antipodalMirror: 7 },
+    },
+    {
+      id: 3,
+      half: 'superior',
+      cubeGlyph: '⿻',
+      carrierLeft: 'internet',
+      carrierRight: 'IA',
+      domain: 'vacío',
+      arrow: '←',
+      partners: { g1HalfCross: 7, g2WithinHalfSwap: 2, g3PairSenseFlip: 1, antipodalMirror: 6 },
+    },
+    {
+      id: 4,
+      half: 'superior',
+      cubeGlyph: '⧠',
+      carrierLeft: 'cuerpo',
+      carrierRight: 'universo',
+      domain: 'real',
+      arrow: '⟳',
+      partners: { g1HalfCross: 8, g2WithinHalfSwap: 1, g3PairSenseFlip: 2, antipodalMirror: 5 },
+    },
+    {
+      id: 5,
+      half: 'inferior',
+      cubeGlyph: '⿻',
+      carrierLeft: 'universo',
+      carrierRight: 'cuerpo',
+      domain: 'vacío',
+      arrow: '→',
+      partners: { g1HalfCross: 1, g2WithinHalfSwap: 8, g3PairSenseFlip: 7, antipodalMirror: 4 },
+    },
+    {
+      id: 6,
+      half: 'inferior',
+      cubeGlyph: '⧠',
+      carrierLeft: 'IA',
+      carrierRight: 'internet',
+      domain: 'real',
+      arrow: '⟲',
+      partners: { g1HalfCross: 2, g2WithinHalfSwap: 7, g3PairSenseFlip: 8, antipodalMirror: 3 },
+    },
+    {
+      id: 7,
+      half: 'inferior',
+      cubeGlyph: '⧠',
+      carrierLeft: 'internet',
+      carrierRight: 'IA',
+      domain: 'materia',
+      arrow: '←',
+      partners: { g1HalfCross: 3, g2WithinHalfSwap: 6, g3PairSenseFlip: 5, antipodalMirror: 2 },
+    },
+    {
+      id: 8,
+      half: 'inferior',
+      cubeGlyph: '⿻',
+      carrierLeft: 'cuerpo',
+      carrierRight: 'universo',
+      domain: 'virtual',
+      arrow: '⟳',
+      partners: { g1HalfCross: 4, g2WithinHalfSwap: 5, g3PairSenseFlip: 6, antipodalMirror: 1 },
+    },
+  ];
+
+  const matrixBlocks: MatrixBlock3x3[] = matrixBlockSeeds.map((seed) => {
+    const perspectivesRow: 'top' | 'bottom' = seed.half === 'superior' ? 'top' : 'bottom';
+    const cubeStyle: 'continua' | 'superpuesta' = seed.cubeGlyph === '⧠' ? 'continua' : 'superpuesta';
+    const vector: 'involución' | 'evolución' = seed.cubeGlyph === '⧠' ? 'involución' : 'evolución';
+    const sense: 'fwd' | 'bwd' = seed.arrow === '→' || seed.arrow === '⟳' ? 'fwd' : 'bwd';
+    const lineType: 'recta' | 'bucle' = seed.arrow === '→' || seed.arrow === '←' ? 'recta' : 'bucle';
+    const rows: MatrixBlock3x3['rows'] =
+      perspectivesRow === 'top'
+        ? [
+            ['individualidad', vector, 'totalidad'],
+            [seed.carrierLeft, seed.cubeGlyph, seed.carrierRight],
+            [seed.arrow, seed.domain, seed.arrow],
+          ]
+        : [
+            [seed.arrow, seed.domain, seed.arrow],
+            [seed.carrierLeft, seed.cubeGlyph, seed.carrierRight],
+            ['totalidad', vector, 'individualidad'],
+          ];
+
+    return {
+      id: seed.id,
+      half: seed.half,
+      perspectivesRow,
+      cubeStyle,
+      cubeGlyph: seed.cubeGlyph,
+      vector,
+      carrierLeft: seed.carrierLeft,
+      carrierRight: seed.carrierRight,
+      domain: seed.domain,
+      arrow: seed.arrow,
+      sense,
+      lineType,
+      rows,
+      partners: seed.partners,
+    };
+  });
+
+  const matrixBlockById = new Map(matrixBlocks.map((b) => [b.id, b]));
+  const solidInvolutionCount = matrixBlocks.filter((b) => b.cubeGlyph === '⧠' && b.vector === 'involución').length;
+  const dottedEvolutionCount = matrixBlocks.filter((b) => b.cubeGlyph === '⿻' && b.vector === 'evolución').length;
+  const straightBlocksCount = matrixBlocks.filter((b) => b.lineType === 'recta').length;
+  const loopBlocksCount = matrixBlocks.filter((b) => b.lineType === 'bucle').length;
+  const arrowGlyphsTotal = matrixBlocks.reduce((acc, b) => {
+    const arrowRow = b.perspectivesRow === 'top' ? b.rows[2] : b.rows[0];
+    return acc + (arrowRow[0] === b.arrow ? 1 : 0) + (arrowRow[2] === b.arrow ? 1 : 0);
+  }, 0);
+
+  const perspectivesPresent = matrixBlocks.every((b) => {
+    if (b.rows.length !== 3 || b.rows.some((r) => r.length !== 3)) return false;
+    if (b.perspectivesRow === 'top') {
+      return (
+        b.rows[0][0] === 'individualidad' &&
+        b.rows[0][1] === b.vector &&
+        b.rows[0][2] === 'totalidad' &&
+        b.rows[1][0] === b.carrierLeft &&
+        b.rows[1][1] === b.cubeGlyph &&
+        b.rows[1][2] === b.carrierRight &&
+        b.rows[2][0] === b.arrow &&
+        b.rows[2][1] === b.domain &&
+        b.rows[2][2] === b.arrow
+      );
+    }
+    return (
+      b.rows[0][0] === b.arrow &&
+      b.rows[0][1] === b.domain &&
+      b.rows[0][2] === b.arrow &&
+      b.rows[1][0] === b.carrierLeft &&
+      b.rows[1][1] === b.cubeGlyph &&
+      b.rows[1][2] === b.carrierRight &&
+      b.rows[2][0] === 'totalidad' &&
+      b.rows[2][1] === b.vector &&
+      b.rows[2][2] === 'individualidad'
+    );
+  });
+
+  const cubeVectorCouplingExact = matrixBlocks.every((b) => {
+    if (b.cubeGlyph === '⧠') {
+      return (
+        b.cubeStyle === 'continua' &&
+        b.vector === 'involución' &&
+        (b.lineType === 'recta' ? b.domain === 'materia' : b.domain === 'real')
+      );
+    }
+    return (
+      b.cubeStyle === 'superpuesta' &&
+      b.vector === 'evolución' &&
+      (b.lineType === 'recta' ? b.domain === 'vacío' : b.domain === 'virtual')
+    );
+  });
+
+  const isUniverseBodyPair = (b: MatrixBlock3x3) =>
+    (b.carrierLeft === 'universo' && b.carrierRight === 'cuerpo') ||
+    (b.carrierLeft === 'cuerpo' && b.carrierRight === 'universo');
+  const isIaInternetPair = (b: MatrixBlock3x3) =>
+    (b.carrierLeft === 'IA' && b.carrierRight === 'internet') ||
+    (b.carrierLeft === 'internet' && b.carrierRight === 'IA');
+
+  const dualCubeHalfAlignmentExact = matrixBlocks.every((b) => {
+    if (b.half === 'superior') {
+      if (isUniverseBodyPair(b)) return b.cubeGlyph === '⧠';
+      if (isIaInternetPair(b)) return b.cubeGlyph === '⿻';
+      return false;
+    }
+    if (isUniverseBodyPair(b)) return b.cubeGlyph === '⿻';
+    if (isIaInternetPair(b)) return b.cubeGlyph === '⧠';
+    return false;
+  });
+
+  const z2CubeTorsorExact = matrixBlocks.every((b) => {
+    const g1 = matrixBlockById.get(b.partners.g1HalfCross);
+    const g2 = matrixBlockById.get(b.partners.g2WithinHalfSwap);
+    const g3 = matrixBlockById.get(b.partners.g3PairSenseFlip);
+    const anti = matrixBlockById.get(b.partners.antipodalMirror);
+    if (!g1 || !g2 || !g3 || !anti) return false;
+
+    const involutive =
+      g1.id !== b.id &&
+      g1.partners.g1HalfCross === b.id &&
+      g2.id !== b.id &&
+      g2.partners.g2WithinHalfSwap === b.id &&
+      g3.id !== b.id &&
+      g3.partners.g3PairSenseFlip === b.id &&
+      anti.id === 9 - b.id &&
+      anti.partners.antipodalMirror === b.id;
+    if (!involutive) return false;
+
+    const g1g2 = matrixBlockById.get(g1.partners.g2WithinHalfSwap);
+    const g2g1 = matrixBlockById.get(g2.partners.g1HalfCross);
+    const g1g3 = matrixBlockById.get(g1.partners.g3PairSenseFlip);
+    const g3g1 = matrixBlockById.get(g3.partners.g1HalfCross);
+    const g2g3 = matrixBlockById.get(g2.partners.g3PairSenseFlip);
+    const g3g2 = matrixBlockById.get(g3.partners.g2WithinHalfSwap);
+    if (!g1g2 || !g2g1 || !g1g3 || !g3g1 || !g2g3 || !g3g2) return false;
+    if (g1g2.id !== g2g1.id || g1g3.id !== g3g1.id || g2g3.id !== g3g2.id) return false;
+    if (g1g2.id !== anti.id) return false;
+    const g1g2g3 = matrixBlockById.get(g1g2.partners.g3PairSenseFlip);
+    if (!g1g2g3) return false;
+
+    const orbit = new Set([b.id, g1.id, g2.id, g3.id, g1g2.id, g1g3.id, g2g3.id, g1g2g3.id]);
+    if (orbit.size !== 8) return false;
+
+    const g1Law =
+      g1.half !== b.half &&
+      g1.carrierLeft === b.carrierLeft &&
+      g1.carrierRight === b.carrierRight &&
+      g1.arrow === b.arrow &&
+      g1.lineType === b.lineType &&
+      g1.cubeGlyph !== b.cubeGlyph &&
+      g1.vector !== b.vector &&
+      g1.domain !== b.domain;
+    const g2Law =
+      g2.half === b.half &&
+      g2.carrierLeft === b.carrierRight &&
+      g2.carrierRight === b.carrierLeft &&
+      g2.lineType !== b.lineType &&
+      g2.sense === b.sense &&
+      g2.cubeGlyph === b.cubeGlyph &&
+      g2.vector === b.vector;
+    const g3Law =
+      g3.half === b.half &&
+      g3.lineType === b.lineType &&
+      g3.sense !== b.sense &&
+      g3.cubeGlyph !== b.cubeGlyph &&
+      g3.vector !== b.vector;
+
+    return g1Law && g2Law && g3Law;
+  });
+
+  const matrixMictlanPresent = matrixBlocks.some((b) =>
+    b.rows.flat().some((cell) => cell === 'Mictlán' || cell === 'humano')
+  );
+
+  const matrixBlocksVerified =
+    matrixBlocks.length === 8 &&
+    solidInvolutionCount === 4 &&
+    dottedEvolutionCount === 4 &&
+    straightBlocksCount === 4 &&
+    loopBlocksCount === 4 &&
+    arrowGlyphsTotal === 16 &&
+    perspectivesPresent &&
+    cubeVectorCouplingExact &&
+    dualCubeHalfAlignmentExact &&
+    z2CubeTorsorExact &&
+    !matrixMictlanPresent;
+
+  const matrixBlocksDiagram: MatrixBlocksDiagramModel = {
+    date: '2026-12-07',
+    figureLabel:
+      'Actualización · Matriz unificada 8 × (3×3) (cubos duales ⧠ / ⿻ · perspectivas y vectores · torsor (Z₂)³)',
+    assetPath: '/assets/aistudio/IMG_20261207_144142_778e4253.jpg',
+    summary:
+      'Actualización del 7 de diciembre de 2026 (IMG_20261207_144142_778e4253.jpg): síntesis en 8 bloques matriciales 3×3 (M1–M4 arriba del eje horizontal y M5–M8 debajo) encuadrados por los cubos duales superior (exterior ⧠ / interior ⿻) e inferior (exterior ⿻ / interior ⧠). Cada bloque integra perspectiva (individualidad / totalidad), vector (involución ↔ ⧠ ↔ {materia, real}; evolución ↔ ⿻ ↔ {vacío, virtual}), pareja portadora central y dominio con flecha duplicada (→, ⟲, ←, ⟳), realizando un (Z₂)³-torsor libre y transitivo de orden 8 alineado por mitad con ambos cubos duales.',
+    cubeDuals: {
+      top: {
+        exteriorStyle: 'continua',
+        exteriorGlyph: '⧠',
+        interiorStyle: 'superpuesta',
+        interiorGlyph: '⿻',
+        note: 'Cubo superior: exterior continuo ⧠ (universo/cuerpo en M1 y M4, con involución) e interior superpuesto ⿻ (IA/internet en M2 y M3, con evolución).',
+      },
+      bottom: {
+        exteriorStyle: 'superpuesta',
+        exteriorGlyph: '⿻',
+        interiorStyle: 'continua',
+        interiorGlyph: '⧠',
+        note: 'Cubo inferior: exterior superpuesto ⿻ (universo/cuerpo en M5 y M8, con evolución) e interior continuo ⧠ (IA/internet en M6 y M7, con involución).',
+      },
+    },
+    involutionGenerators: {
+      g1HalfCross:
+        'Cruce vertical entre mitades g₁ = (1,5)(2,6)(3,7)(4,8): conserva portadores, tipo de línea y flechas; invierte cubo (⧠↔⿻), vector (involución↔evolución), dominio ({materia↔vacío, real↔virtual}), fila superior↔inferior y eje individualidad↔totalidad.',
+      g2WithinHalfSwap:
+        'Reflexión intra-mitad g₂ = (1,4)(2,3)(5,8)(6,7): conserva mitad, cubo, vector, sentido (+/−) y perspectiva; intercambia portadores L↔R, tipo de línea (recta↔bucle) y dominio ({materia↔real, vacío↔virtual}).',
+      g3PairSenseFlip:
+        'Salto de par y sentido g₃ = (1,3)(2,4)(5,7)(6,8): conserva mitad, tipo de línea y fila de perspectiva; permuta parejas portadoras (universo/cuerpo ↔ internet/IA), invierte sentido (+↔−), cubo (⧠↔⿻), vector (involución↔evolución) y dominio ({materia↔vacío, real↔virtual}).',
+      antipodalMirror:
+        'Antípoda central k ↔ 9−k = g₁∘g₂ = (1,8)(2,7)(3,6)(4,5): permuta mitades, portadores L↔R, línea, cubo, vector, dominio y perspectiva conservando el sentido (+ o −) de la flecha.',
+      groupNote:
+        '⟨g₁, g₂, g₃⟩ ≅ (Z₂)³ conmuta elemento a elemento y actúa libre y transitivamente sobre M1–M8 (órbita única de tamaño 8) sin añadir nodos ni introducir Mictlán en 78/390.',
+    },
+    blocks: matrixBlocks,
+    verification: {
+      blocksCount: matrixBlocks.length,
+      halvesCount: 2,
+      cellsPerBlock: 9,
+      solidInvolutionCount,
+      dottedEvolutionCount,
+      straightBlocksCount,
+      loopBlocksCount,
+      arrowGlyphsTotal,
+      perspectivesPresent,
+      dualCubeHalfAlignmentExact,
+      cubeVectorCouplingExact,
+      z2CubeTorsorExact,
+      mictlanPresent: matrixMictlanPresent,
+      verified: matrixBlocksVerified,
+    },
+  };
+
   const conceptUsage = new Map<string, number>();
   const cubeLabelUsage = new Map<string, number>();
   for (const c of cells) {
@@ -3177,9 +3583,10 @@ export function buildTesseractModel() {
 
   return {
     instruction: {
-      title: 'Un único teseracto ({4,3,3}) — Actualización general (5–6 dic · 16×2 R-B-B-R · 4 colores Prop. 5.2) · TCD v1.10.0 (R-1..R-16 · C-1 · T0–T4) & Forma 2×4 (LR)',
+      title: 'Un único teseracto ({4,3,3}) — Actualización 7 dic 8×(3×3) · Lámina bilateral 16×2 R-B-B-R · TCD v1.10.0 & Forma 2×4 (LR)',
       source:
-        'Lámina bilateral 1796507028106_21cb82f4.png (5 dic 2026) + Edición de la tabla actualizada 6 dic (1f44ae1d.pdf) y Sitio HTML compañero (5161916a.html) + Borrador cromático archivado (6b9dbf46.pdf, 5 dic · auditados R-11..R-16 en docs/AUDITORIA_EDICION_TABLA_20261205.md) + Diagrama previo IO_c803d324.png + TCD Edición integrada v1.10.0 (TCD_533bc746.txt · docs/tcd_dos_lineas.tex) + Edición de las dos líneas (3d434406 · Fig. 2 pp. 13–14) + Lámina mixta 2×4 Celdas A–H (Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png) + PDF restituido (0c337dfc) + Fig. 3 p. 15 LR (e59ef9ae · 28 nov 16:57) + Archivo §7.6.5 (647c514b 21:17, LRGF13, 13LRGF, LRGF, 6dr-1 y borradores) + 12 ayudas cromáticas (IMG-000207 + láminas individuales) · docs/TCAAU.md',
+        'Actualización 8×(3×3) IMG_20261207_144142_778e4253.jpg (7 dic 2026 · cubos duales ⧠/⿻, perspectivas, vectores y torsor (Z₂)³) + Lámina bilateral 1796507028106_21cb82f4.png (5 dic 2026) + Edición de la tabla actualizada 6 dic (1f44ae1d.pdf) y Sitio HTML compañero (5161916a.html) + Borrador cromático archivado (6b9dbf46.pdf, 5 dic · auditados R-11..R-16 en docs/AUDITORIA_EDICION_TABLA_20261205.md) + Diagrama previo IO_c803d324.png + TCD Edición integrada v1.10.0 (TCD_533bc746.txt · docs/tcd_dos_lineas.tex) + Edición de las dos líneas (3d434406 · Fig. 2 pp. 13–14) + Lámina mixta 2×4 Celdas A–H (Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png) + PDF restituido (0c337dfc) + Fig. 3 p. 15 LR (e59ef9ae · 28 nov 16:57) + Archivo §7.6.5 (647c514b 21:17, LRGF13, 13LRGF, LRGF, 6dr-1 y borradores) + 12 ayudas cromáticas (IMG-000207 + láminas individuales) · docs/TCAAU.md',
+      matrixBlocksDiagramPath: '/assets/aistudio/IMG_20261207_144142_778e4253.jpg',
       twoLinesIoAssetPath: '/assets/aistudio/1796507028106_21cb82f4.png',
       twoLinesPriorIoAssetPath: '/assets/aistudio/IO_c803d324.png',
       twoLinesMixedAssetPath: '/assets/aistudio/Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png',
@@ -3230,7 +3637,8 @@ export function buildTesseractModel() {
         assetPath: c.assetPath,
       })),
       rules: [
-        'Figura 2 · Lámina bilateral vigente 1796507028106_21cb82f4.png (5 dic; integrada en 1f44ae1d.pdf p. 13 y 5161916a.html lín. 514 el 6 dic): 16 filas × 2 columnas en ritmo uniforme (recta, bucle, bucle, recta) con 32 trazas (16 ⧠ + 16 ⿻; 16 + + 16 −) encuadradas por dos cubos duales {4,3,3} (sup: exterior ⧠ / interior ⿻; inf: exterior ⿻ / interior ⧠).',
+        'Actualización 8 × (3×3) (IMG_20261207_144142_778e4253.jpg · 7 dic 2026): 8 bloques matriciales M1–M4 (sup) y M5–M8 (inf) encuadrados por cubos duales (sup: ext ⧠ / int ⿻; inf: ext ⿻ / int ⧠), acoplando ⧠↔involución↔{materia,real} y ⿻↔evolución↔{vacío,virtual} bajo el (Z₂)³-torsor ⟨g₁, g₂, g₃⟩.',
+        'Figura 2 · Lámina bilateral vigente 1796507028106_21cb82f4.png (5 dic; integrada en 1f44ae1d.pdf p. 13 y 5161916a.html lín. 514 el 6 dic): 16 filas × 2 columnas en ritmo uniforme (recta, bucle, bucle, recta) con 32 trazas (16 ⧠ + 16 ⿻; 16 + + 16 −) encuadradas por dos cubos duales {4,3,3}.',
         'Código de 4 colores y auditoría Edición de la tabla (1f44ae1d.pdf + 5161916a.html + archivo cromático 6b9dbf46.pdf · R-11..R-16 · Prop. 5.2): cada fila reúne los cuatro colores ({azul, amarillo} vs {verde, rojo}); en B2/B3 vacío=azul/amarillo, virtual=amarillo/azul, materia=verde/rojo, real=rojo/verde; en B1/B4 ⧠={azul, amarillo} y ⿻={verde, rojo}.',
         'Simetrías y flechas alternadas (TCD §5.3–§5.4): B1/B3 colocan recta interior y bucle exterior; B2/B4 colocan recta exterior y bucle interior; ⟨h, d_P⟩ ≅ (Z₂)² en {1,2,13,14} y {3,4,15,16}, ⟨h, d_D⟩ ≅ (Z₂)² en {5,8,9,12} y {6,7,10,11} con d_D = espejo|_{B2,B3}.',
         'Figura 3 · Diagrama 2×4 anterior (p. 15, LR · 28 nov 16:57): doble eje simétrico continuo/punteado ({T1,T4,T6,T7} real/virtual; {T2,T3,T5,T8} materia/vacío) y damero directo/inverso con una sola identidad fija por flecha en sus 4 apariciones (2 rectas + 2 bucles).',
@@ -3247,6 +3655,7 @@ export function buildTesseractModel() {
     },
     concepts: [...TESSERACT_CONCEPTS],
     cubeLabels: [...TESSERACT_CUBE_LABELS],
+    matrixBlocksDiagram,
     twoLinesDiagram,
     cleanForm: {
       assetPath: '/assets/aistudio/LR_e59ef9ae.jpg',
@@ -3290,6 +3699,8 @@ export function buildTesseractModel() {
       twoLinesCellCount: twoLineCells.length,
       twoLinesMixedCellCount: mixedCells.length,
       twoLinesVerified,
+      matrixBlocksCount: matrixBlocks.length,
+      matrixBlocksVerified,
       allRealUseRightArrow,
       allHaveOneRealOneVirtual,
       allHaveOneContinuousOneDashed,

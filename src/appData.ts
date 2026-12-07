@@ -61,6 +61,7 @@ export async function resolveFilePresence(): Promise<TcaauCoreFilePresence> {
     tcdAuditedSource,
     priorTcdAuditedSource,
     canonicalDiagramBilateral,
+    matrixBlocksDiagram,
     priorIoDiagram,
     priorMixedDiagram,
     figure3Diagram,
@@ -88,6 +89,7 @@ export async function resolveFilePresence(): Promise<TcaauCoreFilePresence> {
     assetExists('/assets/aistudio/TCD_533bc746.txt'),
     assetExists('/assets/aistudio/Paste_December_02__2026_-_4_54PM_5d874758'),
     assetExists('/assets/aistudio/1796507028106_21cb82f4.png'),
+    assetExists('/assets/aistudio/IMG_20261207_144142_778e4253.jpg'),
     assetExists('/assets/aistudio/IO_c803d324.png'),
     assetExists('/assets/aistudio/Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png'),
     assetExists('/assets/aistudio/LR_e59ef9ae.jpg'),
@@ -103,8 +105,13 @@ export async function resolveFilePresence(): Promise<TcaauCoreFilePresence> {
     academicDictamenPdf,
     tcdAuditedSource,
     priorTcdAuditedSource,
+    matrixBlocksDiagram,
     canonicalDiagram:
-      canonicalDiagramBilateral && priorIoDiagram && priorMixedDiagram && figure3Diagram,
+      canonicalDiagramBilateral &&
+      matrixBlocksDiagram &&
+      priorIoDiagram &&
+      priorMixedDiagram &&
+      figure3Diagram,
     manifest: embeddedManifest.trim().length > 0,
   };
 }

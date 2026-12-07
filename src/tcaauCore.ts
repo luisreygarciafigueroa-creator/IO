@@ -122,6 +122,7 @@ export interface TcaauCoreDocument {
     prior_lrgf13_pdf_path?: string;
     prior_morning_pdf_path?: string;
     canonical_diagram_path: string;
+    matrix_blocks_diagram_path?: string;
     prior_io_diagram_path?: string;
     prior_mixed_diagram_path?: string;
     figure_3_diagram_path: string;
@@ -220,6 +221,71 @@ export interface TcaauCoreDocument {
       cells: number;
       euler_characteristic_4d: number;
       dual: string;
+    };
+    matrix_blocks_diagram_8?: {
+      date: string;
+      figure_label: string;
+      asset_path: string;
+      summary: string;
+      cube_duals: {
+        top: {
+          exterior_style: 'continua';
+          exterior_glyph: '⧠';
+          interior_style: 'superpuesta';
+          interior_glyph: '⿻';
+          note: string;
+        };
+        bottom: {
+          exterior_style: 'superpuesta';
+          exterior_glyph: '⿻';
+          interior_style: 'continua';
+          interior_glyph: '⧠';
+          note: string;
+        };
+      };
+      involution_generators: {
+        g1_half_cross: string;
+        g2_within_half_swap: string;
+        g3_pair_sense_flip: string;
+        antipodal_mirror: string;
+        group_note: string;
+      };
+      blocks: Array<{
+        id: number;
+        half: 'superior' | 'inferior';
+        perspectives_row: 'top' | 'bottom';
+        cube_style: 'continua' | 'superpuesta';
+        cube_glyph: '⧠' | '⿻';
+        vector: 'involución' | 'evolución';
+        carrier_left: string;
+        carrier_right: string;
+        domain: string;
+        arrow: string;
+        sense: 'fwd' | 'bwd';
+        line_type: 'recta' | 'bucle';
+        rows: string[][];
+        partners: {
+          g1_half_cross: number;
+          g2_within_half_swap: number;
+          g3_pair_sense_flip: number;
+          antipodal_mirror: number;
+        };
+      }>;
+      invariants: {
+        blocks_count: number;
+        halves_count: number;
+        cells_per_block: number;
+        solid_involution_count: number;
+        dotted_evolution_count: number;
+        straight_blocks_count: number;
+        loop_blocks_count: number;
+        arrow_glyphs_total: number;
+        perspectives_present: boolean;
+        dual_cube_half_alignment_exact: boolean;
+        cube_vector_coupling_exact: boolean;
+        z2_cube_torsor_exact: boolean;
+        mictlan_present: boolean;
+      };
     };
     two_lines_diagram_16: {
       date: string;
@@ -735,6 +801,21 @@ export interface TcaauCoreVerification {
     mictlanAbsent: boolean;
     verified: boolean;
   };
+  matrixBlocksDiagramVerified: {
+    assetPathMatches: boolean;
+    blocksCount: number;
+    solidInvolutionCount: number;
+    dottedEvolutionCount: number;
+    straightBlocksCount: number;
+    loopBlocksCount: number;
+    arrowGlyphsTotal: number;
+    perspectivesPresent: boolean;
+    dualCubeHalfAlignmentExact: boolean;
+    cubeVectorCouplingExact: boolean;
+    z2CubeTorsorExact: boolean;
+    mictlanAbsent: boolean;
+    verified: boolean;
+  };
   diagram2x4Verified: {
     assetPathMatches: boolean;
     cellCount: number;
@@ -803,6 +884,7 @@ export interface TcaauCoreFilePresence {
   academicDictamenPdf?: boolean;
   tcdAuditedSource?: boolean;
   priorTcdAuditedSource?: boolean;
+  matrixBlocksDiagram?: boolean;
   canonicalDiagram: boolean;
   manifest: boolean;
 }
@@ -1139,6 +1221,83 @@ export function verifyTcaauCore(
       twoLinesV.verified,
   };
 
+  const matrixDiag = core.tesseract_and_projections.matrix_blocks_diagram_8;
+  const liveMatrix = tesseract.matrixBlocksDiagram;
+  const matrixAssetPathMatches = Boolean(
+    matrixDiag &&
+      matrixDiag.asset_path === core.canonical_edition.matrix_blocks_diagram_path &&
+      matrixDiag.asset_path === liveMatrix.assetPath
+  );
+  const matrixBlocksMatchEngine = Boolean(
+    matrixDiag &&
+      matrixDiag.blocks.length === liveMatrix.blocks.length &&
+      matrixDiag.blocks.every((b, idx) => {
+        const live = liveMatrix.blocks[idx];
+        return Boolean(
+          live &&
+            b.id === live.id &&
+            b.half === live.half &&
+            b.perspectives_row === live.perspectivesRow &&
+            b.cube_style === live.cubeStyle &&
+            b.cube_glyph === live.cubeGlyph &&
+            b.vector === live.vector &&
+            b.carrier_left === live.carrierLeft &&
+            b.carrier_right === live.carrierRight &&
+            b.domain === live.domain &&
+            b.arrow === live.arrow &&
+            b.sense === live.sense &&
+            b.line_type === live.lineType &&
+            b.rows.length === 3 &&
+            b.rows.every((row, rIdx) => row.join('|') === live.rows[rIdx]?.join('|')) &&
+            b.partners.g1_half_cross === live.partners.g1HalfCross &&
+            b.partners.g2_within_half_swap === live.partners.g2WithinHalfSwap &&
+            b.partners.g3_pair_sense_flip === live.partners.g3PairSenseFlip &&
+            b.partners.antipodal_mirror === live.partners.antipodalMirror
+        );
+      })
+  );
+  const matrixInv = matrixDiag?.invariants;
+  const matrixBlocksDiagramVerified = {
+    assetPathMatches: matrixAssetPathMatches,
+    blocksCount: matrixDiag?.blocks.length ?? 0,
+    solidInvolutionCount: liveMatrix.verification.solidInvolutionCount,
+    dottedEvolutionCount: liveMatrix.verification.dottedEvolutionCount,
+    straightBlocksCount: liveMatrix.verification.straightBlocksCount,
+    loopBlocksCount: liveMatrix.verification.loopBlocksCount,
+    arrowGlyphsTotal: liveMatrix.verification.arrowGlyphsTotal,
+    perspectivesPresent: liveMatrix.verification.perspectivesPresent,
+    dualCubeHalfAlignmentExact: liveMatrix.verification.dualCubeHalfAlignmentExact,
+    cubeVectorCouplingExact: liveMatrix.verification.cubeVectorCouplingExact,
+    z2CubeTorsorExact: liveMatrix.verification.z2CubeTorsorExact,
+    mictlanAbsent: Boolean(
+      matrixInv && !matrixInv.mictlan_present && !liveMatrix.verification.mictlanPresent
+    ),
+    verified: Boolean(
+      matrixDiag &&
+        matrixInv &&
+        matrixAssetPathMatches &&
+        matrixBlocksMatchEngine &&
+        matrixDiag.cube_duals.top.exterior_glyph === '⧠' &&
+        matrixDiag.cube_duals.top.interior_glyph === '⿻' &&
+        matrixDiag.cube_duals.bottom.exterior_glyph === '⿻' &&
+        matrixDiag.cube_duals.bottom.interior_glyph === '⧠' &&
+        matrixInv.blocks_count === 8 &&
+        matrixInv.halves_count === 2 &&
+        matrixInv.cells_per_block === 9 &&
+        matrixInv.solid_involution_count === 4 &&
+        matrixInv.dotted_evolution_count === 4 &&
+        matrixInv.straight_blocks_count === 4 &&
+        matrixInv.loop_blocks_count === 4 &&
+        matrixInv.arrow_glyphs_total === 16 &&
+        matrixInv.perspectives_present &&
+        matrixInv.dual_cube_half_alignment_exact &&
+        matrixInv.cube_vector_coupling_exact &&
+        matrixInv.z2_cube_torsor_exact &&
+        !matrixInv.mictlan_present &&
+        liveMatrix.verification.verified
+    ),
+  };
+
   const sup = core.tesseract_and_projections.superposition_7_7;
   const { isValidFourCycle } = verifyFourCycleFromSuperposition(core);
   const totalArrowOccurrences = sup.arrows.reduce(
@@ -1233,11 +1392,18 @@ export function verifyTcaauCore(
         nodeFileExists(
           `public/${core.canonical_edition.prior_morning_pdf_path.replace(/^\/+/, '')}`
         ));
+  const matrixBlocksDiagramExists = options?.filePresence
+    ? (options.filePresence.matrixBlocksDiagram ?? Boolean(options.filePresence.canonicalDiagram))
+    : (!core.canonical_edition.matrix_blocks_diagram_path ||
+        nodeFileExists(
+          `public/${core.canonical_edition.matrix_blocks_diagram_path.replace(/^\/+/, '')}`
+        ));
   const canonicalDiagramExists = options?.filePresence
-    ? Boolean(options.filePresence.canonicalDiagram)
+    ? Boolean(options.filePresence.canonicalDiagram) && matrixBlocksDiagramExists
     : nodeFileExists(
         `public/${core.canonical_edition.canonical_diagram_path.replace(/^\/+/, '')}`
       ) &&
+      matrixBlocksDiagramExists &&
       (!core.canonical_edition.prior_io_diagram_path ||
         nodeFileExists(
           `public/${core.canonical_edition.prior_io_diagram_path.replace(/^\/+/, '')}`
@@ -1275,6 +1441,7 @@ export function verifyTcaauCore(
     fixedPointC1Hash: artifacts.fixedPoint.c1Pass1Hash,
     cleanAssetPath: tesseract.cleanForm.assetPath,
     twoLinesAssetPath: tesseract.twoLinesDiagram.assetPath,
+    matrixBlocksAssetPath: tesseract.matrixBlocksDiagram.assetPath,
   };
   const digestPayload = JSON.stringify(digestPayloadObj);
   const corePass1Hash = sha256Hex(digestPayload);
@@ -1413,7 +1580,7 @@ export function verifyTcaauCore(
     academicDictamenVerified,
     verified: Boolean(
       erb &&
-        erb.source_documents?.length >= 9 &&
+        erb.source_documents?.length >= 10 &&
         firewallPresent &&
         circuitTotalSteps === 20 &&
         trajectoriesCount === 4 &&
@@ -1451,6 +1618,7 @@ export function verifyTcaauCore(
     symmetricWithoutSelfLoops &&
     zeroInterTriadCrossings &&
     twoLinesDiagramVerified.verified &&
+    matrixBlocksDiagramVerified.verified &&
     assetPathMatches &&
     eachArrowOccursFourTimes &&
     eachArrowBalancedByDomain &&
@@ -1497,6 +1665,7 @@ export function verifyTcaauCore(
       actsForVerD12: mirrorPairs.length * 2,
     },
     twoLinesDiagramVerified,
+    matrixBlocksDiagramVerified,
     diagram2x4Verified: {
       assetPathMatches,
       cellCount: diag.top_row_transitions.length + diag.bottom_row_transitions.length,

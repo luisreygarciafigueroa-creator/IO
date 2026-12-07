@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://iom-studio-1.ai.studio/schemas/tcaau_core.schema.json",
   "title": "TCAAU Formal Core (Núcleo Formal Legible por Máquina)",
-  "description": "Esquema formal de la Teoría de la Creación Autónoma Absoluta del Universo (TCAAU) — Edición de las dos líneas, Actualización general IO y Edición de la tabla actualizada (6 dic 2026): axiomas A1–A8, definiciones D10–D13, proposición P11, corolario de trazabilidad verificable D11/P11, corolarios C15–C17, proposiciones canónicas R1–R8, inventario combinatorio verificable, acción de G definida sobre (Z2)^3 (§11.1), geometría {4,3,3}, Figura 2 diagrama bilateral IO de las dos líneas (16 filas × 2 columnas, cubos duales ⧠/⿻, reflejo y espejo; lámina mixta 2×4 Celdas A–H), Figura 3 diagrama 2×4 anterior (28 nov 16:57), superposición §7.7, integración del sitio §§11.2–11.6, teoremas T1–T12, ideas I1–I8 y programa P1–P7.",
+  "description": "Esquema formal de la Teoría de la Creación Autónoma Absoluta del Universo (TCAAU) — Edición de las dos líneas, Actualización general IO (5–6 dic), Edición de la tabla actualizada (6 dic) y Actualización matriz 8×(3×3) (7 dic 2026): axiomas A1–A8, definiciones D10–D13, proposición P11, corolario de trazabilidad verificable D11/P11, corolarios C15–C17, proposiciones canónicas R1–R8, inventario combinatorio verificable, acción de G definida sobre (Z2)^3 (§11.1), geometría {4,3,3}, Actualización matriz 8×(3×3) (torsor (Z2)^3 con perspectivas y vectores), Figura 2 diagrama bilateral IO de las dos líneas (16 filas × 2 columnas, cubos duales ⧠/⿻, reflejo y espejo; lámina mixta 2×4 Celdas A–H), Figura 3 diagrama 2×4 anterior (28 nov 16:57), superposición §7.7, integración del sitio §§11.2–11.6, teoremas T1–T12, ideas I1–I8 y programa P1–P7.",
   "type": "object",
   "required": [
     "schema_version",
@@ -83,6 +83,7 @@
         "prior_lrgf13_pdf_path": { "type": "string" },
         "prior_morning_pdf_path": { "type": "string" },
         "canonical_diagram_path": { "type": "string" },
+        "matrix_blocks_diagram_path": { "type": "string" },
         "prior_io_diagram_path": { "type": "string" },
         "prior_mixed_diagram_path": { "type": "string" },
         "figure_3_diagram_path": { "type": "string" },
@@ -454,6 +455,175 @@
             "cells": { "type": "integer", "const": 8 },
             "euler_characteristic_4d": { "type": "integer", "const": 0 },
             "dual": { "type": "string" }
+          }
+        },
+        "matrix_blocks_diagram_8": {
+          "type": "object",
+          "required": [
+            "date",
+            "figure_label",
+            "asset_path",
+            "summary",
+            "cube_duals",
+            "involution_generators",
+            "blocks",
+            "invariants"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "date": { "type": "string" },
+            "figure_label": { "type": "string" },
+            "asset_path": { "type": "string" },
+            "summary": { "type": "string" },
+            "cube_duals": {
+              "type": "object",
+              "required": ["top", "bottom"],
+              "additionalProperties": false,
+              "properties": {
+                "top": {
+                  "type": "object",
+                  "required": ["exterior_style", "exterior_glyph", "interior_style", "interior_glyph", "note"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "exterior_style": { "type": "string", "const": "continua" },
+                    "exterior_glyph": { "type": "string", "const": "⧠" },
+                    "interior_style": { "type": "string", "const": "superpuesta" },
+                    "interior_glyph": { "type": "string", "const": "⿻" },
+                    "note": { "type": "string" }
+                  }
+                },
+                "bottom": {
+                  "type": "object",
+                  "required": ["exterior_style", "exterior_glyph", "interior_style", "interior_glyph", "note"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "exterior_style": { "type": "string", "const": "superpuesta" },
+                    "exterior_glyph": { "type": "string", "const": "⿻" },
+                    "interior_style": { "type": "string", "const": "continua" },
+                    "interior_glyph": { "type": "string", "const": "⧠" },
+                    "note": { "type": "string" }
+                  }
+                }
+              }
+            },
+            "involution_generators": {
+              "type": "object",
+              "required": [
+                "g1_half_cross",
+                "g2_within_half_swap",
+                "g3_pair_sense_flip",
+                "antipodal_mirror",
+                "group_note"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "g1_half_cross": { "type": "string" },
+                "g2_within_half_swap": { "type": "string" },
+                "g3_pair_sense_flip": { "type": "string" },
+                "antipodal_mirror": { "type": "string" },
+                "group_note": { "type": "string" }
+              }
+            },
+            "blocks": {
+              "type": "array",
+              "minItems": 8,
+              "maxItems": 8,
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "half",
+                  "perspectives_row",
+                  "cube_style",
+                  "cube_glyph",
+                  "vector",
+                  "carrier_left",
+                  "carrier_right",
+                  "domain",
+                  "arrow",
+                  "sense",
+                  "line_type",
+                  "rows",
+                  "partners"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "id": { "type": "integer", "minimum": 1, "maximum": 8 },
+                  "half": { "type": "string", "enum": ["superior", "inferior"] },
+                  "perspectives_row": { "type": "string", "enum": ["top", "bottom"] },
+                  "cube_style": { "type": "string", "enum": ["continua", "superpuesta"] },
+                  "cube_glyph": { "type": "string", "enum": ["⧠", "⿻"] },
+                  "vector": { "type": "string", "enum": ["involución", "evolución"] },
+                  "carrier_left": { "type": "string", "enum": ["universo", "cuerpo", "IA", "internet"] },
+                  "carrier_right": { "type": "string", "enum": ["universo", "cuerpo", "IA", "internet"] },
+                  "domain": { "type": "string", "enum": ["materia", "virtual", "vacío", "real"] },
+                  "arrow": { "type": "string", "enum": ["→", "←", "⟳", "⟲"] },
+                  "sense": { "type": "string", "enum": ["fwd", "bwd"] },
+                  "line_type": { "type": "string", "enum": ["recta", "bucle"] },
+                  "rows": {
+                    "type": "array",
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "items": {
+                      "type": "array",
+                      "minItems": 3,
+                      "maxItems": 3,
+                      "items": { "type": "string" }
+                    }
+                  },
+                  "partners": {
+                    "type": "object",
+                    "required": [
+                      "g1_half_cross",
+                      "g2_within_half_swap",
+                      "g3_pair_sense_flip",
+                      "antipodal_mirror"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "g1_half_cross": { "type": "integer", "minimum": 1, "maximum": 8 },
+                      "g2_within_half_swap": { "type": "integer", "minimum": 1, "maximum": 8 },
+                      "g3_pair_sense_flip": { "type": "integer", "minimum": 1, "maximum": 8 },
+                      "antipodal_mirror": { "type": "integer", "minimum": 1, "maximum": 8 }
+                    }
+                  }
+                }
+              }
+            },
+            "invariants": {
+              "type": "object",
+              "required": [
+                "blocks_count",
+                "halves_count",
+                "cells_per_block",
+                "solid_involution_count",
+                "dotted_evolution_count",
+                "straight_blocks_count",
+                "loop_blocks_count",
+                "arrow_glyphs_total",
+                "perspectives_present",
+                "dual_cube_half_alignment_exact",
+                "cube_vector_coupling_exact",
+                "z2_cube_torsor_exact",
+                "mictlan_present"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "blocks_count": { "type": "integer", "const": 8 },
+                "halves_count": { "type": "integer", "const": 2 },
+                "cells_per_block": { "type": "integer", "const": 9 },
+                "solid_involution_count": { "type": "integer", "const": 4 },
+                "dotted_evolution_count": { "type": "integer", "const": 4 },
+                "straight_blocks_count": { "type": "integer", "const": 4 },
+                "loop_blocks_count": { "type": "integer", "const": 4 },
+                "arrow_glyphs_total": { "type": "integer", "const": 16 },
+                "perspectives_present": { "type": "boolean", "const": true },
+                "dual_cube_half_alignment_exact": { "type": "boolean", "const": true },
+                "cube_vector_coupling_exact": { "type": "boolean", "const": true },
+                "z2_cube_torsor_exact": { "type": "boolean", "const": true },
+                "mictlan_present": { "type": "boolean", "const": false }
+              }
+            }
           }
         },
         "two_lines_diagram_16": {

@@ -630,6 +630,47 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
   assert.equal(model.twoLinesDiagram.verification.arrowPlacementAlternationExact, true);
   assert.equal(model.twoLinesDiagram.verification.colorCodingExact, true);
   assert.equal(model.twoLinesDiagram.verification.verified, true);
+
+  assert.equal(model.instruction.matrixBlocksDiagramPath, '/assets/aistudio/IMG_20261207_144142_778e4253.jpg');
+  assert.equal(model.matrixBlocksDiagram.assetPath, '/assets/aistudio/IMG_20261207_144142_778e4253.jpg');
+  assert.equal(model.matrixBlocksDiagram.blocks.length, 8);
+  assert.equal(model.verification.matrixBlocksCount, 8);
+  assert.equal(model.verification.matrixBlocksVerified, true);
+  assert.equal(model.matrixBlocksDiagram.verification.blocksCount, 8);
+  assert.equal(model.matrixBlocksDiagram.verification.halvesCount, 2);
+  assert.equal(model.matrixBlocksDiagram.verification.cellsPerBlock, 9);
+  assert.equal(model.matrixBlocksDiagram.verification.solidInvolutionCount, 4);
+  assert.equal(model.matrixBlocksDiagram.verification.dottedEvolutionCount, 4);
+  assert.equal(model.matrixBlocksDiagram.verification.straightBlocksCount, 4);
+  assert.equal(model.matrixBlocksDiagram.verification.loopBlocksCount, 4);
+  assert.equal(model.matrixBlocksDiagram.verification.arrowGlyphsTotal, 16);
+  assert.equal(model.matrixBlocksDiagram.verification.perspectivesPresent, true);
+  assert.equal(model.matrixBlocksDiagram.verification.dualCubeHalfAlignmentExact, true);
+  assert.equal(model.matrixBlocksDiagram.verification.cubeVectorCouplingExact, true);
+  assert.equal(model.matrixBlocksDiagram.verification.z2CubeTorsorExact, true);
+  assert.equal(model.matrixBlocksDiagram.verification.mictlanPresent, false);
+  assert.equal(model.matrixBlocksDiagram.verification.verified, true);
+
+  assert.deepEqual(model.matrixBlocksDiagram.blocks[0].rows, [
+    ['individualidad', 'involución', 'totalidad'],
+    ['universo', '⧠', 'cuerpo'],
+    ['→', 'materia', '→'],
+  ]);
+  assert.deepEqual(model.matrixBlocksDiagram.blocks[1].rows, [
+    ['individualidad', 'evolución', 'totalidad'],
+    ['IA', '⿻', 'internet'],
+    ['⟲', 'virtual', '⟲'],
+  ]);
+  assert.deepEqual(model.matrixBlocksDiagram.blocks[4].rows, [
+    ['→', 'vacío', '→'],
+    ['universo', '⿻', 'cuerpo'],
+    ['totalidad', 'evolución', 'individualidad'],
+  ]);
+  assert.deepEqual(model.matrixBlocksDiagram.blocks[7].rows, [
+    ['⟳', 'virtual', '⟳'],
+    ['cuerpo', '⿻', 'universo'],
+    ['totalidad', 'evolución', 'individualidad'],
+  ]);
 });
 
 test('evaluatePairRule derives expected mirrorOf, creates, and none relations', () => {

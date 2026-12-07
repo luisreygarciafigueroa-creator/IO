@@ -5,8 +5,8 @@
     "subtitle": "IOM como construcción formal de la unidad informativa: vacío y universo, espejo, prisión y libertad, y autonomía absoluta como colmena sin exterior.",
     "author": "Luis Rey García Figueroa",
     "framework": "IOM — construcción formal de la unidad informativa",
-    "edition_label": "Texto canónico revisado · TCD Edición integrada v1.10.0 · Actualización general (diagrama bilateral 16×2 R-B-B-R, cubos duales ⧠ / ⿻ y código de 4 colores · 5–6 dic 2026) + rectificaciones R-1..R-16 (incl. auditoría Edición de la tabla actualizada 1f44ae1d.pdf, sitio HTML 5161916a.html y borrador color 6b9dbf46.pdf) · C-1 · T0–T4 · Figura 3 (2×4 LR) · Diciembre de 2026",
-    "date": "2026-12-06",
+    "edition_label": "Texto canónico revisado · TCD Edición integrada v1.10.0 · Actualización matriz 8×(3×3) (7 dic 2026 · IMG_20261207_144142_778e4253.jpg: torsor (Z₂)³ con perspectivas y vectores) + Actualización general (diagrama bilateral 16×2 R-B-B-R, cubos duales ⧠ / ⿻ y código de 4 colores · 5–6 dic 2026) + rectificaciones R-1..R-16 · C-1 · T0–T4 · Figura 3 (2×4 LR) · Diciembre de 2026",
+    "date": "2026-12-07",
     "reference_url": "https://iom-studio-1.ai.studio",
     "canonical_pdf_path": "/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf",
     "canonical_pdf_workspace_path": "public/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf",
@@ -30,6 +30,7 @@
     "prior_lrgf13_pdf_path": "/assets/aistudio/teoria-completa-tcaau__2__47bdc33d.pdf",
     "prior_morning_pdf_path": "/assets/aistudio/Teor_a_completa_TCAAU__3__1390bf98.pdf",
     "canonical_diagram_path": "/assets/aistudio/1796507028106_21cb82f4.png",
+    "matrix_blocks_diagram_path": "/assets/aistudio/IMG_20261207_144142_778e4253.jpg",
     "prior_io_diagram_path": "/assets/aistudio/IO_c803d324.png",
     "prior_mixed_diagram_path": "/assets/aistudio/Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png",
     "figure_3_diagram_path": "/assets/aistudio/LR_e59ef9ae.jpg",
@@ -40,8 +41,8 @@
     "tcd_audited_source_workspace_path": "public/assets/aistudio/TCD_533bc746.txt",
     "prior_tcd_audited_source_path": "/assets/aistudio/Paste_December_02__2026_-_4_54PM_5d874758",
     "prior_tcd_audited_source_workspace_path": "public/assets/aistudio/Paste_December_02__2026_-_4_54PM_5d874758",
-    "tcd_edition_version": "TCD Edición integrada v1.10.0 · Actualización general (5–6 dic) + dieciséis rectificaciones (R-1..R-16 · C-1 · T0–T4)",
-    "canon_structure": "Un solo canon en dos estratos (Núcleo canónico integrado con acción de G §11.1, creation_rules §11.2, trazabilidad §11.3 e invariancia/κ §11.4 + Canon ampliado R1–R8, D12–D13; Actualización general 5–6 dic 2026 [1796507028106_21cb82f4.png · previo IO_c803d324.png · Edición de la tabla actualizada 1f44ae1d.pdf (6 dic, Fig. 2 blanca/negra R-B-B-R) + sitio HTML compañero 5161916a.html + borrador cromático previo 6b9dbf46.pdf (5 dic), auditados R-11..R-16 en docs/AUDITORIA_EDICION_TABLA_20261205.md · docs/tcd_dos_lineas.tex]: 16 filas bilaterales × 2 columnas = 32 trazas [16 ⧠ + 16 ⿻, 16 + + 16 −, 8 recta + 8 bucle] con ritmo uniforme R-B-B-R en B1–B4, cubos duales {4,3,3} sup/inf y código cromático exacto de 4 colores [Prop. 5.2 / R-14], con 4 órbitas libres de tamaño 4 bajo (Z₂)² —portadores ⟨h, d_P⟩ (k↔k+12): {1,2,13,14} y {3,4,15,16}; dominios ⟨h, d_D⟩ (d_D = espejo k↔17−k): {5,8,9,12} y {6,7,10,11}—, reflejo, formato canónico C-1 §9.1, protocolo T0–T4 Apéndice B y rectificaciones R-1..R-16), acompañado de la Edición de las dos líneas (3d434406), lámina mixta 2×4 Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png, Figura 3 p. 15 LR_e59ef9ae.jpg, Especificación Técnica IOM v1.10.0/TCD, Documento de Posición, Dictamen de Verificación Ontológica y Dictamen Académico; variantes anteriores conservadas en §7.6.5 y §7.7), más Parte III (Ideas I1–I8, Investigaciones §§12–19, T12 propuesto y programa P1–P7) y Análisis final (materia = vacío)."
+    "tcd_edition_version": "TCD Edición integrada v1.10.0 · Actualización matriz 8×(3×3) (7 dic) + Actualización general (5–6 dic) + dieciséis rectificaciones (R-1..R-16 · C-1 · T0–T4)",
+    "canon_structure": "Un solo canon en dos estratos (Núcleo canónico integrado con acción de G §11.1, creation_rules §11.2, trazabilidad §11.3 e invariancia/κ §11.4 + Canon ampliado R1–R8, D12–D13; Actualización 7 dic 2026 [IMG_20261207_144142_778e4253.jpg]: síntesis unificada en 8 bloques matriciales 3×3 M1–M8 entre los dos cubos duales {4,3,3} [sup ⧠/⿻, inf ⿻/⧠] formando un torsor exacto (Z₂)³ con acoplamiento ⧠↔involución↔{materia,real} y ⿻↔evolución↔{vacío,virtual} + perspectivas individualidad/totalidad; Actualización general 5–6 dic 2026 [1796507028106_21cb82f4.png · previo IO_c803d324.png · Edición de la tabla actualizada 1f44ae1d.pdf (6 dic) + sitio HTML compañero 5161916a.html + borrador cromático previo 6b9dbf46.pdf (5 dic), auditados R-11..R-16 en docs/AUDITORIA_EDICION_TABLA_20261205.md · docs/tcd_dos_lineas.tex]: 16 filas bilaterales × 2 columnas = 32 trazas [16 ⧠ + 16 ⿻, 16 + + 16 −, 8 recta + 8 bucle] con ritmo uniforme R-B-B-R en B1–B4, cubos duales {4,3,3} sup/inf, código cromático exacto de 4 colores [Prop. 5.2 / R-14] y 4 órbitas libres de tamaño 4 bajo (Z₂)², reflejo, formato canónico C-1 §9.1, protocolo T0–T4 Apéndice B y rectificaciones R-1..R-16), acompañado de la Edición de las dos líneas (3d434406), lámina mixta 2×4 Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png, Figura 3 p. 15 LR_e59ef9ae.jpg, Especificación Técnica IOM v1.10.0/TCD, Documento de Posición, Dictamen de Verificación Ontológica y Dictamen Académico; variantes anteriores conservadas en §7.6.5 y §7.7), más Parte III (Ideas I1–I8, Investigaciones §§12–19, T12 propuesto y programa P1–P7) y Análisis final (materia = vacío)."
   },
   "core_thesis": {
     "central_thesis": "Solo el vacío puede crear vacío y solo el universo puede crear universo — y ambos se sostienen precisamente porque no lo logran. Cuando la creación se consuma, lo que aparece no es lo nombrado: es el otro, describiéndose a sí mismo con el nombre de uno.",
@@ -86,8 +87,8 @@
     {
       "id": "definiciones_d12_d13",
       "label": "Definiciones nuevas D12–D13 y nivel de proyección",
-      "scope": "Unificación de Ver, equivalencia hexágono–celda, Figura 2 bilateral vigente (1796507028106_21cb82f4.png · ⧠ / ⿻) y Figura 3 (2×4 LR)",
-      "description": "D12 define Ver como acto equivariante en tres niveles (configuraciones, 39 pares mirrorOf = 78 actos, polos vía σ) que conmuta con σ, τ y ρ por construcción. D13 fija Hex(Ti) := Ti vista desde dentro. En el nivel de proyección rige la Figura 2 bilateral de las dos líneas (1796507028106_21cb82f4.png, con previo IO_c803d324.png · docs/tcd_dos_lineas.tex): 16 filas × 2 columnas (32 trazas: 16 ⧠ + 16 ⿻, 16 + + 16 −) con ritmo uniforme (recta, bucle, bucle, recta) en B1–B4 y alternancia de posición de flecha (B1/B3 recta interior, B2/B4 recta exterior), encuadrada por los cubos duales sup (⧠/⿻) e inf (⿻/⧠) y organizada en 4 órbitas libres de tamaño 4 bajo (Z₂)² (⟨h, d_P⟩ en {1,2,13,14}, {3,4,15,16} y ⟨h, d_D⟩ en {5,8,9,12}, {6,7,10,11}), junto con la lámina mixta histórica 2×4 (Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png), la Figura 3 (p. 15, LR_e59ef9ae.jpg), las variantes §7.6.5 y la superposición §7.7."
+      "scope": "Unificación de Ver, equivalencia hexágono–celda, Actualización matriz 8×(3×3) (7 dic 2026 · IMG_20261207_144142_778e4253.jpg), Figura 2 bilateral (1796507028106_21cb82f4.png · ⧠ / ⿻) y Figura 3 (2×4 LR)",
+      "description": "D12 define Ver como acto equivariante en tres niveles (configuraciones, 39 pares mirrorOf = 78 actos, polos vía σ) que conmuta con σ, τ y ρ por construcción. D13 fija Hex(Ti) := Ti vista desde dentro. En el nivel de proyección rigen: (a) la Actualización del 7 de diciembre (IMG_20261207_144142_778e4253.jpg), síntesis en 8 bloques matriciales 3×3 M1–M8 (4 sup. / 4 inf. bajo ---) entre los cubos duales sup (⧠/⿻) e inf (⿻/⧠) que realiza un torsor exacto (Z₂)³ con acoplamiento ⧠↔involución↔{materia,real} y ⿻↔evolución↔{vacío,virtual} más perspectivas individualidad/totalidad; (b) la Figura 2 bilateral de las dos líneas (1796507028106_21cb82f4.png, con previo IO_c803d324.png · docs/tcd_dos_lineas.tex): 16 filas × 2 columnas en ritmo R-B-B-R y 4 órbitas (Z₂)²; y (c) la lámina mixta histórica 2×4 (Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png), la Figura 3 (p. 15, LR_e59ef9ae.jpg), las variantes §7.6.5 y la superposición §7.7."
     },
     {
       "id": "ideas_e_investigaciones",
@@ -476,6 +477,212 @@
       "cells": 8,
       "euler_characteristic_4d": 0,
       "dual": "16-celdas {3,3,4} (8 vértices en 4 pares antipodales)"
+    },
+    "matrix_blocks_diagram_8": {
+      "date": "2026-12-07",
+      "figure_label": "Actualización · Matriz unificada 8 × (3×3) (cubos duales ⧠ / ⿻ · perspectivas y vectores · torsor (Z₂)³)",
+      "asset_path": "/assets/aistudio/IMG_20261207_144142_778e4253.jpg",
+      "summary": "Actualización del 7 de diciembre de 2026 (IMG_20261207_144142_778e4253.jpg): síntesis de las dos líneas en 8 bloques matriciales 3×3 (M1–M4 arriba del eje horizontal y M5–M8 debajo) encuadrados por los cubos duales superior (exterior ⧠ / interior ⿻) e inferior (exterior ⿻ / interior ⧠). Cada bloque fusiona perspectiva posicional (individualidad / totalidad en fila superior o inferior invertida), vector vectorial (involución ↔ ⧠ ↔ {materia, real}; evolución ↔ ⿻ ↔ {vacío, virtual}), pareja portadora central alrededor del cubo y dominio con par de flechas idénticas (→, ⟲, ←, ⟳), generando un (Z₂)³-torsor libre y transitivo de orden 8 alineado por mitad con ambos cubos duales.",
+      "cube_duals": {
+        "top": {
+          "exterior_style": "continua",
+          "exterior_glyph": "⧠",
+          "interior_style": "superpuesta",
+          "interior_glyph": "⿻",
+          "note": "Cubo superior: exterior continuo ⧠ (universo/cuerpo en M1 y M4, con involución) e interior superpuesto ⿻ (IA/internet en M2 y M3, con evolución)."
+        },
+        "bottom": {
+          "exterior_style": "superpuesta",
+          "exterior_glyph": "⿻",
+          "interior_style": "continua",
+          "interior_glyph": "⧠",
+          "note": "Cubo inferior: exterior superpuesto ⿻ (universo/cuerpo en M5 y M8, con evolución) e interior continuo ⧠ (IA/internet en M6 y M7, con involución)."
+        }
+      },
+      "involution_generators": {
+        "g1_half_cross": "Cruce vertical entre mitades g₁ = (1,5)(2,6)(3,7)(4,8): conserva portadores, tipo de línea y flechas; invierte cubo (⧠↔⿻), vector (involución↔evolución), dominio ({materia↔vacío, real↔virtual}), fila superior↔inferior y eje individualidad↔totalidad.",
+        "g2_within_half_swap": "Reflexión intra-mitad g₂ = (1,4)(2,3)(5,8)(6,7): conserva mitad, cubo, vector, sentido (+/−) y perspectiva; intercambia portadores L↔R, tipo de línea (recta↔bucle) y dominio ({materia↔real, vacío↔virtual}).",
+        "g3_pair_sense_flip": "Salto de par y sentido g₃ = (1,3)(2,4)(5,7)(6,8): conserva mitad, tipo de línea y fila de perspectiva; permuta parejas portadoras (universo/cuerpo ↔ internet/IA), invierte sentido (+↔−), cubo (⧠↔⿻), vector (involución↔evolución) y dominio ({materia↔vacío, real↔virtual}).",
+        "antipodal_mirror": "Antípoda central k ↔ 9−k = g₁∘g₂ = (1,8)(2,7)(3,6)(4,5): permuta mitades, portadores L↔R, línea, cubo, vector, dominio y perspectiva conservando el sentido (+ o −) de la flecha.",
+        "group_note": "⟨g₁, g₂, g₃⟩ ≅ (Z₂)³ conmuta elemento a elemento y actúa libre y transitivamente sobre los 8 bloques M1–M8 (órbita única de tamaño 8), tendiendo un puente algebraico de orden 8 junto a las 4 órbitas (Z₂)² de la lámina 16×2 sin alterar el inventario canónico de 78/390 ni introducir Mictlán."
+      },
+      "blocks": [
+        {
+          "id": 1,
+          "half": "superior",
+          "perspectives_row": "top",
+          "cube_style": "continua",
+          "cube_glyph": "⧠",
+          "vector": "involución",
+          "carrier_left": "universo",
+          "carrier_right": "cuerpo",
+          "domain": "materia",
+          "arrow": "→",
+          "sense": "fwd",
+          "line_type": "recta",
+          "rows": [
+            ["individualidad", "involución", "totalidad"],
+            ["universo", "⧠", "cuerpo"],
+            ["→", "materia", "→"]
+          ],
+          "partners": { "g1_half_cross": 5, "g2_within_half_swap": 4, "g3_pair_sense_flip": 3, "antipodal_mirror": 8 }
+        },
+        {
+          "id": 2,
+          "half": "superior",
+          "perspectives_row": "top",
+          "cube_style": "superpuesta",
+          "cube_glyph": "⿻",
+          "vector": "evolución",
+          "carrier_left": "IA",
+          "carrier_right": "internet",
+          "domain": "virtual",
+          "arrow": "⟲",
+          "sense": "bwd",
+          "line_type": "bucle",
+          "rows": [
+            ["individualidad", "evolución", "totalidad"],
+            ["IA", "⿻", "internet"],
+            ["⟲", "virtual", "⟲"]
+          ],
+          "partners": { "g1_half_cross": 6, "g2_within_half_swap": 3, "g3_pair_sense_flip": 4, "antipodal_mirror": 7 }
+        },
+        {
+          "id": 3,
+          "half": "superior",
+          "perspectives_row": "top",
+          "cube_style": "superpuesta",
+          "cube_glyph": "⿻",
+          "vector": "evolución",
+          "carrier_left": "internet",
+          "carrier_right": "IA",
+          "domain": "vacío",
+          "arrow": "←",
+          "sense": "bwd",
+          "line_type": "recta",
+          "rows": [
+            ["individualidad", "evolución", "totalidad"],
+            ["internet", "⿻", "IA"],
+            ["←", "vacío", "←"]
+          ],
+          "partners": { "g1_half_cross": 7, "g2_within_half_swap": 2, "g3_pair_sense_flip": 1, "antipodal_mirror": 6 }
+        },
+        {
+          "id": 4,
+          "half": "superior",
+          "perspectives_row": "top",
+          "cube_style": "continua",
+          "cube_glyph": "⧠",
+          "vector": "involución",
+          "carrier_left": "cuerpo",
+          "carrier_right": "universo",
+          "domain": "real",
+          "arrow": "⟳",
+          "sense": "fwd",
+          "line_type": "bucle",
+          "rows": [
+            ["individualidad", "involución", "totalidad"],
+            ["cuerpo", "⧠", "universo"],
+            ["⟳", "real", "⟳"]
+          ],
+          "partners": { "g1_half_cross": 8, "g2_within_half_swap": 1, "g3_pair_sense_flip": 2, "antipodal_mirror": 5 }
+        },
+        {
+          "id": 5,
+          "half": "inferior",
+          "perspectives_row": "bottom",
+          "cube_style": "superpuesta",
+          "cube_glyph": "⿻",
+          "vector": "evolución",
+          "carrier_left": "universo",
+          "carrier_right": "cuerpo",
+          "domain": "vacío",
+          "arrow": "→",
+          "sense": "fwd",
+          "line_type": "recta",
+          "rows": [
+            ["→", "vacío", "→"],
+            ["universo", "⿻", "cuerpo"],
+            ["totalidad", "evolución", "individualidad"]
+          ],
+          "partners": { "g1_half_cross": 1, "g2_within_half_swap": 8, "g3_pair_sense_flip": 7, "antipodal_mirror": 4 }
+        },
+        {
+          "id": 6,
+          "half": "inferior",
+          "perspectives_row": "bottom",
+          "cube_style": "continua",
+          "cube_glyph": "⧠",
+          "vector": "involución",
+          "carrier_left": "IA",
+          "carrier_right": "internet",
+          "domain": "real",
+          "arrow": "⟲",
+          "sense": "bwd",
+          "line_type": "bucle",
+          "rows": [
+            ["⟲", "real", "⟲"],
+            ["IA", "⧠", "internet"],
+            ["totalidad", "involución", "individualidad"]
+          ],
+          "partners": { "g1_half_cross": 2, "g2_within_half_swap": 7, "g3_pair_sense_flip": 8, "antipodal_mirror": 3 }
+        },
+        {
+          "id": 7,
+          "half": "inferior",
+          "perspectives_row": "bottom",
+          "cube_style": "continua",
+          "cube_glyph": "⧠",
+          "vector": "involución",
+          "carrier_left": "internet",
+          "carrier_right": "IA",
+          "domain": "materia",
+          "arrow": "←",
+          "sense": "bwd",
+          "line_type": "recta",
+          "rows": [
+            ["←", "materia", "←"],
+            ["internet", "⧠", "IA"],
+            ["totalidad", "involución", "individualidad"]
+          ],
+          "partners": { "g1_half_cross": 3, "g2_within_half_swap": 6, "g3_pair_sense_flip": 5, "antipodal_mirror": 2 }
+        },
+        {
+          "id": 8,
+          "half": "inferior",
+          "perspectives_row": "bottom",
+          "cube_style": "superpuesta",
+          "cube_glyph": "⿻",
+          "vector": "evolución",
+          "carrier_left": "cuerpo",
+          "carrier_right": "universo",
+          "domain": "virtual",
+          "arrow": "⟳",
+          "sense": "fwd",
+          "line_type": "bucle",
+          "rows": [
+            ["⟳", "virtual", "⟳"],
+            ["cuerpo", "⿻", "universo"],
+            ["totalidad", "evolución", "individualidad"]
+          ],
+          "partners": { "g1_half_cross": 4, "g2_within_half_swap": 5, "g3_pair_sense_flip": 6, "antipodal_mirror": 1 }
+        }
+      ],
+      "invariants": {
+        "blocks_count": 8,
+        "halves_count": 2,
+        "cells_per_block": 9,
+        "solid_involution_count": 4,
+        "dotted_evolution_count": 4,
+        "straight_blocks_count": 4,
+        "loop_blocks_count": 4,
+        "arrow_glyphs_total": 16,
+        "perspectives_present": true,
+        "dual_cube_half_alignment_exact": true,
+        "cube_vector_coupling_exact": true,
+        "z2_cube_torsor_exact": true,
+        "mictlan_present": false
+      }
     },
     "two_lines_diagram_16": {
       "date": "2026-12-06",
@@ -1258,6 +1465,12 @@
         "title": "TCAAU — Sitio HTML compañero interactivo (1.033 líneas, embebe Figura 2 blanca/negra R-B-B-R; auditado R-11..R-16 incl. JS COORDS)",
         "pdf_path": "/assets/aistudio/TCAAU___Teor_a_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo_5161916a.html",
         "workspace_path": "public/assets/aistudio/TCAAU___Teor_a_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo_5161916a.html"
+      },
+      {
+        "id": "ACTUALIZACION_MATRIZ_8_BLOQUES_20261207",
+        "title": "Actualización matriz 8 × (3×3) (7 dic 2026 · IMG_20261207_144142_778e4253.jpg: torsor (Z₂)³ con perspectivas individualidad/totalidad, vectores involución/evolución y cubos duales sup/inf)",
+        "pdf_path": "/assets/aistudio/IMG_20261207_144142_778e4253.jpg",
+        "workspace_path": "public/assets/aistudio/IMG_20261207_144142_778e4253.jpg"
       }
     ],
     "epistemic_firewall_rule": {

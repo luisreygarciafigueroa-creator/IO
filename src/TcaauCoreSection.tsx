@@ -173,6 +173,18 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
               PDF 28 nov
             </a>
           )}
+          {core.canonical_edition.matrix_blocks_diagram_path && (
+            <a
+              href={core.canonical_edition.matrix_blocks_diagram_path}
+              target="_blank"
+              rel="noreferrer"
+              title="Actualización del 7 dic 2026: Matriz unificada 8 × (3×3) encuadrada por cubos duales ⧠/⿻ con torsor (Z₂)³"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-violet-500/15 hover:bg-violet-500/25 border border-violet-400/40 text-violet-200 text-xs font-medium transition"
+            >
+              <Layers className="w-3.5 h-3.5" />
+              Actualización 8×(3×3) (7 dic)
+            </a>
+          )}
           <a
             href="/tcaau_core.json"
             download="tcaau_core.json"
@@ -215,16 +227,17 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
           </div>
         </div>
         <div className="bg-slate-950/70 border border-slate-800 rounded-lg p-2.5">
-          <div className="text-[11px] text-slate-400">Fig. 2 (5 dic · R-B-B-R) &amp; §7.7</div>
+          <div className="text-[11px] text-slate-400">8×(3×3) (7 dic) · Fig. 2 &amp; §7.7</div>
           <div className="font-mono text-amber-300 font-semibold mt-0.5">
+            {verification.matrixBlocksDiagramVerified.blocksCount} bloques ·{' '}
             {verification.twoLinesDiagramVerified.cellsCount} filas ·{' '}
-            {verification.twoLinesDiagramVerified.sidesCount} trazas ·{' '}
-            {verification.twoLinesDiagramVerified.continuaCount} ⧠ +{' '}
-            {verification.twoLinesDiagramVerified.superpuestaCount} ⿻
+            {verification.twoLinesDiagramVerified.sidesCount} trazas
           </div>
           <div className="text-[10.5px] text-slate-500">
-            {verification.valid && verification.protocolT0T4.allPassed
-              ? 'protocolo T0–T4 · C-1 · 4 colores (R-14) verificados'
+            {verification.valid &&
+            verification.protocolT0T4.allPassed &&
+            verification.matrixBlocksDiagramVerified.verified
+              ? 'torsor 8×(3×3) · T0–T4 · C-1 · 4 colores verificados'
               : 'revisar'}
           </div>
         </div>
@@ -447,6 +460,16 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                   Fig. 2 ({core.tesseract_and_projections.two_lines_diagram_16.date} · R-B-B-R), Fig. 3 (LR · {core.tesseract_and_projections.diagram_2x4_definitive.date}) y §7.7
                 </div>
                 <div className="flex flex-wrap items-center gap-2 text-[10.5px] font-mono">
+                  {core.canonical_edition.matrix_blocks_diagram_path && (
+                    <a
+                      href={core.canonical_edition.matrix_blocks_diagram_path}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-violet-300 hover:underline"
+                    >
+                      8×(3×3) (7 dic)
+                    </a>
+                  )}
                   <a
                     href={core.canonical_edition.canonical_diagram_path}
                     target="_blank"
@@ -518,6 +541,11 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                     ? 'verificados'
                     : 'revisar'}
                 </span>
+                <span className="px-2 py-0.5 rounded bg-violet-500/15 border border-violet-500/30 text-violet-200">
+                  8×(3×3) (7 dic) · {verification.matrixBlocksDiagramVerified.blocksCount} bloques · torsor (Z₂)³ · Mictlán{' '}
+                  {verification.matrixBlocksDiagramVerified.mictlanAbsent ? 'ausente' : 'presente'}:{' '}
+                  {verification.matrixBlocksDiagramVerified.verified ? 'verificado' : 'revisar'}
+                </span>
                 <span className="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-slate-300">
                   Mictlán: {verification.twoLinesDiagramVerified.mictlanAbsent ? 'ausente (canónico)' : 'presente'}
                 </span>
@@ -526,6 +554,25 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                 data-testid="inventory-diagrams-preview"
                 className="grid grid-cols-1 sm:grid-cols-2 gap-2.5"
               >
+                {core.canonical_edition.matrix_blocks_diagram_path && (
+                  <a
+                    href={core.canonical_edition.matrix_blocks_diagram_path}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="block bg-slate-900/90 border border-slate-800 hover:border-violet-400/60 rounded-lg p-2 space-y-1.5 transition"
+                  >
+                    <div className="bg-slate-950 rounded p-1.5 h-28 flex items-center justify-center overflow-hidden">
+                      <img
+                        src={core.canonical_edition.matrix_blocks_diagram_path}
+                        alt="Actualización del 7 de diciembre — Matriz 8×(3×3) con cubos duales y torsor (Z₂)³"
+                        className="w-full h-full object-contain mx-auto"
+                      />
+                    </div>
+                    <div className="font-mono text-[10.5px] text-violet-300 leading-snug">
+                      Actualización · 7 dic (Matriz 8×(3×3))
+                    </div>
+                  </a>
+                )}
                 <a
                   href={core.canonical_edition.canonical_diagram_path}
                   target="_blank"

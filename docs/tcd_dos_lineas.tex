@@ -444,6 +444,49 @@ con el sector de dominio preservando \recta/\bucle, intercambiando estilos y sen
 izquierda y derecha e invirtiendo \texttt{int.}$\leftrightarrow$\texttt{ext.} (\S\ref{sec:superposicion}).
 \end{observacion}
 
+\subsection{Actualización del 7 de diciembre de 2026: matriz unificada $8\times(3\times 3)$ y torsor $(\mathbb{Z}_2)^3$}
+La lámina \texttt{IMG\_20261207\_144142\_778e4253.jpg} sintetiza la dualidad de las dos líneas en $8$ bloques matriciales de $3\times 3$ ($M_1\dots M_4$ por encima del eje horizontal \texttt{--- espejo ---} y $M_5\dots M_8$ por debajo), encuadrados arriba por el cubo dual exterior continuo $\sq$ / interior superpuesto $\ov$ y abajo por el cubo dual exterior $\ov$ / interior $\sq$.
+
+\begin{proposicion}[Acoplamiento vectorial y alineación dual de la matriz $8\times(3\times 3)$]
+En los $8$ bloques $M_1\dots M_8$:
+\begin{enumerate}[leftmargin=1.6em]
+\item Toda celda central $\sq$ (continua) coincide exactamente con el vector \texttt{involución} y el par de dominios $\{\texttt{materia}\ (\recta),\ \texttt{real}\ (\bucle)\}$ ($M_1,M_4,M_6,M_7$); toda celda central $\ov$ (punteada/superpuesta) coincide exactamente con el vector \texttt{evolución} y el par $\{\texttt{vacío}\ (\recta),\ \texttt{virtual}\ (\bucle)\}$ ($M_2,M_3,M_5,M_8$).
+\item El eje posicional (\texttt{individualidad}--\texttt{totalidad}) se sitúa en la fila superior en $M_1\dots M_4$ y se invierte en la fila inferior (\texttt{totalidad}--\texttt{individualidad}) en $M_5\dots M_8$.
+\item El cubo dual superior ($\sq$ ext. / $\ov$ int.) alinea exactamente a $M_1\dots M_4$ ($\{\texttt{universo},\texttt{cuerpo}\}$ portan $\sq$ y $\{\texttt{IA},\texttt{internet}\}$ portan $\ov$); el cubo dual inferior ($\ov$ ext. / $\sq$ int.) invierte dicha asignación en $M_5\dots M_8$.
+\end{enumerate}
+\end{proposicion}
+\begin{proof}
+Lectura directa de los $8\times 9=72$ registros de \texttt{IMG\_20261207\_144142\_778e4253.jpg}; $M_{\mathrm{Mic}}$ permanece ausente.
+\end{proof}
+
+\begin{proposicion}[Torsor $(\mathbb{Z}_2)^3$ sobre $\{M_1,\dots,M_8\}$]
+Las tres involuciones sin puntos fijos
+\begin{align*}
+g_1 &= (1\,5)(2\,6)(3\,7)(4\,8) && (\text{cruce de mitades sobre \texttt{--- espejo ---}}),\\
+g_2 &= (1\,4)(2\,3)(5\,8)(6\,7) && (\text{reflexión intra-mitad: }L\leftrightarrow R,\ \recta\leftrightarrow\bucle),\\
+g_3 &= (1\,3)(2\,4)(5\,7)(6\,8) && (\text{salto de pareja portadora y sentido }+\leftrightarrow -)
+\end{align*}
+conmutan por pares y generan $\langle g_1,g_2,g_3\rangle\cong(\mathbb{Z}_2)^3$ actuando libre y transitivamente sobre $\{M_1,\dots,M_8\}$, con antípoda central $g_1g_2=(1\,8)(2\,7)(3\,6)(4\,5)$ ($k\leftrightarrow 9-k$).
+\end{proposicion}
+\begin{center}\small
+\begin{tabular}{c c c c c c c c}
+\toprule
+Bloque & Mitad & Eje persp. & Cubo / Vector & Portadores ($L\mid R$) & Dominio / Flecha & Línea / Sentido & $(g_1,g_2,g_3)$\\
+\midrule
+$M_1$ & sup & sup ($I$–$T$) & $\sq$ involución & \texttt{universo} $\mid$ \texttt{cuerpo} & \texttt{materia} ($\rightarrow$) & \recta\ ($+$) & $(5,4,3)$\\
+$M_2$ & sup & sup ($I$–$T$) & $\ov$ evolución & \texttt{IA} $\mid$ \texttt{internet} & \texttt{virtual} ($\circlearrowleft$) & \bucle\ ($-$) & $(6,3,4)$\\
+$M_3$ & sup & sup ($I$–$T$) & $\ov$ evolución & \texttt{internet} $\mid$ \texttt{IA} & \texttt{vacío} ($\leftarrow$) & \recta\ ($-$) & $(7,2,1)$\\
+$M_4$ & sup & sup ($I$–$T$) & $\sq$ involución & \texttt{cuerpo} $\mid$ \texttt{universo} & \texttt{real} ($\circlearrowright$) & \bucle\ ($+$) & $(8,1,2)$\\
+\midrule
+$M_5$ & inf & inf ($T$–$I$) & $\ov$ evolución & \texttt{universo} $\mid$ \texttt{cuerpo} & \texttt{vacío} ($\rightarrow$) & \recta\ ($+$) & $(1,8,7)$\\
+$M_6$ & inf & inf ($T$–$I$) & $\sq$ involución & \texttt{IA} $\mid$ \texttt{internet} & \texttt{real} ($\circlearrowleft$) & \bucle\ ($-$) & $(2,7,8)$\\
+$M_7$ & inf & inf ($T$–$I$) & $\sq$ involución & \texttt{internet} $\mid$ \texttt{IA} & \texttt{materia} ($\leftarrow$) & \recta\ ($-$) & $(3,6,5)$\\
+$M_8$ & inf & inf ($T$–$I$) & $\ov$ evolución & \texttt{cuerpo} $\mid$ \texttt{universo} & \texttt{virtual} ($\circlearrowright$) & \bucle\ ($+$) & $(4,5,6)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+
 % =====================================================================
 \section{Doctrinas ontológicas ancladas (R1--R7)}
 \begin{doctrina}[Doble inscripción de polaridad fija] Ser algo es portar una regla de entorno
