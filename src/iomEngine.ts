@@ -3624,6 +3624,8 @@ export function buildTesseractModel() {
         '/assets/aistudio/DICTAMEN_DE_VERIFICACI_N_ONTOL_GICA-_EVALUACI_N_DE_FORMALIZACI_N__INVARIANCIA_Y_TRAZABILIDAD_EJECUTABLE_DEL_SISTEMA_TCD-TCAAU_77b9be4e.pdf',
       academicDictamenPdfPath:
         '/assets/aistudio/DICTAMEN_ACAD_MICO_Y_EVALUACI_N_CR_TICA_DEL_PROGRAMA_DE_INVESTIGACI_N_TCD__IOM_V1.10.0__241cd8f5.pdf',
+      technicalAuditReportPdfPath:
+        '/assets/aistudio/INFORME_DE_AUDITOR_A_T_CNICA_E_INTEGRAL-_SISTEMA_IOM_v1.10.0_Y_TEOR_A_DE_LA_CLAUSURA_DISTINCIONAL__TCD__2a47a3f1.pdf',
       tcdAuditedSourcePath: '/assets/aistudio/TCD_533bc746.txt',
       priorRestoredPdfPath: '/assets/aistudio/PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf',
       priorCanonicalPdfPath: '/assets/aistudio/Teor_a_completa_TCAAU_416a7cc5.pdf',
@@ -3637,12 +3639,12 @@ export function buildTesseractModel() {
         assetPath: c.assetPath,
       })),
       rules: [
-        'Actualización 8 × (3×3) (IMG_20261207_144142_778e4253.jpg · 7 dic 2026): 8 bloques matriciales M1–M4 (sup) y M5–M8 (inf) encuadrados por cubos duales (sup: ext ⧠ / int ⿻; inf: ext ⿻ / int ⧠), acoplando ⧠↔involución↔{materia,real} y ⿻↔evolución↔{vacío,virtual} bajo el (Z₂)³-torsor ⟨g₁, g₂, g₃⟩.',
+        'Actualización 8 × (3×3) (IMG_20261207_144142_778e4253.jpg · 7 dic 2026): 8 bloques matriciales M1–M4 (sup) y M5–M8 (inf) encuadrados por cubos duales (sup: ext ⧠ / int ⿻; inf: ext ⿻ / int ⧠), acoplando ⧠↔involución↔{materia,real} y ⿻↔evolución↔{vacío,virtual} bajo el (Z₂)³-torsor ⟨g₁, g₂, g₃⟩ y las 5 leyes estructurales §5.1.',
         'Figura 2 · Lámina bilateral vigente 1796507028106_21cb82f4.png (5 dic; integrada en 1f44ae1d.pdf p. 13 y 5161916a.html lín. 514 el 6 dic): 16 filas × 2 columnas en ritmo uniforme (recta, bucle, bucle, recta) con 32 trazas (16 ⧠ + 16 ⿻; 16 + + 16 −) encuadradas por dos cubos duales {4,3,3}.',
         'Código de 4 colores y auditoría Edición de la tabla (1f44ae1d.pdf + 5161916a.html + archivo cromático 6b9dbf46.pdf · R-11..R-16 · Prop. 5.2): cada fila reúne los cuatro colores ({azul, amarillo} vs {verde, rojo}); en B2/B3 vacío=azul/amarillo, virtual=amarillo/azul, materia=verde/rojo, real=rojo/verde; en B1/B4 ⧠={azul, amarillo} y ⿻={verde, rojo}.',
         'Simetrías y flechas alternadas (TCD §5.3–§5.4): B1/B3 colocan recta interior y bucle exterior; B2/B4 colocan recta exterior y bucle interior; ⟨h, d_P⟩ ≅ (Z₂)² en {1,2,13,14} y {3,4,15,16}, ⟨h, d_D⟩ ≅ (Z₂)² en {5,8,9,12} y {6,7,10,11} con d_D = espejo|_{B2,B3}.',
         'Figura 3 · Diagrama 2×4 anterior (p. 15, LR · 28 nov 16:57): doble eje simétrico continuo/punteado ({T1,T4,T6,T7} real/virtual; {T2,T3,T5,T8} materia/vacío) y damero directo/inverso con una sola identidad fija por flecha en sus 4 apariciones (2 rectas + 2 bucles).',
-        'Rectificaciones R-1..R-16, formato C-1 y protocolo T0–T4 (TCD §§9–Apéndice B): formato C-1 (RFC 8785 + UTF-8 + NFC + enteros discretos + exclusión digest R-4), anclaje R-10 y separación estricta [V] inventario / [R] trazabilidad / [A cancelado] (T12, P1–P7 y 16↔8 cancelados).',
+        'Informe de Auditoría Técnica e Integral (7 dic 2026 · 2a47a3f1.pdf · 9 pp.), rectificaciones R-1..R-16, fe de erratas E-1..E-10, formato C-1 (§9.1) y protocolo T0–T4 (Apéndice B): estatus operacional definitivo VERIFICADO [V] (inventario), REPORTADO [R] (protocolo/huellas) y CANCELADO [C] (T12, P1–P7, R8 formal, 16↔8 y R-10).',
       ],
     },
     schlafli: '{4,3,3}',

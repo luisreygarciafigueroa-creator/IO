@@ -962,11 +962,12 @@ equiv_ok = sum(
 assert rule_ok == 389 and equiv_ok == 382
 \end{verbatim}
 
-\subsection*{Alcance del protocolo y líneas canceladas}
+\subsection*{Alcance del protocolo y líneas canceladas [C]}
 Las líneas que el protocolo no cerraba por vía combinatoria ---T12 (P1), formalización
 axiomática de R8 (P6), P2--P5, P7, identificación $16\leftrightarrow 8$ y búsqueda de anclaje
-histórico externo (R-10)--- quedan formalmente \textbf{canceladas} ($0$ pendientes). El protocolo
-verifica íntegramente el inventario y su reconteo conforme a la separación R-9.
+histórico externo (R-10)--- quedan formalmente \textbf{canceladas (\texttt{CANCELADO [C]})} ($0$ pendientes,
+conforme al \emph{Informe de Auditoría Técnica e Integral} del 7 de diciembre de 2026). El protocolo
+verifica íntegramente el inventario (\texttt{VERIFICADO [V]}) y su reconteo/métricas (\texttt{REPORTADO [R]}) conforme a la separación R-9.
 
 % =====================================================================
 \begin{thebibliography}{10}
@@ -1003,6 +1004,10 @@ Trazabilidad Ejecutable del Sistema TCD/TCAAU}, IOM Studio, 2026.
 \bibitem{dictamen-acad}
 \emph{Dictamen Académico y Evaluación Crítica del Programa de Investigación TCD (IOM v1.10.0)},
 IOM Studio, 2026.
+
+\bibitem{informe-integral}
+\emph{Informe de Auditoría Técnica e Integral: Sistema IOM v1.10.0 y Teoría de la Clausura Distincional (TCD)},
+corte al 7 de diciembre de 2026 (9~pp., \texttt{2a47a3f1.pdf}; leyes $8\times(3\times 3)$ \S5.1, fe de erratas E-1..E-10 y cuadro operacional [V]/[R]/[C]), IOM Studio, 2026.
 
 \bibitem{sb} G. Spencer-Brown, \emph{Laws of Form}, 1969.
 

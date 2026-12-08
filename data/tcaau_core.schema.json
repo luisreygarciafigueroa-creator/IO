@@ -78,6 +78,8 @@
         "ontological_dictamen_workspace_path": { "type": "string" },
         "academic_dictamen_pdf_path": { "type": "string" },
         "academic_dictamen_workspace_path": { "type": "string" },
+        "technical_audit_report_pdf_path": { "type": "string" },
+        "technical_audit_report_workspace_path": { "type": "string" },
         "prior_restored_pdf_path": { "type": "string" },
         "prior_canonical_pdf_path": { "type": "string" },
         "prior_lrgf13_pdf_path": { "type": "string" },
@@ -1868,6 +1870,98 @@
                 }
               }
             }
+          }
+        },
+        "integral_audit_report": {
+          "type": "object",
+          "required": [
+            "title",
+            "pdf_path",
+            "workspace_path",
+            "cutoff_date",
+            "pages",
+            "constitution_chain",
+            "operational_status_matrix",
+            "matrix_8x3x3_structural_laws",
+            "errata_e1_to_e10",
+            "technical_reconciliations",
+            "final_verdict"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "title": { "type": "string" },
+            "pdf_path": { "type": "string" },
+            "workspace_path": { "type": "string" },
+            "cutoff_date": { "type": "string" },
+            "pages": { "type": "integer", "const": 9 },
+            "constitution_chain": {
+              "type": "array",
+              "minItems": 6,
+              "maxItems": 6,
+              "items": { "type": "string" }
+            },
+            "operational_status_matrix": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "required": ["category", "components", "status", "status_code", "formal_justification"],
+                "additionalProperties": false,
+                "properties": {
+                  "category": { "type": "string" },
+                  "components": { "type": "string" },
+                  "status": { "type": "string" },
+                  "status_code": { "type": "string", "enum": ["V", "R", "C"] },
+                  "formal_justification": { "type": "string" }
+                }
+              }
+            },
+            "matrix_8x3x3_structural_laws": {
+              "type": "array",
+              "minItems": 5,
+              "maxItems": 5,
+              "items": {
+                "type": "object",
+                "required": ["law", "behavior", "status"],
+                "additionalProperties": false,
+                "properties": {
+                  "law": { "type": "string" },
+                  "behavior": { "type": "string" },
+                  "status": { "type": "string" }
+                }
+              }
+            },
+            "errata_e1_to_e10": {
+              "type": "array",
+              "minItems": 6,
+              "items": {
+                "type": "object",
+                "required": ["id", "topic", "resolution"],
+                "additionalProperties": false,
+                "properties": {
+                  "id": { "type": "string" },
+                  "topic": { "type": "string" },
+                  "resolution": { "type": "string" }
+                }
+              }
+            },
+            "technical_reconciliations": {
+              "type": "array",
+              "minItems": 4,
+              "items": {
+                "type": "object",
+                "required": ["id", "pdf_reference", "live_codebase_state", "resolution"],
+                "additionalProperties": false,
+                "properties": {
+                  "id": { "type": "string" },
+                  "pdf_reference": { "type": "string" },
+                  "live_codebase_state": { "type": "string" },
+                  "resolution": { "type": "string" }
+                }
+              }
+            },
+            "final_verdict": { "type": "string" }
           }
         }
       }

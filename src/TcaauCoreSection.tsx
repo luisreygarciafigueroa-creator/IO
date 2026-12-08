@@ -146,6 +146,21 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
               Dictamen Académico (PDF)
             </a>
           )}
+          {core.canonical_edition.technical_audit_report_pdf_path && (
+            <a
+              href={core.canonical_edition.technical_audit_report_pdf_path}
+              target="_blank"
+              rel="noreferrer"
+              title={
+                erb.integral_audit_report?.title ??
+                'Informe de Auditoría Técnica e Integral: Sistema IOM v1.10.0 y TCD (7 dic 2026 · 9 pp.)'
+              }
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-emerald-200 text-xs font-medium transition"
+            >
+              <FileText className="w-3.5 h-3.5" />
+              Informe Integral (PDF · 7 dic)
+            </a>
+          )}
           {core.canonical_edition.tcd_audited_source_path && (
             <a
               href={core.canonical_edition.tcd_audited_source_path}
@@ -873,11 +888,11 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="font-mono font-semibold text-violet-200 flex items-center gap-1.5">
                 <Shield className="w-3.5 h-3.5" />
-                Dictamen Final de Validación Ontológica (§6 · TCD v1.10.0 [V]/[R]/[A])
+                Dictamen Final de Validación Ontológica (§6 · TCD v1.10.0 [V]/[R]/[C])
               </span>
               <span className="font-mono text-[10.5px] text-emerald-300">
                 {verification.resonancesAndBordersVerified.dictamenVerified
-                  ? 'inventario [V] verificado · líneas [A] canceladas'
+                  ? 'inventario [V] verificado · métricas [R] · líneas [C] canceladas'
                   : 'revisar'}
               </span>
             </div>
@@ -926,7 +941,7 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                     </p>
                   </div>
                   <div className="bg-slate-900/75 border border-rose-500/30 rounded p-2.5 space-y-1">
-                    <div className="font-mono font-semibold text-rose-300">[A] Líneas canceladas (0 pendientes)</div>
+                    <div className="font-mono font-semibold text-rose-300">[C] CANCELADO · Líneas canceladas (0 pendientes)</div>
                     <p className="text-slate-300 leading-relaxed [overflow-wrap:anywhere]">
                       {erb.ontological_dictamen.audited_synthesis_v1_10.open_A}
                     </p>
@@ -942,6 +957,169 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
               {erb.ontological_dictamen.triad_identity_rule}
             </p>
           </div>
+
+          {erb.integral_audit_report && (
+            <div
+              data-testid="integral-audit-report-card"
+              className="bg-emerald-500/10 border border-emerald-400/35 rounded-lg p-3.5 space-y-3"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="space-y-0.5">
+                  <span className="font-mono font-semibold text-emerald-200 flex items-center gap-1.5">
+                    <Shield className="w-3.5 h-3.5" />
+                    {erb.integral_audit_report.title}
+                  </span>
+                  <div className="text-[10.5px] font-mono text-slate-300">
+                    Corte: {erb.integral_audit_report.cutoff_date} · {erb.integral_audit_report.pages} páginas ·{' '}
+                    {verification.resonancesAndBordersVerified.integralAuditReportVerified
+                      ? 'auditoría [V]/[R]/[C] verificada'
+                      : 'revisar'}
+                  </div>
+                </div>
+                <a
+                  href={erb.integral_audit_report.pdf_path}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 font-mono text-[10.5px] text-emerald-100 transition"
+                >
+                  <FileText className="w-3 h-3" />
+                  PDF (9 pp. · 7 dic)
+                </a>
+              </div>
+
+              <div className="bg-slate-950/75 border border-slate-800 rounded p-2.5 space-y-1">
+                <div className="font-mono text-[10px] text-cyan-300 uppercase">
+                  Cadena operativa inmanente (§1 · 6 eslabones)
+                </div>
+                <div className="flex flex-wrap items-center gap-1.5 font-mono text-[10.5px] text-slate-200">
+                  {erb.integral_audit_report.constitution_chain.map((step, idx) => (
+                    <React.Fragment key={step}>
+                      <span className="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700 [overflow-wrap:anywhere]">
+                        {step}
+                      </span>
+                      {idx < erb.integral_audit_report!.constitution_chain.length - 1 && (
+                        <span className="text-cyan-400">→</span>
+                      )}
+                    </React.Fragment>
+                  ))}
+                </div>
+              </div>
+
+              <div className="space-y-1.5">
+                <div className="font-mono text-[10.5px] font-semibold text-emerald-200">
+                  Cuadro de Estatus Operacional (§6.3 · V / R / C)
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
+                  {erb.integral_audit_report.operational_status_matrix.map((row) => (
+                    <div
+                      key={row.category}
+                      className="bg-slate-950/80 border border-slate-800 rounded p-2.5 space-y-1"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-1.5">
+                        <span className="font-mono text-[10.5px] font-semibold text-slate-100">
+                          {row.category}
+                        </span>
+                        <span
+                          className={`px-1.5 py-0.5 rounded border font-mono text-[9.5px] whitespace-nowrap ${
+                            row.status_code === 'V'
+                              ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/35'
+                              : row.status_code === 'R'
+                                ? 'bg-sky-500/15 text-sky-300 border-sky-500/35'
+                                : 'bg-rose-500/15 text-rose-300 border-rose-500/35'
+                          }`}
+                        >
+                          {row.status}
+                        </span>
+                      </div>
+                      <p className="text-[10.5px] text-slate-300 leading-relaxed [overflow-wrap:anywhere]">
+                        {row.components}
+                      </p>
+                      <p className="text-[10px] text-slate-400 leading-relaxed [overflow-wrap:anywhere]">
+                        {row.formal_justification}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="space-y-1.5">
+                <div className="font-mono text-[10.5px] font-semibold text-amber-200">
+                  Leyes estructurales de las 8 tarjetas triádicas 3×3 (§5.1)
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                  {erb.integral_audit_report.matrix_8x3x3_structural_laws.map((item) => (
+                    <div
+                      key={item.law}
+                      className="bg-slate-950/75 border border-slate-800 rounded p-2.5 space-y-1"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-1">
+                        <span className="font-mono text-[10.5px] font-semibold text-amber-300">
+                          {item.law}
+                        </span>
+                        <span className="px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/35 font-mono text-[9.5px] text-emerald-300 whitespace-nowrap">
+                          {item.status}
+                        </span>
+                      </div>
+                      <p className="text-[10.5px] text-slate-300 leading-relaxed [overflow-wrap:anywhere]">
+                        {item.behavior}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-2.5">
+                <div className="bg-slate-950/75 border border-slate-800 rounded p-2.5 space-y-1.5">
+                  <div className="font-mono text-[10.5px] font-semibold text-violet-300">
+                    Fe de Erratas del PDF resuelta (E-1 a E-10 · §6.2)
+                  </div>
+                  <div className="space-y-1.5">
+                    {erb.integral_audit_report.errata_e1_to_e10.map((err) => (
+                      <div
+                        key={err.id}
+                        className="bg-slate-900/75 border border-slate-800 rounded px-2 py-1.5 space-y-0.5"
+                      >
+                        <div className="font-mono text-[10px] font-semibold text-violet-200">
+                          {err.id} · {err.topic}
+                        </div>
+                        <p className="text-[10px] text-slate-300 leading-relaxed [overflow-wrap:anywhere]">
+                          {err.resolution}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="bg-slate-950/75 border border-slate-800 rounded p-2.5 space-y-1.5">
+                  <div className="font-mono text-[10.5px] font-semibold text-cyan-300">
+                    Reconciliación técnica con el motor vivo
+                  </div>
+                  <div className="space-y-1.5">
+                    {erb.integral_audit_report.technical_reconciliations.map((rec) => (
+                      <div
+                        key={rec.id}
+                        className="bg-slate-900/75 border border-slate-800 rounded px-2 py-1.5 space-y-0.5"
+                      >
+                        <div className="font-mono text-[10px] font-semibold text-cyan-200">
+                          {rec.id} · {rec.pdf_reference}
+                        </div>
+                        <p className="text-[10px] text-slate-400 leading-relaxed [overflow-wrap:anywhere]">
+                          {rec.live_codebase_state}
+                        </p>
+                        <p className="text-[10px] text-emerald-300 leading-relaxed [overflow-wrap:anywhere]">
+                          {rec.resolution}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <p className="text-[11px] text-emerald-100 font-medium leading-relaxed">
+                {erb.integral_audit_report.final_verdict}
+              </p>
+            </div>
+          )}
 
           {erb.academic_dictamen && (
             <div

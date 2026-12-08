@@ -311,6 +311,7 @@ interface TesseractResponse {
     positionPaperPdfPath?: string;
     ontologicalDictamenPdfPath?: string;
     academicDictamenPdfPath?: string;
+    technicalAuditReportPdfPath?: string;
     tcdAuditedSourcePath?: string;
     priorRestoredPdfPath?: string;
     priorCanonicalPdfPath?: string;
@@ -1518,6 +1519,18 @@ export default function App() {
                   >
                     <FileText className="w-3 h-3" />
                     Dictamen Académico (PDF)
+                  </a>
+                )}
+                {tesseractData.instruction.technicalAuditReportPdfPath && (
+                  <a
+                    href={tesseractData.instruction.technicalAuditReportPdfPath}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded border bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-200 border-emerald-400/40 font-semibold transition"
+                    title="Informe de Auditoría Técnica e Integral: Sistema IOM v1.10.0 y TCD (7 dic 2026 · 9 pp.)"
+                  >
+                    <FileText className="w-3 h-3" />
+                    Informe Integral (PDF · 7 dic)
                   </a>
                 )}
                 {tesseractData.instruction.tcdAuditedSourcePath && (

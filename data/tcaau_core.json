@@ -5,7 +5,7 @@
     "subtitle": "IOM como construcción formal de la unidad informativa: vacío y universo, espejo, prisión y libertad, y autonomía absoluta como colmena sin exterior.",
     "author": "Luis Rey García Figueroa",
     "framework": "IOM — construcción formal de la unidad informativa",
-    "edition_label": "Texto canónico revisado · TCD Edición integrada v1.10.0 · Actualización matriz 8×(3×3) (7 dic 2026 · IMG_20261207_144142_778e4253.jpg: torsor (Z₂)³ con perspectivas y vectores) + Actualización general (diagrama bilateral 16×2 R-B-B-R, cubos duales ⧠ / ⿻ y código de 4 colores · 5–6 dic 2026) + rectificaciones R-1..R-16 · C-1 · T0–T4 · Figura 3 (2×4 LR) · Diciembre de 2026",
+    "edition_label": "Texto canónico revisado · TCD Edición integrada v1.10.0 · Informe de Auditoría Técnica e Integral (7 dic 2026 · 2a47a3f1.pdf · [V]/[R]/[C]) + Actualización matriz 8×(3×3) (7 dic 2026 · IMG_20261207_144142_778e4253.jpg) + Actualización general (diagrama bilateral 16×2 R-B-B-R, cubos duales ⧠ / ⿻ y código de 4 colores · 5–6 dic 2026) + rectificaciones R-1..R-16 · C-1 · T0–T4 · Figura 3 (2×4 LR) · Diciembre de 2026",
     "date": "2026-12-07",
     "reference_url": "https://iom-studio-1.ai.studio",
     "canonical_pdf_path": "/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf",
@@ -25,6 +25,8 @@
     "ontological_dictamen_workspace_path": "public/assets/aistudio/DICTAMEN_DE_VERIFICACI_N_ONTOL_GICA-_EVALUACI_N_DE_FORMALIZACI_N__INVARIANCIA_Y_TRAZABILIDAD_EJECUTABLE_DEL_SISTEMA_TCD-TCAAU_77b9be4e.pdf",
     "academic_dictamen_pdf_path": "/assets/aistudio/DICTAMEN_ACAD_MICO_Y_EVALUACI_N_CR_TICA_DEL_PROGRAMA_DE_INVESTIGACI_N_TCD__IOM_V1.10.0__241cd8f5.pdf",
     "academic_dictamen_workspace_path": "public/assets/aistudio/DICTAMEN_ACAD_MICO_Y_EVALUACI_N_CR_TICA_DEL_PROGRAMA_DE_INVESTIGACI_N_TCD__IOM_V1.10.0__241cd8f5.pdf",
+    "technical_audit_report_pdf_path": "/assets/aistudio/INFORME_DE_AUDITOR_A_T_CNICA_E_INTEGRAL-_SISTEMA_IOM_v1.10.0_Y_TEOR_A_DE_LA_CLAUSURA_DISTINCIONAL__TCD__2a47a3f1.pdf",
+    "technical_audit_report_workspace_path": "public/assets/aistudio/INFORME_DE_AUDITOR_A_T_CNICA_E_INTEGRAL-_SISTEMA_IOM_v1.10.0_Y_TEOR_A_DE_LA_CLAUSURA_DISTINCIONAL__TCD__2a47a3f1.pdf",
     "prior_restored_pdf_path": "/assets/aistudio/PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf",
     "prior_canonical_pdf_path": "/assets/aistudio/Teor_a_completa_TCAAU_416a7cc5.pdf",
     "prior_lrgf13_pdf_path": "/assets/aistudio/teoria-completa-tcaau__2__47bdc33d.pdf",
@@ -41,8 +43,8 @@
     "tcd_audited_source_workspace_path": "public/assets/aistudio/TCD_533bc746.txt",
     "prior_tcd_audited_source_path": "/assets/aistudio/Paste_December_02__2026_-_4_54PM_5d874758",
     "prior_tcd_audited_source_workspace_path": "public/assets/aistudio/Paste_December_02__2026_-_4_54PM_5d874758",
-    "tcd_edition_version": "TCD Edición integrada v1.10.0 · Actualización matriz 8×(3×3) (7 dic) + Actualización general (5–6 dic) + dieciséis rectificaciones (R-1..R-16 · C-1 · T0–T4)",
-    "canon_structure": "Un solo canon en dos estratos (Núcleo canónico integrado con acción de G §11.1, creation_rules §11.2, trazabilidad §11.3 e invariancia/κ §11.4 + Canon ampliado R1–R8, D12–D13; Actualización 7 dic 2026 [IMG_20261207_144142_778e4253.jpg]: síntesis unificada en 8 bloques matriciales 3×3 M1–M8 entre los dos cubos duales {4,3,3} [sup ⧠/⿻, inf ⿻/⧠] formando un torsor exacto (Z₂)³ con acoplamiento ⧠↔involución↔{materia,real} y ⿻↔evolución↔{vacío,virtual} + perspectivas individualidad/totalidad; Actualización general 5–6 dic 2026 [1796507028106_21cb82f4.png · previo IO_c803d324.png · Edición de la tabla actualizada 1f44ae1d.pdf (6 dic) + sitio HTML compañero 5161916a.html + borrador cromático previo 6b9dbf46.pdf (5 dic), auditados R-11..R-16 en docs/AUDITORIA_EDICION_TABLA_20261205.md · docs/tcd_dos_lineas.tex]: 16 filas bilaterales × 2 columnas = 32 trazas [16 ⧠ + 16 ⿻, 16 + + 16 −, 8 recta + 8 bucle] con ritmo uniforme R-B-B-R en B1–B4, cubos duales {4,3,3} sup/inf, código cromático exacto de 4 colores [Prop. 5.2 / R-14] y 4 órbitas libres de tamaño 4 bajo (Z₂)², reflejo, formato canónico C-1 §9.1, protocolo T0–T4 Apéndice B y rectificaciones R-1..R-16), acompañado de la Edición de las dos líneas (3d434406), lámina mixta 2×4 Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png, Figura 3 p. 15 LR_e59ef9ae.jpg, Especificación Técnica IOM v1.10.0/TCD, Documento de Posición, Dictamen de Verificación Ontológica y Dictamen Académico; variantes anteriores conservadas en §7.6.5 y §7.7), más Parte III (Ideas I1–I8 y registro histórico de líneas canceladas: T12 y P1–P7) y Análisis final (materia = vacío)."
+    "tcd_edition_version": "TCD Edición integrada v1.10.0 · Informe de Auditoría Integral (7 dic) + Actualización matriz 8×(3×3) (7 dic) + Actualización general (5–6 dic) + R-1..R-16 · C-1 · T0–T4 · [V]/[R]/[C]",
+    "canon_structure": "Un solo canon en dos estratos (Núcleo canónico integrado con acción de G §11.1, creation_rules §11.2, trazabilidad §11.3 e invariancia/κ §11.4 + Canon ampliado R1–R8, D12–D13; Informe de Auditoría Técnica e Integral 7 dic 2026 [2a47a3f1.pdf · 9 pp.]: cuadro operacional definitivo [V]/[R]/[C], leyes estructurales de las 8 tarjetas triádicas 3×3 §5.1, fe de erratas E-1..E-10 y cierre definitivo de líneas pendientes; Actualización 7 dic 2026 [IMG_20261207_144142_778e4253.jpg]: síntesis unificada en 8 bloques matriciales 3×3 M1–M8 entre los dos cubos duales {4,3,3} [sup ⧠/⿻, inf ⿻/⧠] formando un torsor exacto (Z₂)³ con acoplamiento ⧠↔involución↔{materia,real} y ⿻↔evolución↔{vacío,virtual} + perspectivas individualidad/totalidad; Actualización general 5–6 dic 2026 [1796507028106_21cb82f4.png · previo IO_c803d324.png · Edición de la tabla actualizada 1f44ae1d.pdf (6 dic) + sitio HTML compañero 5161916a.html + borrador cromático previo 6b9dbf46.pdf (5 dic), auditados R-11..R-16 en docs/AUDITORIA_EDICION_TABLA_20261205.md · docs/tcd_dos_lineas.tex]: 16 filas bilaterales × 2 columnas = 32 trazas [16 ⧠ + 16 ⿻, 16 + + 16 −, 8 recta + 8 bucle] con ritmo uniforme R-B-B-R en B1–B4, cubos duales {4,3,3} sup/inf, código cromático exacto de 4 colores [Prop. 5.2 / R-14] y 4 órbitas libres de tamaño 4 bajo (Z₂)², reflejo, formato canónico C-1 §9.1, protocolo T0–T4 Apéndice B y rectificaciones R-1..R-16), acompañado de la Edición de las dos líneas (3d434406), lámina mixta 2×4 Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png, Figura 3 p. 15 LR_e59ef9ae.jpg, Especificación Técnica IOM v1.10.0/TCD, Documento de Posición, Dictamen de Verificación Ontológica, Dictamen Académico e Informe de Auditoría Técnica e Integral; variantes anteriores conservadas en §7.6.5 y §7.7), más Parte III (Ideas I1–I8 y registro histórico de líneas canceladas: T12 y P1–P7) y Análisis final (materia = vacío)."
   },
   "core_thesis": {
     "central_thesis": "Solo el vacío puede crear vacío y solo el universo puede crear universo — y ambos se sostienen precisamente porque no lo logran. Cuando la creación se consuma, lo que aparece no es lo nombrado: es el otro, describiéndose a sí mismo con el nombre de uno.",
@@ -1485,6 +1487,12 @@
         "title": "Actualización matriz 8 × (3×3) (7 dic 2026 · IMG_20261207_144142_778e4253.jpg: torsor (Z₂)³ con perspectivas individualidad/totalidad, vectores involución/evolución y cubos duales sup/inf)",
         "pdf_path": "/assets/aistudio/IMG_20261207_144142_778e4253.jpg",
         "workspace_path": "public/assets/aistudio/IMG_20261207_144142_778e4253.jpg"
+      },
+      {
+        "id": "INFORME_AUDITORIA_INTEGRAL_IOM_V1_10_0_TCD",
+        "title": "INFORME DE AUDITORÍA TÉCNICA E INTEGRAL: SISTEMA IOM v1.10.0 Y TEORÍA DE LA CLAUSURA DISTINCIONAL (TCD) (7 dic 2026 · 9 pp., protocolo T0–T4, leyes 8×(3×3) §5.1, fe de erratas E-1..E-10 y cuadro [V]/[R]/[C])",
+        "pdf_path": "/assets/aistudio/INFORME_DE_AUDITOR_A_T_CNICA_E_INTEGRAL-_SISTEMA_IOM_v1.10.0_Y_TEOR_A_DE_LA_CLAUSURA_DISTINCIONAL__TCD__2a47a3f1.pdf",
+        "workspace_path": "public/assets/aistudio/INFORME_DE_AUDITOR_A_T_CNICA_E_INTEGRAL-_SISTEMA_IOM_v1.10.0_Y_TEOR_A_DE_LA_CLAUSURA_DISTINCIONAL__TCD__2a47a3f1.pdf"
       }
     ],
     "epistemic_firewall_rule": {
@@ -1804,9 +1812,9 @@
         },
         {
           "id": "DICT-3",
-          "title": "Veredicto Temperado: Inventario [V] y Líneas [A] Canceladas",
-          "status": "INVENTARIO CERRADO [V] · LÍNEAS [A] CANCELADAS",
-          "summary": "Acuerdo inter-anotador κ = 0,6871 (Fleiss, 14 ítems, A1/A2/A3 [R]) indica acuerdo sustancial de muestra, no univocidad absoluta (R-5). La clausura demostrada [V] es la del inventario; todas las líneas de investigación pendientes (T12, P1–P7, 16↔8 y anclaje histórico adicional R-10) han sido formalmente canceladas (R-9)."
+          "title": "Veredicto Operacional Definitivo: Inventario [V], Métrica [R] y Programa [C] Cancelado",
+          "status": "INVENTARIO [V] · MÉTRICA [R] · LÍNEAS CANCELADAS [C]",
+          "summary": "Acuerdo inter-anotador κ = 0,6871 (Fleiss, 14 ítems, A1/A2/A3 [R]) indica acuerdo sustancial de muestra, no univocidad absoluta (R-5). Según el Informe de Auditoría Técnica e Integral (7 dic 2026, §6.3), el núcleo combinatorio queda VERIFICADO [V], la trazabilidad y métricas quedan REPORTADAS [R], y todas las líneas de investigación pendientes (T12/P1, P2–P7, 16↔8 y anclaje histórico adicional R-10) quedan formalmente CANCELADAS [C]."
         }
       ],
       "audit_rectifications_r1_r10": [
@@ -1948,12 +1956,12 @@
         "what_protocol_does_not_close": "Todas las líneas de investigación pendientes (T12/P1, formalización axiomática de R8/P6, P2–P5, P7, 16↔8 y el anclaje histórico adicional de R-10) han sido canceladas. El protocolo T0–T4 verifica íntegramente el inventario vigente y su reconteo [V]/[R] (R-9)."
       },
       "audited_synthesis_v1_10": {
-        "verified_here_V": "Consistencia del inventario (78/390, 13×6×5), mediación obligatoria (Teorema 3), invariancia ⟨φ,μ,ι⟩ ≅ (Z2)³ de la partición 78+104+208, torsor de 8 configuraciones T1–T8, descomposición de las 16 celdas (polaridad fija, d global local a bloque, s parcial, dos torsores portadores), conjugaciones α/β y ciclo de cuatro + quiasmo R8.",
-        "reported_R": "Huella a58d6c8e...1693e anclada en src/iomEngine.ts (JSON.stringify de buildOnce(spec)), huella C-1 debae19a...43ac, referente histórico externo archivado 78c241...e43d2 (R-10 cerrado), acuerdo Fleiss κ = 0.6871 (14 ítems, A1/A2/A3) y tasas experimentales 390/390 y 389/390.",
-        "open_A": "0 líneas de investigación pendientes (canceladas: Teorema T12 [Dep → Eq], programa P1–P7, identificación canónica 16 ↔ 8 y seguimiento histórico R-10).",
-        "closing_statement": "El dictamen de «ontología operacional cerrada» se sostiene en el nivel del inventario recontable [V]; todas las líneas de investigación pendientes [A] (clausura categórica T12, P1–P7, 16 ↔ 8 y seguimiento R-10) quedan formalmente canceladas."
+        "verified_here_V": "Consistencia del inventario (78 nodos, 390 candidatos = 78+104+208, 13×6×5), mediación obligatoria (Teorema 3: 104/104), invariancia H = ⟨φ,μ,ι⟩ ≅ (Z₂)³ (390/390), torsor G sobre T1–T8, 16 celdas T4, quiasmo/ciclo R8 y las 5 leyes estructurales de las 8 tarjetas triádicas 3×3 (§5.1).",
+        "reported_R": "Protocolo T0–T4 (T1 trazabilidad C-1 local, T3 Fleiss κ = 0,6871 sobre 14 ítems y A1/A2/A3), huella C-1 debae19a...43ac, huella a58d6c8e...1693e anclada en src/iomEngine.ts (JSON.stringify de buildOnce(spec)), referentes históricos archivados (78c241...e43d2, snapshots 334965f8.../6f34ce3e... · R-10) y tasas de control negativo 390/390 y 389/390.",
+        "open_A": "CANCELADO [C] (7 dic 2026 · §6.3): 0 líneas de investigación pendientes (canceladas: conjetura categórica T12/P1, formalización R8/P6, P2–P5, P7, correspondencia 16↔8 y anclaje histórico externo R-10).",
+        "closing_statement": "Conforme al cuadro operacional [V]/[R]/[C] del Informe de Auditoría Técnica e Integral (7 dic 2026, §6.3), el núcleo combinatorio y proyectivo queda VERIFICADO [V], las métricas y huellas locales quedan REPORTADAS [R], y todas las líneas de investigación pendientes quedan CANCELADAS [C] sin continuidad pendiente."
       },
-      "final_verdict": "ONTOLOGÍA OPERACIONAL CERRADA en el nivel del inventario recontable [V] (78 nodos, 390 candidatos intra-tríada, mediación obligatoria, invariancia (Z2)³, torsor T1–T8, 16 celdas T4 y quiasmo/ciclo R8), con formato canónico C-1 y protocolo T0–T4; todas las líneas de investigación pendientes [A] (T12, P1–P7, 16 ↔ 8 y seguimiento histórico R-10) quedan canceladas."
+      "final_verdict": "SISTEMA VERIFICADO [V] / MÉTRICA REPORTADA [R] / PROGRAMA CANCELADO [C] al 7 de diciembre de 2026: núcleo combinatorio cerrado (78 nodos, 390 candidatos intra-tríada, Teorema 3 104/104, invariancia (Z₂)³, torsor T1–T8, 16 celdas T4, 8 tarjetas 3×3 §5.1 y quiasmo/ciclo R8), formato canónico C-1 y protocolo T0–T4; 0 líneas activas pendientes."
     },
     "academic_dictamen": {
       "title": "DICTAMEN ACADÉMICO Y EVALUACIÓN CRÍTICA DEL PROGRAMA DE INVESTIGACIÓN TCD (IOM V1.10.0)",
@@ -1986,6 +1994,130 @@
           "mandate": "Directiva cancelada como línea de investigación abierta: se cancela P7 / D15 y EXP-E queda segregado de forma permanente fuera del núcleo canónico."
         }
       ]
+    },
+    "integral_audit_report": {
+      "title": "INFORME DE AUDITORÍA TÉCNICA E INTEGRAL: SISTEMA IOM v1.10.0 Y TEORÍA DE LA CLAUSURA DISTINCIONAL (TCD)",
+      "pdf_path": "/assets/aistudio/INFORME_DE_AUDITOR_A_T_CNICA_E_INTEGRAL-_SISTEMA_IOM_v1.10.0_Y_TEOR_A_DE_LA_CLAUSURA_DISTINCIONAL__TCD__2a47a3f1.pdf",
+      "workspace_path": "public/assets/aistudio/INFORME_DE_AUDITOR_A_T_CNICA_E_INTEGRAL-_SISTEMA_IOM_v1.10.0_Y_TEOR_A_DE_LA_CLAUSURA_DISTINCIONAL__TCD__2a47a3f1.pdf",
+      "cutoff_date": "2026-12-07",
+      "pages": 9,
+      "constitution_chain": [
+        "vacío informativo",
+        "distinción",
+        "relación",
+        "integración",
+        "transformación",
+        "unidad informativa autocontenida"
+      ],
+      "operational_status_matrix": [
+        {
+          "category": "Inventario y Núcleo Combinatorio",
+          "components": "78 nodos, 390 candidatos, creation_rules, Teorema 3 (104/104), grupo H ≅ (Z₂)³ y 5 leyes 8×(3×3) (§5.1)",
+          "status": "VERIFICADO V",
+          "status_code": "V",
+          "formal_justification": "Consistencia comprobada por re-conteo determinista e invariancia exacta 390/390 bajo (Z₂)³."
+        },
+        {
+          "category": "Métrica de Verificación y Huellas",
+          "components": "Protocolo T0–T4, huellas C-1 locales, κ de Fleiss (0,6871 sobre 3 anotadores y 14 ítems)",
+          "status": "REPORTADO R",
+          "status_code": "R",
+          "formal_justification": "Acuerdo sustancial e idempotencia local C-1 probada en doble pasada; huellas históricas externas no re-ejecutadas (R-10)."
+        },
+        {
+          "category": "Programa de Investigación y Líneas Pendientes",
+          "components": "Conjetura T12 (P1), formalización R8 (P6), P2–P5, P7, correspondencia 16 ↔ 8 y anclaje externo R-10",
+          "status": "CANCELADO C",
+          "status_code": "C",
+          "formal_justification": "Cierre definitivo por cancelación formal el 7 de diciembre de 2026; sin líneas activas ni continuidad pendiente."
+        }
+      ],
+      "matrix_8x3x3_structural_laws": [
+        {
+          "law": "Fase ↔ Cubo ↔ Dominio",
+          "behavior": "Involución siempre cubo continuo (⧠) + {materia, real}; Evolución siempre cubo punteado/superpuesto (⿻) + {vacío, virtual}.",
+          "status": "Verificado V"
+        },
+        {
+          "law": "Tipo de Línea ↔ Dominio",
+          "behavior": "Recta (→ / ←) exclusivamente en {materia, vacío}; Bucle (⟳ / ⟲) exclusivamente en {real, virtual}.",
+          "status": "Verificado V"
+        },
+        {
+          "law": "Familia ↔ Sentido",
+          "behavior": "Cosmológico {universo, cuerpo} siempre hacia adelante (→ / ⟳); Tecnológico {internet, IA} siempre hacia atrás (← / ⟲).",
+          "status": "Verificado V"
+        },
+        {
+          "law": "Espejo Central (k ↔ k+4)",
+          "behavior": "Conserva par ordenado y flecha; invierte cubo (⧠ ↔ ⿻), fase, dominio, orden vertical y posición horizontal.",
+          "status": "Verificado V"
+        },
+        {
+          "law": "Quiasmo R8",
+          "behavior": "Cruce exacto de estilo arriba/abajo: cada dominio aparece exactamente 2 veces en el sistema y cierra internet → universo → IA → cuerpo → internet.",
+          "status": "Verificado V"
+        }
+      ],
+      "errata_e1_to_e10": [
+        {
+          "id": "E-1",
+          "topic": "Desincronización Figura 2 p. 13 y tabla p. 14",
+          "resolution": "Resuelto: rige la lámina bilateral 1796507028106_21cb82f4.png en ritmo uniforme R-B-B-R (recta/bucle/bucle/recta) frente a la tabla rota de p. 14 (R-11..R-13)."
+        },
+        {
+          "id": "E-2",
+          "topic": "Confusión entre reflexión y traslación de filas",
+          "resolution": "Resuelto: se separa explícitamente el reflejo vertical de celda de las involuciones espejo central (k ↔ 17−k), d_P y d_D."
+        },
+        {
+          "id": "E-3",
+          "topic": "Error de tipo algebraico entre G y H",
+          "resolution": "Resuelto: G = ⟨σ, τ, ρ⟩ ≅ (Z₂)³ actúa libre y transitivamente sobre las 8 configuraciones T1–T8, mientras H = ⟨φ, μ, ι⟩ ≅ (Z₂)³ actúa sobre los 390 candidatos."
+        },
+        {
+          "id": "E-5",
+          "topic": "Conteo erróneo previo de «13 nodos de centro»",
+          "resolution": "Resuelto: son 13 pares no ordenados de centro (P₁ ↔ P₁), que suman exactamente 26 nodos discretos (13 adv + 13 ret) y 26 candidatos dirigidos mirrorOf."
+        },
+        {
+          "id": "E-6",
+          "topic": "Desfase de numeración en el índice del PDF",
+          "resolution": "Resuelto: re-indexación coherente de secciones y apéndices dentro de la edición integrada v1.10.0."
+        },
+        {
+          "id": "E-8",
+          "topic": "Inversión marcado / no-marcado en Spencer-Brown",
+          "resolution": "Resuelto: corrección terminológica de la cita de Laws of Form preservando el cortafuegos epistemológico (§6.1) y el alcance completo E-1..E-10."
+        }
+      ],
+      "technical_reconciliations": [
+        {
+          "id": "REC-HASH",
+          "pdf_reference": "§4.3: hash de snapshot estático 334965f8... y digest C-1 estático 6f34ce3e... junto a referentes históricos 78c241d0... y a58d6c8e...",
+          "live_codebase_state": "En el motor vivo, src/canonicalC1.ts calcula el digest canónico determinista del inventario (debae19a...43ac), src/iomEngine.ts ancla a58d6c8e...1693e (buildOnce(spec)), src/tcaauCore.ts valida c1CorePass1Hash = c1CorePass2Hash en vivo y MANIFEST.sha256 verifica cada artefacto del repositorio.",
+          "resolution": "Los prefijos 334965f8... y 6f34ce3e... corresponden al snapshot estático fechado del documento (§4.3); en la aplicación viva rigen debae19a...43ac, a58d6c8e...1693e y la verificación C-1 ejecutada en tiempo real más MANIFEST.sha256."
+        },
+        {
+          "id": "REC-STAB",
+          "pdf_reference": "§3.2 / §4.2: estabilizador {e, φι} para los 26 candidatos de centro y caída a 389/390 ante corrupción de 1 arista.",
+          "live_codebase_state": "En src/protocolT0T4.ts, el grupo completo H = ⟨φ, μ, ι⟩ tiene estabilizador de orden 4 {e, μ, φι, φμι} en centro (pues μ(1)=2−1=1) cuya restricción a ⟨φ, ι⟩ es {e, φι}; una corrupción de 1 arista da 389/390 en T2b y 382/390 en T2a (órbita de tamaño 8).",
+          "resolution": "Ambas formulaciones son matemáticamente consistentes: {e, φι} es el subgrupo estabilizador en ⟨φ, ι⟩, mientras {e, μ, φι, φμι} es el estabilizador completo en H = ⟨φ, μ, ι⟩ (ya documentado en docs/tcd_dos_lineas.tex)."
+        },
+        {
+          "id": "REC-ORBITS",
+          "pdf_reference": "§4.1 (R-2): órbitas históricas ⟨d, s⟩ U={1,4,14,15} e I={2,3,13,16} frente a las órbitas R-B-B-R vigentes.",
+          "live_codebase_state": "Sobre la lámina bilateral vigente (1796507028106_21cb82f4.png), R-11..R-15 establecen 4 órbitas libres de tamaño 4: portadores ⟨h, d_P⟩ {1,2,13,14} y {3,4,15,16} y dominios ⟨h, d_D⟩ {5,8,9,12} y {6,7,10,11}.",
+          "resolution": "Se conservan U/I como registro histórico de la numeración previa (R-2 / 6b9dbf46.pdf) y rigen ⟨h, d_P⟩ / ⟨h, d_D⟩ en el diagrama R-B-B-R activo."
+        },
+        {
+          "id": "REC-STATUS",
+          "pdf_reference": "§6.3: etiqueta operacional CANCELADO C (en lugar de la antigua etiqueta A / abierto) junto a VERIFICADO V y REPORTADO R.",
+          "live_codebase_state": "El esquema JSON tcaau_core.schema.json conserva la clave técnica audited_synthesis_v1_10.open_A por compatibilidad retroactiva, ya poblada con «CANCELADO [C] · 0 líneas pendientes», y tanto research_program como academic_dictamen y T12 están marcados como cancelados.",
+          "resolution": "La interfaz visual y la documentación adoptan la notación [V] / [R] / [C] del Informe (7 dic 2026) preservando la clave JSON existente."
+        }
+      ],
+      "final_verdict": "Con fecha de corte al 7 de diciembre de 2026, el núcleo combinatorio y las 5 leyes 8×(3×3) (§5.1) quedan VERIFICADOS [V], el protocolo T0–T4 y las huellas C-1 locales quedan REPORTADOS [R], y el 100% de las líneas de investigación pendientes (P1–P7, T12, formalización R8, 16↔8 y anclaje R-10) quedan CANCELADAS [C] sin continuidad pendiente."
     }
   }
 }

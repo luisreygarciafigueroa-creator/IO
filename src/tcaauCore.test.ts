@@ -34,6 +34,10 @@ test('tcaauCore extracts complete canonical formal core (A1–A8, D10–D13, Cor
     '/assets/aistudio/DICTAMEN_ACAD_MICO_Y_EVALUACI_N_CR_TICA_DEL_PROGRAMA_DE_INVESTIGACI_N_TCD__IOM_V1.10.0__241cd8f5.pdf'
   );
   assert.equal(
+    core.canonical_edition.technical_audit_report_pdf_path,
+    '/assets/aistudio/INFORME_DE_AUDITOR_A_T_CNICA_E_INTEGRAL-_SISTEMA_IOM_v1.10.0_Y_TEOR_A_DE_LA_CLAUSURA_DISTINCIONAL__TCD__2a47a3f1.pdf'
+  );
+  assert.equal(
     core.canonical_edition.prior_restored_pdf_path,
     '/assets/aistudio/PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf'
   );
@@ -99,6 +103,10 @@ test('tcaauCore extracts complete canonical formal core (A1–A8, D10–D13, Cor
   );
   assert.equal(
     fs.existsSync(path.join(process.cwd(), core.canonical_edition.academic_dictamen_workspace_path!)),
+    true
+  );
+  assert.equal(
+    fs.existsSync(path.join(process.cwd(), core.canonical_edition.technical_audit_report_workspace_path!)),
     true
   );
   assert.equal(
@@ -322,12 +330,14 @@ test('verifyTcaauCore confirms live agreement with iomEngine 78/390/39(26+13) an
   assert.equal(v.resonancesAndBordersVerified.positionPaperPdfExists, true);
   assert.equal(v.resonancesAndBordersVerified.ontologicalDictamenPdfExists, true);
   assert.equal(v.resonancesAndBordersVerified.academicDictamenPdfExists, true);
+  assert.equal(v.resonancesAndBordersVerified.technicalAuditReportPdfExists, true);
   assert.equal(v.resonancesAndBordersVerified.tableEditionPdfExists, true);
   assert.equal(v.resonancesAndBordersVerified.priorTableEditionPdfExists, true);
   assert.equal(v.resonancesAndBordersVerified.companionHtmlSiteExists, true);
   assert.equal(v.resonancesAndBordersVerified.r11ToR16Count, 6);
   assert.equal(v.resonancesAndBordersVerified.dictamenVerified, true);
   assert.equal(v.resonancesAndBordersVerified.academicDictamenVerified, true);
+  assert.equal(v.resonancesAndBordersVerified.integralAuditReportVerified, true);
   assert.equal(v.resonancesAndBordersVerified.verified, true);
   assert.equal(v.protocolT0T4.allPassed, true);
   assert.deepEqual(snapshot.core.combinatorial_inventory.tesseract_group.coordinates_z2_3, [
@@ -340,7 +350,18 @@ test('verifyTcaauCore confirms live agreement with iomEngine 78/390/39(26+13) an
     { cell: 'T7', coordinates: [1, 1, 1] },
     { cell: 'T8', coordinates: [0, 1, 0] },
   ]);
-  assert.equal(snapshot.core.external_resonances_and_borders.source_documents.length, 10);
+  assert.equal(snapshot.core.external_resonances_and_borders.source_documents.length, 11);
+  const integralReport = snapshot.core.external_resonances_and_borders.integral_audit_report;
+  assert.ok(integralReport);
+  assert.equal(integralReport.pages, 9);
+  assert.equal(integralReport.cutoff_date, '2026-12-07');
+  assert.deepEqual(
+    integralReport.operational_status_matrix.map((row) => row.status_code),
+    ['V', 'R', 'C']
+  );
+  assert.equal(integralReport.matrix_8x3x3_structural_laws.length, 5);
+  assert.ok(integralReport.errata_e1_to_e10.length >= 6);
+  assert.ok(integralReport.technical_reconciliations.length >= 4);
   assert.equal(
     snapshot.core.external_resonances_and_borders.academic_dictamen?.final_directives.length,
     3

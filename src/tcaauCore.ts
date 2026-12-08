@@ -119,6 +119,8 @@ export interface TcaauCoreDocument {
     ontological_dictamen_workspace_path: string;
     academic_dictamen_pdf_path?: string;
     academic_dictamen_workspace_path?: string;
+    technical_audit_report_pdf_path?: string;
+    technical_audit_report_workspace_path?: string;
     prior_restored_pdf_path?: string;
     prior_canonical_pdf_path?: string;
     prior_lrgf13_pdf_path?: string;
@@ -752,6 +754,38 @@ export interface TcaauCoreDocument {
         mandate: string;
       }>;
     };
+    integral_audit_report?: {
+      title: string;
+      pdf_path: string;
+      workspace_path: string;
+      cutoff_date: string;
+      pages: number;
+      constitution_chain: string[];
+      operational_status_matrix: Array<{
+        category: string;
+        components: string;
+        status: string;
+        status_code: 'V' | 'R' | 'C';
+        formal_justification: string;
+      }>;
+      matrix_8x3x3_structural_laws: Array<{
+        law: string;
+        behavior: string;
+        status: string;
+      }>;
+      errata_e1_to_e10: Array<{
+        id: string;
+        topic: string;
+        resolution: string;
+      }>;
+      technical_reconciliations: Array<{
+        id: string;
+        pdf_reference: string;
+        live_codebase_state: string;
+        resolution: string;
+      }>;
+      final_verdict: string;
+    };
   };
 }
 
@@ -859,12 +893,14 @@ export interface TcaauCoreVerification {
     positionPaperPdfExists: boolean;
     ontologicalDictamenPdfExists: boolean;
     academicDictamenPdfExists: boolean;
+    technicalAuditReportPdfExists: boolean;
     tableEditionPdfExists: boolean;
     priorTableEditionPdfExists: boolean;
     companionHtmlSiteExists: boolean;
     r11ToR16Count: number;
     dictamenVerified: boolean;
     academicDictamenVerified: boolean;
+    integralAuditReportVerified: boolean;
     verified: boolean;
   };
   protocolT0T4: T0T4ProtocolReport;
@@ -891,6 +927,7 @@ export interface TcaauCoreFilePresence {
   positionPaperPdf?: boolean;
   ontologicalDictamenPdf?: boolean;
   academicDictamenPdf?: boolean;
+  technicalAuditReportPdf?: boolean;
   tcdAuditedSource?: boolean;
   priorTcdAuditedSource?: boolean;
   matrixBlocksDiagram?: boolean;
@@ -1343,6 +1380,10 @@ export function verifyTcaauCore(
     ? (options.filePresence.academicDictamenPdf ?? Boolean(options.filePresence.canonicalPdf))
     : (!core.canonical_edition.academic_dictamen_workspace_path ||
         nodeFileExists(core.canonical_edition.academic_dictamen_workspace_path));
+  const technicalAuditReportPdfExists = options?.filePresence
+    ? (options.filePresence.technicalAuditReportPdf ?? Boolean(options.filePresence.canonicalPdf))
+    : (!core.canonical_edition.technical_audit_report_workspace_path ||
+        nodeFileExists(core.canonical_edition.technical_audit_report_workspace_path));
   const tableEditionPdfExists = options?.filePresence
     ? (options.filePresence.tableEditionPdf ?? Boolean(options.filePresence.canonicalPdf))
     : (!core.canonical_edition.table_edition_workspace_path ||
@@ -1373,6 +1414,7 @@ export function verifyTcaauCore(
       positionPaperPdfExists &&
       ontologicalDictamenPdfExists &&
       academicDictamenPdfExists &&
+      technicalAuditReportPdfExists &&
       tcdAuditedSourceExists &&
       priorTcdAuditedSourceExists
     : nodeFileExists(core.canonical_edition.canonical_pdf_workspace_path) &&
@@ -1383,6 +1425,7 @@ export function verifyTcaauCore(
       positionPaperPdfExists &&
       ontologicalDictamenPdfExists &&
       academicDictamenPdfExists &&
+      technicalAuditReportPdfExists &&
       tcdAuditedSourceExists &&
       priorTcdAuditedSourceExists &&
       (!core.canonical_edition.prior_restored_pdf_path ||
@@ -1564,6 +1607,19 @@ export function verifyTcaauCore(
     erb?.academic_dictamen?.final_directives?.length === 3 &&
       erb?.academic_dictamen?.methodological_note
   );
+  const report = erb?.integral_audit_report;
+  const integralAuditReportVerified = Boolean(
+    report &&
+      report.pages === 9 &&
+      report.cutoff_date === '2026-12-07' &&
+      report.constitution_chain.length === 6 &&
+      report.operational_status_matrix.length === 3 &&
+      report.operational_status_matrix.map((r) => r.status_code).join(',') === 'V,R,C' &&
+      report.matrix_8x3x3_structural_laws.length === 5 &&
+      report.errata_e1_to_e10.length >= 6 &&
+      report.technical_reconciliations.length >= 4 &&
+      report.final_verdict
+  );
 
   const resonancesAndBordersVerified = {
     resonancesCount,
@@ -1581,15 +1637,17 @@ export function verifyTcaauCore(
     positionPaperPdfExists,
     ontologicalDictamenPdfExists,
     academicDictamenPdfExists,
+    technicalAuditReportPdfExists,
     tableEditionPdfExists,
     priorTableEditionPdfExists,
     companionHtmlSiteExists,
     r11ToR16Count,
     dictamenVerified,
     academicDictamenVerified,
+    integralAuditReportVerified,
     verified: Boolean(
       erb &&
-        erb.source_documents?.length >= 10 &&
+        erb.source_documents?.length >= 11 &&
         firewallPresent &&
         circuitTotalSteps === 20 &&
         trajectoriesCount === 4 &&
@@ -1605,11 +1663,13 @@ export function verifyTcaauCore(
         positionPaperPdfExists &&
         ontologicalDictamenPdfExists &&
         academicDictamenPdfExists &&
+        technicalAuditReportPdfExists &&
         tableEditionPdfExists &&
         priorTableEditionPdfExists &&
         companionHtmlSiteExists &&
         dictamenVerified &&
         academicDictamenVerified &&
+        integralAuditReportVerified &&
         erb.audit_digests?.g_invariance_nominal === '390/390' &&
         erb.audit_digests?.g_invariance_negative_control === '389/390' &&
         erb.audit_digests?.fleiss_kappa === 0.6871
