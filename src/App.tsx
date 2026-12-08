@@ -303,6 +303,7 @@ interface TesseractResponse {
     analysisAssetPath?: string;
     monochromeAssetPath?: string;
     pdfPath?: string;
+    updatedCanonicalPdfPath?: string;
     canonicalPdfPath?: string;
     tableEditionPdfPath?: string;
     priorTableEditionPdfPath?: string;
@@ -772,16 +773,16 @@ export default function App() {
                 </span>
                 <a
                   href={
-                    tesseractData?.instruction.canonicalPdfPath ??
-                    '/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf'
+                    tesseractData?.instruction.updatedCanonicalPdfPath ??
+                    '/assets/aistudio/teoria-completa-tcaau_4be33a9d.pdf'
                   }
                   target="_blank"
                   rel="noreferrer"
-                  title="Teoría completa de la Creación Autónoma Absoluta del Universo — Edición de las dos líneas (1 de diciembre de 2026, Figura 2 pp. 13–14 y Figura 3 p. 15, 41 pp., PDF)"
+                  title="Teoría completa TCAAU — Edición canónica del 8 de diciembre de 2026 (4be33a9d.pdf, 41 pp.): Figura 2 principal Lámina 3×3 (p. 13), Figura 3 Tabla 5–6 dic (p. 15) y archivo §7.6.5 (p. 16)"
                   className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-mono rounded bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 border border-amber-400/40 transition"
                 >
                   <FileText className="w-3 h-3" />
-                  Texto canónico TCAAU (PDF)
+                  Texto canónico TCAAU (PDF · 8 dic)
                 </a>
               </div>
               <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-white mt-2">
@@ -1418,24 +1419,36 @@ export default function App() {
                     1 teseracto · {tesseractData.geometry.cubicCells} proyecciones (2 × 4)
                   </span>
                   <span className="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-                    Actualización 8×(3×3) (7 dic) · Fig. 2 (16×2) · Fig. 3 (2×4) · {allColorings.length} cromáticas ·{' '}
+                    Fig. 2: Lámina 3×3 (7–8 dic) · Fig. 3: Tabla (5–6 dic) · §7.6.5 (2×4) · {allColorings.length} cromáticas ·{' '}
                     {tesseractData.verification.totalRelations} transiciones
                   </span>
                 </div>
               </div>
 
               <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-mono">
-                <span className="text-slate-500 mr-1">Láminas fuente (32):</span>
+                <span className="text-slate-500 mr-1">Láminas fuente (33):</span>
+                {tesseractData.instruction.updatedCanonicalPdfPath && (
+                  <a
+                    href={tesseractData.instruction.updatedCanonicalPdfPath}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded border bg-amber-500/20 hover:bg-amber-500/30 text-amber-100 border-amber-400/60 font-semibold transition"
+                    title="Texto canónico actualizado (8 dic 2026, 41 pp., 4be33a9d.pdf): Figura 2 principal Lámina 3×3 (pp. 13–14, 17), Figura 3 Tabla 5–6 dic (p. 15), archivo §7.6.5 (p. 16) y cierre de P1–P7, T12 y 16↔8"
+                  >
+                    <FileText className="w-3 h-3" />
+                    Texto canónico TCAAU (PDF · 8 dic)
+                  </a>
+                )}
                 {tesseractData.instruction.canonicalPdfPath && (
                   <a
                     href={tesseractData.instruction.canonicalPdfPath}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded border bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 border-amber-400/40 font-semibold transition"
-                    title="Edición de las dos líneas (1 dic 2026, 41 pp.): Figura 2 (pp. 13–14, 16 celdas en 4 bloques + mixto Celdas A–H) y Figura 3 (p. 15, diagrama 2×4 LR del 28 nov 16:57)"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded border bg-slate-800/80 hover:bg-slate-700 text-amber-200 border-amber-400/30 transition"
+                    title="Edición previa de las dos líneas (1 dic 2026, 41 pp., archivada en §7.6.5)"
                   >
                     <FileText className="w-3 h-3" />
-                    Texto canónico TCAAU (PDF · 1 dic)
+                    Edición dos líneas (PDF · 1 dic)
                   </a>
                 )}
                 {tesseractData.instruction.tableEditionPdfPath && (
@@ -1612,9 +1625,9 @@ export default function App() {
                     target="_blank"
                     rel="noreferrer"
                     className="px-2 py-0.5 rounded border bg-violet-500/15 hover:bg-violet-500/25 text-violet-200 border-violet-400/50 font-semibold transition"
-                    title="Actualización (7 dic 2026): Matriz unificada 8 × (3×3) con cubos duales ⧠/⿻, perspectivas, vectores y torsor (Z₂)³"
+                    title="Figura 2 principal (7–8 dic 2026): Lámina 3×3 en 8 bloques triádicos con cubos duales ⧠/⿻, perspectivas, vectores y torsor (Z₂)³"
                   >
-                    Actualización 8×(3×3) (7 dic)
+                    Fig. 2 · Lámina 3×3 (7–8 dic)
                   </a>
                 )}
                 {tesseractData.instruction.twoLinesIoAssetPath && (
@@ -1623,9 +1636,9 @@ export default function App() {
                     target="_blank"
                     rel="noreferrer"
                     className="px-2 py-0.5 rounded border bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-200 border-cyan-400/50 font-semibold transition"
-                    title="Figura 2 (5 dic 2026): Lámina bilateral canónica (16 filas × 2 columnas, ritmo R-B-B-R con cubos duales exterior/interior)"
+                    title="Figura 3 (p. 15 en 4be33a9d.pdf · 5–6 dic 2026): La tabla del autor (16 filas × 2 columnas, ritmo R-B-B-R con cubos duales exterior/interior)"
                   >
-                    Fig. 2 · Bilateral (5 dic · R-B-B-R)
+                    Fig. 3 · Tabla (5–6 dic · R-B-B-R)
                   </a>
                 )}
                 {tesseractData.instruction.twoLinesPriorIoAssetPath && (
@@ -1634,7 +1647,7 @@ export default function App() {
                     target="_blank"
                     rel="noreferrer"
                     className="px-2 py-0.5 rounded border bg-slate-800/80 hover:bg-slate-700 text-slate-300 border-slate-700 transition"
-                    title="Lámina IO previa (5 dic 2026): diagrama bilateral 16×2 anterior con flechas opuestas"
+                    title="Archivo §7.6.5 · Lámina IO previa (5 dic 2026): diagrama bilateral 16×2 anterior con flechas opuestas"
                   >
                     IO previo (5 dic)
                   </a>
@@ -1645,9 +1658,9 @@ export default function App() {
                     target="_blank"
                     rel="noreferrer"
                     className="px-2 py-0.5 rounded border bg-sky-500/15 hover:bg-sky-500/25 text-sky-200 border-sky-400/40 font-semibold transition"
-                    title="Figura 2 previa (1 dic 2026): Lámina mixta TESERACTO 2×4 — ESPEJO Y REFLEJO (Celdas A–H)"
+                    title="Archivo §7.6.5 (1 dic 2026): Lámina mixta TESERACTO 2×4 — ESPEJO Y REFLEJO (Celdas A–H)"
                   >
-                    Fig. 2 Mixto A–H (1 dic)
+                    Archivo §7.6.5 · Mixto A–H (1 dic)
                   </a>
                 )}
                 {tesseractData.instruction.cleanAssetPath && (
@@ -1660,9 +1673,9 @@ export default function App() {
                         ? 'bg-slate-100/15 text-white border-slate-300/60 font-semibold'
                         : 'bg-slate-800/80 hover:bg-slate-700 text-slate-200 border-slate-700'
                     }`}
-                    title="Figura 3 (p. 15, 28 nov 2026 · 16:57 · LR): juegos directo (T1,T4,T6,T7) e inverso (T2,T3,T5,T8) en damero con una identidad fija por flecha (4× cada una)"
+                    title="Archivo §7.6.5 (28 nov 2026 · 16:57 · LR): juegos directo (T1,T4,T6,T7) e inverso (T2,T3,T5,T8) en damero con una identidad fija por flecha (4× cada una)"
                   >
-                    Fig. 3 p. 15 (LR 16:57)
+                    Archivo §7.6.5 (LR 28 nov 16:57)
                   </a>
                 )}
                 {tesseractData.instruction.cleanFigura3AssetPath && (
@@ -1820,7 +1833,7 @@ export default function App() {
                     <figure className="bg-slate-950/85 border border-violet-400/50 rounded-xl p-3 space-y-2">
                       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                         <span className="font-mono font-semibold text-violet-300">
-                          Actualización (7 dic) · Matriz 8×(3×3)
+                          Figura 2 (8 dic) · Lámina 3×3 (7 dic)
                         </span>
                         <a
                           href={tesseractData.instruction.matrixBlocksDiagramPath}
@@ -1839,12 +1852,12 @@ export default function App() {
                       >
                         <img
                           src={tesseractData.instruction.matrixBlocksDiagramPath}
-                          alt="Actualización del 7 de diciembre de 2026 — Matriz unificada de 8 bloques 3×3 encuadrados por cubos duales superior e inferior"
+                          alt="Figura 2 principal (edición 8 dic 2026) — Lámina 3×3 del 7 de diciembre en 8 bloques triádicos entre dos teseractos"
                           className="w-full h-auto max-h-64 object-contain mx-auto rounded"
                         />
                       </a>
                       <figcaption className="text-[11px] text-slate-400 leading-relaxed">
-                        Síntesis en 8 bloques 3×3 (M1–M4 sup · M5–M8 inf) con perspectivas, vectores (involución ⧠ / evolución ⿻) y torsor libre (Z₂)³ entre ambos cubos duales.
+                        Figura 2 principal (4be33a9d.pdf pp. 13–14, 17): 8 bloques 3×3 (M1–M4 sup · M5–M8 inf) entre dos teseractos invertidos, cubos duales (⧠/⿻), torsor (Z₂)³ y 12 centros P1 (sin humano).
                       </figcaption>
                     </figure>
                   )}
@@ -1852,7 +1865,7 @@ export default function App() {
                     <figure className="bg-slate-950/80 border border-cyan-400/50 rounded-xl p-3 space-y-2">
                       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                         <span className="font-mono font-semibold text-cyan-300">
-                          Figura 2 · Lámina (5 dic) · 16×2 R-B-B-R
+                          Figura 3 · Tabla (5–6 dic) · R-B-B-R
                         </span>
                         <a
                           href={tesseractData.instruction.twoLinesIoAssetPath}
@@ -1871,12 +1884,12 @@ export default function App() {
                       >
                         <img
                           src={tesseractData.instruction.twoLinesIoAssetPath}
-                          alt="Figura 2 bilateral — 16 filas por 2 columnas en ritmo uniforme R-B-B-R con cubos duales superior e inferior (5 de diciembre de 2026)"
+                          alt="Figura 3 (p. 15 en 4be33a9d.pdf) — La tabla del autor en 16 filas × 2 columnas en ritmo R-B-B-R con cubos duales (5–6 dic 2026)"
                           className="w-full h-auto max-h-64 object-contain mx-auto rounded"
                         />
                       </a>
                       <figcaption className="text-[11px] text-slate-400 leading-relaxed">
-                        Lámina bilateral vigente: 16 filas × 2 columnas (32 trazas = 16 ⧠ + 16 ⿻) en ritmo uniforme R-B-B-R entre cubo dual superior (⧠/⿻) e inferior (⿻/⧠).
+                        Figura 3 (p. 15 en 4be33a9d.pdf): 16 filas × 2 columnas (32 trazas = 16 ⧠ + 16 ⿻) en ritmo uniforme R-B-B-R entre cubo dual superior (⧠/⿻) e inferior (⿻/⧠).
                         {tesseractData.instruction.twoLinesPriorIoAssetPath && (
                           <>
                             {' '}
@@ -1898,7 +1911,7 @@ export default function App() {
                     <figure className="bg-slate-950/75 border border-sky-500/40 rounded-xl p-3 space-y-2">
                       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                         <span className="font-mono font-semibold text-sky-300">
-                          Figura 2 previa (1 dic) · Mixto A–H
+                          Archivo §7.6.5 (1 dic) · Mixto A–H
                         </span>
                         <a
                           href={tesseractData.instruction.twoLinesMixedAssetPath}
@@ -1917,12 +1930,12 @@ export default function App() {
                       >
                         <img
                           src={tesseractData.instruction.twoLinesMixedAssetPath}
-                          alt="Figura 2 previa — Teseracto 2×4 espejo y reflejo, Celdas A–H (edición de las dos líneas, 1 de diciembre de 2026)"
+                          alt="Archivo §7.6.5 — Teseracto 2×4 espejo y reflejo, Celdas A–H (edición de las dos líneas, 1 de diciembre de 2026)"
                           className="w-full h-auto max-h-64 object-contain mx-auto rounded"
                         />
                       </a>
                       <figcaption className="text-[11px] text-slate-400 leading-relaxed">
-                        Lámina mixta histórica del 1 dic (Celdas A–H) conservada junto a los reflejos de las dos líneas.
+                        Lámina mixta del 1 dic (Celdas A–H) archivada en §7.6.5 junto a la edición de las dos líneas.
                       </figcaption>
                     </figure>
                   )}
@@ -1931,7 +1944,7 @@ export default function App() {
                     <figure className="bg-slate-950/75 border border-slate-800 rounded-xl p-3 space-y-2">
                       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                         <span className="font-mono font-semibold text-emerald-300">
-                          Figura 3 (p. 15) · Diagrama 2×4 (LR)
+                          Archivo §7.6.5 (28 nov 16:57 · LR)
                         </span>
                         <a
                           href={tesseractData.instruction.cleanAssetPath}
@@ -1950,12 +1963,12 @@ export default function App() {
                       >
                         <img
                           src={tesseractData.instruction.cleanAssetPath}
-                          alt="Figura 3 — Diagrama 2×4 del 28 de noviembre de 2026, 16:57 (p. 15)"
+                          alt="Archivo §7.6.5 — Diagrama 2×4 del 28 de noviembre de 2026, 16:57 (LR)"
                           className="w-full h-auto max-h-64 object-contain mx-auto rounded"
                         />
                       </a>
                       <figcaption className="text-[11px] text-slate-400 leading-relaxed">
-                        Juegos directo (T1, T4, T6, T7) e inverso (T2, T3, T5, T8) en damero con una identidad fija por flecha (4× cada una: 2 rectas + 2 bucles).
+                        Juegos directo (T1, T4, T6, T7) e inverso (T2, T3, T5, T8) en damero con una identidad fija por flecha (archivado en §7.6.5 p. 16).
                       </figcaption>
                     </figure>
                   )}
@@ -1964,7 +1977,7 @@ export default function App() {
                     <figure className="bg-slate-950/75 border border-slate-800 rounded-xl p-3 space-y-2">
                       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                         <span className="font-mono font-semibold text-amber-300">
-                          Archivo §7.6.5 · 28 nov (21:17)
+                          Archivo §7.6.5 (28 nov 21:17)
                         </span>
                         <a
                           href={tesseractData.instruction.cleanFigura3AssetPath}
@@ -2197,7 +2210,7 @@ export default function App() {
                                   rel="noreferrer"
                                   className="font-mono text-[11px] text-violet-200 hover:underline"
                                 >
-                                  Abrir lámina (7 dic) ↗
+                                  Abrir Fig. 2 · Lámina 3×3 (7–8 dic) ↗
                                 </a>
                               </div>
                               <p className="text-xs text-slate-300 leading-relaxed max-w-4xl">
@@ -2467,7 +2480,7 @@ export default function App() {
                 return (
                   <section
                     data-testid="two-lines-explorer"
-                    aria-label="Explorador de Figura 2 — Diagrama bilateral de 16 filas (R-B-B-R) y 2 cubos duales"
+                    aria-label="Explorador de Figura 3 — Tabla bilateral de 16 filas (R-B-B-R) y 2 cubos duales"
                     className="bg-slate-950/85 border border-cyan-500/35 rounded-xl p-4 sm:p-5 space-y-5"
                   >
                     <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4 border-b border-slate-800/80 pb-4">

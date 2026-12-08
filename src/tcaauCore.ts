@@ -104,6 +104,8 @@ export interface TcaauCoreDocument {
     reference_url: string;
     canonical_pdf_path: string;
     canonical_pdf_workspace_path: string;
+    updated_canonical_pdf_path?: string;
+    updated_canonical_pdf_workspace_path?: string;
     table_edition_pdf_path?: string;
     table_edition_workspace_path?: string;
     prior_table_edition_pdf_path?: string;
@@ -232,7 +234,14 @@ export interface TcaauCoreDocument {
       date: string;
       figure_label: string;
       asset_path: string;
+      canonical_pdf_path?: string;
       summary: string;
+      centers_p1_list?: string[];
+      missing_t01_center?: string;
+      scaling_verdict?: string;
+      open_analytical_items?: string[];
+      closed_items_20261208?: string[];
+      note_arrows_vs_table?: string;
       cube_duals: {
         top: {
           exterior_style: 'continua';
@@ -931,6 +940,7 @@ export interface TcaauCoreVerification {
     carrierStabilizerTrivial: boolean;
     fixedPointHashMatchesEngine: boolean;
     fixedPointC1MatchesEngine: boolean;
+    updatedCanonicalPdfExists: boolean;
     technicalSpecPdfExists: boolean;
     positionPaperPdfExists: boolean;
     ontologicalDictamenPdfExists: boolean;
@@ -940,6 +950,7 @@ export interface TcaauCoreVerification {
     tableEditionPdfExists: boolean;
     priorTableEditionPdfExists: boolean;
     companionHtmlSiteExists: boolean;
+    sourceDocumentsCount: number;
     r11ToR16Count: number;
     dictamenVerified: boolean;
     academicDictamenVerified: boolean;
@@ -964,6 +975,7 @@ export interface TcaauCoreVerification {
 }
 
 export interface TcaauCoreFilePresence {
+  updatedCanonicalPdf?: boolean;
   canonicalPdf: boolean;
   tableEditionPdf?: boolean;
   priorTableEditionPdf?: boolean;
@@ -1386,6 +1398,12 @@ export function verifyTcaauCore(
         matrixInv.cube_vector_coupling_exact &&
         matrixInv.z2_cube_torsor_exact &&
         !matrixInv.mictlan_present &&
+        (!matrixDiag.canonical_pdf_path ||
+          !core.canonical_edition.updated_canonical_pdf_path ||
+          matrixDiag.canonical_pdf_path === core.canonical_edition.updated_canonical_pdf_path) &&
+        (!matrixDiag.centers_p1_list || matrixDiag.centers_p1_list.length === 12) &&
+        (!matrixDiag.open_analytical_items || matrixDiag.open_analytical_items.length === 6) &&
+        (!matrixDiag.closed_items_20261208 || matrixDiag.closed_items_20261208.length >= 3) &&
         liveMatrix.verification.verified
     ),
   };
@@ -1455,8 +1473,14 @@ export function verifyTcaauCore(
     : (!core.canonical_edition.prior_tcd_audited_source_workspace_path ||
         nodeFileExists(core.canonical_edition.prior_tcd_audited_source_workspace_path));
 
+  const updatedCanonicalPdfExists = options?.filePresence
+    ? (options.filePresence.updatedCanonicalPdf ?? Boolean(options.filePresence.canonicalPdf))
+    : (!core.canonical_edition.updated_canonical_pdf_workspace_path ||
+        nodeFileExists(core.canonical_edition.updated_canonical_pdf_workspace_path));
+
   const canonicalPdfExists = options?.filePresence
     ? Boolean(options.filePresence.canonicalPdf) &&
+      updatedCanonicalPdfExists &&
       tableEditionPdfExists &&
       priorTableEditionPdfExists &&
       companionHtmlSiteExists &&
@@ -1469,6 +1493,7 @@ export function verifyTcaauCore(
       tcdAuditedSourceExists &&
       priorTcdAuditedSourceExists
     : nodeFileExists(core.canonical_edition.canonical_pdf_workspace_path) &&
+      updatedCanonicalPdfExists &&
       tableEditionPdfExists &&
       priorTableEditionPdfExists &&
       companionHtmlSiteExists &&
@@ -1723,6 +1748,7 @@ export function verifyTcaauCore(
     carrierStabilizerTrivial,
     fixedPointHashMatchesEngine,
     fixedPointC1MatchesEngine,
+    updatedCanonicalPdfExists,
     technicalSpecPdfExists,
     positionPaperPdfExists,
     ontologicalDictamenPdfExists,
@@ -1732,6 +1758,7 @@ export function verifyTcaauCore(
     tableEditionPdfExists,
     priorTableEditionPdfExists,
     companionHtmlSiteExists,
+    sourceDocumentsCount: erb?.source_documents?.length ?? 0,
     r11ToR16Count,
     dictamenVerified,
     academicDictamenVerified,
@@ -1740,7 +1767,7 @@ export function verifyTcaauCore(
     pythonAuditSuiteC1MatchesLiveEngine,
     verified: Boolean(
       erb &&
-        erb.source_documents?.length >= 12 &&
+        erb.source_documents?.length >= 13 &&
         firewallPresent &&
         circuitTotalSteps === 20 &&
         trajectoriesCount === 4 &&
@@ -1752,6 +1779,7 @@ export function verifyTcaauCore(
         mictlanExamplesCount === 5 &&
         fixedPointHashMatchesEngine &&
         fixedPointC1MatchesEngine &&
+        updatedCanonicalPdfExists &&
         technicalSpecPdfExists &&
         positionPaperPdfExists &&
         ontologicalDictamenPdfExists &&

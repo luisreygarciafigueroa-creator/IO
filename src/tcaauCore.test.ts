@@ -14,6 +14,14 @@ test('tcaauCore extracts complete canonical formal core (A1–A8, D10–D13, Cor
   const core = loadTcaauCore();
 
   assert.equal(
+    core.canonical_edition.updated_canonical_pdf_path,
+    '/assets/aistudio/teoria-completa-tcaau_4be33a9d.pdf'
+  );
+  assert.equal(
+    fs.existsSync(path.join(process.cwd(), core.canonical_edition.updated_canonical_pdf_workspace_path!)),
+    true
+  );
+  assert.equal(
     core.canonical_edition.canonical_pdf_path,
     '/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf'
   );
@@ -282,6 +290,22 @@ test('verifyTcaauCore confirms live agreement with iomEngine 78/390/39(26+13) an
     '/assets/aistudio/IMG_20261207_144142_778e4253.jpg'
   );
   assert.equal(
+    snapshot.core.tesseract_and_projections.matrix_blocks_diagram_8?.canonical_pdf_path,
+    '/assets/aistudio/teoria-completa-tcaau_4be33a9d.pdf'
+  );
+  assert.equal(
+    snapshot.core.tesseract_and_projections.matrix_blocks_diagram_8?.centers_p1_list?.length,
+    12
+  );
+  assert.equal(
+    snapshot.core.tesseract_and_projections.matrix_blocks_diagram_8?.open_analytical_items?.length,
+    6
+  );
+  assert.equal(
+    snapshot.core.tesseract_and_projections.matrix_blocks_diagram_8?.closed_items_20261208?.length,
+    3
+  );
+  assert.equal(
     snapshot.core.canonical_edition.tcd_audited_source_path,
     '/assets/aistudio/TCD_533bc746.txt'
   );
@@ -334,6 +358,8 @@ test('verifyTcaauCore confirms live agreement with iomEngine 78/390/39(26+13) an
   assert.equal(v.resonancesAndBordersVerified.carrierStabilizerTrivial, true);
   assert.equal(v.resonancesAndBordersVerified.fixedPointHashMatchesEngine, true);
   assert.equal(v.resonancesAndBordersVerified.fixedPointC1MatchesEngine, true);
+  assert.equal(v.resonancesAndBordersVerified.updatedCanonicalPdfExists, true);
+  assert.equal(v.resonancesAndBordersVerified.sourceDocumentsCount, 13);
   assert.equal(v.resonancesAndBordersVerified.technicalSpecPdfExists, true);
   assert.equal(v.resonancesAndBordersVerified.positionPaperPdfExists, true);
   assert.equal(v.resonancesAndBordersVerified.ontologicalDictamenPdfExists, true);
@@ -361,7 +387,7 @@ test('verifyTcaauCore confirms live agreement with iomEngine 78/390/39(26+13) an
     { cell: 'T7', coordinates: [1, 1, 1] },
     { cell: 'T8', coordinates: [0, 1, 0] },
   ]);
-  assert.equal(snapshot.core.external_resonances_and_borders.source_documents.length, 12);
+  assert.equal(snapshot.core.external_resonances_and_borders.source_documents.length, 13);
   const integralReport = snapshot.core.external_resonances_and_borders.integral_audit_report;
   assert.ok(integralReport);
   assert.equal(integralReport.pages, 9);

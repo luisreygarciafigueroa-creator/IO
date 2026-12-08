@@ -501,7 +501,10 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
     '/assets/aistudio/Suite-de-Validaci_n-y-Auditor_a-Determinista-IOM-v1.10.0-TCD-corregida_25a919bc.py'
   );
   assert.equal(model.instruction.tcdAuditedSourcePath, '/assets/aistudio/TCD_533bc746.txt');
-  assert.ok(model.instruction.rules.some((r) => r.includes('R-1..R-16') && r.includes('T0–T4') && r.includes('CANCELADO [C]')));
+  assert.ok(
+    model.instruction.rules.some((r) => r.includes('4be33a9d.pdf') && r.includes('T0–T4') && r.includes('CANCELADO [C]'))
+  );
+  assert.ok(model.instruction.rules.some((r) => r.includes('R-11..R-15')));
   assert.equal(model.cleanForm.assetPath, '/assets/aistudio/LR_e59ef9ae.jpg');
   assert.equal(
     model.cleanForm.figura3AssetPath,
@@ -514,7 +517,7 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
   assert.equal(model.cleanForm.priorAssetPath, '/assets/aistudio/6dr_36f66e7c.jpg');
   assert.equal(model.cleanForm.tsst13AssetPath, '/assets/aistudio/TSST__13__43e94964.jpg');
   assert.equal(model.cleanForm.legacyAssetPath, '/assets/aistudio/TSST_20261123_003603_357ce661.jpg');
-  assert.equal(model.cleanForm.assetTag, 'LR · 28 nov 2026 (16:57 · Fig. 3 p. 15)');
+  assert.equal(model.cleanForm.assetTag, 'LR · 28 nov 2026 (16:57 · Archivo §7.6.5)');
   assert.equal(model.cleanForm.cells.length, 8);
   const expectedClean: Record<
     string,
@@ -619,6 +622,7 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
   }
 
   assert.equal(model.twoLinesDiagram.assetPath, '/assets/aistudio/1796507028106_21cb82f4.png');
+  assert.ok(model.twoLinesDiagram.figureLabel.includes('Figura 3'));
   assert.equal(model.twoLinesDiagram.priorIoAssetPath, '/assets/aistudio/IO_c803d324.png');
   assert.equal(
     model.twoLinesDiagram.priorMixedAssetPath,
@@ -639,8 +643,16 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
   assert.equal(model.twoLinesDiagram.verification.colorCodingExact, true);
   assert.equal(model.twoLinesDiagram.verification.verified, true);
 
+  assert.equal(
+    model.instruction.updatedCanonicalPdfPath,
+    '/assets/aistudio/teoria-completa-tcaau_4be33a9d.pdf'
+  );
   assert.equal(model.instruction.matrixBlocksDiagramPath, '/assets/aistudio/IMG_20261207_144142_778e4253.jpg');
   assert.equal(model.matrixBlocksDiagram.assetPath, '/assets/aistudio/IMG_20261207_144142_778e4253.jpg');
+  assert.equal(model.matrixBlocksDiagram.date, '2026-12-08');
+  assert.equal(model.matrixBlocksDiagram.centersP1List?.length, 12);
+  assert.equal(model.matrixBlocksDiagram.openAnalyticalItems?.length, 6);
+  assert.equal(model.matrixBlocksDiagram.closedItems20261208?.length, 3);
   assert.equal(model.matrixBlocksDiagram.blocks.length, 8);
   assert.equal(model.verification.matrixBlocksCount, 8);
   assert.equal(model.verification.matrixBlocksVerified, true);

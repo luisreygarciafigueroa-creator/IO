@@ -50,6 +50,7 @@ async function assetExists(urlPath: string): Promise<boolean> {
 
 export async function resolveFilePresence(): Promise<TcaauCoreFilePresence> {
   const [
+    updatedCanonicalPdf,
     canonicalPdf,
     tableEditionPdf,
     priorTableEditionPdf,
@@ -68,6 +69,7 @@ export async function resolveFilePresence(): Promise<TcaauCoreFilePresence> {
     priorMixedDiagram,
     figure3Diagram,
   ] = await Promise.all([
+    assetExists('/assets/aistudio/teoria-completa-tcaau_4be33a9d.pdf'),
     assetExists(
       '/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf'
     ),
@@ -103,6 +105,7 @@ export async function resolveFilePresence(): Promise<TcaauCoreFilePresence> {
     assetExists('/assets/aistudio/LR_e59ef9ae.jpg'),
   ]);
   return {
+    updatedCanonicalPdf,
     canonicalPdf,
     tableEditionPdf,
     priorTableEditionPdf,
