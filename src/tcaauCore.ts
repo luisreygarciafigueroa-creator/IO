@@ -50,7 +50,7 @@ export interface TcaauProposition {
 export interface TcaauTheorem {
   id: string;
   name: string;
-  status: 'verificado' | 'propuesto';
+  status: 'verificado' | 'propuesto' | 'cancelado';
   statement: string;
 }
 
@@ -71,6 +71,8 @@ export interface TcaauIdea {
 export interface TcaauResearchProblem {
   id: 'P1' | 'P2' | 'P3' | 'P4' | 'P5' | 'P6' | 'P7';
   name: string;
+  status?: 'pendiente' | 'cancelada';
+  cancellation_note?: string;
   task: string;
   success_criterion: string;
   objective?: string;
@@ -745,6 +747,7 @@ export interface TcaauCoreDocument {
       final_directives: Array<{
         id: string;
         priority: string;
+        status?: 'pendiente' | 'cancelada';
         title: string;
         mandate: string;
       }>;
@@ -871,6 +874,12 @@ export interface TcaauCoreVerification {
   theoremCount: number;
   ideaCount: number;
   researchProblemCount: number;
+  pendingResearchLinesCancelled: {
+    t12Cancelled: boolean;
+    researchProgramCancelledCount: number;
+    directivesCancelledCount: number;
+    allCancelled: boolean;
+  };
 }
 
 export interface TcaauCoreFilePresence {
@@ -1607,6 +1616,19 @@ export function verifyTcaauCore(
     ),
   };
 
+  const t12Cancelled = core.theorems.find((t) => t.id === 'T12')?.status === 'cancelado';
+  const researchProgramCancelledCount = core.research_program.filter(
+    (p) => p.status === 'cancelada'
+  ).length;
+  const directivesList = erb?.academic_dictamen?.final_directives ?? [];
+  const directivesCancelledCount = directivesList.filter((d) => d.status === 'cancelada').length;
+  const allPendingLinesCancelled =
+    t12Cancelled &&
+    core.research_program.length === 7 &&
+    researchProgramCancelledCount === 7 &&
+    directivesList.length === 3 &&
+    directivesCancelledCount === 3;
+
   const valid =
     corePass1Hash === corePass2Hash &&
     c1CorePass1Hash === c1CorePass2Hash &&
@@ -1636,6 +1658,7 @@ export function verifyTcaauCore(
     siteIntegrationComplete &&
     manifestFilePresent &&
     resonancesAndBordersVerified.verified &&
+    allPendingLinesCancelled &&
     core.axioms.length === 8 &&
     core.canonical_propositions.length === 8 &&
     core.definitions_and_modes.definitions.length === 4 &&
@@ -1698,6 +1721,12 @@ export function verifyTcaauCore(
     theoremCount: core.theorems.length,
     ideaCount: core.ideas.length,
     researchProblemCount: core.research_program.length,
+    pendingResearchLinesCancelled: {
+      t12Cancelled,
+      researchProgramCancelledCount,
+      directivesCancelledCount,
+      allCancelled: allPendingLinesCancelled,
+    },
   };
 }
 

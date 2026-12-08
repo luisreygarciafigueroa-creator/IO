@@ -25,7 +25,7 @@
     "rule": "Prior exposure al repo/manifiesto → exclusión del κ primario."
   },
   "labels": ["none", "mirrorOf", "creates", "unsure"],
-  "recruitment_historical": "Tres rondas A1–A3 (completadas). Rondas futuras usan instrument/ + access log.",
+  "recruitment_historical": "Tres rondas A1–A3 (completadas; registro histórico cerrado, sin rondas futuras pendientes).",
   "metrics_to_publish": [
     "Fleiss' kappa global (solo anotadores included_in_primary_kappa)",
     "tabla de desacuerdos",

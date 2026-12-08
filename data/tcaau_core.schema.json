@@ -1414,7 +1414,7 @@
         "properties": {
           "id": { "type": "string", "pattern": "^T([1-9]|1[0-2])$" },
           "name": { "type": "string" },
-          "status": { "type": "string", "enum": ["verificado", "propuesto"] },
+          "status": { "type": "string", "enum": ["verificado", "propuesto", "cancelado"] },
           "statement": { "type": "string" }
         }
       }
@@ -1464,6 +1464,8 @@
           "task": { "type": "string" },
           "success_criterion": { "type": "string" },
           "objective": { "type": "string" },
+          "status": { "type": "string", "enum": ["pendiente", "cancelada"] },
+          "cancellation_note": { "type": "string" },
           "proof_criterion": { "type": "string" },
           "refutation_criterion": { "type": "string" },
           "proof_steps": {
@@ -1860,6 +1862,7 @@
                 "properties": {
                   "id": { "type": "string" },
                   "priority": { "type": "string" },
+                  "status": { "type": "string", "enum": ["pendiente", "cancelada"] },
                   "title": { "type": "string" },
                   "mandate": { "type": "string" }
                 }

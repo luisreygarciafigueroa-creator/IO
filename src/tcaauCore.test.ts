@@ -174,7 +174,7 @@ test('tcaauCore extracts complete canonical formal core (A1–A8, D10–D13, Cor
     core.theorems.map((t) => t.id),
     ['T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'T8', 'T9', 'T10', 'T11', 'T12']
   );
-  assert.equal(core.theorems.find((t) => t.id === 'T12')?.status, 'propuesto');
+  assert.equal(core.theorems.find((t) => t.id === 'T12')?.status, 'cancelado');
 
   assert.deepEqual(
     core.ideas.map((i) => i.id),
@@ -187,9 +187,19 @@ test('tcaauCore extracts complete canonical formal core (A1–A8, D10–D13, Cor
     ['P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7']
   );
   assert.ok(
-    core.research_program.every((p) => Boolean(p.objective && p.proof_criterion && p.refutation_criterion))
+    core.research_program.every(
+      (p) =>
+        p.status === 'cancelada' &&
+        Boolean(p.cancellation_note) &&
+        Boolean(p.objective && p.proof_criterion && p.refutation_criterion)
+    )
   );
   assert.equal(core.research_program[0].proof_steps?.length, 3);
+  assert.ok(
+    core.external_resonances_and_borders.academic_dictamen?.final_directives.every(
+      (d) => d.status === 'cancelada'
+    )
+  );
 });
 
 test('verifyTcaauCore confirms live agreement with iomEngine 78/390/39(26+13) and {4,3,3} clean 2x4 diagram', () => {
@@ -380,6 +390,12 @@ test('verifyTcaauCore confirms live agreement with iomEngine 78/390/39(26+13) an
   );
   assert.equal(v.ideaCount, 8);
   assert.equal(v.researchProblemCount, 7);
+  assert.deepEqual(v.pendingResearchLinesCancelled, {
+    t12Cancelled: true,
+    researchProgramCancelledCount: 7,
+    directivesCancelledCount: 3,
+    allCancelled: true,
+  });
 });
 
 test('extractUnorderedMirrorPairs produces 13 center eigenform pairs (I3) and §7.7 four-cycle closes cleanly', () => {

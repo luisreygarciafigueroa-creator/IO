@@ -30,7 +30,7 @@ npx tsx --test src/*.test.ts
 npm run build
 ```
 
-En ejecución (`npm run dev`), `POST /api/invariance` regenera en dos pasadas deterministas desde `data/iom_spec.json` y compara las firmas SHA-256 (`c1Pass1Hash === c1Pass2Hash` bajo `C-1`, más `pass1Hash === pass2Hash`), mientras `GET /api/tcaau-core` verifica de forma idempotente el núcleo formal de `data/tcaau_core.json` y ejecuta el protocolo `T0–T4` (incluidos `§11.1–§11.6`, el criterio de clausura y la batería comprobable `P1–P7`).
+En ejecución (`npm run dev`), `POST /api/invariance` regenera en dos pasadas deterministas desde `data/iom_spec.json` y compara las firmas SHA-256 (`c1Pass1Hash === c1Pass2Hash` bajo `C-1`, más `pass1Hash === pass2Hash`), mientras `GET /api/tcaau-core` verifica de forma idempotente el núcleo formal de `data/tcaau_core.json` y ejecuta el protocolo `T0–T4` (incluidos `§11.1–§11.6`, el criterio de clausura y el registro de cancelación formal de las líneas `T12` / `P1–P7`, con `0` líneas pendientes).
 
 ---
 

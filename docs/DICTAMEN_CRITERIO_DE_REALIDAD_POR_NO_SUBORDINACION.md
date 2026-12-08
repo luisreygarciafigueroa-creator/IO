@@ -126,9 +126,9 @@ La combinatoria permanece intacta y el criterio se satisface. Esto realiza D9 si
 
 ---
 
-## VI. Cuestiones abiertas
+## VI. Cuestiones delimitadas y líneas canceladas
 
-1. **Formalización del cambio de modo ($T12$ propuesto).** Cómo se representa el paso de dependencia a equivalencia es la tarea abierta asociada al Teorema 12 en [`TCAAU.md`](TCAAU.md) y `data/tcaau_core.json`.
+1. **Formalización del cambio de modo ($T12$ cancelado).** La línea de investigación de prueba categórica para el paso de dependencia a equivalencia asociada al Teorema 12 en [`TCAAU.md`](TCAAU.md) y `data/tcaau_core.json` ha sido **formalmente cancelada** (`0` líneas pendientes); el modelo conserva íntegramente su lectura modal verificada en el Teorema 11.
 
 2. **Alcance de «depender» y consecuencia $R7$.** Al llevar $D11$ a su consecuencia íntegra en $R7$, la autonomía absoluta no es un estado alcanzable, protegible ni destruible, sino el nombre de que toda distinción se traza siempre desde dentro ($D13$).
 

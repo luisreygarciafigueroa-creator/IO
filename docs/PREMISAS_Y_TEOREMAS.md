@@ -1,6 +1,6 @@
 # Premisas asumidas y teoremas derivados del marco I.O. y TCAAU
 
-Este documento distingue con rigor **afirmaciones asumidas** (premisas del marco) de **resultados demostrados** en Lean o comprobados de forma determinista sobre las especificaciones estructuradas (`data/iom_spec.json` y `data/tcaau_core.json`), manteniendo la separación de estratos entre lo demostrado en IOM, lo conjeturado (`T12` propuesto, `P1–P7`) y la analogía estructural.
+Este documento distingue con rigor **afirmaciones asumidas** (premisas del marco) de **resultados demostrados** en Lean o comprobados de forma determinista sobre las especificaciones estructuradas (`data/iom_spec.json` y `data/tcaau_core.json`), manteniendo la separación de estratos entre lo demostrado en IOM, las líneas de investigación **canceladas** (`T12`, `P1–P7`) y la analogía estructural.
 
 Texto canónico completo (Edición de las dos líneas, 1 dic 2026, 41 pp.): [`../public/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf`](../public/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf) (ed. 28 nov restituida: [`PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf`](../public/assets/aistudio/PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf)).  
 Sentido cosmológico (no formal): [`COSMOLOGIA_DEL_MICTLAN.md`](COSMOLOGIA_DEL_MICTLAN.md).  
@@ -92,7 +92,7 @@ Teoremas del núcleo combinatorio TCAAU (`data/tcaau_core.json`, verificados en 
 |---|---|---|
 | Teorema 1–10 | Inventario (`78`/`390`/`39` pares `26+13`), balance de dominios, bipartición, grados, espejo de mitades, torsor $G \cong (\mathbb{Z}_2)^3$ en $B_4$ (orden `384`), representación cúbica/4D `{4,3,3}` (`2 × 4` y `§7.7`), recorridos/ofrenda, conservación = invertibilidad | **Verificado** |
 | **Teorema 11** | Bipartición término–mediador; *reductio* de la lectura estructural del criterio de no-subordinación; necesidad de la lectura modal | **Verificado** |
-| **Teorema 12** | Caracterización categórica del cambio de modo dependencia ($D10$) → equivalencia ($C15$) como isomorfismo $\psi_i: \emptyset_r \xrightarrow{\sim} \emptyset_v^i$ invariante bajo $G$ | **Propuesto** (abierto) |
+| **Teorema 12** | Caracterización categórica del cambio de modo dependencia ($D10$) → equivalencia ($C15$) como isomorfismo $\psi_i: \emptyset_r \xrightarrow{\sim} \emptyset_v^i$ invariante bajo $G$ | **Cancelado** (`0` pendientes) |
 
 ---
 

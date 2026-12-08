@@ -23,7 +23,7 @@ La actualización del **6 de diciembre de 2026** (`teoria-completa-tcaau_1f44ae1
 
 Observaciones técnicas adicionales heredadas (**§11.3–§11.4**, pp. 4, 24–25, 38; **§7.7**, p. 18; y **`5161916a.html`**):
 1. El texto de `1f44ae1d.pdf` sigue citando `measure_invariance.py` y un prefijo `a58d6c8e…` sin separar el digest legado (`JSON.stringify`, `a58d6c8e...693e`) del digest normativo **C-1** (RFC 8785 + UTF-8 + NFC + enteros discretos + exclusión R-4: `debae19a...43ac`) ni el control negativo dual (`T2b = 389/390` y `T2a = 382/390` en órbita 8), ahora formalizado en el protocolo ejecutable `T0–T4`.
-2. En la p. 14 queda bien señalada la observación abierta real sobre la ausencia de `humano` (`T01`) y de `Mictlán` (`A8`, `mictlan_present = false`) en las 16 filas, así como la correspondencia abierta `16 ↔ 8` (celdas de la tabla vs configuraciones `T₁..T₈`) y `T12` / `P1–P7`.
+2. En la p. 14 queda bien señalada la observación histórica sobre la ausencia de `humano` (`T01`) y de `Mictlán` (`A8`, `mictlan_present = false`) en las 16 filas; las líneas complementarias que habían quedado abiertas (`16 ↔ 8`, `T12` y `P1–P7`) quedan **formalmente canceladas** (`0` pendientes).
 3. En la p. 18 (`Figura 5` del 25 de noviembre), `Internet` lleva mayúscula inicial en la lámina histórica frente a `internet` en minúscula en la `Figura 4` (errata gráfica menor sin impacto en los invariantes `32 trazas / 8 flechas / ciclo de cuatro`).
 4. En `5161916a.html` coexisten la Figura 2 blanca/negra actualizada (lín. 514, 6 dic) con texto y enlace de cabecera referidos al borrador en color del 5 dic (`6b9dbf46.pdf`, lín. 337, 340, 511), además del vector JS `COORDS` roto (R-16, lín. 913–916).
 

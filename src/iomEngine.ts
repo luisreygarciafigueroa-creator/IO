@@ -3095,7 +3095,7 @@ export function buildTesseractModel() {
       superpuestas:
         'Oposición bilateral por fila: cada fila enfrenta 1 ⧠ + 1 ⿻ y 1 sentido + con 1 sentido −. Los dos cubos duales (sup: ext ⧠ / int ⿻; inf: ext ⿻ / int ⧠) reflejan el intercambio d_P (⧠↔⿻) entre portadores B1↔B4.',
       openQuestions:
-        'El diagrama bilateral conserva intactas las rectificaciones R-1..R-16 del núcleo: las 4 órbitas libres de tamaño 4 bajo (Z₂)² se mantienen separadas del G-torsor grueso (Z₂)³ sobre T1–T8 (identificación 16 ↔ 8 y T12/P1–P7 siguen abiertos [A]).',
+        'El diagrama bilateral conserva intactas las rectificaciones R-1..R-16 del núcleo: las 4 órbitas libres de tamaño 4 bajo (Z₂)² se mantienen separadas del G-torsor grueso (Z₂)³ sobre T1–T8; todas las líneas de investigación pendientes (identificación 16 ↔ 8 y T12/P1–P7) han sido canceladas [A cancelado].',
     },
     operations: {
       colSwapH:
@@ -3206,7 +3206,7 @@ export function buildTesseractModel() {
       { tcdConcept: 'Conjugaciones posicionales; quiasmo; ciclo de cuatro', sourceFigure: 'R8; §7.7' },
       { tcdConcept: 'Mediación obligatoria; partición 78+104+208', sourceFigure: 'Teorema 3; creation_rules' },
       { tcdConcept: 'Torsor de ocho configuraciones; antípodas', sourceFigure: '§11.1; Teoremas 6, 8, 10' },
-      { tcdConcept: 'Cambio de modo como funtor (propuesto)', sourceFigure: 'T12; P1' },
+      { tcdConcept: 'Cambio de modo como funtor (cancelado)', sourceFigure: 'T12; P1 (cancelados)' },
     ],
     cells: twoLineCells,
     mixedCells,
@@ -3642,7 +3642,7 @@ export function buildTesseractModel() {
         'Código de 4 colores y auditoría Edición de la tabla (1f44ae1d.pdf + 5161916a.html + archivo cromático 6b9dbf46.pdf · R-11..R-16 · Prop. 5.2): cada fila reúne los cuatro colores ({azul, amarillo} vs {verde, rojo}); en B2/B3 vacío=azul/amarillo, virtual=amarillo/azul, materia=verde/rojo, real=rojo/verde; en B1/B4 ⧠={azul, amarillo} y ⿻={verde, rojo}.',
         'Simetrías y flechas alternadas (TCD §5.3–§5.4): B1/B3 colocan recta interior y bucle exterior; B2/B4 colocan recta exterior y bucle interior; ⟨h, d_P⟩ ≅ (Z₂)² en {1,2,13,14} y {3,4,15,16}, ⟨h, d_D⟩ ≅ (Z₂)² en {5,8,9,12} y {6,7,10,11} con d_D = espejo|_{B2,B3}.',
         'Figura 3 · Diagrama 2×4 anterior (p. 15, LR · 28 nov 16:57): doble eje simétrico continuo/punteado ({T1,T4,T6,T7} real/virtual; {T2,T3,T5,T8} materia/vacío) y damero directo/inverso con una sola identidad fija por flecha en sus 4 apariciones (2 rectas + 2 bucles).',
-        'Rectificaciones R-1..R-16, formato C-1 y protocolo T0–T4 (TCD §§9–Apéndice B): formato C-1 (RFC 8785 + UTF-8 + NFC + enteros discretos + exclusión digest R-4), anclaje R-10 y separación estricta [V] inventario / [R] trazabilidad / [A] clausura categórica (T12, P1–P7, 16↔8).',
+        'Rectificaciones R-1..R-16, formato C-1 y protocolo T0–T4 (TCD §§9–Apéndice B): formato C-1 (RFC 8785 + UTF-8 + NFC + enteros discretos + exclusión digest R-4), anclaje R-10 y separación estricta [V] inventario / [R] trazabilidad / [A cancelado] (T12, P1–P7 y 16↔8 cancelados).',
       ],
     },
     schlafli: '{4,3,3}',

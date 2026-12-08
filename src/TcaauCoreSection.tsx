@@ -26,7 +26,7 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
     { id: 'axioms', label: `Axiomas A1–A8 (${core.axioms.length})` },
     { id: 'definitions', label: 'D10–D13 · P11 · C15–C17 · §11' },
     { id: 'inventory', label: 'Inventario & {4,3,3} / §7.7' },
-    { id: 'ideas', label: 'Teoremas · Ideas I1–I8 · P1–P7' },
+    { id: 'ideas', label: 'Teoremas · Ideas I1–I8 · Líneas Canceladas' },
     {
       id: 'resonances',
       label: `Resonancias, Dictamen & Fronteras (${erb.six_external_resonances.length})`,
@@ -394,8 +394,13 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                 ))}
               </div>
               <div className="bg-slate-900/70 border border-slate-800 rounded p-2.5 space-y-1">
-                <div className="font-mono text-sky-300 font-semibold">
-                  Ruta prioritaria T12 (§11.6): {core.site_integration_11.t12_priority_route_11_6.priority_route}
+                <div className="flex flex-wrap items-center justify-between gap-1.5 font-mono text-sky-300 font-semibold">
+                  <span>
+                    Ruta T12 (§11.6): {core.site_integration_11.t12_priority_route_11_6.priority_route}
+                  </span>
+                  <span className="px-1.5 py-0.5 rounded bg-rose-500/15 border border-rose-500/35 text-[10px] text-rose-300">
+                    CANCELADA
+                  </span>
                 </div>
                 <p className="text-slate-300 leading-relaxed">
                   {core.site_integration_11.t12_priority_route_11_6.justification}
@@ -726,49 +731,88 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
             ))}
           </div>
 
+          <div
+            data-testid="cancelled-research-banner"
+            className="bg-rose-500/10 border border-rose-500/35 rounded-lg p-3 flex flex-wrap items-center justify-between gap-2"
+          >
+            <div className="space-y-0.5">
+              <div className="font-mono font-semibold text-rose-200">
+                0 líneas de investigación pendientes — Líneas abiertas canceladas
+              </div>
+              <p className="text-slate-300 text-[11px] leading-relaxed">
+                Todas las líneas pendientes anteriores (T12, P1–P7, biyección 16 ↔ 8, seguimiento histórico R-10 y directivas §6.2) han sido formalmente canceladas. El núcleo combinatorio y proyectivo verificado [V]/[R] permanece íntegro.
+              </p>
+            </div>
+            <span className="px-2 py-0.5 rounded bg-rose-500/20 border border-rose-400/40 font-mono text-[10.5px] text-rose-200 whitespace-nowrap">
+              P1–P7 ({verification.pendingResearchLinesCancelled.researchProgramCancelledCount}/7) · T12 · §6.2 CANCELADAS
+            </span>
+          </div>
+
           <div className="bg-slate-950/75 border border-slate-800 rounded-lg p-3.5 space-y-2">
-            <div className="font-semibold text-white flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
-              Programa comprobable P1–P7 y Teorema propuesto T12 (§13 · §19)
+            <div className="font-semibold text-white flex flex-wrap items-center justify-between gap-2">
+              <span className="flex items-center gap-1.5">
+                <Sparkles className="w-3.5 h-3.5 text-rose-400" />
+                Líneas de investigación P1–P7 y Teorema T12 (§13 · §19) — Canceladas
+              </span>
+              <span className="px-2 py-0.5 rounded bg-rose-500/15 border border-rose-500/35 font-mono text-[10px] text-rose-300">
+                CANCELADO
+              </span>
             </div>
             <p className="text-slate-300 leading-relaxed">
-              <span className="font-mono text-emerald-300 mr-1.5">T12 (propuesto):</span>
+              <span className="font-mono text-rose-300 mr-1.5">
+                T12 ({core.theorems.find((t) => t.id === 'T12')?.status ?? 'cancelado'}):
+              </span>
               {core.theorems.find((t) => t.id === 'T12')?.statement}
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 pt-1">
               {core.research_program.map((p) => (
-                <div key={p.id} className="bg-slate-900/70 border border-slate-800 rounded p-3 space-y-1.5">
-                  <div className="font-mono text-sky-300 font-semibold">
-                    {p.id} · {p.name}
+                <div
+                  key={p.id}
+                  data-testid={`research-line-${p.id}`}
+                  className="bg-slate-900/55 border border-rose-500/25 rounded p-3 space-y-1.5"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="font-mono text-slate-300 font-semibold line-through decoration-rose-400/70">
+                      {p.id} · {p.name}
+                    </div>
+                    <span className="px-1.5 py-0.5 rounded bg-rose-500/15 border border-rose-500/35 font-mono text-[10px] text-rose-300">
+                      CANCELADA
+                    </span>
                   </div>
-                  <p className="text-slate-300 text-[11px] leading-relaxed">{p.task}</p>
+                  {p.cancellation_note && (
+                    <p className="text-rose-200/95 text-[11px] leading-relaxed bg-rose-500/10 border border-rose-500/20 rounded px-2 py-1">
+                      {p.cancellation_note}
+                    </p>
+                  )}
+                  <p className="text-slate-400 text-[11px] leading-relaxed">{p.task}</p>
                   {p.objective && (
-                    <p className="text-slate-200 text-[11px] leading-relaxed">
-                      <span className="font-mono text-indigo-300">Objetivo:</span> {p.objective}
+                    <p className="text-slate-400 text-[11px] leading-relaxed">
+                      <span className="font-mono text-slate-300">Objetivo archivado:</span> {p.objective}
                     </p>
                   )}
                   {p.proof_steps && p.proof_steps.length > 0 && (
-                    <ul className="bg-slate-950/70 border border-slate-800/80 rounded px-2.5 py-1.5 space-y-0.5 text-[10.5px] text-slate-300">
+                    <ul className="bg-slate-950/60 border border-slate-800/80 rounded px-2.5 py-1.5 space-y-0.5 text-[10.5px] text-slate-400">
                       {p.proof_steps.map((step) => (
                         <li key={step}>{step}</li>
                       ))}
                     </ul>
                   )}
                   {p.proof_criterion ? (
-                    <div className="space-y-1 pt-0.5 text-[10.5px] leading-relaxed">
-                      <p className="text-emerald-300/95">
-                        <span className="font-mono font-semibold">Prueba:</span> {p.proof_criterion}
+                    <div className="space-y-1 pt-0.5 text-[10.5px] leading-relaxed text-slate-400">
+                      <p>
+                        <span className="font-mono font-semibold text-slate-300">Prueba archivada:</span>{' '}
+                        {p.proof_criterion}
                       </p>
                       {p.refutation_criterion && (
-                        <p className="text-rose-300/95">
-                          <span className="font-mono font-semibold">Refutación:</span>{' '}
+                        <p>
+                          <span className="font-mono font-semibold text-slate-300">Refutación archivada:</span>{' '}
                           {p.refutation_criterion}
                         </p>
                       )}
                     </div>
                   ) : (
                     <p className="text-slate-500 text-[10.5px] mt-0.5">
-                      Criterio: {p.success_criterion}
+                      Criterio archivado: {p.success_criterion}
                     </p>
                   )}
                 </div>
@@ -777,11 +821,11 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
             {erb.academic_dictamen && (
               <div
                 data-testid="academic-directives-6-2"
-                className="bg-indigo-500/10 border border-indigo-400/35 rounded-lg p-3 space-y-2 mt-2"
+                className="bg-rose-500/5 border border-rose-400/30 rounded-lg p-3 space-y-2 mt-2"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-mono font-semibold text-indigo-200">
-                    Directivas Finales de Obligada Ejecución (§6.2 · Dictamen Académico)
+                  <span className="font-mono font-semibold text-rose-200">
+                    Directivas Finales (§6.2 · Dictamen Académico — Canceladas)
                   </span>
                   <a
                     href={erb.academic_dictamen.pdf_path}
@@ -796,13 +840,18 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                   {erb.academic_dictamen.final_directives.map((dir) => (
                     <div
                       key={dir.id}
-                      className="bg-slate-950/75 border border-slate-800 rounded p-2.5 space-y-1"
+                      className="bg-slate-950/75 border border-rose-500/25 rounded p-2.5 space-y-1"
                     >
-                      <div className="font-mono text-[10.5px] font-semibold text-amber-300">
-                        {dir.id}
+                      <div className="flex flex-wrap items-center justify-between gap-1">
+                        <span className="font-mono text-[10.5px] font-semibold text-slate-300">
+                          {dir.id}
+                        </span>
+                        <span className="px-1.5 py-0.5 rounded bg-rose-500/15 border border-rose-500/35 font-mono text-[9.5px] text-rose-300">
+                          CANCELADA
+                        </span>
                       </div>
-                      <div className="text-slate-100 font-medium text-[11px]">{dir.title}</div>
-                      <p className="text-slate-300 text-[10.5px] leading-relaxed [overflow-wrap:anywhere]">
+                      <div className="text-slate-200 font-medium text-[11px]">{dir.title}</div>
+                      <p className="text-slate-400 text-[10.5px] leading-relaxed [overflow-wrap:anywhere]">
                         {dir.mandate}
                       </p>
                     </div>
@@ -828,7 +877,7 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
               </span>
               <span className="font-mono text-[10.5px] text-emerald-300">
                 {verification.resonancesAndBordersVerified.dictamenVerified
-                  ? 'inventario [V] verificado · cat. [A] acotada'
+                  ? 'inventario [V] verificado · líneas [A] canceladas'
                   : 'revisar'}
               </span>
             </div>
@@ -876,8 +925,8 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                       {erb.ontological_dictamen.audited_synthesis_v1_10.reported_R}
                     </p>
                   </div>
-                  <div className="bg-slate-900/75 border border-amber-500/30 rounded p-2.5 space-y-1">
-                    <div className="font-mono font-semibold text-amber-300">[A] Abierto / propuesto</div>
+                  <div className="bg-slate-900/75 border border-rose-500/30 rounded p-2.5 space-y-1">
+                    <div className="font-mono font-semibold text-rose-300">[A] Líneas canceladas (0 pendientes)</div>
                     <p className="text-slate-300 leading-relaxed [overflow-wrap:anywhere]">
                       {erb.ontological_dictamen.audited_synthesis_v1_10.open_A}
                     </p>
@@ -924,8 +973,13 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                     key={dir.id}
                     className="bg-slate-950/75 border border-slate-800 rounded p-2.5 space-y-1"
                   >
-                    <div className="font-mono text-[10.5px] font-semibold text-amber-300">
-                      {dir.id}
+                    <div className="flex flex-wrap items-center justify-between gap-1">
+                      <span className="font-mono text-[10.5px] font-semibold text-slate-300">
+                        {dir.id}
+                      </span>
+                      <span className="px-1.5 py-0.5 rounded bg-rose-500/15 border border-rose-500/35 font-mono text-[9.5px] text-rose-300">
+                        CANCELADA
+                      </span>
                     </div>
                     <div className="text-slate-100 font-medium text-[11px]">{dir.title}</div>
                     <p className="text-slate-300 text-[10.5px] leading-relaxed [overflow-wrap:anywhere]">
@@ -1251,8 +1305,8 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                   <span className="font-mono font-semibold text-emerald-300">Regla de aceptación:</span>{' '}
                   {erb.ontological_dictamen.verification_protocol_t0_t4.acceptance_rule}
                 </p>
-                <p className="bg-slate-900/60 border border-amber-500/25 rounded p-2.5 text-slate-300 leading-relaxed">
-                  <span className="font-mono font-semibold text-amber-300">Lo que no cierra (R-9/R-10):</span>{' '}
+                <p className="bg-slate-900/60 border border-rose-500/25 rounded p-2.5 text-slate-300 leading-relaxed">
+                  <span className="font-mono font-semibold text-rose-300">Líneas canceladas (R-9/R-10):</span>{' '}
                   {erb.ontological_dictamen.verification_protocol_t0_t4.what_protocol_does_not_close}
                 </p>
               </div>
