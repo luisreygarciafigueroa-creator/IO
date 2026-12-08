@@ -5,7 +5,7 @@
     "subtitle": "IOM como construcción formal de la unidad informativa: vacío y universo, espejo, prisión y libertad, y autonomía absoluta como colmena sin exterior.",
     "author": "Luis Rey García Figueroa",
     "framework": "IOM — construcción formal de la unidad informativa",
-    "edition_label": "Texto canónico revisado · TCD Edición integrada v1.10.0 · Informe de Auditoría Técnica e Integral (7 dic 2026 · 2a47a3f1.pdf · [V]/[R]/[C]) + Actualización matriz 8×(3×3) (7 dic 2026 · IMG_20261207_144142_778e4253.jpg) + Actualización general (diagrama bilateral 16×2 R-B-B-R, cubos duales ⧠ / ⿻ y código de 4 colores · 5–6 dic 2026) + rectificaciones R-1..R-16 · C-1 · T0–T4 · Figura 3 (2×4 LR) · Diciembre de 2026",
+    "edition_label": "Texto canónico revisado · TCD Edición integrada v1.10.0 · Suite Python v1.10.1 (25a919bc.py) + Informe de Auditoría Técnica e Integral (7 dic 2026 · 2a47a3f1.pdf · [V]/[R]/[C]) + Actualización matriz 8×(3×3) (7 dic 2026 · IMG_20261207_144142_778e4253.jpg) + Actualización general (diagrama bilateral 16×2 R-B-B-R, cubos duales ⧠ / ⿻ y código de 4 colores · 5–6 dic 2026) + rectificaciones R-1..R-16 · C-1 · T0–T4 · Figura 3 (2×4 LR) · Diciembre de 2026",
     "date": "2026-12-07",
     "reference_url": "https://iom-studio-1.ai.studio",
     "canonical_pdf_path": "/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf",
@@ -27,6 +27,8 @@
     "academic_dictamen_workspace_path": "public/assets/aistudio/DICTAMEN_ACAD_MICO_Y_EVALUACI_N_CR_TICA_DEL_PROGRAMA_DE_INVESTIGACI_N_TCD__IOM_V1.10.0__241cd8f5.pdf",
     "technical_audit_report_pdf_path": "/assets/aistudio/INFORME_DE_AUDITOR_A_T_CNICA_E_INTEGRAL-_SISTEMA_IOM_v1.10.0_Y_TEOR_A_DE_LA_CLAUSURA_DISTINCIONAL__TCD__2a47a3f1.pdf",
     "technical_audit_report_workspace_path": "public/assets/aistudio/INFORME_DE_AUDITOR_A_T_CNICA_E_INTEGRAL-_SISTEMA_IOM_v1.10.0_Y_TEOR_A_DE_LA_CLAUSURA_DISTINCIONAL__TCD__2a47a3f1.pdf",
+    "python_audit_suite_path": "/assets/aistudio/Suite-de-Validaci_n-y-Auditor_a-Determinista-IOM-v1.10.0-TCD-corregida_25a919bc.py",
+    "python_audit_suite_workspace_path": "public/assets/aistudio/Suite-de-Validaci_n-y-Auditor_a-Determinista-IOM-v1.10.0-TCD-corregida_25a919bc.py",
     "prior_restored_pdf_path": "/assets/aistudio/PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf",
     "prior_canonical_pdf_path": "/assets/aistudio/Teor_a_completa_TCAAU_416a7cc5.pdf",
     "prior_lrgf13_pdf_path": "/assets/aistudio/teoria-completa-tcaau__2__47bdc33d.pdf",
@@ -44,7 +46,7 @@
     "prior_tcd_audited_source_path": "/assets/aistudio/Paste_December_02__2026_-_4_54PM_5d874758",
     "prior_tcd_audited_source_workspace_path": "public/assets/aistudio/Paste_December_02__2026_-_4_54PM_5d874758",
     "tcd_edition_version": "TCD Edición integrada v1.10.0 · Informe de Auditoría Integral (7 dic) + Actualización matriz 8×(3×3) (7 dic) + Actualización general (5–6 dic) + R-1..R-16 · C-1 · T0–T4 · [V]/[R]/[C]",
-    "canon_structure": "Un solo canon en dos estratos (Núcleo canónico integrado con acción de G §11.1, creation_rules §11.2, trazabilidad §11.3 e invariancia/κ §11.4 + Canon ampliado R1–R8, D12–D13; Informe de Auditoría Técnica e Integral 7 dic 2026 [2a47a3f1.pdf · 9 pp.]: cuadro operacional definitivo [V]/[R]/[C], leyes estructurales de las 8 tarjetas triádicas 3×3 §5.1, fe de erratas E-1..E-10 y cierre definitivo de líneas pendientes; Actualización 7 dic 2026 [IMG_20261207_144142_778e4253.jpg]: síntesis unificada en 8 bloques matriciales 3×3 M1–M8 entre los dos cubos duales {4,3,3} [sup ⧠/⿻, inf ⿻/⧠] formando un torsor exacto (Z₂)³ con acoplamiento ⧠↔involución↔{materia,real} y ⿻↔evolución↔{vacío,virtual} + perspectivas individualidad/totalidad; Actualización general 5–6 dic 2026 [1796507028106_21cb82f4.png · previo IO_c803d324.png · Edición de la tabla actualizada 1f44ae1d.pdf (6 dic) + sitio HTML compañero 5161916a.html + borrador cromático previo 6b9dbf46.pdf (5 dic), auditados R-11..R-16 en docs/AUDITORIA_EDICION_TABLA_20261205.md · docs/tcd_dos_lineas.tex]: 16 filas bilaterales × 2 columnas = 32 trazas [16 ⧠ + 16 ⿻, 16 + + 16 −, 8 recta + 8 bucle] con ritmo uniforme R-B-B-R en B1–B4, cubos duales {4,3,3} sup/inf, código cromático exacto de 4 colores [Prop. 5.2 / R-14] y 4 órbitas libres de tamaño 4 bajo (Z₂)², reflejo, formato canónico C-1 §9.1, protocolo T0–T4 Apéndice B y rectificaciones R-1..R-16), acompañado de la Edición de las dos líneas (3d434406), lámina mixta 2×4 Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png, Figura 3 p. 15 LR_e59ef9ae.jpg, Especificación Técnica IOM v1.10.0/TCD, Documento de Posición, Dictamen de Verificación Ontológica, Dictamen Académico e Informe de Auditoría Técnica e Integral; variantes anteriores conservadas en §7.6.5 y §7.7), más Parte III (Ideas I1–I8 y registro histórico de líneas canceladas: T12 y P1–P7) y Análisis final (materia = vacío)."
+    "canon_structure": "Un solo canon en dos estratos (Núcleo canónico integrado con acción de G §11.1, creation_rules §11.2, trazabilidad §11.3 e invariancia/κ §11.4 + Canon ampliado R1–R8, D12–D13; Suite de Validación y Auditoría Determinista Python v1.10.1 [25a919bc.py · 444 líneas]: ejecución determinista con Teorema 3 real 104/104, invariancia H 3120/3120, control negativo idx 3 -> 389/390, órbitas Klein <d,s> U/I e idempotencia C-1 por doble pasada real; Informe de Auditoría Técnica e Integral 7 dic 2026 [2a47a3f1.pdf · 9 pp.]: cuadro operacional definitivo [V]/[R]/[C], leyes estructurales de las 8 tarjetas triádicas 3×3 §5.1, fe de erratas E-1..E-10 y cierre definitivo de líneas pendientes; Actualización 7 dic 2026 [IMG_20261207_144142_778e4253.jpg]: síntesis unificada en 8 bloques matriciales 3×3 M1–M8 entre los dos cubos duales {4,3,3} [sup ⧠/⿻, inf ⿻/⧠] formando un torsor exacto (Z₂)³ con acoplamiento ⧠↔involución↔{materia,real} y ⿻↔evolución↔{vacío,virtual} + perspectivas individualidad/totalidad; Actualización general 5–6 dic 2026 [1796507028106_21cb82f4.png · previo IO_c803d324.png · Edición de la tabla actualizada 1f44ae1d.pdf (6 dic) + sitio HTML compañero 5161916a.html + borrador cromático previo 6b9dbf46.pdf (5 dic), auditados R-11..R-16 en docs/AUDITORIA_EDICION_TABLA_20261205.md · docs/tcd_dos_lineas.tex]: 16 filas bilaterales × 2 columnas = 32 trazas [16 ⧠ + 16 ⿻, 16 + + 16 −, 8 recta + 8 bucle] con ritmo uniforme R-B-B-R en B1–B4, cubos duales {4,3,3} sup/inf, código cromático exacto de 4 colores [Prop. 5.2 / R-14] y 4 órbitas libres de tamaño 4 bajo (Z₂)², reflejo, formato canónico C-1 §9.1, protocolo T0–T4 Apéndice B y rectificaciones R-1..R-16), acompañado de la Edición de las dos líneas (3d434406), lámina mixta 2×4 Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png, Figura 3 p. 15 LR_e59ef9ae.jpg, Especificación Técnica IOM v1.10.0/TCD, Documento de Posición, Dictamen de Verificación Ontológica, Dictamen Académico e Informe de Auditoría Técnica e Integral; variantes anteriores conservadas en §7.6.5 y §7.7), más Parte III (Ideas I1–I8 y registro histórico de líneas canceladas: T12 y P1–P7) y Análisis final (materia = vacío)."
   },
   "core_thesis": {
     "central_thesis": "Solo el vacío puede crear vacío y solo el universo puede crear universo — y ambos se sostienen precisamente porque no lo logran. Cuando la creación se consuma, lo que aparece no es lo nombrado: es el otro, describiéndose a sí mismo con el nombre de uno.",
@@ -1493,6 +1495,12 @@
         "title": "INFORME DE AUDITORÍA TÉCNICA E INTEGRAL: SISTEMA IOM v1.10.0 Y TEORÍA DE LA CLAUSURA DISTINCIONAL (TCD) (7 dic 2026 · 9 pp., protocolo T0–T4, leyes 8×(3×3) §5.1, fe de erratas E-1..E-10 y cuadro [V]/[R]/[C])",
         "pdf_path": "/assets/aistudio/INFORME_DE_AUDITOR_A_T_CNICA_E_INTEGRAL-_SISTEMA_IOM_v1.10.0_Y_TEOR_A_DE_LA_CLAUSURA_DISTINCIONAL__TCD__2a47a3f1.pdf",
         "workspace_path": "public/assets/aistudio/INFORME_DE_AUDITOR_A_T_CNICA_E_INTEGRAL-_SISTEMA_IOM_v1.10.0_Y_TEOR_A_DE_LA_CLAUSURA_DISTINCIONAL__TCD__2a47a3f1.pdf"
+      },
+      {
+        "id": "SUITE_AUDITORIA_DETERMINISTA_PYTHON_V1_10_1",
+        "title": "Suite de Validación y Auditoría Determinista IOM v1.10.0 / TCD — versión corregida v1.10.1 (Python, 444 líneas: cómputo real, doble pasada C-1, Teorema 3, control negativo idx 3 y R-10)",
+        "pdf_path": "/assets/aistudio/Suite-de-Validaci_n-y-Auditor_a-Determinista-IOM-v1.10.0-TCD-corregida_25a919bc.py",
+        "workspace_path": "public/assets/aistudio/Suite-de-Validaci_n-y-Auditor_a-Determinista-IOM-v1.10.0-TCD-corregida_25a919bc.py"
       }
     ],
     "epistemic_firewall_rule": {
@@ -2115,8 +2123,60 @@
           "pdf_reference": "§6.3: etiqueta operacional CANCELADO C (en lugar de la antigua etiqueta A / abierto) junto a VERIFICADO V y REPORTADO R.",
           "live_codebase_state": "El esquema JSON tcaau_core.schema.json conserva la clave técnica audited_synthesis_v1_10.open_A por compatibilidad retroactiva, ya poblada con «CANCELADO [C] · 0 líneas pendientes», y tanto research_program como academic_dictamen y T12 están marcados como cancelados.",
           "resolution": "La interfaz visual y la documentación adoptan la notación [V] / [R] / [C] del Informe (7 dic 2026) preservando la clave JSON existente."
+        },
+        {
+          "id": "REC-PYSUITE",
+          "pdf_reference": "Suite de Validación y Auditoría Determinista Python v1.10.1 (25a919bc.py): nodos T01-adv-P0 (guiones), H-invariancia 3120/3120 (390×8), control negativo en idx 3 -> 389/390, subconjunto C-1 BMP/enteros pequeños (9b882f5a...6896) y órbitas Klein <d,s> U/I.",
+          "live_codebase_state": "En TypeScript, src/formalRules.ts usa separador de guion bajo (T01_adv_P0), src/protocolT0T4.ts reporta 390/390 aristas con controles 389/390 (T2b) y 382/390 (T2a), y src/canonicalC1.ts implementa RFC 8785 completo (claves UTF-16 + enteros seguros) sobre el núcleo completo (debae19a...43ac).",
+          "resolution": "Ambos motores evalúan la misma función determinista sobre el inventario 13×2×3: el subconjunto C-1 de la suite Python produce byte-a-byte el mismo stream UTF-8 que sha256C1Hex de src/canonicalC1.ts sobre el payload de resumen (9b882f5a6698c3c7377754466c18983a2ab17798f8ea63c6c0ca3fae7b6b6896), mientras se reconcilian guiones/guiones bajos y el desglose 3120/3120 = 390×8."
         }
       ],
+      "python_audit_suite": {
+        "version": "v1.10.1",
+        "title": "Suite de Validación y Auditoría Determinista — Sistema IOM v1.10.0 y TCD (versión corregida)",
+        "script_path": "/assets/aistudio/Suite-de-Validaci_n-y-Auditor_a-Determinista-IOM-v1.10.0-TCD-corregida_25a919bc.py",
+        "workspace_path": "public/assets/aistudio/Suite-de-Validaci_n-y-Auditor_a-Determinista-IOM-v1.10.0-TCD-corregida_25a919bc.py",
+        "audit_corrections": [
+          "Todos los resultados impresos se derivan del cómputo real (sin salidas fijas).",
+          "La idempotencia C-1 se verifica por doble pasada real (serializa, re-parsea, re-serializa y compara huellas), no se declara.",
+          "Chequeo del Teorema 3 con fuerza real: 0 creates polares directos (P0 <-> P2) y 0 sin mediación por P1 (104/104 mediados).",
+          "Control negativo re-ejecuta recompute_matrix_relations sobre los 390 candidatos tras corromper idx 3 (primer creates -> none), detectando 389/390.",
+          "El digest C-1 se imprime junto con el payload UTF-8 serializado que lo origina para trazabilidad bajo R-10."
+        ],
+        "results_summary": {
+          "nodes": 78,
+          "candidates": 390,
+          "mirror_of": 78,
+          "creates": 104,
+          "none": 208,
+          "mirror_pairs": 39,
+          "lateral_pairs": 26,
+          "center_pairs": 13,
+          "creates_theorem3_mediated": 104,
+          "theorem3_direct_polar_violations": 0,
+          "theorem3_unmediated": 0,
+          "invariance_evaluations": 3120,
+          "invariance_total": 3120,
+          "negative_control_detected": 389,
+          "negative_control_total": 390,
+          "negative_control_corrupted_idx": 3,
+          "klein_orbit_u": [1, 4, 14, 15],
+          "klein_orbit_i": [2, 3, 13, 16],
+          "c1_sample_payload": {
+            "system": "IOM",
+            "version": "1.10.0",
+            "triads": 13,
+            "nodes": 78,
+            "candidates": 390
+          },
+          "c1_sample_serialized": "{\"candidates\":390,\"nodes\":78,\"system\":\"IOM\",\"triads\":13,\"version\":\"1.10.0\"}",
+          "c1_sample_sha256": "9b882f5a6698c3c7377754466c18983a2ab17798f8ea63c6c0ca3fae7b6b6896",
+          "c1_idempotent": true,
+          "final_dictamen": "DICTAMEN FINAL: [V] NÚCLEO VERIFICADO | [R] MÉTRICAS REPORTADAS | [C] LÍNEAS CANCELADAS"
+        },
+        "c1_conformity_note": "canonical_c1_serialize implementa el subconjunto C-1 del corpus (sort_keys=True, NFC, UTF-8 sin BOM, sin espacios, exclusión R-4). No es RFC 8785 (JCS) completo (orden UTF-16 y formato numérico ECMAScript), aunque en payloads con claves BMP y enteros pequeños produce exactamente el mismo flujo de bytes que src/canonicalC1.ts.",
+        "r10_note": "Este digest corresponde únicamente al payload de resumen de la suite Python (R-10); no es comparable byte a byte con huellas históricas ni sustituye el digest completo del inventario en src/canonicalC1.ts."
+      },
       "final_verdict": "Con fecha de corte al 7 de diciembre de 2026, el núcleo combinatorio y las 5 leyes 8×(3×3) (§5.1) quedan VERIFICADOS [V], el protocolo T0–T4 y las huellas C-1 locales quedan REPORTADOS [R], y el 100% de las líneas de investigación pendientes (P1–P7, T12, formalización R8, 16↔8 y anclaje R-10) quedan CANCELADAS [C] sin continuidad pendiente."
     }
   }

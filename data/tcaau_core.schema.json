@@ -80,6 +80,8 @@
         "academic_dictamen_workspace_path": { "type": "string" },
         "technical_audit_report_pdf_path": { "type": "string" },
         "technical_audit_report_workspace_path": { "type": "string" },
+        "python_audit_suite_path": { "type": "string" },
+        "python_audit_suite_workspace_path": { "type": "string" },
         "prior_restored_pdf_path": { "type": "string" },
         "prior_canonical_pdf_path": { "type": "string" },
         "prior_lrgf13_pdf_path": { "type": "string" },
@@ -1959,6 +1961,109 @@
                   "live_codebase_state": { "type": "string" },
                   "resolution": { "type": "string" }
                 }
+              }
+            },
+            "python_audit_suite": {
+              "type": "object",
+              "required": [
+                "version",
+                "title",
+                "script_path",
+                "workspace_path",
+                "audit_corrections",
+                "results_summary",
+                "c1_conformity_note",
+                "r10_note"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "version": { "type": "string", "const": "v1.10.1" },
+                "title": { "type": "string" },
+                "script_path": { "type": "string" },
+                "workspace_path": { "type": "string" },
+                "audit_corrections": {
+                  "type": "array",
+                  "minItems": 5,
+                  "maxItems": 5,
+                  "items": { "type": "string" }
+                },
+                "results_summary": {
+                  "type": "object",
+                  "required": [
+                    "nodes",
+                    "candidates",
+                    "mirror_of",
+                    "creates",
+                    "none",
+                    "mirror_pairs",
+                    "lateral_pairs",
+                    "center_pairs",
+                    "creates_theorem3_mediated",
+                    "theorem3_direct_polar_violations",
+                    "theorem3_unmediated",
+                    "invariance_evaluations",
+                    "invariance_total",
+                    "negative_control_detected",
+                    "negative_control_total",
+                    "negative_control_corrupted_idx",
+                    "klein_orbit_u",
+                    "klein_orbit_i",
+                    "c1_sample_payload",
+                    "c1_sample_serialized",
+                    "c1_sample_sha256",
+                    "c1_idempotent",
+                    "final_dictamen"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "nodes": { "type": "integer", "const": 78 },
+                    "candidates": { "type": "integer", "const": 390 },
+                    "mirror_of": { "type": "integer", "const": 78 },
+                    "creates": { "type": "integer", "const": 104 },
+                    "none": { "type": "integer", "const": 208 },
+                    "mirror_pairs": { "type": "integer", "const": 39 },
+                    "lateral_pairs": { "type": "integer", "const": 26 },
+                    "center_pairs": { "type": "integer", "const": 13 },
+                    "creates_theorem3_mediated": { "type": "integer", "const": 104 },
+                    "theorem3_direct_polar_violations": { "type": "integer", "const": 0 },
+                    "theorem3_unmediated": { "type": "integer", "const": 0 },
+                    "invariance_evaluations": { "type": "integer", "const": 3120 },
+                    "invariance_total": { "type": "integer", "const": 3120 },
+                    "negative_control_detected": { "type": "integer", "const": 389 },
+                    "negative_control_total": { "type": "integer", "const": 390 },
+                    "negative_control_corrupted_idx": { "type": "integer", "const": 3 },
+                    "klein_orbit_u": {
+                      "type": "array",
+                      "minItems": 4,
+                      "maxItems": 4,
+                      "items": { "type": "integer" }
+                    },
+                    "klein_orbit_i": {
+                      "type": "array",
+                      "minItems": 4,
+                      "maxItems": 4,
+                      "items": { "type": "integer" }
+                    },
+                    "c1_sample_payload": {
+                      "type": "object",
+                      "required": ["system", "version", "triads", "nodes", "candidates"],
+                      "additionalProperties": false,
+                      "properties": {
+                        "system": { "type": "string" },
+                        "version": { "type": "string" },
+                        "triads": { "type": "integer", "const": 13 },
+                        "nodes": { "type": "integer", "const": 78 },
+                        "candidates": { "type": "integer", "const": 390 }
+                      }
+                    },
+                    "c1_sample_serialized": { "type": "string" },
+                    "c1_sample_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+                    "c1_idempotent": { "type": "boolean", "const": true },
+                    "final_dictamen": { "type": "string" }
+                  }
+                },
+                "c1_conformity_note": { "type": "string" },
+                "r10_note": { "type": "string" }
               }
             },
             "final_verdict": { "type": "string" }

@@ -3585,7 +3585,7 @@ export function buildTesseractModel() {
     instruction: {
       title: 'Un único teseracto ({4,3,3}) — Actualización 7 dic 8×(3×3) · Lámina bilateral 16×2 R-B-B-R · TCD v1.10.0 & Forma 2×4 (LR)',
       source:
-        'Actualización 8×(3×3) IMG_20261207_144142_778e4253.jpg (7 dic 2026 · cubos duales ⧠/⿻, perspectivas, vectores y torsor (Z₂)³) + Lámina bilateral 1796507028106_21cb82f4.png (5 dic 2026) + Edición de la tabla actualizada 6 dic (1f44ae1d.pdf) y Sitio HTML compañero (5161916a.html) + Borrador cromático archivado (6b9dbf46.pdf, 5 dic · auditados R-11..R-16 en docs/AUDITORIA_EDICION_TABLA_20261205.md) + Diagrama previo IO_c803d324.png + TCD Edición integrada v1.10.0 (TCD_533bc746.txt · docs/tcd_dos_lineas.tex) + Edición de las dos líneas (3d434406 · Fig. 2 pp. 13–14) + Lámina mixta 2×4 Celdas A–H (Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png) + PDF restituido (0c337dfc) + Fig. 3 p. 15 LR (e59ef9ae · 28 nov 16:57) + Archivo §7.6.5 (647c514b 21:17, LRGF13, 13LRGF, LRGF, 6dr-1 y borradores) + 12 ayudas cromáticas (IMG-000207 + láminas individuales) · docs/TCAAU.md',
+        'Suite de Validación y Auditoría Determinista Python v1.10.1 (25a919bc.py · 444 líneas) + Actualización 8×(3×3) IMG_20261207_144142_778e4253.jpg (7 dic 2026 · cubos duales ⧠/⿻, perspectivas, vectores y torsor (Z₂)³) + Lámina bilateral 1796507028106_21cb82f4.png (5 dic 2026) + Edición de la tabla actualizada 6 dic (1f44ae1d.pdf) y Sitio HTML compañero (5161916a.html) + Borrador cromático archivado (6b9dbf46.pdf, 5 dic · auditados R-11..R-16 en docs/AUDITORIA_EDICION_TABLA_20261205.md) + Diagrama previo IO_c803d324.png + TCD Edición integrada v1.10.0 (TCD_533bc746.txt · docs/tcd_dos_lineas.tex) + Edición de las dos líneas (3d434406 · Fig. 2 pp. 13–14) + Lámina mixta 2×4 Celdas A–H (Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png) + PDF restituido (0c337dfc) + Fig. 3 p. 15 LR (e59ef9ae · 28 nov 16:57) + Archivo §7.6.5 (647c514b 21:17, LRGF13, 13LRGF, LRGF, 6dr-1 y borradores) + 12 ayudas cromáticas (IMG-000207 + láminas individuales) · docs/TCAAU.md',
       matrixBlocksDiagramPath: '/assets/aistudio/IMG_20261207_144142_778e4253.jpg',
       twoLinesIoAssetPath: '/assets/aistudio/1796507028106_21cb82f4.png',
       twoLinesPriorIoAssetPath: '/assets/aistudio/IO_c803d324.png',
@@ -3626,6 +3626,8 @@ export function buildTesseractModel() {
         '/assets/aistudio/DICTAMEN_ACAD_MICO_Y_EVALUACI_N_CR_TICA_DEL_PROGRAMA_DE_INVESTIGACI_N_TCD__IOM_V1.10.0__241cd8f5.pdf',
       technicalAuditReportPdfPath:
         '/assets/aistudio/INFORME_DE_AUDITOR_A_T_CNICA_E_INTEGRAL-_SISTEMA_IOM_v1.10.0_Y_TEOR_A_DE_LA_CLAUSURA_DISTINCIONAL__TCD__2a47a3f1.pdf',
+      pythonAuditSuitePath:
+        '/assets/aistudio/Suite-de-Validaci_n-y-Auditor_a-Determinista-IOM-v1.10.0-TCD-corregida_25a919bc.py',
       tcdAuditedSourcePath: '/assets/aistudio/TCD_533bc746.txt',
       priorRestoredPdfPath: '/assets/aistudio/PDF_can_nico_restituido__0c337dfc__0c337dfc.pdf',
       priorCanonicalPdfPath: '/assets/aistudio/Teor_a_completa_TCAAU_416a7cc5.pdf',
@@ -3644,7 +3646,7 @@ export function buildTesseractModel() {
         'Código de 4 colores y auditoría Edición de la tabla (1f44ae1d.pdf + 5161916a.html + archivo cromático 6b9dbf46.pdf · R-11..R-16 · Prop. 5.2): cada fila reúne los cuatro colores ({azul, amarillo} vs {verde, rojo}); en B2/B3 vacío=azul/amarillo, virtual=amarillo/azul, materia=verde/rojo, real=rojo/verde; en B1/B4 ⧠={azul, amarillo} y ⿻={verde, rojo}.',
         'Simetrías y flechas alternadas (TCD §5.3–§5.4): B1/B3 colocan recta interior y bucle exterior; B2/B4 colocan recta exterior y bucle interior; ⟨h, d_P⟩ ≅ (Z₂)² en {1,2,13,14} y {3,4,15,16}, ⟨h, d_D⟩ ≅ (Z₂)² en {5,8,9,12} y {6,7,10,11} con d_D = espejo|_{B2,B3}.',
         'Figura 3 · Diagrama 2×4 anterior (p. 15, LR · 28 nov 16:57): doble eje simétrico continuo/punteado ({T1,T4,T6,T7} real/virtual; {T2,T3,T5,T8} materia/vacío) y damero directo/inverso con una sola identidad fija por flecha en sus 4 apariciones (2 rectas + 2 bucles).',
-        'Informe de Auditoría Técnica e Integral (7 dic 2026 · 2a47a3f1.pdf · 9 pp.), rectificaciones R-1..R-16, fe de erratas E-1..E-10, formato C-1 (§9.1) y protocolo T0–T4 (Apéndice B): estatus operacional definitivo VERIFICADO [V] (inventario), REPORTADO [R] (protocolo/huellas) y CANCELADO [C] (T12, P1–P7, R8 formal, 16↔8 y R-10).',
+        'Informe de Auditoría Técnica e Integral (7 dic 2026 · 2a47a3f1.pdf · 9 pp.) + Suite Python v1.10.1 (25a919bc.py · 444 líneas), rectificaciones R-1..R-16, fe de erratas E-1..E-10, formato C-1 (§9.1) y protocolo T0–T4 (Apéndice B): estatus operacional definitivo VERIFICADO [V] (inventario, 3120/3120 H, 104/104 Teorema 3), REPORTADO [R] (protocolo/huellas C-1 idempotentes) y CANCELADO [C] (T12, P1–P7, R8 formal, 16↔8 y R-10).',
       ],
     },
     schlafli: '{4,3,3}',

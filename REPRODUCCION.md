@@ -9,6 +9,7 @@
 npm install
 npm run lint                                                                                   # Verificación estricta de tipos TypeScript (tsc --noEmit)
 npx tsx --test src/*.test.ts                                                                   # Pruebas unitarias deterministas (incluye C-1 y protocolo T0–T4)
+python3 public/assets/aistudio/Suite-de-Validaci_n-y-Auditor_a-Determinista-IOM-v1.10.0-TCD-corregida_25a919bc.py  # Suite Python v1.10.1 (T0/T3, T2 H 3120/3120, R-2, C-1 doble pasada)
 npm run build                                                                                  # Compila el cliente React/Vite en dist/
 npm run dev                                                                                    # Inicia servidor Express + Vite en http://0.0.0.0:3000
 npm start                                                                                      # Sirve la aplicación compilada en producción (node server.ts)

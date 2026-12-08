@@ -496,6 +496,10 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
     model.instruction.technicalAuditReportPdfPath,
     '/assets/aistudio/INFORME_DE_AUDITOR_A_T_CNICA_E_INTEGRAL-_SISTEMA_IOM_v1.10.0_Y_TEOR_A_DE_LA_CLAUSURA_DISTINCIONAL__TCD__2a47a3f1.pdf'
   );
+  assert.equal(
+    model.instruction.pythonAuditSuitePath,
+    '/assets/aistudio/Suite-de-Validaci_n-y-Auditor_a-Determinista-IOM-v1.10.0-TCD-corregida_25a919bc.py'
+  );
   assert.equal(model.instruction.tcdAuditedSourcePath, '/assets/aistudio/TCD_533bc746.txt');
   assert.ok(model.instruction.rules.some((r) => r.includes('R-1..R-16') && r.includes('T0–T4') && r.includes('CANCELADO [C]')));
   assert.equal(model.cleanForm.assetPath, '/assets/aistudio/LR_e59ef9ae.jpg');

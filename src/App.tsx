@@ -312,6 +312,7 @@ interface TesseractResponse {
     ontologicalDictamenPdfPath?: string;
     academicDictamenPdfPath?: string;
     technicalAuditReportPdfPath?: string;
+    pythonAuditSuitePath?: string;
     tcdAuditedSourcePath?: string;
     priorRestoredPdfPath?: string;
     priorCanonicalPdfPath?: string;
@@ -1531,6 +1532,18 @@ export default function App() {
                   >
                     <FileText className="w-3 h-3" />
                     Informe Integral (PDF · 7 dic)
+                  </a>
+                )}
+                {tesseractData.instruction.pythonAuditSuitePath && (
+                  <a
+                    href={tesseractData.instruction.pythonAuditSuitePath}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded border bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 border-amber-400/40 font-semibold transition"
+                    title="Suite de Validación y Auditoría Determinista IOM v1.10.0 / TCD — versión corregida v1.10.1 (Python, 444 líneas)"
+                  >
+                    <FileText className="w-3 h-3" />
+                    Suite Python v1.10.1 (.py)
                   </a>
                 )}
                 {tesseractData.instruction.tcdAuditedSourcePath && (

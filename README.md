@@ -55,6 +55,7 @@ Las trece tríadas no constituyen una mera taxonomía, sino **modos de composici
 npm install
 npm run lint                                                # Verificación estricta TypeScript (tsc --noEmit)
 npx tsx --test src/*.test.ts                                # Pruebas deterministas (incluye C-1 y protocolo T0–T4)
+python3 public/assets/aistudio/Suite-de-Validaci_n-y-Auditor_a-Determinista-IOM-v1.10.0-TCD-corregida_25a919bc.py  # Suite Python v1.10.1 (T0, T2 H 3120/3120, R-2, T1 C-1)
 npm run build                                               # Compilación de producción (Vite -> dist/)
 npm run dev                                                 # Servidor Express + UI interactiva en http://0.0.0.0:3000
 ```

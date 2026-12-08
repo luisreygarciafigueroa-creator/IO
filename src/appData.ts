@@ -59,6 +59,7 @@ export async function resolveFilePresence(): Promise<TcaauCoreFilePresence> {
     ontologicalDictamenPdf,
     academicDictamenPdf,
     technicalAuditReportPdf,
+    pythonAuditSuite,
     tcdAuditedSource,
     priorTcdAuditedSource,
     canonicalDiagramBilateral,
@@ -90,6 +91,9 @@ export async function resolveFilePresence(): Promise<TcaauCoreFilePresence> {
     assetExists(
       '/assets/aistudio/INFORME_DE_AUDITOR_A_T_CNICA_E_INTEGRAL-_SISTEMA_IOM_v1.10.0_Y_TEOR_A_DE_LA_CLAUSURA_DISTINCIONAL__TCD__2a47a3f1.pdf'
     ),
+    assetExists(
+      '/assets/aistudio/Suite-de-Validaci_n-y-Auditor_a-Determinista-IOM-v1.10.0-TCD-corregida_25a919bc.py'
+    ),
     assetExists('/assets/aistudio/TCD_533bc746.txt'),
     assetExists('/assets/aistudio/Paste_December_02__2026_-_4_54PM_5d874758'),
     assetExists('/assets/aistudio/1796507028106_21cb82f4.png'),
@@ -108,6 +112,7 @@ export async function resolveFilePresence(): Promise<TcaauCoreFilePresence> {
     ontologicalDictamenPdf,
     academicDictamenPdf,
     technicalAuditReportPdf,
+    pythonAuditSuite,
     tcdAuditedSource,
     priorTcdAuditedSource,
     matrixBlocksDiagram,

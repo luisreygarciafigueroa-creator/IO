@@ -121,6 +121,8 @@ export interface TcaauCoreDocument {
     academic_dictamen_workspace_path?: string;
     technical_audit_report_pdf_path?: string;
     technical_audit_report_workspace_path?: string;
+    python_audit_suite_path?: string;
+    python_audit_suite_workspace_path?: string;
     prior_restored_pdf_path?: string;
     prior_canonical_pdf_path?: string;
     prior_lrgf13_pdf_path?: string;
@@ -784,6 +786,46 @@ export interface TcaauCoreDocument {
         live_codebase_state: string;
         resolution: string;
       }>;
+      python_audit_suite?: {
+        version: string;
+        title: string;
+        script_path: string;
+        workspace_path: string;
+        audit_corrections: string[];
+        results_summary: {
+          nodes: number;
+          candidates: number;
+          mirror_of: number;
+          creates: number;
+          none: number;
+          mirror_pairs: number;
+          lateral_pairs: number;
+          center_pairs: number;
+          creates_theorem3_mediated: number;
+          theorem3_direct_polar_violations: number;
+          theorem3_unmediated: number;
+          invariance_evaluations: number;
+          invariance_total: number;
+          negative_control_detected: number;
+          negative_control_total: number;
+          negative_control_corrupted_idx: number;
+          klein_orbit_u: number[];
+          klein_orbit_i: number[];
+          c1_sample_payload: {
+            system: string;
+            version: string;
+            triads: number;
+            nodes: number;
+            candidates: number;
+          };
+          c1_sample_serialized: string;
+          c1_sample_sha256: string;
+          c1_idempotent: boolean;
+          final_dictamen: string;
+        };
+        c1_conformity_note: string;
+        r10_note: string;
+      };
       final_verdict: string;
     };
   };
@@ -894,6 +936,7 @@ export interface TcaauCoreVerification {
     ontologicalDictamenPdfExists: boolean;
     academicDictamenPdfExists: boolean;
     technicalAuditReportPdfExists: boolean;
+    pythonAuditSuiteExists: boolean;
     tableEditionPdfExists: boolean;
     priorTableEditionPdfExists: boolean;
     companionHtmlSiteExists: boolean;
@@ -901,6 +944,8 @@ export interface TcaauCoreVerification {
     dictamenVerified: boolean;
     academicDictamenVerified: boolean;
     integralAuditReportVerified: boolean;
+    pythonAuditSuiteVerified: boolean;
+    pythonAuditSuiteC1MatchesLiveEngine: boolean;
     verified: boolean;
   };
   protocolT0T4: T0T4ProtocolReport;
@@ -928,6 +973,7 @@ export interface TcaauCoreFilePresence {
   ontologicalDictamenPdf?: boolean;
   academicDictamenPdf?: boolean;
   technicalAuditReportPdf?: boolean;
+  pythonAuditSuite?: boolean;
   tcdAuditedSource?: boolean;
   priorTcdAuditedSource?: boolean;
   matrixBlocksDiagram?: boolean;
@@ -1384,6 +1430,10 @@ export function verifyTcaauCore(
     ? (options.filePresence.technicalAuditReportPdf ?? Boolean(options.filePresence.canonicalPdf))
     : (!core.canonical_edition.technical_audit_report_workspace_path ||
         nodeFileExists(core.canonical_edition.technical_audit_report_workspace_path));
+  const pythonAuditSuiteExists = options?.filePresence
+    ? (options.filePresence.pythonAuditSuite ?? Boolean(options.filePresence.canonicalPdf))
+    : (!core.canonical_edition.python_audit_suite_workspace_path ||
+        nodeFileExists(core.canonical_edition.python_audit_suite_workspace_path));
   const tableEditionPdfExists = options?.filePresence
     ? (options.filePresence.tableEditionPdf ?? Boolean(options.filePresence.canonicalPdf))
     : (!core.canonical_edition.table_edition_workspace_path ||
@@ -1415,6 +1465,7 @@ export function verifyTcaauCore(
       ontologicalDictamenPdfExists &&
       academicDictamenPdfExists &&
       technicalAuditReportPdfExists &&
+      pythonAuditSuiteExists &&
       tcdAuditedSourceExists &&
       priorTcdAuditedSourceExists
     : nodeFileExists(core.canonical_edition.canonical_pdf_workspace_path) &&
@@ -1426,6 +1477,7 @@ export function verifyTcaauCore(
       ontologicalDictamenPdfExists &&
       academicDictamenPdfExists &&
       technicalAuditReportPdfExists &&
+      pythonAuditSuiteExists &&
       tcdAuditedSourceExists &&
       priorTcdAuditedSourceExists &&
       (!core.canonical_edition.prior_restored_pdf_path ||
@@ -1608,6 +1660,43 @@ export function verifyTcaauCore(
       erb?.academic_dictamen?.methodological_note
   );
   const report = erb?.integral_audit_report;
+  const pySuite = report?.python_audit_suite;
+  const pyC1Live = pySuite
+    ? sha256C1Hex(pySuite.results_summary.c1_sample_payload, {
+        discreteIntegersOnly: true,
+        excludeDigestFields: true,
+      })
+    : null;
+  const pythonAuditSuiteC1MatchesLiveEngine = Boolean(
+    pySuite &&
+      pyC1Live &&
+      pyC1Live.canonicalJson === pySuite.results_summary.c1_sample_serialized &&
+      pyC1Live.hash === pySuite.results_summary.c1_sample_sha256 &&
+      pySuite.results_summary.c1_idempotent === true
+  );
+  const pythonAuditSuiteVerified = Boolean(
+    pySuite &&
+      pySuite.version === 'v1.10.1' &&
+      pySuite.audit_corrections.length === 5 &&
+      pySuite.results_summary.nodes === 78 &&
+      pySuite.results_summary.candidates === 390 &&
+      pySuite.results_summary.mirror_of === 78 &&
+      pySuite.results_summary.creates === 104 &&
+      pySuite.results_summary.none === 208 &&
+      pySuite.results_summary.mirror_pairs === 39 &&
+      pySuite.results_summary.lateral_pairs === 26 &&
+      pySuite.results_summary.center_pairs === 13 &&
+      pySuite.results_summary.creates_theorem3_mediated === 104 &&
+      pySuite.results_summary.theorem3_direct_polar_violations === 0 &&
+      pySuite.results_summary.theorem3_unmediated === 0 &&
+      pySuite.results_summary.invariance_evaluations === 3120 &&
+      pySuite.results_summary.invariance_total === 3120 &&
+      pySuite.results_summary.negative_control_detected === 389 &&
+      pySuite.results_summary.negative_control_total === 390 &&
+      pySuite.results_summary.klein_orbit_u.join(',') === '1,4,14,15' &&
+      pySuite.results_summary.klein_orbit_i.join(',') === '2,3,13,16' &&
+      pythonAuditSuiteC1MatchesLiveEngine
+  );
   const integralAuditReportVerified = Boolean(
     report &&
       report.pages === 9 &&
@@ -1617,7 +1706,8 @@ export function verifyTcaauCore(
       report.operational_status_matrix.map((r) => r.status_code).join(',') === 'V,R,C' &&
       report.matrix_8x3x3_structural_laws.length === 5 &&
       report.errata_e1_to_e10.length >= 6 &&
-      report.technical_reconciliations.length >= 4 &&
+      report.technical_reconciliations.length >= 5 &&
+      pythonAuditSuiteVerified &&
       report.final_verdict
   );
 
@@ -1638,6 +1728,7 @@ export function verifyTcaauCore(
     ontologicalDictamenPdfExists,
     academicDictamenPdfExists,
     technicalAuditReportPdfExists,
+    pythonAuditSuiteExists,
     tableEditionPdfExists,
     priorTableEditionPdfExists,
     companionHtmlSiteExists,
@@ -1645,9 +1736,11 @@ export function verifyTcaauCore(
     dictamenVerified,
     academicDictamenVerified,
     integralAuditReportVerified,
+    pythonAuditSuiteVerified,
+    pythonAuditSuiteC1MatchesLiveEngine,
     verified: Boolean(
       erb &&
-        erb.source_documents?.length >= 11 &&
+        erb.source_documents?.length >= 12 &&
         firewallPresent &&
         circuitTotalSteps === 20 &&
         trajectoriesCount === 4 &&
@@ -1664,12 +1757,14 @@ export function verifyTcaauCore(
         ontologicalDictamenPdfExists &&
         academicDictamenPdfExists &&
         technicalAuditReportPdfExists &&
+        pythonAuditSuiteExists &&
         tableEditionPdfExists &&
         priorTableEditionPdfExists &&
         companionHtmlSiteExists &&
         dictamenVerified &&
         academicDictamenVerified &&
         integralAuditReportVerified &&
+        pythonAuditSuiteVerified &&
         erb.audit_digests?.g_invariance_nominal === '390/390' &&
         erb.audit_digests?.g_invariance_negative_control === '389/390' &&
         erb.audit_digests?.fleiss_kappa === 0.6871

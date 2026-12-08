@@ -161,6 +161,21 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
               Informe Integral (PDF · 7 dic)
             </a>
           )}
+          {core.canonical_edition.python_audit_suite_path && (
+            <a
+              href={core.canonical_edition.python_audit_suite_path}
+              target="_blank"
+              rel="noreferrer"
+              title={
+                erb.integral_audit_report?.python_audit_suite?.title ??
+                'Suite de Validación y Auditoría Determinista Python v1.10.1 (444 líneas)'
+              }
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-200 text-xs font-medium transition"
+            >
+              <FileText className="w-3.5 h-3.5" />
+              Suite Python v1.10.1 (.py)
+            </a>
+          )}
           {core.canonical_edition.tcd_audited_source_path && (
             <a
               href={core.canonical_edition.tcd_audited_source_path}
@@ -1114,6 +1129,115 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                   </div>
                 </div>
               </div>
+
+              {erb.integral_audit_report.python_audit_suite && (() => {
+                const py = erb.integral_audit_report!.python_audit_suite!;
+                const pyOk =
+                  verification.resonancesAndBordersVerified.pythonAuditSuiteVerified &&
+                  verification.resonancesAndBordersVerified.pythonAuditSuiteC1MatchesLiveEngine;
+                return (
+                  <div
+                    data-testid="python-audit-suite-panel"
+                    className="bg-amber-500/10 border border-amber-400/35 rounded-lg p-3 space-y-2.5"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="space-y-0.5 min-w-0">
+                        <div className="font-mono text-[11px] font-semibold text-amber-200 flex flex-wrap items-center gap-1.5 [overflow-wrap:anywhere]">
+                          <span>{py.title}</span>
+                          <span className="px-1.5 py-0.5 rounded bg-amber-500/20 border border-amber-400/40 text-[9.5px] text-amber-100 whitespace-nowrap">
+                            {py.version}
+                          </span>
+                          <span
+                            className={`px-1.5 py-0.5 rounded border text-[9.5px] whitespace-nowrap ${
+                              pyOk
+                                ? 'bg-emerald-500/15 border-emerald-400/40 text-emerald-200'
+                                : 'bg-rose-500/15 border-rose-400/40 text-rose-200'
+                            }`}
+                          >
+                            {pyOk ? 'Cómputo real + C-1 en vivo [V]' : 'Revisar'}
+                          </span>
+                        </div>
+                        <p className="text-[10px] font-mono text-slate-300 [overflow-wrap:anywhere]">
+                          {py.results_summary.final_dictamen}
+                        </p>
+                      </div>
+                      <a
+                        href={py.script_path}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 font-mono text-[10.5px] text-amber-100 transition whitespace-nowrap"
+                      >
+                        <Download className="w-3 h-3" />
+                        Suite {py.version} (.py)
+                      </a>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-[10px] font-mono">
+                      <div className="bg-slate-950/80 border border-slate-800 rounded p-2 space-y-0.5">
+                        <div className="text-amber-300 font-semibold">[T0] Inventario & T3</div>
+                        <div className="text-slate-200">
+                          {py.results_summary.nodes} nodos · {py.results_summary.candidates} cand.
+                        </div>
+                        <div className="text-slate-400">
+                          {py.results_summary.mirror_of} mirrorOf ({py.results_summary.lateral_pairs}L+{py.results_summary.center_pairs}C) · {py.results_summary.creates} creates · Teorema 3: {py.results_summary.creates_theorem3_mediated}/{py.results_summary.creates}
+                        </div>
+                      </div>
+                      <div className="bg-slate-950/80 border border-slate-800 rounded p-2 space-y-0.5">
+                        <div className="text-emerald-300 font-semibold">[T2] Grupo H ≅ (Z₂)³</div>
+                        <div className="text-slate-200">
+                          {py.results_summary.invariance_evaluations}/{py.results_summary.invariance_total} (100.0%)
+                        </div>
+                        <div className="text-slate-400">
+                          Control neg. idx {py.results_summary.negative_control_corrupted_idx}: {py.results_summary.negative_control_detected}/{py.results_summary.negative_control_total}
+                        </div>
+                      </div>
+                      <div className="bg-slate-950/80 border border-slate-800 rounded p-2 space-y-0.5">
+                        <div className="text-cyan-300 font-semibold">[R-2] Órbitas Klein ⟨d, s⟩</div>
+                        <div className="text-slate-200">
+                          U = [{py.results_summary.klein_orbit_u.join(', ')}]
+                        </div>
+                        <div className="text-slate-400">
+                          I = [{py.results_summary.klein_orbit_i.join(', ')}] · libre, no transitiva
+                        </div>
+                      </div>
+                      <div className="bg-slate-950/80 border border-slate-800 rounded p-2 space-y-0.5">
+                        <div className="text-violet-300 font-semibold">[T1] Idempotencia C-1</div>
+                        <div className="text-slate-200">
+                          Doble pasada: {String(py.results_summary.c1_idempotent)}
+                        </div>
+                        <div className="text-slate-400">
+                          Cruce src/canonicalC1.ts: {verification.resonancesAndBordersVerified.pythonAuditSuiteC1MatchesLiveEngine ? 'exacto' : 'desfase'}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="bg-slate-950/80 border border-slate-800 rounded p-2.5 space-y-1.5">
+                      <div className="font-mono text-[10px] font-semibold text-amber-200">
+                        5 correcciones de auditoría ({py.version})
+                      </div>
+                      <ul className="space-y-1 text-[10px] text-slate-300 list-disc pl-4">
+                        {py.audit_corrections.map((item) => (
+                          <li key={item} className="leading-relaxed [overflow-wrap:anywhere]">
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="bg-slate-950/80 border border-slate-800 rounded p-2.5 space-y-1 font-mono text-[10px]">
+                      <div className="text-slate-300 break-all">
+                        <span className="text-cyan-300">C-1 UTF-8:</span> {py.results_summary.c1_sample_serialized}
+                      </div>
+                      <div className="text-emerald-300 break-all">
+                        <span className="text-cyan-300">SHA-256:</span> {py.results_summary.c1_sample_sha256}
+                      </div>
+                      <p className="font-sans text-[10px] text-slate-400 leading-relaxed [overflow-wrap:anywhere]">
+                        {py.c1_conformity_note} {py.r10_note}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })()}
 
               <p className="text-[11px] text-emerald-100 font-medium leading-relaxed">
                 {erb.integral_audit_report.final_verdict}
