@@ -502,7 +502,7 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
   );
   assert.equal(model.instruction.tcdAuditedSourcePath, '/assets/aistudio/TCD_533bc746.txt');
   assert.ok(
-    model.instruction.rules.some((r) => r.includes('4be33a9d.pdf') && r.includes('T0–T4') && r.includes('CANCELADO [C]'))
+    model.instruction.rules.some((r) => r.includes('983a176e.pdf') && r.includes('T0–T4') && r.includes('CANCELADO [C]'))
   );
   assert.ok(model.instruction.rules.some((r) => r.includes('R-11..R-15')));
   assert.equal(model.cleanForm.assetPath, '/assets/aistudio/LR_e59ef9ae.jpg');
@@ -645,7 +645,7 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
 
   assert.equal(
     model.instruction.updatedCanonicalPdfPath,
-    '/assets/aistudio/teoria-completa-tcaau_4be33a9d.pdf'
+    '/assets/aistudio/teoria-completa-tcaau_983a176e.pdf'
   );
   assert.equal(model.instruction.matrixBlocksDiagramPath, '/assets/aistudio/IMG_20261207_144142_778e4253.jpg');
   assert.equal(model.matrixBlocksDiagram.assetPath, '/assets/aistudio/IMG_20261207_144142_778e4253.jpg');

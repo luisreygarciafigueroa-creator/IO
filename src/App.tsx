@@ -774,11 +774,11 @@ export default function App() {
                 <a
                   href={
                     tesseractData?.instruction.updatedCanonicalPdfPath ??
-                    '/assets/aistudio/teoria-completa-tcaau_4be33a9d.pdf'
+                    '/assets/aistudio/teoria-completa-tcaau_983a176e.pdf'
                   }
                   target="_blank"
                   rel="noreferrer"
-                  title="Teoría completa TCAAU — Edición canónica del 8 de diciembre de 2026 (4be33a9d.pdf, 41 pp.): Figura 2 principal Lámina 3×3 (p. 13), Figura 3 Tabla 5–6 dic (p. 15) y archivo §7.6.5 (p. 16)"
+                  title="Teoría completa TCAAU — Edición canónica del 8 de diciembre de 2026, reemisión E-11 (983a176e.pdf, 41 pp.): Figura 2 principal Lámina 3×3 (pp. 13–14, corrige p. 14 ← bloques 3 y 7), Figura 3 Tabla 5–6 dic (p. 15) y archivo §7.6.5 (p. 16)"
                   className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-mono rounded bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 border border-amber-400/40 transition"
                 >
                   <FileText className="w-3 h-3" />
@@ -1433,7 +1433,7 @@ export default function App() {
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-1 px-2 py-0.5 rounded border bg-amber-500/20 hover:bg-amber-500/30 text-amber-100 border-amber-400/60 font-semibold transition"
-                    title="Texto canónico actualizado (8 dic 2026, 41 pp., 4be33a9d.pdf): Figura 2 principal Lámina 3×3 (pp. 13–14, 17), Figura 3 Tabla 5–6 dic (p. 15), archivo §7.6.5 (p. 16) y cierre de P1–P7, T12 y 16↔8"
+                    title="Texto canónico actualizado (8 dic 2026 · reemisión E-11, 41 pp., 983a176e.pdf): Figura 2 principal Lámina 3×3 (pp. 13–14, 17; corrige ← bloques 3 y 7), Figura 3 Tabla 5–6 dic (p. 15), archivo §7.6.5 (p. 16) y cierre de P1–P7, T12 y 16↔8"
                   >
                     <FileText className="w-3 h-3" />
                     Texto canónico TCAAU (PDF · 8 dic)
@@ -1636,7 +1636,7 @@ export default function App() {
                     target="_blank"
                     rel="noreferrer"
                     className="px-2 py-0.5 rounded border bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-200 border-cyan-400/50 font-semibold transition"
-                    title="Figura 3 (p. 15 en 4be33a9d.pdf · 5–6 dic 2026): La tabla del autor (16 filas × 2 columnas, ritmo R-B-B-R con cubos duales exterior/interior)"
+                    title="Figura 3 (p. 15 en 983a176e.pdf · 5–6 dic 2026): La tabla del autor (16 filas × 2 columnas, ritmo R-B-B-R con cubos duales exterior/interior)"
                   >
                     Fig. 3 · Tabla (5–6 dic · R-B-B-R)
                   </a>
@@ -1857,7 +1857,7 @@ export default function App() {
                         />
                       </a>
                       <figcaption className="text-[11px] text-slate-400 leading-relaxed">
-                        Figura 2 principal (4be33a9d.pdf pp. 13–14, 17): 8 bloques 3×3 (M1–M4 sup · M5–M8 inf) entre dos teseractos invertidos, cubos duales (⧠/⿻), torsor (Z₂)³ y 12 centros P1 (sin humano).
+                        Figura 2 principal (983a176e.pdf pp. 13–14, 17 · E-11): 8 bloques 3×3 (M1–M4 sup · M5–M8 inf) entre dos teseractos invertidos, cubos duales (⧠/⿻), torsor (Z₂)³ y 12 centros P1 (sin humano).
                       </figcaption>
                     </figure>
                   )}
@@ -1884,12 +1884,12 @@ export default function App() {
                       >
                         <img
                           src={tesseractData.instruction.twoLinesIoAssetPath}
-                          alt="Figura 3 (p. 15 en 4be33a9d.pdf) — La tabla del autor en 16 filas × 2 columnas en ritmo R-B-B-R con cubos duales (5–6 dic 2026)"
+                          alt="Figura 3 (p. 15 en 983a176e.pdf) — La tabla del autor en 16 filas × 2 columnas en ritmo R-B-B-R con cubos duales (5–6 dic 2026)"
                           className="w-full h-auto max-h-64 object-contain mx-auto rounded"
                         />
                       </a>
                       <figcaption className="text-[11px] text-slate-400 leading-relaxed">
-                        Figura 3 (p. 15 en 4be33a9d.pdf): 16 filas × 2 columnas (32 trazas = 16 ⧠ + 16 ⿻) en ritmo uniforme R-B-B-R entre cubo dual superior (⧠/⿻) e inferior (⿻/⧠).
+                        Figura 3 (p. 15 en 983a176e.pdf): 16 filas × 2 columnas (32 trazas = 16 ⧠ + 16 ⿻) en ritmo uniforme R-B-B-R entre cubo dual superior (⧠/⿻) e inferior (⿻/⧠).
                         {tesseractData.instruction.twoLinesPriorIoAssetPath && (
                           <>
                             {' '}

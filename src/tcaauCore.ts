@@ -1731,7 +1731,7 @@ export function verifyTcaauCore(
       report.operational_status_matrix.map((r) => r.status_code).join(',') === 'V,R,C' &&
       report.matrix_8x3x3_structural_laws.length === 5 &&
       report.errata_e1_to_e10.length >= 6 &&
-      report.technical_reconciliations.length >= 5 &&
+      report.technical_reconciliations.length >= 6 &&
       pythonAuditSuiteVerified &&
       report.final_verdict
   );
@@ -1767,7 +1767,7 @@ export function verifyTcaauCore(
     pythonAuditSuiteC1MatchesLiveEngine,
     verified: Boolean(
       erb &&
-        erb.source_documents?.length >= 13 &&
+        erb.source_documents?.length >= 14 &&
         firewallPresent &&
         circuitTotalSteps === 20 &&
         trajectoriesCount === 4 &&

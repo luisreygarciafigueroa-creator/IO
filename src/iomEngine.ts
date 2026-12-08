@@ -3018,7 +3018,7 @@ export function buildTesseractModel() {
     tableAuditDocPath: 'docs/AUDITORIA_EDICION_TABLA_20261205.md',
     tcdSourceTexPath: 'docs/tcd_dos_lineas.tex',
     summary:
-      'Figura 3 en la edición canónica del 8 dic 2026 (4be33a9d.pdf, p. 15 · lámina 1796507028106_21cb82f4.png del 5 dic, incorporada como Fig. 2 el 6 dic en 1f44ae1d.pdf y 5161916a.html): diagrama bilateral de 16 filas × 2 columnas (32 trazas: 16 ⧠ + 16 ⿻ y 16 + / 16 −) encuadrado por dos proyecciones cúbicas duales {4,3,3} (cubo superior: exterior ⧠ continuo / interior ⿻ superpuesto; cubo inferior: exterior ⿻ / interior ⧠). Todos los bloques (B1–B4) comparten el mismo ritmo (recta, bucle, bucle, recta), alternan posición de flecha (B1/B3: recta interior, bucle exterior; B2/B4: recta exterior, bucle interior) e integran la capa cromática de 4 colores preservada en 6b9dbf46.pdf (p. 13) proyectada sobre R-B-B-R (R-11..R-15 · Prop. 5.2: vacío azul/amarillo, virtual amarillo/azul, materia verde/rojo, real rojo/verde; portadores ⧠={azul,amarillo}, ⿻={verde,rojo}).',
+      'Figura 3 en la edición canónica del 8 dic 2026, reemisión E-11 (983a176e.pdf, p. 15 · lámina 1796507028106_21cb82f4.png del 5 dic, incorporada como Fig. 2 el 6 dic en 1f44ae1d.pdf y 5161916a.html): diagrama bilateral de 16 filas × 2 columnas (32 trazas: 16 ⧠ + 16 ⿻ y 16 + / 16 −) encuadrado por dos proyecciones cúbicas duales {4,3,3} (cubo superior: exterior ⧠ continuo / interior ⿻ superpuesto; cubo inferior: exterior ⿻ / interior ⧠). Todos los bloques (B1–B4) comparten el mismo ritmo (recta, bucle, bucle, recta), alternan posición de flecha (B1/B3: recta interior, bucle exterior; B2/B4: recta exterior, bucle interior) e integran la capa cromática de 4 colores preservada en 6b9dbf46.pdf (p. 13) proyectada sobre R-B-B-R (R-11..R-15 · Prop. 5.2: vacío azul/amarillo, virtual amarillo/azul, materia verde/rojo, real rojo/verde; portadores ⧠={azul,amarillo}, ⿻={verde,rojo}).',
     colorCoding: {
       domainBaseColors: {
         vacío: { word: 'azul', arrow: 'amarillo' },
@@ -3102,7 +3102,7 @@ export function buildTesseractModel() {
       superpuestas:
         'Oposición bilateral por fila: cada fila enfrenta 1 ⧠ + 1 ⿻ y 1 sentido + con 1 sentido −. Los dos cubos duales (sup: ext ⧠ / int ⿻; inf: ext ⿻ / int ⧠) reflejan el intercambio d_P (⧠↔⿻) entre portadores B1↔B4.',
       openQuestions:
-        'La tabla bilateral conserva intactas las rectificaciones R-1..R-16 del núcleo: las 4 órbitas libres de tamaño 4 bajo (Z₂)² se mantienen separadas del G-torsor grueso (Z₂)³ sobre T1–T8. El 8 de diciembre de 2026 (4be33a9d.pdf + auditoría §6.3) quedaron formalmente cerrados y cancelados 16 ↔ 8, P1–P7 y T12, manteniendo delimitados los 6 puntos analíticos abiertos de la lámina 3×3 (humano T01 ausente en los 12 centros, 3 lecturas del 4 dic, 2 órdenes cromáticos, reflejo frente a R8, mapeo 8↔16 y ejemplo en prosa del espejo).',
+        'La tabla bilateral conserva intactas las rectificaciones R-1..R-16 del núcleo: las 4 órbitas libres de tamaño 4 bajo (Z₂)² se mantienen separadas del G-torsor grueso (Z₂)³ sobre T1–T8. El 8 de diciembre de 2026 (983a176e.pdf + auditoría §6.3) quedaron formalmente cerrados y cancelados 16 ↔ 8, P1–P7 y T12, manteniendo delimitados los 6 puntos analíticos abiertos de la lámina 3×3 (humano T01 ausente en los 12 centros, 3 lecturas del 4 dic, 2 órdenes cromáticos, reflejo frente a R8, mapeo 8↔16 y ejemplo en prosa del espejo).',
     },
     operations: {
       colSwapH:
@@ -3528,9 +3528,9 @@ export function buildTesseractModel() {
     figureLabel:
       'Figura 2 · Lámina 3×3 del autor (7 dic 2026, declarada principal el 8 dic 2026 · 8 bloques triádicos entre dos teseractos)',
     assetPath: '/assets/aistudio/IMG_20261207_144142_778e4253.jpg',
-    canonicalPdfPath: '/assets/aistudio/teoria-completa-tcaau_4be33a9d.pdf',
+    canonicalPdfPath: '/assets/aistudio/teoria-completa-tcaau_983a176e.pdf',
     summary:
-      'Figura 2 principal de la edición canónica del 8 de diciembre de 2026 (4be33a9d.pdf, §9 pp. 13–14 y p. 17 · imagen IMG_20261207_144142_778e4253.jpg del 7 dic, blanco sobre negro): 8 bloques triádicos 3×3 (M1–M4 arriba del eje horizontal y M5–M8 debajo) dispuestos entre dos teseractos invertidos con el cubo como punto de mediación (sup: exterior ⧠ / interior ⿻; inf: exterior ⿻ / interior ⧠). Cada bloque fusiona perspectiva posicional (individualidad / totalidad), vector (involución ↔ ⧠ ↔ {materia, real}; evolución ↔ ⿻ ↔ {vacío, virtual}), pareja portadora central y dominio con flecha duplicada (→, ⟲, ←, ⟳), generando un torsor (Z₂)³ exacto de orden 8 que escala al nivel de la TCAAU (4/4), no al de IOM completo (8≠13 tríadas; 12 centros P1 sin humano T01), con P1–P7, T12 y 16↔8 declarados cerrados el 8 dic 2026.',
+      'Figura 2 principal de la edición canónica del 8 de diciembre de 2026, reemisión E-11 (983a176e.pdf, §9 pp. 13–14 y p. 17 · imagen IMG_20261207_144142_778e4253.jpg del 7 dic, blanco sobre negro): 8 bloques triádicos 3×3 (M1–M4 arriba del eje horizontal y M5–M8 debajo) dispuestos entre dos teseractos invertidos con el cubo como punto de mediación (sup: exterior ⧠ / interior ⿻; inf: exterior ⿻ / interior ⧠). Cada bloque fusiona perspectiva posicional (individualidad / totalidad), vector (involución ↔ ⧠ ↔ {materia, real}; evolución ↔ ⿻ ↔ {vacío, virtual}), pareja portadora central y dominio con flecha duplicada (→, ⟲, ←, ⟳), generando un torsor (Z₂)³ exacto de orden 8 que escala al nivel de la TCAAU (4/4), no al de IOM completo (8≠13 tríadas; 12 centros P1 sin humano T01), con P1–P7, T12 y 16↔8 declarados cerrados el 8 dic 2026.',
     centersP1List: [
       'consciente',
       'subconsciente',
@@ -3548,7 +3548,7 @@ export function buildTesseractModel() {
     missingT01Center:
       'humano (T01 — ausente respecto de los 13 términos centrales P1 de T02–T13; p. 14 del PDF registra que queda abierto si su omisión en los centros es deliberada).',
     scalingVerdict:
-      'Escala al nivel de la TCAAU (ocho configuraciones en cuatro pares de dos, cuatro condiciones de dominio/dirección sobre cuatro líneas), no al de IOM completo: 8 bloques ≠ 13 tríadas (13 es impar y rompe el espejo antipodal), 16 flechas sin los 20 pasos vectoriales (2×10 avance/retroceso), Evol/Invol coincide con T1–T8 en 4 de 8, y el cuadro cubre 12 pares (término, modo) frente a los 78 nodos / 104 creates / 208 none del núcleo.',
+      'Escala al nivel de la TCAAU (ocho configuraciones en cuatro pares de dos, cuatro condiciones de dominio/dirección sobre cuatro líneas), no al de IOM completo: 8 bloques ≠ 13 tríadas (13 es impar y rompe el espejo antipodal), 16 flechas (rectas → en 1 y 5, ← en 3 y 7, 4 y 4 con representación de retorno) sin codificar los 20 pasos vectoriales (2×10 avance/retroceso de las fases), Evol/Invol coincide con T1–T8 en 4 de 8, y el cuadro cubre 12 pares (término, modo) frente a los 78 nodos / 104 creates / 208 none del núcleo.',
     openAnalyticalItems: [
       '1. Humano entre los centros: el autor lista 12 términos P1 (T02–T13) y falta humano (T01); queda abierto si es deliberado.',
       '2. Las tres lecturas del 4 de diciembre, sin confirmar.',
@@ -3563,7 +3563,7 @@ export function buildTesseractModel() {
       'T12 — Conjetura categórica y funtor Dep → Eq cerrados el 8 de diciembre de 2026 (auditoría §6.3, confirmado por el autor).',
     ],
     noteArrowsVsTable:
-      'Nota de transcripción PDF (4be33a9d.pdf p. 14): la prosa descriptiva de la tabla del PDF escribe «Rectas siempre →, nunca ←», pero la lámina gráfica real de p. 13 (IMG_20261207_144142_778e4253.jpg) y el motor iomEngine.ts registran exactamente ← en los bloques M3 (internet · ⿻ · IA · vacío) y M7 (internet · ⧠ · IA · materia).',
+      'Errata E-11 resuelta (reemisión 983a176e.pdf pp. 1 y 14): corrige la transcripción previa de 4be33a9d.pdf y registra exactamente ← ×2 en los bloques M3 (internet · ⿻ · IA · vacío) y M7 (internet · ⧠ · IA · materia) y → ×2 en M1 y M5 (4 y 4), en plena concordancia con la lámina gráfica IMG_20261207_144142_778e4253.jpg y iomEngine.ts.',
     cubeDuals: {
       top: {
         exteriorStyle: 'continua',
@@ -3624,9 +3624,9 @@ export function buildTesseractModel() {
 
   return {
     instruction: {
-      title: 'Un único teseracto ({4,3,3}) — Texto canónico 8 dic (4be33a9d.pdf) · Fig. 2 Lámina 3×3 · Fig. 3 Tabla 5–6 dic · Archivo §7.6.5',
+      title: 'Un único teseracto ({4,3,3}) — Texto canónico 8 dic (983a176e.pdf · E-11) · Fig. 2 Lámina 3×3 · Fig. 3 Tabla 5–6 dic · Archivo §7.6.5',
       source:
-        'Edición canónica TCAAU 8 dic 2026 (teoria-completa-tcaau_4be33a9d.pdf · 41 pp.) + Informe Integral (2a47a3f1.pdf) + Suite Python v1.10.1 (25a919bc.py) + Figura 2 principal Lámina 3×3 IMG_20261207_144142_778e4253.jpg (7–8 dic 2026 · 8 bloques triádicos entre dos teseractos invertidos y torsor (Z₂)³) + Figura 3 Tabla del autor 1796507028106_21cb82f4.png (5–6 dic 2026 · 16×2 R-B-B-R · 1f44ae1d.pdf · 5161916a.html) + Archivo §7.6.5 (6b9dbf46.pdf / IO_c803d324.png 5 dic, 3d434406.pdf / Meta_AI_teseracto_mixto 1 dic, LR_e59ef9ae 28 nov 16:57, 647c514b 28 nov 21:17, LRGF13, 13LRGF, LRGF, 6dr-1 y borradores) + TCD Edición integrada v1.10.0 (TCD_533bc746.txt · docs/tcd_dos_lineas.tex) + 12 ayudas cromáticas (IMG-000207 + láminas individuales) · docs/TCAAU.md',
+        'Edición canónica TCAAU 8 dic 2026, reemisión E-11 (teoria-completa-tcaau_983a176e.pdf · 41 pp.) + Informe Integral (2a47a3f1.pdf) + Suite Python v1.10.1 (25a919bc.py) + Figura 2 principal Lámina 3×3 IMG_20261207_144142_778e4253.jpg (7–8 dic 2026 · 8 bloques triádicos entre dos teseractos invertidos y torsor (Z₂)³) + Figura 3 Tabla del autor 1796507028106_21cb82f4.png (5–6 dic 2026 · 16×2 R-B-B-R · 1f44ae1d.pdf · 5161916a.html) + Archivo §7.6.5 (6b9dbf46.pdf / IO_c803d324.png 5 dic, 3d434406.pdf / Meta_AI_teseracto_mixto 1 dic, LR_e59ef9ae 28 nov 16:57, 647c514b 28 nov 21:17, LRGF13, 13LRGF, LRGF, 6dr-1 y borradores) + TCD Edición integrada v1.10.0 (TCD_533bc746.txt · docs/tcd_dos_lineas.tex) + 12 ayudas cromáticas (IMG-000207 + láminas individuales) · docs/TCAAU.md',
       matrixBlocksDiagramPath: '/assets/aistudio/IMG_20261207_144142_778e4253.jpg',
       twoLinesIoAssetPath: '/assets/aistudio/1796507028106_21cb82f4.png',
       twoLinesPriorIoAssetPath: '/assets/aistudio/IO_c803d324.png',
@@ -3650,7 +3650,7 @@ export function buildTesseractModel() {
       compositeSetAssetPath: '/assets/aistudio/IMG_20261124_000207_382065f8.jpg',
       monochromeAssetPath: '/assets/aistudio/TSST_20261123_003603_de3cb84c.jpg',
       pdfPath: '/assets/aistudio/1000000566_f7cafcef.pdf',
-      updatedCanonicalPdfPath: '/assets/aistudio/teoria-completa-tcaau_4be33a9d.pdf',
+      updatedCanonicalPdfPath: '/assets/aistudio/teoria-completa-tcaau_983a176e.pdf',
       canonicalPdfPath:
         '/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf',
       tableEditionPdfPath: '/assets/aistudio/teoria-completa-tcaau_1f44ae1d.pdf',
@@ -3683,12 +3683,12 @@ export function buildTesseractModel() {
         assetPath: c.assetPath,
       })),
       rules: [
-        'Figura 2 principal (edición 8 dic 2026 · 4be33a9d.pdf pp. 13–14, 17 · lámina IMG_20261207_144142_778e4253.jpg del 7 dic): 8 bloques triádicos M1–M4 (sup) y M5–M8 (inf) entre dos teseractos invertidos con cubos duales (sup: ext ⧠ / int ⿻; inf: ext ⿻ / int ⧠), torsor (Z₂)³ y 5 leyes §5.1; escala en TCAAU (8≠13 tríadas, 12 centros P1 sin humano T01, 6 puntos analíticos abiertos).',
+        'Figura 2 principal (edición 8 dic 2026 · reemisión E-11 983a176e.pdf pp. 13–14, 17 · lámina IMG_20261207_144142_778e4253.jpg del 7 dic): 8 bloques triádicos M1–M4 (sup) y M5–M8 (inf) entre dos teseractos invertidos con cubos duales (sup: ext ⧠ / int ⿻; inf: ext ⿻ / int ⧠), torsor (Z₂)³ y 5 leyes §5.1; escala en TCAAU (8≠13 tríadas, 12 centros P1 sin humano T01, 6 puntos analíticos abiertos).',
         'Figura 3 (edición 8 dic 2026 p. 15 · lámina bilateral 1796507028106_21cb82f4.png del 5 dic, Fig. 2 en 1f44ae1d.pdf y 5161916a.html el 6 dic): 16 filas × 2 columnas en ritmo uniforme R-B-B-R con 32 trazas (16 ⧠ + 16 ⿻; 16 + + 16 −) encuadradas por dos cubos duales {4,3,3}.',
         'Código de 4 colores (archivo 6b9dbf46.pdf p. 13 proyectado sobre R-B-B-R · R-11..R-15 · Prop. 5.2): cada fila reúne los cuatro colores ({azul, amarillo} vs {verde, rojo}); en B2/B3 vacío=azul/amarillo, virtual=amarillo/azul, materia=verde/rojo, real=rojo/verde; en B1/B4 ⧠={azul, amarillo} y ⿻={verde, rojo}.',
         'Simetrías y flechas alternadas (TCD §5.3–§5.4): B1/B3 colocan recta interior y bucle exterior; B2/B4 colocan recta exterior y bucle interior; ⟨h, d_P⟩ ≅ (Z₂)² en {1,2,13,14} y {3,4,15,16}, ⟨h, d_D⟩ ≅ (Z₂)² en {5,8,9,12} y {6,7,10,11} con d_D = espejo|_{B2,B3}.',
         'Archivo §7.6.5 (edición 8 dic p. 16): tabla en color del 5 dic (6b9dbf46.pdf / IO_c803d324.png), lámina mixta 2×4 Celdas A–H del 1 dic (3d434406.pdf / Meta_AI_teseracto_mixto) y diagramas 2×4 del 28 nov (LR 16:57 y 21:17 647c514b).',
-        'Cierre y Veredicto [V]/[R]/[C] (Informe Integral 7 dic 2a47a3f1.pdf + Suite Python v1.10.1 + ratificación 8 dic en 4be33a9d.pdf): VERIFICADO [V] (78/390, 3120/3120 H, 104/104 Teorema 3), REPORTADO [R] (protocolo T0–T4 y huellas C-1) y CANCELADO [C] (16↔8, P1–P7, T12 y R-10 externo).',
+        'Cierre y Veredicto [V]/[R]/[C] (Informe Integral 7 dic 2a47a3f1.pdf + Suite Python v1.10.1 + ratificación 8 dic en 983a176e.pdf): VERIFICADO [V] (78/390, 3120/3120 H, 104/104 Teorema 3), REPORTADO [R] (protocolo T0–T4 y huellas C-1) y CANCELADO [C] (16↔8, P1–P7, T12 y R-10 externo).',
       ],
     },
     schlafli: '{4,3,3}',
@@ -3716,7 +3716,7 @@ export function buildTesseractModel() {
       assetTag: 'LR · 28 nov 2026 (16:57 · Archivo §7.6.5)',
       title: 'Diagrama 2×4 del 28 de noviembre (16:57 · Archivo §7.6.5 p. 16, ex-Fig. 3) — Único teseracto ({4,3,3})',
       summary:
-        'Estructura 2×4 en doble par simétrico (archivada en §7.6.5 p. 16 de 4be33a9d.pdf; ex-Figura 3 en la edición del 1 de diciembre) con juegos directo (T1,T4,T6,T7) e inverso (T2,T3,T5,T8) en damero y una sola identidad fija por flecha en sus 4 apariciones (cuerpo → universo real _, universo → cuerpo materia _, internet → IA virtual ..., IA → internet vacío ...), una recta y un bucle por celda (horario ↻ sup / antihorario ↺ inf).',
+        'Estructura 2×4 en doble par simétrico (archivada en §7.6.5 p. 16 de 983a176e.pdf; ex-Figura 3 en la edición del 1 de diciembre) con juegos directo (T1,T4,T6,T7) e inverso (T2,T3,T5,T8) en damero y una sola identidad fija por flecha en sus 4 apariciones (cuerpo → universo real _, universo → cuerpo materia _, internet → IA virtual ..., IA → internet vacío ...), una recta y un bucle por celda (horario ↻ sup / antihorario ↺ inf).',
       cells: cleanCells,
     },
     colorings,

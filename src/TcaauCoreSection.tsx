@@ -629,7 +629,7 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                   <div className="bg-slate-950 rounded p-1.5 h-28 flex items-center justify-center overflow-hidden">
                     <img
                       src={core.canonical_edition.canonical_diagram_path}
-                      alt="Figura 3 (p. 15 en 4be33a9d.pdf) — La tabla del autor en 16 filas × 2 columnas en ritmo R-B-B-R con cubos duales (5–6 dic 2026)"
+                      alt="Figura 3 (p. 15 en 983a176e.pdf) — La tabla del autor en 16 filas × 2 columnas en ritmo R-B-B-R con cubos duales (5–6 dic 2026)"
                       className="w-full h-full object-contain mx-auto"
                     />
                   </div>
@@ -702,7 +702,7 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="font-mono font-semibold text-violet-300">
-                      Edición 8 dic (4be33a9d.pdf pp. 13–17) · Escala, 12 centros y cierre
+                      Edición 8 dic (983a176e.pdf pp. 13–17 · E-11) · Escala, 12 centros y cierre
                     </span>
                     <span className="font-mono text-[10px] text-emerald-300">
                       {core.tesseract_and_projections.matrix_blocks_diagram_8.centers_p1_list?.length ?? 12} centros P1 ·{' '}
@@ -854,7 +854,7 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                 0 líneas de investigación pendientes — Líneas abiertas canceladas (cierre 8 dic 2026)
               </div>
               <p className="text-slate-300 text-[11px] leading-relaxed">
-                Cierre confirmado el 8 dic 2026 (4be33a9d.pdf) · Auditoría §6.3: todas las líneas pendientes (T12 / Dep → Eq, P1–P7, biyección 16 ↔ 8, seguimiento histórico R-10 y directivas §6.2) han sido formalmente canceladas. El núcleo combinatorio y proyectivo verificado [V]/[R] permanece íntegro.
+                Cierre confirmado el 8 dic 2026 (983a176e.pdf · E-11) · Auditoría §6.3: todas las líneas pendientes (T12 / Dep → Eq, P1–P7, biyección 16 ↔ 8, seguimiento histórico R-10 y directivas §6.2) han sido formalmente canceladas. El núcleo combinatorio y proyectivo verificado [V]/[R] permanece íntegro.
               </p>
             </div>
             <span className="px-2 py-0.5 rounded bg-rose-500/20 border border-rose-400/40 font-mono text-[10.5px] text-rose-200 whitespace-nowrap">

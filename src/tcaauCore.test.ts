@@ -15,7 +15,7 @@ test('tcaauCore extracts complete canonical formal core (A1–A8, D10–D13, Cor
 
   assert.equal(
     core.canonical_edition.updated_canonical_pdf_path,
-    '/assets/aistudio/teoria-completa-tcaau_4be33a9d.pdf'
+    '/assets/aistudio/teoria-completa-tcaau_983a176e.pdf'
   );
   assert.equal(
     fs.existsSync(path.join(process.cwd(), core.canonical_edition.updated_canonical_pdf_workspace_path!)),
@@ -291,7 +291,7 @@ test('verifyTcaauCore confirms live agreement with iomEngine 78/390/39(26+13) an
   );
   assert.equal(
     snapshot.core.tesseract_and_projections.matrix_blocks_diagram_8?.canonical_pdf_path,
-    '/assets/aistudio/teoria-completa-tcaau_4be33a9d.pdf'
+    '/assets/aistudio/teoria-completa-tcaau_983a176e.pdf'
   );
   assert.equal(
     snapshot.core.tesseract_and_projections.matrix_blocks_diagram_8?.centers_p1_list?.length,
@@ -359,7 +359,7 @@ test('verifyTcaauCore confirms live agreement with iomEngine 78/390/39(26+13) an
   assert.equal(v.resonancesAndBordersVerified.fixedPointHashMatchesEngine, true);
   assert.equal(v.resonancesAndBordersVerified.fixedPointC1MatchesEngine, true);
   assert.equal(v.resonancesAndBordersVerified.updatedCanonicalPdfExists, true);
-  assert.equal(v.resonancesAndBordersVerified.sourceDocumentsCount, 13);
+  assert.equal(v.resonancesAndBordersVerified.sourceDocumentsCount, 14);
   assert.equal(v.resonancesAndBordersVerified.technicalSpecPdfExists, true);
   assert.equal(v.resonancesAndBordersVerified.positionPaperPdfExists, true);
   assert.equal(v.resonancesAndBordersVerified.ontologicalDictamenPdfExists, true);
@@ -387,7 +387,7 @@ test('verifyTcaauCore confirms live agreement with iomEngine 78/390/39(26+13) an
     { cell: 'T7', coordinates: [1, 1, 1] },
     { cell: 'T8', coordinates: [0, 1, 0] },
   ]);
-  assert.equal(snapshot.core.external_resonances_and_borders.source_documents.length, 13);
+  assert.equal(snapshot.core.external_resonances_and_borders.source_documents.length, 14);
   const integralReport = snapshot.core.external_resonances_and_borders.integral_audit_report;
   assert.ok(integralReport);
   assert.equal(integralReport.pages, 9);
@@ -398,7 +398,8 @@ test('verifyTcaauCore confirms live agreement with iomEngine 78/390/39(26+13) an
   );
   assert.equal(integralReport.matrix_8x3x3_structural_laws.length, 5);
   assert.ok(integralReport.errata_e1_to_e10.length >= 6);
-  assert.ok(integralReport.technical_reconciliations.length >= 5);
+  assert.ok(integralReport.technical_reconciliations.length >= 6);
+  assert.ok(integralReport.technical_reconciliations.some((r) => r.id === 'REC-E11'));
   const pySuite = integralReport.python_audit_suite;
   assert.ok(pySuite);
   assert.equal(pySuite.version, 'v1.10.1');

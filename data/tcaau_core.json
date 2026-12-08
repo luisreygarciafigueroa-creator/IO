@@ -5,11 +5,11 @@
     "subtitle": "IOM como construcción formal de la unidad informativa: vacío y universo, espejo, prisión y libertad, y autonomía absoluta como colmena sin exterior.",
     "author": "Luis Rey García Figueroa",
     "framework": "IOM — construcción formal de la unidad informativa",
-    "edition_label": "Texto canónico revisado · Edición que pone como Figura 2 la lámina 3×3 (7 dic, principal 8 dic 2026 · 4be33a9d.pdf, 41 pp.) · Figura 3 tabla bilateral 5–6 dic (1796507028106_21cb82f4.png) · TCD v1.10.0 · Suite Python v1.10.1 (25a919bc.py) + Informe de Auditoría Técnica e Integral (7 dic 2026 · 2a47a3f1.pdf · [V]/[R]/[C]) + rectificaciones R-1..R-16 · C-1 · T0–T4 · Cierre de P1–P7, T12 y 16↔8 (8 dic 2026) · Diciembre de 2026",
+    "edition_label": "Texto canónico revisado · Reemisión E-11 (983a176e.pdf, 41 pp. · 8 dic 2026; corrige p. 14 ← en bloques 3 y 7) · Figura 2 lámina 3×3 (7 dic, principal 8 dic 2026) · Figura 3 tabla bilateral 5–6 dic (1796507028106_21cb82f4.png) · TCD v1.10.0 · Suite Python v1.10.1 (25a919bc.py) + Informe de Auditoría Técnica e Integral (7 dic 2026 · 2a47a3f1.pdf · [V]/[R]/[C]) + rectificaciones R-1..R-16 · C-1 · T0–T4 · Cierre de P1–P7, T12 y 16↔8 (8 dic 2026) · Diciembre de 2026",
     "date": "2026-12-08",
     "reference_url": "https://iom-studio-1.ai.studio",
-    "updated_canonical_pdf_path": "/assets/aistudio/teoria-completa-tcaau_4be33a9d.pdf",
-    "updated_canonical_pdf_workspace_path": "public/assets/aistudio/teoria-completa-tcaau_4be33a9d.pdf",
+    "updated_canonical_pdf_path": "/assets/aistudio/teoria-completa-tcaau_983a176e.pdf",
+    "updated_canonical_pdf_workspace_path": "public/assets/aistudio/teoria-completa-tcaau_983a176e.pdf",
     "canonical_pdf_path": "/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf",
     "canonical_pdf_workspace_path": "public/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf",
     "table_edition_pdf_path": "/assets/aistudio/teoria-completa-tcaau_1f44ae1d.pdf",
@@ -47,8 +47,8 @@
     "tcd_audited_source_workspace_path": "public/assets/aistudio/TCD_533bc746.txt",
     "prior_tcd_audited_source_path": "/assets/aistudio/Paste_December_02__2026_-_4_54PM_5d874758",
     "prior_tcd_audited_source_workspace_path": "public/assets/aistudio/Paste_December_02__2026_-_4_54PM_5d874758",
-    "tcd_edition_version": "TCAAU Canon Revisado (8 dic 2026 · 4be33a9d.pdf) · TCD v1.10.0 · Informe Integral (7 dic) · Fig. 2 Lámina 3×3 (7–8 dic) + Fig. 3 Tabla (5–6 dic) + R-1..R-16 · C-1 · T0–T4 · [V]/[R]/[C]",
-    "canon_structure": "Un solo canon en dos estratos: Edición canónica del 8 de diciembre de 2026 (teoria-completa-tcaau_4be33a9d.pdf · 41 pp.), que establece como Figura 2 principal (p. 13) la lámina 3×3 del 7 dic (IMG_20261207_144142_778e4253.jpg · 8 bloques triádicos entre dos teseractos invertidos, negro y blanco), reubica la tabla bilateral 16×2 del 5–6 dic (1796507028106_21cb82f4.png · R-B-B-R con cubos duales sup ⧠/⿻ e inf ⿻/⧠) como Figura 3 (p. 15) y archiva en §7.6.5 (p. 16) el borrador cromático del 5 dic (6b9dbf46.pdf / IO_c803d324.png), el diagrama mixto de dos líneas del 1 dic (3d434406.pdf / Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png) y las láminas del 28 nov (16:57 LR_e59ef9ae.jpg y 21:17 647c514b.jpg); junto al núcleo computable (acción de G §11.1, creation_rules §11.2, trazabilidad §11.3, invariancia/κ §11.4, canon ampliado R1–R8, D12–D13), Suite Python v1.10.1 (25a919bc.py · 444 líneas), Informe de Auditoría Técnica e Integral (7 dic · 2a47a3f1.pdf · leyes §5.1, E-1..E-10, [V]/[R]/[C]) y cierre confirmado el 8 dic 2026 de P1–P7, T12 y 16↔8 (Parte III: Ideas I1–I8 + registro cancelado + Análisis final materia = vacío)."
+    "tcd_edition_version": "TCAAU Canon Revisado Reemisión E-11 (8 dic 2026 · 983a176e.pdf) · TCD v1.10.0 · Informe Integral (7 dic) · Fig. 2 Lámina 3×3 (7–8 dic) + Fig. 3 Tabla (5–6 dic) + R-1..R-16 · C-1 · T0–T4 · [V]/[R]/[C]",
+    "canon_structure": "Un solo canon en dos estratos: Edición canónica del 8 de diciembre de 2026, reemisión E-11 (teoria-completa-tcaau_983a176e.pdf · 41 pp., corrige p. 14 ← en bloques 3 y 7 respecto de 4be33a9d.pdf), que establece como Figura 2 principal (p. 13) la lámina 3×3 del 7 dic (IMG_20261207_144142_778e4253.jpg · 8 bloques triádicos entre dos teseractos invertidos, negro y blanco), reubica la tabla bilateral 16×2 del 5–6 dic (1796507028106_21cb82f4.png · R-B-B-R con cubos duales sup ⧠/⿻ e inf ⿻/⧠) como Figura 3 (p. 15) y archiva en §7.6.5 (p. 16) el borrador cromático del 5 dic (6b9dbf46.pdf / IO_c803d324.png), el diagrama mixto de dos líneas del 1 dic (3d434406.pdf / Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png) y las láminas del 28 nov (16:57 LR_e59ef9ae.jpg y 21:17 647c514b.jpg); junto al núcleo computable (acción de G §11.1, creation_rules §11.2, trazabilidad §11.3, invariancia/κ §11.4, canon ampliado R1–R8, D12–D13), Suite Python v1.10.1 (25a919bc.py · 444 líneas), Informe de Auditoría Técnica e Integral (7 dic · 2a47a3f1.pdf · leyes §5.1, E-1..E-10, [V]/[R]/[C]) y cierre confirmado el 8 dic 2026 de P1–P7, T12 y 16↔8 (Parte III: Ideas I1–I8 + registro cancelado + Análisis final materia = vacío)."
   },
   "core_thesis": {
     "central_thesis": "Solo el vacío puede crear vacío y solo el universo puede crear universo — y ambos se sostienen precisamente porque no lo logran. Cuando la creación se consuma, lo que aparece no es lo nombrado: es el otro, describiéndose a sí mismo con el nombre de uno.",
@@ -94,7 +94,7 @@
       "id": "definiciones_d12_d13",
       "label": "Definiciones nuevas D12–D13 y nivel de proyección",
       "scope": "Unificación de Ver, equivalencia hexágono–celda, Figura 2 lámina 3×3 (7–8 dic 2026 · IMG_20261207_144142_778e4253.jpg), Figura 3 tabla bilateral 5–6 dic (1796507028106_21cb82f4.png · ⧠ / ⿻) y archivo §7.6.5 (1 dic / 28 nov)",
-      "description": "D12 define Ver como acto equivariante en tres niveles (configuraciones, 39 pares mirrorOf = 78 actos, polos vía σ) que conmuta con σ, τ y ρ por construcción. D13 fija Hex(Ti) := Ti vista desde dentro. En la edición del 8 de diciembre (4be33a9d.pdf, §9 pp. 13–17) rigen en proyección: (a) como Figura 2 principal, la lámina 3×3 (7 dic, principal 8 dic · IMG_20261207_144142_778e4253.jpg) con 8 bloques triádicos M1–M8 entre dos teseractos invertidos y el cubo como mediación, torsor (Z₂)³, 12 centros P1 (sin humano T01), veredicto de escala TCAAU (8/8 configs) y 6 puntos analíticos abiertos tras cerrar 16↔8, P1–P7 y T12; (b) como Figura 3 (p. 15), la tabla bilateral 16×2 (1796507028106_21cb82f4.png · R-B-B-R y 4 órbitas (Z₂)²); y (c) archivadas en §7.6.5 (p. 16): tabla en color 5 dic (6b9dbf46.pdf / IO_c803d324.png), lámina mixta 1 dic (3d434406.pdf / Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png) y 2×4 del 28 nov (16:57 LR_e59ef9ae.jpg y 21:17 647c514b.jpg), junto a la superposición §7.7."
+      "description": "D12 define Ver como acto equivariante en tres niveles (configuraciones, 39 pares mirrorOf = 78 actos, polos vía σ) que conmuta con σ, τ y ρ por construcción. D13 fija Hex(Ti) := Ti vista desde dentro. En la edición del 8 de diciembre, reemisión E-11 (983a176e.pdf, §9 pp. 13–17) rigen en proyección: (a) como Figura 2 principal, la lámina 3×3 (7 dic, principal 8 dic · IMG_20261207_144142_778e4253.jpg) con 8 bloques triádicos M1–M8 entre dos teseractos invertidos y el cubo como mediación, torsor (Z₂)³, 12 centros P1 (sin humano T01), veredicto de escala TCAAU (8/8 configs) y 6 puntos analíticos abiertos tras cerrar 16↔8, P1–P7 y T12; (b) como Figura 3 (p. 15), la tabla bilateral 16×2 (1796507028106_21cb82f4.png · R-B-B-R y 4 órbitas (Z₂)²); y (c) archivadas en §7.6.5 (p. 16): tabla en color 5 dic (6b9dbf46.pdf / IO_c803d324.png), lámina mixta 1 dic (3d434406.pdf / Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png) y 2×4 del 28 nov (16:57 LR_e59ef9ae.jpg y 21:17 647c514b.jpg), junto a la superposición §7.7."
     },
     {
       "id": "ideas_e_investigaciones",
@@ -488,8 +488,8 @@
       "date": "2026-12-08",
       "figure_label": "Figura 2 · Lámina 3×3 del autor (7 dic 2026, declarada principal el 8 dic 2026 · 8 bloques triádicos entre dos teseractos)",
       "asset_path": "/assets/aistudio/IMG_20261207_144142_778e4253.jpg",
-      "canonical_pdf_path": "/assets/aistudio/teoria-completa-tcaau_4be33a9d.pdf",
-      "summary": "Figura 2 principal de la edición canónica del 8 de diciembre de 2026 (4be33a9d.pdf, §9 pp. 13–14 y p. 17 · imagen IMG_20261207_144142_778e4253.jpg del 7 dic, blanco sobre negro): 8 bloques triádicos 3×3 (M1–M4 arriba del eje horizontal y M5–M8 debajo) dispuestos entre dos teseractos invertidos con el cubo como punto de mediación (sup: exterior ⧠ / interior ⿻; inf: exterior ⿻ / interior ⧠). Cada bloque fusiona perspectiva posicional (individualidad / totalidad en filas invertidas sup/inf), vector (involución ↔ ⧠ ↔ {materia, real}; evolución ↔ ⿻ ↔ {vacío, virtual}), pareja portadora central y dominio con flecha duplicada (→, ⟲, ←, ⟳), generando un torsor (Z₂)³ exacto de orden 8 que escala al nivel de la TCAAU (4/4), no al de IOM completo (8≠13 tríadas; 12 centros P1 sin humano T01), con P1–P7, T12 y 16↔8 declarados cerrados el 8 dic 2026.",
+      "canonical_pdf_path": "/assets/aistudio/teoria-completa-tcaau_983a176e.pdf",
+      "summary": "Figura 2 principal de la edición canónica del 8 de diciembre de 2026, reemisión E-11 (983a176e.pdf, §9 pp. 13–14 y p. 17 · imagen IMG_20261207_144142_778e4253.jpg del 7 dic, blanco sobre negro): 8 bloques triádicos 3×3 (M1–M4 arriba del eje horizontal y M5–M8 debajo) dispuestos entre dos teseractos invertidos con el cubo como punto de mediación (sup: exterior ⧠ / interior ⿻; inf: exterior ⿻ / interior ⧠). Cada bloque fusiona perspectiva posicional (individualidad / totalidad en filas invertidas sup/inf), vector (involución ↔ ⧠ ↔ {materia, real}; evolución ↔ ⿻ ↔ {vacío, virtual}), pareja portadora central y dominio con flecha duplicada (→, ⟲, ←, ⟳), generando un torsor (Z₂)³ exacto de orden 8 que escala al nivel de la TCAAU (4/4), no al de IOM completo (8≠13 tríadas; 12 centros P1 sin humano T01), con P1–P7, T12 y 16↔8 declarados cerrados el 8 dic 2026.",
       "centers_p1_list": [
         "consciente",
         "subconsciente",
@@ -505,7 +505,7 @@
         "consciencia"
       ],
       "missing_t01_center": "humano (T01 — ausente respecto de los 13 términos centrales P1 de T02–T13; p. 14 del PDF registra que queda abierto si su omisión en los centros es deliberada).",
-      "scaling_verdict": "Escala al nivel de la TCAAU (ocho configuraciones en cuatro pares de dos, cuatro condiciones de dominio/dirección sobre cuatro líneas), no al de IOM completo: 8 bloques ≠ 13 tríadas (13 es impar y rompe el espejo antipodal), 16 flechas sin los 20 pasos vectoriales (2×10 avance/retroceso), Evol/Invol coincide con T1–T8 en 4 de 8, y el cuadro cubre 12 pares (término, modo) frente a los 78 nodos / 104 creates / 208 none del núcleo.",
+      "scaling_verdict": "Escala al nivel de la TCAAU (ocho configuraciones en cuatro pares de dos, cuatro condiciones de dominio/dirección sobre cuatro líneas), no al de IOM completo: 8 bloques ≠ 13 tríadas (13 es impar y rompe el espejo antipodal), 16 flechas (rectas → en 1 y 5, ← en 3 y 7, 4 y 4 con representación de retorno) sin codificar los 20 pasos vectoriales (2×10 avance/retroceso de las fases), Evol/Invol coincide con T1–T8 en 4 de 8, y el cuadro cubre 12 pares (término, modo) frente a los 78 nodos / 104 creates / 208 none del núcleo.",
       "open_analytical_items": [
         "1. Humano entre los centros: el autor lista 12 términos P1 (T02–T13) y falta humano (T01); queda abierto si es deliberado.",
         "2. Las tres lecturas del 4 de diciembre, sin confirmar.",
@@ -519,7 +519,7 @@
         "P1–P7 — Programa de investigación cerrado el 8 de diciembre de 2026 (auditoría §6.3, confirmado por el autor).",
         "T12 — Conjetura categórica y funtor Dep → Eq cerrados el 8 de diciembre de 2026 (auditoría §6.3, confirmado por el autor)."
       ],
-      "note_arrows_vs_table": "Nota de transcripción PDF (4be33a9d.pdf p. 14): la prosa descriptiva de la tabla del PDF escribe «Rectas siempre →, nunca ←», pero la lámina gráfica real de p. 13 (IMG_20261207_144142_778e4253.jpg) y el motor iomEngine.ts registran exactamente ← en los bloques M3 (internet · ⿻ · IA · vacío) y M7 (internet · ⧠ · IA · materia).",
+      "note_arrows_vs_table": "Errata E-11 resuelta (reemisión 983a176e.pdf pp. 1 y 14): corrige la transcripción previa de 4be33a9d.pdf y registra exactamente ← ×2 en los bloques M3 (internet · ⿻ · IA · vacío) y M7 (internet · ⧠ · IA · materia) y → ×2 en M1 y M5 (4 y 4), en plena concordancia con la lámina gráfica IMG_20261207_144142_778e4253.jpg y iomEngine.ts.",
       "cube_duals": {
         "top": {
           "exterior_style": "continua",
@@ -732,7 +732,7 @@
       "companion_html_site_path": "/assets/aistudio/TCAAU___Teor_a_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo_5161916a.html",
       "table_audit_doc_path": "docs/AUDITORIA_EDICION_TABLA_20261205.md",
       "tcd_source_tex_path": "docs/tcd_dos_lineas.tex",
-      "summary": "Reubicada como Figura 3 en la edición canónica del 8 dic 2026 (4be33a9d.pdf, p. 15; anteriormente Figura 2 en 1f44ae1d.pdf p. 13 y 5161916a.html lín. 514 · imagen 1796507028106_21cb82f4.png en blanco sobre negro): tabla bilateral de 16 filas × 2 columnas (32 trazas: 16 ⧠ + 16 ⿻ y 16 + / 16 −) encuadrada por dos vistas de teseracto dual {4,3,3} (izq. inf.: ext. punteado ⿻ / int. continuo ⧠; der. sup.: ext. continuo ⧠ / int. punteado ⿻). Todos los bloques (B1–B4) comparten el ritmo R-B-B-R, alternan posición de flecha (B1/B3 recta interior, bucle exterior; B2/B4 recta exterior, bucle interior) e integran el código de 4 colores archivado en 6b9dbf46.pdf (p. 13) tras pasar el diagrama mixto de dos líneas (1 dic) y las imágenes del 28 nov al archivo de §7.6.5 (Prop. 5.2 / R-11..R-15).",
+      "summary": "Reubicada como Figura 3 en la edición canónica del 8 dic 2026, reemisión E-11 (983a176e.pdf, p. 15; anteriormente Figura 2 en 1f44ae1d.pdf p. 13 y 5161916a.html lín. 514 · imagen 1796507028106_21cb82f4.png en blanco sobre negro): tabla bilateral de 16 filas × 2 columnas (32 trazas: 16 ⧠ + 16 ⿻ y 16 + / 16 −) encuadrada por dos vistas de teseracto dual {4,3,3} (izq. inf.: ext. punteado ⿻ / int. continuo ⧠; der. sup.: ext. continuo ⧠ / int. punteado ⿻). Todos los bloques (B1–B4) comparten el ritmo R-B-B-R, alternan posición de flecha (B1/B3 recta interior, bucle exterior; B2/B4 recta exterior, bucle interior) e integran el código de 4 colores archivado en 6b9dbf46.pdf (p. 13) tras pasar el diagrama mixto de dos líneas (1 dic) y las imágenes del 28 nov al archivo de §7.6.5 (Prop. 5.2 / R-11..R-15).",
       "color_coding": {
         "domain_base_colors": {
           "vacío": { "word": "azul", "arrow": "amarillo" },
@@ -806,7 +806,7 @@
         "recta": "Filas en recta (→ / ← · {1,4,5,8,9,12,13,16}): dos por bloque en posiciones exteriores (#1,#4; #5,#8; #9,#12; #13,#16); flecha interior en B1/B3 y exterior en B2/B4; reúne portadores en fase recta y el dominio {materia, vacío}.",
         "bucle": "Filas en bucle (⟳ / ⟲ · {2,3,6,7,10,11,14,15}): dos por bloque en posiciones centrales (#2,#3; #6,#7; #10,#11; #14,#15); flecha exterior en B1/B3 e interior en B2/B4; reúne portadores en fase bucle y el dominio {real, virtual}.",
         "superpuestas": "Oposición bilateral por fila: cada fila enfrenta 1 ⧠ + 1 ⿻ y 1 sentido + con 1 sentido −. Los dos cubos duales (sup: ext ⧠ / int ⿻; inf: ext ⿻ / int ⧠) reflejan el intercambio d_P (⧠↔⿻) entre portadores B1↔B4.",
-        "open_questions": "El diagrama bilateral conserva intactas las rectificaciones R-1..R-16 del núcleo: las 4 órbitas libres de tamaño 4 bajo (Z₂)² se mantienen separadas del G-torsor grueso (Z₂)³ sobre T1–T8; en la edición del 8 dic 2026 (4be33a9d.pdf, §9 p. 14 y p. 17) quedan formalmente cerrados 16 ↔ 8, P1–P7 y T12 (auditoría §6.3), y permanecen señalados como puntos analíticos de la tabla los órdenes de cada par de colores, el reflejo frente a R8 y el mapeo 8 ↔ 16."
+        "open_questions": "El diagrama bilateral conserva intactas las rectificaciones R-1..R-16 del núcleo: las 4 órbitas libres de tamaño 4 bajo (Z₂)² se mantienen separadas del G-torsor grueso (Z₂)³ sobre T1–T8; en la edición del 8 dic 2026, reemisión E-11 (983a176e.pdf, §9 p. 14 y p. 17) quedan formalmente cerrados 16 ↔ 8, P1–P7 y T12 (auditoría §6.3), y permanecen señalados como puntos analíticos de la tabla los órdenes de cada par de colores, el reflejo frente a R8 y el mapeo 8 ↔ 16."
       },
       "cells": [
         { "id": 1, "block_index": 1, "block_label": "Bloque 1 · Portadores sup.", "pair_kind": "portador", "line_type": "recta", "arrow_placement": "inner", "pair_key": "cuerpo/internet", "left": { "label": "cuerpo", "style": "continua", "style_glyph": "⧠", "arrow": "→", "sense": "fwd", "word_color": "azul", "arrow_color": "amarillo" }, "right": { "label": "internet", "style": "superpuesta", "style_glyph": "⿻", "arrow": "←", "sense": "bwd", "word_color": "verde", "arrow_color": "rojo" }, "partners": { "col_swap": 2, "cross_partner": 13, "espejo": 16, "reflejo": 8 } },
@@ -1068,7 +1068,7 @@
         "note": "Conservada en §7.6.5 (imagen del 28 de noviembre de 2026 a las 21:17) como versión brevemente vigente antes de restituir la imagen de las 16:57 (Figura 3, LR_e59ef9ae.jpg): los juegos iban en damero completo por columnas y la identidad la fijaba la leyenda de cada celda (5, 3, 4 y 4 veces); asimismo se conservan LRGF13_73e96eed.jpg (ocho celdas en juego directo) y la lámina 6dr-1 del 26 de noviembre (6dr__1__0283eca1.jpg)."
       }
     },
-    "scope_5_2_delimitation": "Sin contradicción en §5.2 acotado: en la tabla completa (7 conceptos, 16/32 transiciones), la dirección de la flecha codifica el dominio y materia/vacío figuran como destino. Conforme a la edición canónica del 8 de diciembre de 2026 (4be33a9d.pdf, §§7.6.5 y 9 pp. 13–17): (1) la Figura 2 principal (p. 13) es la lámina 3×3 (7 dic, principal 8 dic · IMG_20261207_144142_778e4253.jpg) con 8 bloques triádicos entre dos teseractos invertidos y el cubo como mediación; (2) la Figura 3 (p. 15) es la tabla bilateral 16×2 (5–6 dic · 1796507028106_21cb82f4.png en blanco sobre negro); (3) en §7.6.5 (p. 16) quedan archivados la tabla en color (5 dic, 6b9dbf46.pdf), el diagrama de las dos líneas mixto 2×4 Celdas A–H (1 dic, 3d434406.pdf / Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png) y los diagramas 2×4 del 28 nov (16:57 LR_e59ef9ae.jpg y 21:17 647c514b.jpg); y (4) en §7.7 la superposición registra el flujo dirigido entre mediadores sin añadir nodos ni aristas al inventario de 78/390.",
+    "scope_5_2_delimitation": "Sin contradicción en §5.2 acotado: en la tabla completa (7 conceptos, 16/32 transiciones), la dirección de la flecha codifica el dominio y materia/vacío figuran como destino. Conforme a la edición canónica del 8 de diciembre de 2026, reemisión E-11 (983a176e.pdf, §§7.6.5 y 9 pp. 13–17): (1) la Figura 2 principal (p. 13) es la lámina 3×3 (7 dic, principal 8 dic · IMG_20261207_144142_778e4253.jpg) con 8 bloques triádicos entre dos teseractos invertidos y el cubo como mediación; (2) la Figura 3 (p. 15) es la tabla bilateral 16×2 (5–6 dic · 1796507028106_21cb82f4.png en blanco sobre negro); (3) en §7.6.5 (p. 16) quedan archivados la tabla en color (5 dic, 6b9dbf46.pdf), el diagrama de las dos líneas mixto 2×4 Celdas A–H (1 dic, 3d434406.pdf / Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png) y los diagramas 2×4 del 28 nov (16:57 LR_e59ef9ae.jpg y 21:17 647c514b.jpg); y (4) en §7.7 la superposición registra el flujo dirigido entre mediadores sin añadir nodos ni aristas al inventario de 78/390.",
     "superposition_7_7": {
       "panels_total": 8,
       "traces_total": 32,
@@ -1279,7 +1279,7 @@
       "id": "T12",
       "name": "Cambio de modo (Lawvere)",
       "status": "cancelado",
-      "statement": "Línea de investigación cerrada y cancelada (auditoría §6.3, confirmado por el autor el 8 de diciembre de 2026 en 4be33a9d.pdf): el eventual funtor Dep → Eq y la punto-sobreyectividad de Lawvere entre vacío real y vacío virtual no se ejecutarán; el canon se cierra en T1–T11."
+      "statement": "Línea de investigación cerrada y cancelada (auditoría §6.3, confirmado por el autor el 8 de diciembre de 2026 en 983a176e.pdf): el eventual funtor Dep → Eq y la punto-sobreyectividad de Lawvere entre vacío real y vacío virtual no se ejecutarán; el canon se cierra en T1–T11."
     }
   ],
   "ideas": [
@@ -1537,9 +1537,15 @@
       },
       {
         "id": "EDICION_CANONICA_LAMINA_3X3_20261208",
-        "title": "Teoría completa de la Creación Autónoma Absoluta del Universo — Edición canónica 8 dic 2026 (41 pp. · Fig. 2 lámina 3×3 7–8 dic, Fig. 3 tabla 5–6 dic, §7.6.5 archivo 1 dic y 28 nov, cierre de P1–P7, T12 y 16↔8)",
+        "title": "Teoría completa TCAAU — Emisión inicial 8 dic 2026 archivada pre-E-11 (41 pp. · contenía errata E-11 en p. 14 → en lugar de ← para bloques 3 y 7)",
         "pdf_path": "/assets/aistudio/teoria-completa-tcaau_4be33a9d.pdf",
         "workspace_path": "public/assets/aistudio/teoria-completa-tcaau_4be33a9d.pdf"
+      },
+      {
+        "id": "EDICION_CANONICA_LAMINA_3X3_REEMISION_E11_20261208",
+        "title": "Teoría completa de la Creación Autónoma Absoluta del Universo — Edición canónica 8 dic 2026, reemisión E-11 (41 pp. · corrige p. 14 flechas ← bloques 3 y 7 · Fig. 2 lámina 3×3 7–8 dic, Fig. 3 tabla 5–6 dic, §7.6.5 archivo 1 dic y 28 nov, cierre de P1–P7, T12 y 16↔8)",
+        "pdf_path": "/assets/aistudio/teoria-completa-tcaau_983a176e.pdf",
+        "workspace_path": "public/assets/aistudio/teoria-completa-tcaau_983a176e.pdf"
       }
     ],
     "epistemic_firewall_rule": {
@@ -2005,8 +2011,8 @@
       "audited_synthesis_v1_10": {
         "verified_here_V": "Consistencia del inventario (78 nodos, 390 candidatos = 78+104+208, 13×6×5), mediación obligatoria (Teorema 3: 104/104), invariancia H = ⟨φ,μ,ι⟩ ≅ (Z₂)³ (390/390), torsor G sobre T1–T8, 16 celdas T4, quiasmo/ciclo R8 y las 5 leyes estructurales de las 8 tarjetas triádicas 3×3 (§5.1).",
         "reported_R": "Protocolo T0–T4 (T1 trazabilidad C-1 local, T3 Fleiss κ = 0,6871 sobre 14 ítems y A1/A2/A3), huella C-1 debae19a...43ac, huella a58d6c8e...1693e anclada en src/iomEngine.ts (JSON.stringify de buildOnce(spec)), referentes históricos archivados (78c241...e43d2, snapshots 334965f8.../6f34ce3e... · R-10) y tasas de control negativo 390/390 y 389/390.",
-        "open_A": "CANCELADO [C] (7 dic 2026 · §6.3; confirmado el 8 dic 2026 en 4be33a9d.pdf): 0 líneas de investigación pendientes (cerradas: conjetura categórica T12/P1, formalización R8/P6, P2–P5, P7, correspondencia 16↔8 y anclaje histórico externo R-10).",
-        "closing_statement": "Conforme al cuadro operacional [V]/[R]/[C] del Informe de Auditoría Técnica e Integral (7 dic 2026, §6.3) y a la edición canónica del 8 de diciembre de 2026 (4be33a9d.pdf), el núcleo combinatorio y proyectivo queda VERIFICADO [V], las métricas y huellas locales quedan REPORTADAS [R], y todas las líneas de investigación pendientes (P1–P7, T12 y 16↔8) quedan CANCELADAS [C] sin continuidad pendiente."
+        "open_A": "CANCELADO [C] (7 dic 2026 · §6.3; confirmado el 8 dic 2026 en 983a176e.pdf): 0 líneas de investigación pendientes (cerradas: conjetura categórica T12/P1, formalización R8/P6, P2–P5, P7, correspondencia 16↔8 y anclaje histórico externo R-10).",
+        "closing_statement": "Conforme al cuadro operacional [V]/[R]/[C] del Informe de Auditoría Técnica e Integral (7 dic 2026, §6.3) y a la edición canónica del 8 de diciembre de 2026, reemisión E-11 (983a176e.pdf), el núcleo combinatorio y proyectivo queda VERIFICADO [V], las métricas y huellas locales quedan REPORTADAS [R], y todas las líneas de investigación pendientes (P1–P7, T12 y 16↔8) quedan CANCELADAS [C] sin continuidad pendiente."
       },
       "final_verdict": "SISTEMA VERIFICADO [V] / MÉTRICA REPORTADA [R] / PROGRAMA CANCELADO [C] al 8 de diciembre de 2026: núcleo combinatorio cerrado (78 nodos, 390 candidatos intra-tríada, Teorema 3 104/104, invariancia (Z₂)³, torsor T1–T8, Fig. 2 lámina 3×3 7–8 dic §5.1, Fig. 3 tabla 16×2 y quiasmo/ciclo R8), formato canónico C-1 y protocolo T0–T4; 0 líneas activas pendientes."
     },
@@ -2168,6 +2174,12 @@
           "pdf_reference": "Suite de Validación y Auditoría Determinista Python v1.10.1 (25a919bc.py): nodos T01-adv-P0 (guiones), H-invariancia 3120/3120 (390×8), control negativo en idx 3 -> 389/390, subconjunto C-1 BMP/enteros pequeños (9b882f5a...6896) y órbitas Klein <d,s> U/I.",
           "live_codebase_state": "En TypeScript, src/formalRules.ts usa separador de guion bajo (T01_adv_P0), src/protocolT0T4.ts reporta 390/390 aristas con controles 389/390 (T2b) y 382/390 (T2a), y src/canonicalC1.ts implementa RFC 8785 completo (claves UTF-16 + enteros seguros) sobre el núcleo completo (debae19a...43ac).",
           "resolution": "Ambos motores evalúan la misma función determinista sobre el inventario 13×2×3: el subconjunto C-1 de la suite Python produce byte-a-byte el mismo stream UTF-8 que sha256C1Hex de src/canonicalC1.ts sobre el payload de resumen (9b882f5a6698c3c7377754466c18983a2ab17798f8ea63c6c0ca3fae7b6b6896), mientras se reconcilian guiones/guiones bajos y el desglose 3120/3120 = 390×8."
+        },
+        {
+          "id": "REC-E11",
+          "pdf_reference": "Errata E-11 (reemisión 983a176e.pdf p. 1 y p. 14): en la emisión inicial 4be33a9d.pdf (p. 14) la transcripción de los bloques 3 y 7 escribía → ×2 y la prosa indicaba «Rectas siempre →, nunca ←».",
+          "live_codebase_state": "En el motor vivo (src/iomEngine.ts) y en data/tcaau_core.json (blocks M3 y M7) ya regía ← ×2 conforme a la lámina real IMG_20261207_144142_778e4253.jpg.",
+          "resolution": "La reemisión 983a176e.pdf (p. 1 y p. 14) corrige tabla y prosa (→ en bloques 1 y 5; ← en bloques 3 y 7; 4 y 4 con representación de retorno), logrando concordancia exacta 100 % entre lámina gráfica, PDF canónico y motor TypeScript."
         }
       ],
       "python_audit_suite": {
