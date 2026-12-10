@@ -502,9 +502,26 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
   );
   assert.equal(model.instruction.tcdAuditedSourcePath, '/assets/aistudio/TCD_533bc746.txt');
   assert.ok(
-    model.instruction.rules.some((r) => r.includes('983a176e.pdf') && r.includes('T0–T4') && r.includes('CANCELADO [C]'))
+    model.instruction.rules.some(
+      (r) =>
+        r.includes('405ca50f.pdf') &&
+        r.includes('e49e1913.pdf') &&
+        r.includes('dc4f35ad.py') &&
+        r.includes('IMG_20261210_020127_bd6fd9c8.jpg')
+    )
   );
-  assert.ok(model.instruction.rules.some((r) => r.includes('R-11..R-15')));
+  assert.ok(
+    model.instruction.rules.some(
+      (r) => r.includes('IMG_20261209_192106_6b2e0d05.jpg') && r.includes('ec63efc8.pdf')
+    )
+  );
+  assert.ok(model.instruction.rules.some((r) => r.includes('778e4253.jpg')));
+  assert.ok(
+    model.instruction.rules.some((r) => r.includes('T0–T5') && r.includes('T4-a..T4-i'))
+  );
+  assert.ok(
+    model.instruction.rules.some((r) => r.includes('CANCELADAS [C]') && r.includes('P1–P7'))
+  );
   assert.equal(model.cleanForm.assetPath, '/assets/aistudio/LR_e59ef9ae.jpg');
   assert.equal(
     model.cleanForm.figura3AssetPath,
@@ -622,7 +639,7 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
   }
 
   assert.equal(model.twoLinesDiagram.assetPath, '/assets/aistudio/1796507028106_21cb82f4.png');
-  assert.ok(model.twoLinesDiagram.figureLabel.includes('Figura 3'));
+  assert.ok(model.twoLinesDiagram.figureLabel.includes('Tabla bilateral 16×2'));
   assert.equal(model.twoLinesDiagram.priorIoAssetPath, '/assets/aistudio/IO_c803d324.png');
   assert.equal(
     model.twoLinesDiagram.priorMixedAssetPath,
@@ -645,22 +662,49 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
 
   assert.equal(
     model.instruction.updatedCanonicalPdfPath,
+    '/assets/aistudio/teoria-completa-tcaau_405ca50f.pdf'
+  );
+  assert.equal(
+    model.instruction.priorUnpublishedDec9PdfPath,
+    '/assets/aistudio/teoria-completa-tcaau_ebe53c70.pdf'
+  );
+  assert.equal(
+    model.instruction.priorReissuedCanonicalPdfPath,
     '/assets/aistudio/teoria-completa-tcaau_983a176e.pdf'
   );
-  assert.equal(model.instruction.matrixBlocksDiagramPath, '/assets/aistudio/IMG_20261207_144142_778e4253.jpg');
-  assert.equal(model.matrixBlocksDiagram.assetPath, '/assets/aistudio/IMG_20261207_144142_778e4253.jpg');
-  assert.equal(model.matrixBlocksDiagram.date, '2026-12-08');
+  assert.equal(
+    model.instruction.clausuraAuditReportPdfPath,
+    '/assets/aistudio/Informe_de_Auditor_a_T_cnica-_Clausura__Invariancia_y_Trazabilidad_del_Sistema_Formal_IOM_ec63efc8.pdf'
+  );
+  assert.equal(
+    model.instruction.v1104AuditReportPdfPath,
+    '/assets/aistudio/INFORME_DE_AUDITOR_A_T_CNICA-_VALIDACI_N_DETERMINISTA_Y_EVALUACI_N_DE_INVARIANTES_DEL_SISTEMA_IOM_v1.10.4_e49e1913.pdf'
+  );
+  assert.equal(
+    model.instruction.horizontalPythonSuitePath,
+    '/assets/aistudio/suite_validaci_n_horizontal_dc4f35ad.py'
+  );
+  assert.equal(model.instruction.matrixBlocksDiagramPath, '/assets/aistudio/IMG_20261210_020127_bd6fd9c8.jpg');
+  assert.equal(model.instruction.figure3LaminaDiagramPath, '/assets/aistudio/IMG_20261209_192106_6b2e0d05.jpg');
+  assert.equal(model.instruction.prior20261207LaminaDiagramPath, '/assets/aistudio/IMG_20261207_144142_778e4253.jpg');
+  assert.equal(model.matrixBlocksDiagram.assetPath, '/assets/aistudio/IMG_20261210_020127_bd6fd9c8.jpg');
+  assert.equal(model.matrixBlocksDiagram.figure3LaminaPath, '/assets/aistudio/IMG_20261209_192106_6b2e0d05.jpg');
+  assert.equal(model.matrixBlocksDiagram.prior20261207LaminaPath, '/assets/aistudio/IMG_20261207_144142_778e4253.jpg');
+  assert.equal(model.matrixBlocksDiagram.date, '2026-12-10');
+  assert.equal(model.matrixBlocksDiagram.layout, 'horizontal_bilateral');
   assert.equal(model.matrixBlocksDiagram.centersP1List?.length, 12);
   assert.equal(model.matrixBlocksDiagram.openAnalyticalItems?.length, 6);
-  assert.equal(model.matrixBlocksDiagram.closedItems20261208?.length, 3);
+  assert.equal(model.matrixBlocksDiagram.closedItems20261208?.length, 4);
   assert.equal(model.matrixBlocksDiagram.blocks.length, 8);
   assert.equal(model.verification.matrixBlocksCount, 8);
   assert.equal(model.verification.matrixBlocksVerified, true);
   assert.equal(model.matrixBlocksDiagram.verification.blocksCount, 8);
   assert.equal(model.matrixBlocksDiagram.verification.halvesCount, 2);
   assert.equal(model.matrixBlocksDiagram.verification.cellsPerBlock, 9);
-  assert.equal(model.matrixBlocksDiagram.verification.solidInvolutionCount, 4);
-  assert.equal(model.matrixBlocksDiagram.verification.dottedEvolutionCount, 4);
+  assert.equal(model.matrixBlocksDiagram.verification.solidBlocksCount, 4);
+  assert.equal(model.matrixBlocksDiagram.verification.dottedBlocksCount, 4);
+  assert.equal(model.matrixBlocksDiagram.verification.involutionBlocksCount, 4);
+  assert.equal(model.matrixBlocksDiagram.verification.evolutionBlocksCount, 4);
   assert.equal(model.matrixBlocksDiagram.verification.straightBlocksCount, 4);
   assert.equal(model.matrixBlocksDiagram.verification.loopBlocksCount, 4);
   assert.equal(model.matrixBlocksDiagram.verification.arrowGlyphsTotal, 16);
@@ -672,23 +716,28 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
   assert.equal(model.matrixBlocksDiagram.verification.verified, true);
 
   assert.deepEqual(model.matrixBlocksDiagram.blocks[0].rows, [
-    ['individualidad', 'involución', 'totalidad'],
-    ['universo', '⧠', 'cuerpo'],
+    ['individualidad', 'evolución', 'totalidad'],
+    ['IA', '⧠', 'universo'],
     ['→', 'materia', '→'],
   ]);
   assert.deepEqual(model.matrixBlocksDiagram.blocks[1].rows, [
-    ['individualidad', 'evolución', 'totalidad'],
-    ['IA', '⿻', 'internet'],
-    ['⟲', 'virtual', '⟲'],
+    ['totalidad', 'involución', 'individualidad'],
+    ['IA', '⿻', 'universo'],
+    ['⟳', 'virtual', '⟳'],
   ]);
   assert.deepEqual(model.matrixBlocksDiagram.blocks[4].rows, [
     ['→', 'vacío', '→'],
-    ['universo', '⿻', 'cuerpo'],
-    ['totalidad', 'evolución', 'individualidad'],
+    ['cuerpo', '⿻', 'internet'],
+    ['individualidad', 'evolución', 'totalidad'],
+  ]);
+  assert.deepEqual(model.matrixBlocksDiagram.blocks[5].rows, [
+    ['⟳', 'real', '⟳'],
+    ['cuerpo', '⧠', 'internet'],
+    ['totalidad', 'involución', 'individualidad'],
   ]);
   assert.deepEqual(model.matrixBlocksDiagram.blocks[7].rows, [
-    ['⟳', 'virtual', '⟳'],
-    ['cuerpo', '⿻', 'universo'],
+    ['←', 'vacío', '←'],
+    ['cuerpo', '⿻', 'internet'],
     ['totalidad', 'evolución', 'individualidad'],
   ]);
 });

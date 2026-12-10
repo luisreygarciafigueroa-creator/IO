@@ -51,6 +51,8 @@ async function assetExists(urlPath: string): Promise<boolean> {
 export async function resolveFilePresence(): Promise<TcaauCoreFilePresence> {
   const [
     updatedCanonicalPdf,
+    priorUnpublishedDec9Pdf,
+    priorReissuedCanonicalPdf,
     canonicalPdf,
     tableEditionPdf,
     priorTableEditionPdf,
@@ -60,15 +62,24 @@ export async function resolveFilePresence(): Promise<TcaauCoreFilePresence> {
     ontologicalDictamenPdf,
     academicDictamenPdf,
     technicalAuditReportPdf,
+    clausuraAuditReportPdf,
+    v1104AuditReportPdf,
     pythonAuditSuite,
+    horizontalPythonSuite,
+    horizontalTestNoteImage,
+    horizontalCiNoteImage,
     tcdAuditedSource,
     priorTcdAuditedSource,
     canonicalDiagramBilateral,
     matrixBlocksDiagram,
+    figure3LaminaDiagram,
+    prior20261207LaminaDiagram,
     priorIoDiagram,
     priorMixedDiagram,
     figure3Diagram,
   ] = await Promise.all([
+    assetExists('/assets/aistudio/teoria-completa-tcaau_405ca50f.pdf'),
+    assetExists('/assets/aistudio/teoria-completa-tcaau_ebe53c70.pdf'),
     assetExists('/assets/aistudio/teoria-completa-tcaau_983a176e.pdf'),
     assetExists(
       '/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf'
@@ -94,11 +105,22 @@ export async function resolveFilePresence(): Promise<TcaauCoreFilePresence> {
       '/assets/aistudio/INFORME_DE_AUDITOR_A_T_CNICA_E_INTEGRAL-_SISTEMA_IOM_v1.10.0_Y_TEOR_A_DE_LA_CLAUSURA_DISTINCIONAL__TCD__2a47a3f1.pdf'
     ),
     assetExists(
+      '/assets/aistudio/Informe_de_Auditor_a_T_cnica-_Clausura__Invariancia_y_Trazabilidad_del_Sistema_Formal_IOM_ec63efc8.pdf'
+    ),
+    assetExists(
+      '/assets/aistudio/INFORME_DE_AUDITOR_A_T_CNICA-_VALIDACI_N_DETERMINISTA_Y_EVALUACI_N_DE_INVARIANTES_DEL_SISTEMA_IOM_v1.10.4_e49e1913.pdf'
+    ),
+    assetExists(
       '/assets/aistudio/Suite-de-Validaci_n-y-Auditor_a-Determinista-IOM-v1.10.0-TCD-corregida_25a919bc.py'
     ),
+    assetExists('/assets/aistudio/suite_validaci_n_horizontal_dc4f35ad.py'),
+    assetExists('/assets/aistudio/note_1210_024826362_ea5a938f.png'),
+    assetExists('/assets/aistudio/note_1210_024443934_56e4a3db.png'),
     assetExists('/assets/aistudio/TCD_533bc746.txt'),
     assetExists('/assets/aistudio/Paste_December_02__2026_-_4_54PM_5d874758'),
     assetExists('/assets/aistudio/1796507028106_21cb82f4.png'),
+    assetExists('/assets/aistudio/IMG_20261210_020127_bd6fd9c8.jpg'),
+    assetExists('/assets/aistudio/IMG_20261209_192106_6b2e0d05.jpg'),
     assetExists('/assets/aistudio/IMG_20261207_144142_778e4253.jpg'),
     assetExists('/assets/aistudio/IO_c803d324.png'),
     assetExists('/assets/aistudio/Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png'),
@@ -106,6 +128,8 @@ export async function resolveFilePresence(): Promise<TcaauCoreFilePresence> {
   ]);
   return {
     updatedCanonicalPdf,
+    priorUnpublishedDec9Pdf,
+    priorReissuedCanonicalPdf,
     canonicalPdf,
     tableEditionPdf,
     priorTableEditionPdf,
@@ -115,13 +139,24 @@ export async function resolveFilePresence(): Promise<TcaauCoreFilePresence> {
     ontologicalDictamenPdf,
     academicDictamenPdf,
     technicalAuditReportPdf,
+    clausuraAuditReportPdf,
+    v1104AuditReportPdf,
     pythonAuditSuite,
+    horizontalPythonSuite,
+    horizontalTestNoteImage,
+    horizontalCiNoteImage,
     tcdAuditedSource,
     priorTcdAuditedSource,
     matrixBlocksDiagram,
+    figure3LaminaDiagram,
+    prior20261207LaminaDiagram,
     canonicalDiagram:
       canonicalDiagramBilateral &&
       matrixBlocksDiagram &&
+      figure3LaminaDiagram &&
+      prior20261207LaminaDiagram &&
+      horizontalTestNoteImage &&
+      horizontalCiNoteImage &&
       priorIoDiagram &&
       priorMixedDiagram &&
       figure3Diagram,

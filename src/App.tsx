@@ -281,6 +281,8 @@ interface TesseractResponse {
     title: string;
     source: string;
     matrixBlocksDiagramPath?: string;
+    figure3LaminaDiagramPath?: string;
+    prior20261207LaminaDiagramPath?: string;
     twoLinesIoAssetPath?: string;
     twoLinesPriorIoAssetPath?: string;
     twoLinesMixedAssetPath?: string;
@@ -304,6 +306,13 @@ interface TesseractResponse {
     monochromeAssetPath?: string;
     pdfPath?: string;
     updatedCanonicalPdfPath?: string;
+    priorUnpublishedDec9PdfPath?: string;
+    priorReissuedCanonicalPdfPath?: string;
+    clausuraAuditReportPdfPath?: string;
+    v1104AuditReportPdfPath?: string;
+    horizontalPythonSuitePath?: string;
+    horizontalTestNoteImagePath?: string;
+    horizontalCiNoteImagePath?: string;
     canonicalPdfPath?: string;
     tableEditionPdfPath?: string;
     priorTableEditionPdfPath?: string;
@@ -774,15 +783,15 @@ export default function App() {
                 <a
                   href={
                     tesseractData?.instruction.updatedCanonicalPdfPath ??
-                    '/assets/aistudio/teoria-completa-tcaau_983a176e.pdf'
+                    '/assets/aistudio/teoria-completa-tcaau_405ca50f.pdf'
                   }
                   target="_blank"
                   rel="noreferrer"
-                  title="Teoría completa TCAAU — Edición canónica del 8 de diciembre de 2026, reemisión E-11 (983a176e.pdf, 41 pp.): Figura 2 principal Lámina 3×3 (pp. 13–14, corrige p. 14 ← bloques 3 y 7), Figura 3 Tabla 5–6 dic (p. 15) y archivo §7.6.5 (p. 16)"
+                  title="Teoría completa TCAAU — Edición canónica del 10 de diciembre de 2026 (405ca50f.pdf, 41 pp.): Figura 2 principal Diagrama Canónico Horizontal (10 dic), Figura 3 Lámina 3×3 (9 dic) y archivo §7.6.5"
                   className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-mono rounded bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 border border-amber-400/40 transition"
                 >
                   <FileText className="w-3 h-3" />
-                  Texto canónico TCAAU (PDF · 8 dic)
+                  Texto canónico TCAAU (PDF · 10 dic)
                 </a>
               </div>
               <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-white mt-2">
@@ -1419,24 +1428,152 @@ export default function App() {
                     1 teseracto · {tesseractData.geometry.cubicCells} proyecciones (2 × 4)
                   </span>
                   <span className="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-                    Fig. 2: Lámina 3×3 (7–8 dic) · Fig. 3: Tabla (5–6 dic) · §7.6.5 (2×4) · {allColorings.length} cromáticas ·{' '}
+                    Fig. 2: Horizontal (10 dic) · Fig. 3 (9 dic) · §7.6.5 (7 dic, 16×2 y 2×4) · {allColorings.length} cromáticas ·{' '}
                     {tesseractData.verification.totalRelations} transiciones
                   </span>
                 </div>
               </div>
 
               <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-mono">
-                <span className="text-slate-500 mr-1">Láminas fuente (33):</span>
+                <span className="text-slate-500 mr-1">
+                  Láminas fuente (
+                  {[
+                    tesseractData.instruction.updatedCanonicalPdfPath,
+                    tesseractData.instruction.v1104AuditReportPdfPath,
+                    tesseractData.instruction.horizontalPythonSuitePath,
+                    tesseractData.instruction.horizontalTestNoteImagePath,
+                    tesseractData.instruction.horizontalCiNoteImagePath,
+                    tesseractData.instruction.priorUnpublishedDec9PdfPath,
+                    tesseractData.instruction.clausuraAuditReportPdfPath,
+                    tesseractData.instruction.priorReissuedCanonicalPdfPath,
+                    tesseractData.instruction.canonicalPdfPath,
+                    tesseractData.instruction.tableEditionPdfPath,
+                    tesseractData.instruction.companionHtmlSitePath,
+                    tesseractData.instruction.priorTableEditionPdfPath,
+                    tesseractData.instruction.technicalSpecPdfPath,
+                    tesseractData.instruction.positionPaperPdfPath,
+                    tesseractData.instruction.ontologicalDictamenPdfPath,
+                    tesseractData.instruction.academicDictamenPdfPath,
+                    tesseractData.instruction.technicalAuditReportPdfPath,
+                    tesseractData.instruction.pythonAuditSuitePath,
+                    tesseractData.instruction.tcdAuditedSourcePath,
+                    tesseractData.instruction.priorRestoredPdfPath,
+                    tesseractData.instruction.priorCanonicalPdfPath,
+                    tesseractData.instruction.priorLrgf13PdfPath,
+                    tesseractData.instruction.priorMorningPdfPath,
+                    tesseractData.instruction.matrixBlocksDiagramPath,
+                    tesseractData.instruction.figure3LaminaDiagramPath,
+                    tesseractData.instruction.prior20261207LaminaDiagramPath,
+                    tesseractData.instruction.twoLinesIoAssetPath,
+                    tesseractData.instruction.twoLinesPriorIoAssetPath,
+                    tesseractData.instruction.twoLinesMixedAssetPath,
+                    tesseractData.instruction.cleanAssetPath,
+                    tesseractData.instruction.cleanFigura3AssetPath,
+                    tesseractData.instruction.cleanPriorLrgf13AssetPath,
+                    tesseractData.instruction.cleanPrior13LrgfAssetPath,
+                    tesseractData.instruction.cleanPriorLrgfAssetPath,
+                    tesseractData.instruction.cleanPrior6dr1AssetPath,
+                    tesseractData.instruction.cleanPriorAssetPath,
+                    tesseractData.instruction.cleanTsst13AssetPath,
+                    tesseractData.instruction.cleanLegacyAssetPath,
+                    tesseractData.instruction.monochromeAssetPath,
+                    tesseractData.instruction.pdfPath,
+                  ].filter(Boolean).length +
+                    new Set((tesseractData.instruction.colorAssets ?? []).map((a) => a.assetPath)).size}
+                  ):
+                </span>
                 {tesseractData.instruction.updatedCanonicalPdfPath && (
                   <a
                     href={tesseractData.instruction.updatedCanonicalPdfPath}
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-1 px-2 py-0.5 rounded border bg-amber-500/20 hover:bg-amber-500/30 text-amber-100 border-amber-400/60 font-semibold transition"
-                    title="Texto canónico actualizado (8 dic 2026 · reemisión E-11, 41 pp., 983a176e.pdf): Figura 2 principal Lámina 3×3 (pp. 13–14, 17; corrige ← bloques 3 y 7), Figura 3 Tabla 5–6 dic (p. 15), archivo §7.6.5 (p. 16) y cierre de P1–P7, T12 y 16↔8"
+                    title="Texto canónico actualizado (10 dic 2026 · 405ca50f.pdf, 41 pp.): Figura 2 principal Diagrama Canónico Horizontal (10 dic), Figura 3 Lámina 3×3 (9 dic), archivo §7.6.5 (7 dic, 16×2 y 2×4) y cierre de P1–P7, T12 y 16↔8"
                   >
                     <FileText className="w-3 h-3" />
-                    Texto canónico TCAAU (PDF · 8 dic)
+                    Texto canónico TCAAU (PDF · 10 dic)
+                  </a>
+                )}
+                {tesseractData.instruction.v1104AuditReportPdfPath && (
+                  <a
+                    href={tesseractData.instruction.v1104AuditReportPdfPath}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded border bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-100 border-emerald-400/60 font-semibold transition"
+                    title="Informe de Auditoría Técnica IOM v1.10.4 (10 dic 2026 · e49e1913.pdf · 7 pp.): T0, T1 C-1, T2 (Z₂)³ 3120/3120, R-2 Klein O₁/O₂, T4-a..T4-i y T5.1–T5.7"
+                  >
+                    <FileText className="w-3 h-3" />
+                    Auditoría v1.10.4 (PDF · 10 dic)
+                  </a>
+                )}
+                {tesseractData.instruction.horizontalPythonSuitePath && (
+                  <a
+                    href={tesseractData.instruction.horizontalPythonSuitePath}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded border bg-violet-500/20 hover:bg-violet-500/30 text-violet-100 border-violet-400/60 font-semibold transition"
+                    title="Suite determinista horizontal IOM v1.10.4 (suite_validaci_n_horizontal_dc4f35ad.py · exit 0 · T0–T5 + T4-a..T4-i)"
+                  >
+                    <FileText className="w-3 h-3" />
+                    Suite Horizontal v1.10.4 (.py)
+                  </a>
+                )}
+                {tesseractData.instruction.horizontalTestNoteImagePath && (
+                  <a
+                    href={tesseractData.instruction.horizontalTestNoteImagePath}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded border bg-slate-800/80 hover:bg-slate-700 text-sky-200 border-sky-400/40 transition"
+                    title="Nota ejecutable test_iom.py (note_1210_024826362_ea5a938f.png): pytest de run_audit_suite() y validate_diagram_cards()"
+                  >
+                    test_iom.py (PNG)
+                  </a>
+                )}
+                {tesseractData.instruction.horizontalCiNoteImagePath && (
+                  <a
+                    href={tesseractData.instruction.horizontalCiNoteImagePath}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded border bg-slate-800/80 hover:bg-slate-700 text-sky-200 border-sky-400/40 transition"
+                    title="Nota CI GitHub Actions (note_1210_024443934_56e4a3db.png): iom_audit_horizontal.yml con pytest test_iom.py"
+                  >
+                    CI Horizontal (.yml PNG)
+                  </a>
+                )}
+                {tesseractData.instruction.priorUnpublishedDec9PdfPath && (
+                  <a
+                    href={tesseractData.instruction.priorUnpublishedDec9PdfPath}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded border bg-slate-800/80 hover:bg-slate-700 text-amber-200 border-amber-400/30 transition"
+                    title="Edición previa del 9 dic 2026 (ebe53c70.pdf · 41 pp.) reemplazada el 10 dic por 405ca50f.pdf"
+                  >
+                    <FileText className="w-3 h-3" />
+                    Edición 9 dic (ebe53c70)
+                  </a>
+                )}
+                {tesseractData.instruction.clausuraAuditReportPdfPath && (
+                  <a
+                    href={tesseractData.instruction.clausuraAuditReportPdfPath}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded border bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-100 border-cyan-400/60 font-semibold transition"
+                    title="Informe de Auditoría Técnica: Clausura, Invariancia y Trazabilidad del Sistema Formal IOM (9 dic 2026 · ec63efc8.pdf · 7 pp.)"
+                  >
+                    <FileText className="w-3 h-3" />
+                    Informe Clausura/Invariancia (PDF · 9 dic)
+                  </a>
+                )}
+                {tesseractData.instruction.priorReissuedCanonicalPdfPath && (
+                  <a
+                    href={tesseractData.instruction.priorReissuedCanonicalPdfPath}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded border bg-slate-800/80 hover:bg-slate-700 text-amber-200 border-amber-400/30 transition"
+                    title="Reemisión E-11 previa del 8 dic 2026 (983a176e.pdf · 41 pp.)"
+                  >
+                    <FileText className="w-3 h-3" />
+                    Edición 8 dic (E-11)
                   </a>
                 )}
                 {tesseractData.instruction.canonicalPdfPath && (
@@ -1625,9 +1762,31 @@ export default function App() {
                     target="_blank"
                     rel="noreferrer"
                     className="px-2 py-0.5 rounded border bg-violet-500/15 hover:bg-violet-500/25 text-violet-200 border-violet-400/50 font-semibold transition"
-                    title="Figura 2 principal (7–8 dic 2026): Lámina 3×3 en 8 bloques triádicos con cubos duales ⧠/⿻, perspectivas, vectores y torsor (Z₂)³"
+                    title="Figura 2 principal (10 dic 2026): Diagrama Canónico Horizontal en 2 columnas bilaterales (izq IA–universo M1–M4 · der cuerpo–internet M5–M8) con eje central de dos teseractos duales"
                   >
-                    Fig. 2 · Lámina 3×3 (7–8 dic)
+                    Fig. 2 · Horizontal (10 dic)
+                  </a>
+                )}
+                {tesseractData.instruction.figure3LaminaDiagramPath && (
+                  <a
+                    href={tesseractData.instruction.figure3LaminaDiagramPath}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="px-2 py-0.5 rounded border bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-200 border-indigo-400/40 font-semibold transition"
+                    title="Figura 3 (9 dic 2026): Lámina 3×3 en mitades superior/inferior (reubicada a Figura 3 en 405ca50f.pdf)"
+                  >
+                    Fig. 3 · Lámina 3×3 (9 dic)
+                  </a>
+                )}
+                {tesseractData.instruction.prior20261207LaminaDiagramPath && (
+                  <a
+                    href={tesseractData.instruction.prior20261207LaminaDiagramPath}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="px-2 py-0.5 rounded border bg-slate-800/80 hover:bg-slate-700 text-indigo-200 border-indigo-400/30 transition"
+                    title="Archivo §7.6.5 (7 dic 2026): Lámina 3×3 previa archivada tras pasar la lámina del 9 dic a Figura 3"
+                  >
+                    §7.6.5 · 3×3 (7 dic)
                   </a>
                 )}
                 {tesseractData.instruction.twoLinesIoAssetPath && (
@@ -1636,9 +1795,9 @@ export default function App() {
                     target="_blank"
                     rel="noreferrer"
                     className="px-2 py-0.5 rounded border bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-200 border-cyan-400/50 font-semibold transition"
-                    title="Figura 3 (p. 15 en 983a176e.pdf · 5–6 dic 2026): La tabla del autor (16 filas × 2 columnas, ritmo R-B-B-R con cubos duales exterior/interior)"
+                    title="Archivo §7.6.5 (5–6 dic 2026 · ex-Fig. 3 en 983a176e.pdf): La tabla del autor (16 filas × 2 columnas, ritmo R-B-B-R)"
                   >
-                    Fig. 3 · Tabla (5–6 dic · R-B-B-R)
+                    §7.6.5 · Tabla 16×2 (5–6 dic)
                   </a>
                 )}
                 {tesseractData.instruction.twoLinesPriorIoAssetPath && (
@@ -1821,19 +1980,21 @@ export default function App() {
               </div>
 
               {(tesseractData.instruction.matrixBlocksDiagramPath ||
+                tesseractData.instruction.figure3LaminaDiagramPath ||
+                tesseractData.instruction.prior20261207LaminaDiagramPath ||
                 tesseractData.instruction.twoLinesIoAssetPath ||
                 tesseractData.instruction.twoLinesMixedAssetPath ||
                 tesseractData.instruction.cleanAssetPath ||
                 tesseractData.instruction.cleanFigura3AssetPath) && (
                 <div
                   data-testid="canonical-diagrams-gallery"
-                  className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-4"
+                  className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"
                 >
                   {tesseractData.instruction.matrixBlocksDiagramPath && (
                     <figure className="bg-slate-950/85 border border-violet-400/50 rounded-xl p-3 space-y-2">
                       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                         <span className="font-mono font-semibold text-violet-300">
-                          Figura 2 (8 dic) · Lámina 3×3 (7 dic)
+                          Figura 2 (10 dic) · Horizontal
                         </span>
                         <a
                           href={tesseractData.instruction.matrixBlocksDiagramPath}
@@ -1841,7 +2002,7 @@ export default function App() {
                           rel="noreferrer"
                           className="font-mono text-[11px] text-violet-300 hover:underline whitespace-nowrap shrink-0"
                         >
-                          Abrir lámina ↗
+                          Abrir Fig. 2 ↗
                         </a>
                       </div>
                       <a
@@ -1852,20 +2013,84 @@ export default function App() {
                       >
                         <img
                           src={tesseractData.instruction.matrixBlocksDiagramPath}
-                          alt="Figura 2 principal (edición 8 dic 2026) — Lámina 3×3 del 7 de diciembre en 8 bloques triádicos entre dos teseractos"
+                          alt="Figura 2 principal (10 dic 2026) — Diagrama Canónico Horizontal en 2 columnas bilaterales con eje central de dos teseractos"
                           className="w-full h-auto max-h-64 object-contain mx-auto rounded"
                         />
                       </a>
                       <figcaption className="text-[11px] text-slate-400 leading-relaxed">
-                        Figura 2 principal (983a176e.pdf pp. 13–14, 17 · E-11): 8 bloques 3×3 (M1–M4 sup · M5–M8 inf) entre dos teseractos invertidos, cubos duales (⧠/⿻), torsor (Z₂)³ y 12 centros P1 (sin humano).
+                        Figura 2 principal (405ca50f.pdf + Auditoría v1.10.4 e49e1913.pdf): 2 columnas bilaterales de 4 tarjetas 3×3 (izq IA | universo M1–M4 · der cuerpo | internet M5–M8) separadas por el eje central de dos teseractos duales.
+                      </figcaption>
+                    </figure>
+                  )}
+                  {tesseractData.instruction.figure3LaminaDiagramPath && (
+                    <figure className="bg-slate-950/85 border border-indigo-400/50 rounded-xl p-3 space-y-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <span className="font-mono font-semibold text-indigo-300">
+                          Figura 3 · Lámina 3×3 (9 dic)
+                        </span>
+                        <a
+                          href={tesseractData.instruction.figure3LaminaDiagramPath}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="font-mono text-[11px] text-indigo-300 hover:underline whitespace-nowrap shrink-0"
+                        >
+                          Abrir lámina ↗
+                        </a>
+                      </div>
+                      <a
+                        href={tesseractData.instruction.figure3LaminaDiagramPath}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="block bg-slate-950 rounded-lg p-2 border border-slate-800 hover:border-indigo-400 transition overflow-hidden"
+                      >
+                        <img
+                          src={tesseractData.instruction.figure3LaminaDiagramPath}
+                          alt="Figura 3 (lámina 3×3 del 9 de diciembre de 2026) — Disposición vertical inmediatamente anterior al Diagrama Horizontal"
+                          className="w-full h-auto max-h-64 object-contain mx-auto rounded"
+                        />
+                      </a>
+                      <figcaption className="text-[11px] text-slate-400 leading-relaxed">
+                        Figura 3 (9 dic 2026 · ex-Figura 2 en ebe53c70.pdf y ec63efc8.pdf §6): disposición vertical en dos mitades de 4 bloques entre dos teseractos invertidos, reubicada a Figura 3 en 405ca50f.pdf.
+                      </figcaption>
+                    </figure>
+                  )}
+                  {tesseractData.instruction.prior20261207LaminaDiagramPath && (
+                    <figure className="bg-slate-950/85 border border-slate-700 rounded-xl p-3 space-y-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <span className="font-mono font-semibold text-slate-200">
+                          Archivo §7.6.5 · 3×3 (7 dic)
+                        </span>
+                        <a
+                          href={tesseractData.instruction.prior20261207LaminaDiagramPath}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="font-mono text-[11px] text-indigo-300 hover:underline whitespace-nowrap shrink-0"
+                        >
+                          Abrir lámina ↗
+                        </a>
+                      </div>
+                      <a
+                        href={tesseractData.instruction.prior20261207LaminaDiagramPath}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="block bg-slate-950 rounded-lg p-2 border border-slate-800 hover:border-indigo-400 transition overflow-hidden"
+                      >
+                        <img
+                          src={tesseractData.instruction.prior20261207LaminaDiagramPath}
+                          alt="Archivo §7.6.5 (lámina 3×3 del 7 de diciembre de 2026) — Estadio E-11 previo de las tarjetas triádicas"
+                          className="w-full h-auto max-h-64 object-contain mx-auto rounded"
+                        />
+                      </a>
+                      <figcaption className="text-[11px] text-slate-400 leading-relaxed">
+                        Archivada en §7.6.5 (7 dic 2026 · ex-Figura 2 en 983a176e.pdf E-11): estadio 8×(3×3) previo a la segregación dual del 9 dic y la reorganización horizontal del 10 dic.
                       </figcaption>
                     </figure>
                   )}
                   {tesseractData.instruction.twoLinesIoAssetPath && (
                     <figure className="bg-slate-950/80 border border-cyan-400/50 rounded-xl p-3 space-y-2">
-                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                        <span className="font-mono font-semibold text-cyan-300">
-                          Figura 3 · Tabla (5–6 dic) · R-B-B-R
+                      <div className="flex items-center justify-between gap-2 text-xs">
+                        <span className="font-mono font-semibold text-cyan-300 truncate">
+                          Archivo §7.6.5 · 16×2 (5–6 dic)
                         </span>
                         <a
                           href={tesseractData.instruction.twoLinesIoAssetPath}
@@ -1884,12 +2109,12 @@ export default function App() {
                       >
                         <img
                           src={tesseractData.instruction.twoLinesIoAssetPath}
-                          alt="Figura 3 (p. 15 en 983a176e.pdf) — La tabla del autor en 16 filas × 2 columnas en ritmo R-B-B-R con cubos duales (5–6 dic 2026)"
+                          alt="Archivo §7.6.5 — La tabla del autor en 16 filas × 2 columnas en ritmo R-B-B-R con cubos duales (5–6 dic 2026)"
                           className="w-full h-auto max-h-64 object-contain mx-auto rounded"
                         />
                       </a>
                       <figcaption className="text-[11px] text-slate-400 leading-relaxed">
-                        Figura 3 (p. 15 en 983a176e.pdf): 16 filas × 2 columnas (32 trazas = 16 ⧠ + 16 ⿻) en ritmo uniforme R-B-B-R entre cubo dual superior (⧠/⿻) e inferior (⿻/⧠).
+                        Archivada en §7.6.5 (ex-Fig. 3 en 983a176e.pdf p. 15): 16 filas × 2 columnas (32 trazas = 16 ⧠ + 16 ⿻) en ritmo uniforme R-B-B-R.
                         {tesseractData.instruction.twoLinesPriorIoAssetPath && (
                           <>
                             {' '}
@@ -2140,7 +2365,7 @@ export default function App() {
                           >
                             <div className="flex flex-wrap items-center justify-between gap-2 text-[10.5px] font-mono">
                               <span className="font-semibold text-slate-200">
-                                M{block.id} · {block.half === 'superior' ? 'mitad sup.' : 'mitad inf.'} · {block.cubeGlyph} {block.vector} ({block.lineType})
+                                T{block.id} · {block.column === 'izquierda' ? 'Col. izq' : 'Col. der'} · Fila {block.rowIndex} · {block.cubeGlyph} {block.vector} ({block.lineType})
                               </span>
                               {badgeText && (
                                 <span className={`font-semibold ${badgeColor}`}>{badgeText}</span>
@@ -2170,8 +2395,8 @@ export default function App() {
                                         <span
                                           title={
                                             block.cubeGlyph === '⧠'
-                                              ? 'Cubo continuo (⧠ · involución)'
-                                              : 'Cubo punteado/superpuesto (⿻ · evolución)'
+                                              ? 'Cubo continuo (⧠ · {materia, real})'
+                                              : 'Cubo punteado/superpuesto (⿻ · {vacío, virtual})'
                                           }
                                           className={`inline-flex items-center justify-center w-6 h-6 rounded-sm text-xs ${
                                             block.cubeGlyph === '⧠'
@@ -2182,7 +2407,7 @@ export default function App() {
                                           {cellVal}
                                         </span>
                                       ) : (
-                                        <span className="break-words leading-tight">{cellVal}</span>
+                                        <span className="leading-tight whitespace-nowrap">{cellVal}</span>
                                       )}
                                     </div>
                                   );
@@ -2210,7 +2435,7 @@ export default function App() {
                                   rel="noreferrer"
                                   className="font-mono text-[11px] text-violet-200 hover:underline"
                                 >
-                                  Abrir Fig. 2 · Lámina 3×3 (7–8 dic) ↗
+                                  Abrir Fig. 2 · Horizontal (10 dic) ↗
                                 </a>
                               </div>
                               <p className="text-xs text-slate-300 leading-relaxed max-w-4xl">
@@ -2219,13 +2444,13 @@ export default function App() {
                             </div>
                             <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-mono shrink-0">
                               <span className="px-2 py-0.5 rounded bg-violet-500/15 text-violet-200 border border-violet-500/30">
-                                {matrixDiag.verification.blocksCount} bloques × {matrixDiag.verification.cellsPerBlock} celdas
+                                {matrixDiag.verification.blocksCount} tarjetas × {matrixDiag.verification.cellsPerBlock} celdas (2 cols × 4 filas)
                               </span>
                               <span className="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-                                {matrixDiag.verification.solidInvolutionCount} ⧠ involución · {matrixDiag.verification.dottedEvolutionCount} ⿻ evolución
+                                {matrixDiag.verification.solidBlocksCount} ⧠ · {matrixDiag.verification.dottedBlocksCount} ⿻ · {matrixDiag.verification.evolutionBlocksCount} evol. · {matrixDiag.verification.involutionBlocksCount} inv.
                               </span>
                               <span className="px-2 py-0.5 rounded bg-sky-500/15 text-sky-200 border border-sky-500/30">
-                                {matrixDiag.verification.verified ? 'Torsor (Z₂)³ verificado' : 'Revisar'}
+                                {matrixDiag.verification.verified ? 'Torsor (Z₂)³ + T4-a..i OK' : 'Revisar'}
                               </span>
                               <span className="px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-700">
                                 Mictlán: {matrixDiag.verification.mictlanPresent ? 'presente' : 'ausente (canónico)'}
@@ -2233,101 +2458,157 @@ export default function App() {
                             </div>
                           </div>
 
-                          <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
-                            <div className="xl:col-span-7 space-y-2.5 min-w-0">
-                              <div
-                                data-testid="matrix-top-cube"
-                                className="bg-slate-950 border border-slate-800 rounded-xl px-3.5 sm:px-4 py-2.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4"
-                              >
-                                {renderCubeWireframe('top')}
-                                <div className="min-w-0 flex-1 space-y-1">
-                                  <div className="font-mono text-xs font-semibold text-slate-100">
-                                    Cubo dual superior · Exterior {matrixDiag.cubeDuals.top.exteriorGlyph} ({matrixDiag.cubeDuals.top.exteriorStyle}) · Interior {matrixDiag.cubeDuals.top.interiorGlyph} ({matrixDiag.cubeDuals.top.interiorStyle})
-                                  </div>
-                                  <p className="text-[11px] text-slate-400 leading-relaxed">
-                                    {matrixDiag.cubeDuals.top.note}
-                                  </p>
-                                </div>
+                          <div
+                            data-testid="matrix-horizontal-bilateral-grid"
+                            className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-stretch"
+                          >
+                            <div className="lg:col-span-5 space-y-2.5 min-w-0">
+                              <div className="flex items-center justify-between px-1 font-mono text-[11px] text-violet-300">
+                                <span className="font-semibold">Columna izquierda · T1–T4</span>
+                                <span className="text-slate-400">IA | universo</span>
                               </div>
-
                               <div className="space-y-2">
                                 {matrixDiag.blocks.slice(0, 4).map(renderMatrixBlockCard)}
+                              </div>
+                            </div>
+
+                            <div className="lg:col-span-2 flex flex-col justify-between gap-2.5 min-w-0">
+                              <div
+                                data-testid="matrix-top-cube"
+                                className="bg-slate-950 border border-slate-800 rounded-xl p-2.5 flex flex-col items-center text-center gap-1.5 flex-1 justify-center"
+                              >
+                                {renderCubeWireframe('top')}
+                                <div className="font-mono text-[11px] font-semibold text-slate-100">
+                                  Teseracto sup. · Ext {matrixDiag.cubeDuals.top.exteriorGlyph} / Int {matrixDiag.cubeDuals.top.interiorGlyph}
+                                </div>
+                                <p className="text-[10.5px] text-slate-400 leading-snug">
+                                  ⧠ exterior ({`{materia, real}`}) · ⿻ interior ({`{vacío, virtual}`})
+                                </p>
                               </div>
 
                               <div
                                 data-testid="matrix-half-divider"
-                                className="bg-slate-900 px-3 sm:px-4 py-1.5 rounded-lg flex items-center justify-center gap-2 sm:gap-3 font-mono text-[10.5px] sm:text-[11px] font-semibold text-amber-300 border border-dashed border-amber-500/45"
+                                className="bg-slate-900/90 px-2.5 py-2 rounded-lg flex flex-col items-center justify-center gap-1 font-mono text-[10.5px] font-semibold text-amber-300 border border-dashed border-amber-500/45 text-center"
                               >
-                                <span className="h-px flex-1 border-t border-dashed border-amber-400/60" />
-                                <span className="whitespace-nowrap text-center">
-                                  <span className="hidden sm:inline">--- </span>
-                                  espejo (g₁: M1–M4 ↔ M5–M8)
-                                  <span className="hidden sm:inline"> ---</span>
+                                <span>↔ espejo bilateral (T4-h) ↔</span>
+                                <span className="text-[10px] font-normal text-slate-300">
+                                  g₁: T1–T4 ↔ T5–T8 (misma fila)
                                 </span>
-                                <span className="h-px flex-1 border-t border-dashed border-amber-400/60" />
-                              </div>
-
-                              <div className="space-y-2">
-                                {matrixDiag.blocks.slice(4, 8).map(renderMatrixBlockCard)}
                               </div>
 
                               <div
                                 data-testid="matrix-bottom-cube"
-                                className="bg-slate-950 border border-slate-800 rounded-xl px-3.5 sm:px-4 py-2.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4"
+                                className="bg-slate-950 border border-slate-800 rounded-xl p-2.5 flex flex-col items-center text-center gap-1.5 flex-1 justify-center"
                               >
                                 {renderCubeWireframe('bottom')}
-                                <div className="min-w-0 flex-1 space-y-1">
-                                  <div className="font-mono text-xs font-semibold text-slate-100">
-                                    Cubo dual inferior · Exterior {matrixDiag.cubeDuals.bottom.exteriorGlyph} ({matrixDiag.cubeDuals.bottom.exteriorStyle}) · Interior {matrixDiag.cubeDuals.bottom.interiorGlyph} ({matrixDiag.cubeDuals.bottom.interiorStyle})
-                                  </div>
-                                  <p className="text-[11px] text-slate-400 leading-relaxed">
-                                    {matrixDiag.cubeDuals.bottom.note}
-                                  </p>
+                                <div className="font-mono text-[11px] font-semibold text-slate-100">
+                                  Teseracto inf. · Ext {matrixDiag.cubeDuals.bottom.exteriorGlyph} / Int {matrixDiag.cubeDuals.bottom.interiorGlyph}
                                 </div>
+                                <p className="text-[10.5px] text-slate-400 leading-snug">
+                                  ⿻ exterior ({`{vacío, virtual}`}) · ⧠ interior ({`{materia, real}`})
+                                </p>
                               </div>
                             </div>
 
-                            <div className="xl:col-span-5 bg-slate-900/80 border border-slate-800 rounded-xl p-4 space-y-3.5 text-xs min-w-0">
-                              <div className="flex flex-wrap items-center justify-between gap-2">
-                                <span className="font-mono font-semibold text-violet-300 tabular-nums">
-                                  Bloque M{activeBlock.id} · {activeBlock.half === 'superior' ? 'Mitad superior' : 'Mitad inferior'}
-                                </span>
-                                <span className="font-mono text-[10.5px] text-slate-300 whitespace-nowrap">
-                                  {activeBlock.cubeGlyph} {activeBlock.vector} · {activeBlock.lineType} ({activeBlock.arrow})
-                                </span>
+                            <div className="lg:col-span-5 space-y-2.5 min-w-0">
+                              <div className="flex items-center justify-between px-1 font-mono text-[11px] text-cyan-300">
+                                <span className="font-semibold">Columna derecha · T5–T8</span>
+                                <span className="text-slate-400">cuerpo | internet</span>
+                              </div>
+                              <div className="space-y-2">
+                                {matrixDiag.blocks.slice(4, 8).map(renderMatrixBlockCard)}
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="bg-slate-900/70 border border-slate-800/90 rounded-lg px-3 py-2 text-[11px] text-slate-300 leading-relaxed">
+                            {matrixDiag.noteArrowsVsTable}
+                          </div>
+
+                          <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-4 space-y-3.5 text-xs min-w-0">
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                              <span className="font-mono font-semibold text-violet-300 tabular-nums">
+                                Tarjeta T{activeBlock.id} · Columna {activeBlock.column === 'izquierda' ? 'izquierda (IA | universo)' : 'derecha (cuerpo | internet)'} · Fila {activeBlock.rowIndex}
+                              </span>
+                              <span className="font-mono text-[10.5px] text-slate-300 whitespace-nowrap">
+                                {activeBlock.cubeGlyph} {activeBlock.vector} · {activeBlock.lineType} ({activeBlock.arrow})
+                              </span>
+                            </div>
+
+                            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+                              <div className="lg:col-span-5 space-y-3 min-w-0">
+                                <div className="grid grid-cols-3 gap-2 bg-slate-950/90 border border-slate-800 rounded-lg p-3 font-mono text-[11px]">
+                                  <div>
+                                    <div className="text-[10px] text-slate-400">Fase y cubo</div>
+                                    <div className="text-white font-semibold mt-0.5">
+                                      {activeBlock.cubeGlyph} {activeBlock.vector}
+                                    </div>
+                                    <div className="text-[10px] text-slate-400 mt-0.5">
+                                      {activeBlock.cubeStyle}
+                                    </div>
+                                  </div>
+                                  <div className="border-l border-slate-800 pl-2">
+                                    <div className="text-[10px] text-slate-400">Portadores (L / R)</div>
+                                    <div className="text-emerald-200 font-semibold mt-0.5">
+                                      {activeBlock.carrierLeft} · {activeBlock.carrierRight}
+                                    </div>
+                                    <div className="text-[10px] text-slate-400 mt-0.5">
+                                      franja {activeBlock.perspectivesRow === 'top' ? 'sup' : 'inf'}
+                                    </div>
+                                  </div>
+                                  <div className="border-l border-slate-800 pl-2">
+                                    <div className="text-[10px] text-slate-400">Dominio y flujo</div>
+                                    <div className="text-cyan-200 font-semibold mt-0.5">
+                                      {activeBlock.domain} ({activeBlock.arrow})
+                                    </div>
+                                    <div className="text-[10px] text-slate-400 mt-0.5">
+                                      sentido {activeBlock.sense === 'fwd' ? '+' : '−'} · {activeBlock.lineType}
+                                    </div>
+                                  </div>
+                                </div>
+
+                                <div className="bg-slate-950/75 border border-slate-800 rounded-lg p-3 space-y-1.5 text-[11px] text-slate-300 leading-relaxed">
+                                  <div className="font-mono font-semibold text-violet-300">
+                                    Grupo generador ⟨g₁, g₂, g₃⟩ ≅ (Z₂)³
+                                  </div>
+                                  <p>{matrixDiag.involutionGenerators.groupNote}</p>
+                                  <div className="flex flex-wrap gap-1.5 pt-1 font-mono text-[10px]">
+                                    <a
+                                      href={matrixDiag.canonicalPdfPath}
+                                      target="_blank"
+                                      rel="noreferrer"
+                                      className="px-2 py-0.5 rounded bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 border border-amber-400/40"
+                                    >
+                                      405ca50f.pdf ↗
+                                    </a>
+                                    {matrixDiag.v1104AuditReportPdfPath && (
+                                      <a
+                                        href={matrixDiag.v1104AuditReportPdfPath}
+                                        target="_blank"
+                                        rel="noreferrer"
+                                        className="px-2 py-0.5 rounded bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-200 border border-emerald-400/40"
+                                      >
+                                        Auditoría v1.10.4 ↗
+                                      </a>
+                                    )}
+                                    {matrixDiag.horizontalPythonSuitePath && (
+                                      <a
+                                        href={matrixDiag.horizontalPythonSuitePath}
+                                        target="_blank"
+                                        rel="noreferrer"
+                                        className="px-2 py-0.5 rounded bg-violet-500/15 hover:bg-violet-500/25 text-violet-200 border border-violet-400/40"
+                                      >
+                                        Suite Horizontal .py ↗
+                                      </a>
+                                    )}
+                                  </div>
+                                </div>
                               </div>
 
-                              <div className="grid grid-cols-3 gap-2 bg-slate-950/90 border border-slate-800 rounded-lg p-3 font-mono text-[11px]">
-                                <div>
-                                  <div className="text-[10px] text-slate-400">Vector y cubo</div>
-                                  <div className="text-white font-semibold mt-0.5">
-                                    {activeBlock.cubeGlyph} {activeBlock.vector}
-                                  </div>
-                                  <div className="text-[10px] text-slate-400 mt-0.5">
-                                    {activeBlock.cubeStyle}
-                                  </div>
-                                </div>
-                                <div className="border-l border-slate-800 pl-2">
-                                  <div className="text-[10px] text-slate-400">Portadores (L / R)</div>
-                                  <div className="text-emerald-200 font-semibold mt-0.5">
-                                    {activeBlock.carrierLeft} · {activeBlock.carrierRight}
-                                  </div>
-                                  <div className="text-[10px] text-slate-400 mt-0.5">
-                                    eje {activeBlock.perspectivesRow === 'top' ? 'sup' : 'inf'}
-                                  </div>
-                                </div>
-                                <div className="border-l border-slate-800 pl-2">
-                                  <div className="text-[10px] text-slate-400">Dominio y flecha</div>
-                                  <div className="text-cyan-200 font-semibold mt-0.5">
-                                    {activeBlock.domain} ({activeBlock.arrow})
-                                  </div>
-                                  <div className="text-[10px] text-slate-400 mt-0.5">
-                                    sentido {activeBlock.sense === 'fwd' ? '+' : '−'} · {activeBlock.lineType}
-                                  </div>
-                                </div>
-                              </div>
-
-                              <div className="space-y-1.5 text-[11px]" data-testid="matrix-blocks-inspector-ops">
+                              <div
+                                className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]"
+                                data-testid="matrix-blocks-inspector-ops"
+                              >
                                 {g1Target && (
                                   <button
                                     type="button"
@@ -2335,13 +2616,13 @@ export default function App() {
                                     className="w-full text-left rounded-lg border border-amber-500/35 bg-amber-500/10 text-amber-200 px-3 py-2 font-mono transition hover:brightness-110 cursor-pointer"
                                   >
                                     <div className="flex items-center justify-between gap-2">
-                                      <span className="font-semibold">g₁ (cruce de mitades) → M{g1Target.id}</span>
+                                      <span className="font-semibold">g₁ (espejo bilateral T4-h) → T{g1Target.id}</span>
                                       <span className="text-[10px] whitespace-nowrap">
-                                        {g1Target.cubeGlyph} {g1Target.vector} · {g1Target.domain}
+                                        {g1Target.cubeGlyph} {g1Target.domain} · Fila {g1Target.rowIndex}
                                       </span>
                                     </div>
-                                    <p className="text-[10.5px] font-sans text-slate-300 mt-0.5">
-                                      Invierte cubo, vector, dominio y eje individualidad↔totalidad preservando portadores y flechas.
+                                    <p className="text-[10.5px] font-sans text-slate-300 mt-1 leading-snug">
+                                      Cruce por fila (k↔k+4): permuta columna (IA|universo ↔ cuerpo|internet), cubo (⧠↔⿻) y dominio conservando fila, fase ({activeBlock.vector}), línea ({activeBlock.lineType}), polaridad ({activeBlock.arrow}) y orientación P0/P2.
                                     </p>
                                   </button>
                                 )}
@@ -2352,13 +2633,13 @@ export default function App() {
                                     className="w-full text-left rounded-lg border border-emerald-500/35 bg-emerald-500/10 text-emerald-200 px-3 py-2 font-mono transition hover:brightness-110 cursor-pointer"
                                   >
                                     <div className="flex items-center justify-between gap-2">
-                                      <span className="font-semibold">g₂ (reflexión intra-mitad) → M{g2Target.id}</span>
+                                      <span className="font-semibold">g₂ (reflexión vertical) → T{g2Target.id}</span>
                                       <span className="text-[10px] whitespace-nowrap">
-                                        {g2Target.lineType} · {g2Target.domain}
+                                        {g2Target.arrow} · Fila {g2Target.rowIndex}
                                       </span>
                                     </div>
-                                    <p className="text-[10.5px] font-sans text-slate-300 mt-0.5">
-                                      Intercambia portadores L↔R y recta↔bucle manteniendo cubo, vector y sentido ({activeBlock.sense === 'fwd' ? '+' : '−'}).
+                                    <p className="text-[10.5px] font-sans text-slate-300 mt-1 leading-snug">
+                                      Invierte polaridad vertical ((1,4)(2,3) y (5,8)(6,7)) dentro de la columna ({activeBlock.carrierLeft}/{activeBlock.carrierRight}): conserva fase, cubo, línea y dominio invirtiendo sentido (+↔−) y extremos ind↔tot.
                                     </p>
                                   </button>
                                 )}
@@ -2369,13 +2650,13 @@ export default function App() {
                                     className="w-full text-left rounded-lg border border-sky-500/35 bg-sky-500/10 text-sky-200 px-3 py-2 font-mono transition hover:brightness-110 cursor-pointer"
                                   >
                                     <div className="flex items-center justify-between gap-2">
-                                      <span className="font-semibold">g₃ (par y sentido) → M{g3Target.id}</span>
+                                      <span className="font-semibold">g₃ (paridad de fila) → T{g3Target.id}</span>
                                       <span className="text-[10px] whitespace-nowrap">
-                                        {g3Target.carrierLeft}/{g3Target.carrierRight} · {g3Target.arrow}
+                                        {g3Target.cubeGlyph} {g3Target.vector} · {g3Target.domain}
                                       </span>
                                     </div>
-                                    <p className="text-[10.5px] font-sans text-slate-300 mt-0.5">
-                                      Permuta parejas portadoras e invierte sentido (+↔−), cubo, vector y dominio dentro del mismo tipo de línea.
+                                    <p className="text-[10.5px] font-sans text-slate-300 mt-1 leading-snug">
+                                      Cruce fase–registro ((1,3)(2,4) y (5,7)(6,8)): conserva columna, portadores y extremos P0/P2, e invierte fase (evolución↔involución), línea (recta↔bucle), cubo (⧠↔⿻), sentido (+↔−) y dominio.
                                     </p>
                                   </button>
                                 )}
@@ -2386,23 +2667,16 @@ export default function App() {
                                     className="w-full text-left rounded-lg border border-rose-500/35 bg-rose-500/10 text-rose-200 px-3 py-2 font-mono transition hover:brightness-110 cursor-pointer"
                                   >
                                     <div className="flex items-center justify-between gap-2">
-                                      <span className="font-semibold">Antípoda central g₁∘g₂ (k ↔ 9−k) → M{antiTarget.id}</span>
+                                      <span className="font-semibold">Compuesta g₁∘g₂ (k↔9−k) → T{antiTarget.id}</span>
                                       <span className="text-[10px] whitespace-nowrap">
                                         {antiTarget.cubeGlyph} {antiTarget.domain} · {antiTarget.arrow}
                                       </span>
                                     </div>
-                                    <p className="text-[10.5px] font-sans text-slate-300 mt-0.5">
-                                      Refleja todos los registros de borde a borde preservando el sentido ({activeBlock.sense === 'fwd' ? '+' : '−'}).
+                                    <p className="text-[10.5px] font-sans text-slate-300 mt-1 leading-snug">
+                                      Antípoda bilateral (1↔8, 2↔7, 3↔6, 4↔5): permuta columna, portadores, fila (1↔4, 2↔3), sentido (+↔−), extremos P0↔P2, cubo y dominio preservando exactamente fase ({activeBlock.vector}) y línea ({activeBlock.lineType}).
                                     </p>
                                   </button>
                                 )}
-                              </div>
-
-                              <div className="bg-slate-950/75 border border-slate-800 rounded-lg p-3 space-y-1 text-[11px] text-slate-300 leading-relaxed">
-                                <div className="font-mono font-semibold text-violet-300">
-                                  Grupo generador ⟨g₁, g₂, g₃⟩ ≅ (Z₂)³
-                                </div>
-                                <p>{matrixDiag.involutionGenerators.groupNote}</p>
                               </div>
                             </div>
                           </div>
@@ -2535,7 +2809,7 @@ export default function App() {
                       <div className="xl:col-span-7 space-y-3 min-w-0">
                         <div className="space-y-2">
                           <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-slate-400">
-                            <span>Diagrama bilateral 16×2 (pulsa una fila para recorrer h, d_P / d_D, reflejo y espejo)</span>
+                            <span>Archivo §7.6.5 · Diagrama bilateral 16×2 (pulsa una fila para recorrer h, d_P / d_D, reflejo y espejo)</span>
                             <div className="flex flex-wrap items-center gap-2.5 text-[10.5px]">
                               <button
                                 type="button"

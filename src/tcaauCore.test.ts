@@ -15,11 +15,51 @@ test('tcaauCore extracts complete canonical formal core (A1–A8, D10–D13, Cor
 
   assert.equal(
     core.canonical_edition.updated_canonical_pdf_path,
+    '/assets/aistudio/teoria-completa-tcaau_405ca50f.pdf'
+  );
+  assert.equal(
+    core.canonical_edition.prior_unpublished_dec9_pdf_path,
+    '/assets/aistudio/teoria-completa-tcaau_ebe53c70.pdf'
+  );
+  assert.equal(
+    core.canonical_edition.prior_reissued_canonical_pdf_path,
     '/assets/aistudio/teoria-completa-tcaau_983a176e.pdf'
   );
   assert.equal(
     fs.existsSync(path.join(process.cwd(), core.canonical_edition.updated_canonical_pdf_workspace_path!)),
     true
+  );
+  assert.equal(
+    core.canonical_edition.clausura_audit_report_pdf_path,
+    '/assets/aistudio/Informe_de_Auditor_a_T_cnica-_Clausura__Invariancia_y_Trazabilidad_del_Sistema_Formal_IOM_ec63efc8.pdf'
+  );
+  assert.equal(
+    fs.existsSync(path.join(process.cwd(), core.canonical_edition.clausura_audit_report_workspace_path!)),
+    true
+  );
+  assert.equal(
+    core.canonical_edition.v1_10_4_audit_report_pdf_path,
+    '/assets/aistudio/INFORME_DE_AUDITOR_A_T_CNICA-_VALIDACI_N_DETERMINISTA_Y_EVALUACI_N_DE_INVARIANTES_DEL_SISTEMA_IOM_v1.10.4_e49e1913.pdf'
+  );
+  assert.equal(
+    fs.existsSync(path.join(process.cwd(), core.canonical_edition.v1_10_4_audit_report_workspace_path!)),
+    true
+  );
+  assert.equal(
+    core.canonical_edition.horizontal_python_suite_path,
+    '/assets/aistudio/suite_validaci_n_horizontal_dc4f35ad.py'
+  );
+  assert.equal(
+    fs.existsSync(path.join(process.cwd(), core.canonical_edition.horizontal_python_suite_workspace_path!)),
+    true
+  );
+  assert.equal(
+    core.canonical_edition.horizontal_test_note_image_path,
+    '/assets/aistudio/note_1210_024826362_ea5a938f.png'
+  );
+  assert.equal(
+    core.canonical_edition.horizontal_ci_note_image_path,
+    '/assets/aistudio/note_1210_024443934_56e4a3db.png'
   );
   assert.equal(
     core.canonical_edition.canonical_pdf_path,
@@ -274,8 +314,10 @@ test('verifyTcaauCore confirms live agreement with iomEngine 78/390/39(26+13) an
 
   assert.equal(v.matrixBlocksDiagramVerified.assetPathMatches, true);
   assert.equal(v.matrixBlocksDiagramVerified.blocksCount, 8);
-  assert.equal(v.matrixBlocksDiagramVerified.solidInvolutionCount, 4);
-  assert.equal(v.matrixBlocksDiagramVerified.dottedEvolutionCount, 4);
+  assert.equal(v.matrixBlocksDiagramVerified.solidBlocksCount, 4);
+  assert.equal(v.matrixBlocksDiagramVerified.dottedBlocksCount, 4);
+  assert.equal(v.matrixBlocksDiagramVerified.involutionBlocksCount, 4);
+  assert.equal(v.matrixBlocksDiagramVerified.evolutionBlocksCount, 4);
   assert.equal(v.matrixBlocksDiagramVerified.straightBlocksCount, 4);
   assert.equal(v.matrixBlocksDiagramVerified.loopBlocksCount, 4);
   assert.equal(v.matrixBlocksDiagramVerified.arrowGlyphsTotal, 16);
@@ -287,11 +329,23 @@ test('verifyTcaauCore confirms live agreement with iomEngine 78/390/39(26+13) an
   assert.equal(v.matrixBlocksDiagramVerified.verified, true);
   assert.equal(
     snapshot.core.canonical_edition.matrix_blocks_diagram_path,
+    '/assets/aistudio/IMG_20261210_020127_bd6fd9c8.jpg'
+  );
+  assert.equal(
+    snapshot.core.canonical_edition.figure_3_lamina_diagram_path,
+    '/assets/aistudio/IMG_20261209_192106_6b2e0d05.jpg'
+  );
+  assert.equal(
+    snapshot.core.canonical_edition.prior_20261207_lamina_diagram_path,
     '/assets/aistudio/IMG_20261207_144142_778e4253.jpg'
   );
   assert.equal(
+    snapshot.core.tesseract_and_projections.matrix_blocks_diagram_8?.layout,
+    'horizontal_bilateral'
+  );
+  assert.equal(
     snapshot.core.tesseract_and_projections.matrix_blocks_diagram_8?.canonical_pdf_path,
-    '/assets/aistudio/teoria-completa-tcaau_983a176e.pdf'
+    '/assets/aistudio/teoria-completa-tcaau_405ca50f.pdf'
   );
   assert.equal(
     snapshot.core.tesseract_and_projections.matrix_blocks_diagram_8?.centers_p1_list?.length,
@@ -303,7 +357,7 @@ test('verifyTcaauCore confirms live agreement with iomEngine 78/390/39(26+13) an
   );
   assert.equal(
     snapshot.core.tesseract_and_projections.matrix_blocks_diagram_8?.closed_items_20261208?.length,
-    3
+    4
   );
   assert.equal(
     snapshot.core.canonical_edition.tcd_audited_source_path,
@@ -359,13 +413,16 @@ test('verifyTcaauCore confirms live agreement with iomEngine 78/390/39(26+13) an
   assert.equal(v.resonancesAndBordersVerified.fixedPointHashMatchesEngine, true);
   assert.equal(v.resonancesAndBordersVerified.fixedPointC1MatchesEngine, true);
   assert.equal(v.resonancesAndBordersVerified.updatedCanonicalPdfExists, true);
-  assert.equal(v.resonancesAndBordersVerified.sourceDocumentsCount, 14);
+  assert.equal(v.resonancesAndBordersVerified.sourceDocumentsCount, 23);
   assert.equal(v.resonancesAndBordersVerified.technicalSpecPdfExists, true);
   assert.equal(v.resonancesAndBordersVerified.positionPaperPdfExists, true);
   assert.equal(v.resonancesAndBordersVerified.ontologicalDictamenPdfExists, true);
   assert.equal(v.resonancesAndBordersVerified.academicDictamenPdfExists, true);
   assert.equal(v.resonancesAndBordersVerified.technicalAuditReportPdfExists, true);
+  assert.equal(v.resonancesAndBordersVerified.clausuraAuditReportPdfExists, true);
+  assert.equal(v.resonancesAndBordersVerified.v1104AuditReportPdfExists, true);
   assert.equal(v.resonancesAndBordersVerified.pythonAuditSuiteExists, true);
+  assert.equal(v.resonancesAndBordersVerified.horizontalPythonSuiteExists, true);
   assert.equal(v.resonancesAndBordersVerified.tableEditionPdfExists, true);
   assert.equal(v.resonancesAndBordersVerified.priorTableEditionPdfExists, true);
   assert.equal(v.resonancesAndBordersVerified.companionHtmlSiteExists, true);
@@ -373,6 +430,8 @@ test('verifyTcaauCore confirms live agreement with iomEngine 78/390/39(26+13) an
   assert.equal(v.resonancesAndBordersVerified.dictamenVerified, true);
   assert.equal(v.resonancesAndBordersVerified.academicDictamenVerified, true);
   assert.equal(v.resonancesAndBordersVerified.integralAuditReportVerified, true);
+  assert.equal(v.resonancesAndBordersVerified.clausuraInvarianceReportVerified, true);
+  assert.equal(v.resonancesAndBordersVerified.horizontalValidationReportVerified, true);
   assert.equal(v.resonancesAndBordersVerified.pythonAuditSuiteVerified, true);
   assert.equal(v.resonancesAndBordersVerified.pythonAuditSuiteC1MatchesLiveEngine, true);
   assert.equal(v.resonancesAndBordersVerified.verified, true);
@@ -387,7 +446,23 @@ test('verifyTcaauCore confirms live agreement with iomEngine 78/390/39(26+13) an
     { cell: 'T7', coordinates: [1, 1, 1] },
     { cell: 'T8', coordinates: [0, 1, 0] },
   ]);
-  assert.equal(snapshot.core.external_resonances_and_borders.source_documents.length, 14);
+  assert.equal(snapshot.core.external_resonances_and_borders.source_documents.length, 23);
+  const horizReport = snapshot.core.external_resonances_and_borders.horizontal_validation_report;
+  assert.ok(horizReport);
+  assert.equal(horizReport.pages, 7);
+  assert.equal(horizReport.cutoff_date, '2026-12-10');
+  assert.equal(horizReport.protocol_phases.length, 6);
+  assert.equal(horizReport.inventory_metrics_table.length, 10);
+  assert.equal(horizReport.diagram_t4_subphases.length, 7);
+  assert.equal(horizReport.regression_tests_t5.length, 7);
+  const clausuraReport = snapshot.core.external_resonances_and_borders.clausura_invariance_report;
+  assert.ok(clausuraReport);
+  assert.equal(clausuraReport.pages, 7);
+  assert.equal(clausuraReport.cutoff_date, '2026-12-09');
+  assert.equal(clausuraReport.scope_axioms.length, 4);
+  assert.equal(clausuraReport.closure_triad.length, 3);
+  assert.equal(clausuraReport.summary_verdict_table.length, 5);
+  assert.equal(clausuraReport.figure_2_invariants_summary.length, 5);
   const integralReport = snapshot.core.external_resonances_and_borders.integral_audit_report;
   assert.ok(integralReport);
   assert.equal(integralReport.pages, 9);
@@ -400,6 +475,8 @@ test('verifyTcaauCore confirms live agreement with iomEngine 78/390/39(26+13) an
   assert.ok(integralReport.errata_e1_to_e10.length >= 6);
   assert.ok(integralReport.technical_reconciliations.length >= 6);
   assert.ok(integralReport.technical_reconciliations.some((r) => r.id === 'REC-E11'));
+  assert.ok(integralReport.technical_reconciliations.some((r) => r.id === 'REC-DEC9-FIG2'));
+  assert.ok(integralReport.technical_reconciliations.some((r) => r.id === 'REC-DEC10-HORIZ'));
   const pySuite = integralReport.python_audit_suite;
   assert.ok(pySuite);
   assert.equal(pySuite.version, 'v1.10.1');

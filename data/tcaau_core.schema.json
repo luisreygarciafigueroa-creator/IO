@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://iom-studio-1.ai.studio/schemas/tcaau_core.schema.json",
   "title": "TCAAU Formal Core (Núcleo Formal Legible por Máquina)",
-  "description": "Esquema formal de la Teoría de la Creación Autónoma Absoluta del Universo (TCAAU) — Edición canónica del 8 de diciembre de 2026, reemisión E-11 (983a176e.pdf · Figura 2 = lámina 3×3 principal 7–8 dic 2026, Figura 3 = tabla 5–6 dic 1796507028106_21cb82f4.png, archivo §7.6.5 para 1 dic y 28 nov; cierre definitivo de P1–P7, T12 y 16↔8), más TCD v1.10.0, axiomas A1–A8, definiciones D10–D13, proposición P11, corolario de trazabilidad verificable D11/P11, corolarios C15–C17, proposiciones canónicas R1–R8, inventario combinatorio verificable, acción de G definida sobre (Z2)^3 (§11.1), geometría {4,3,3}, superposición §7.7, integración del sitio §§11.2–11.6, teoremas T1–T12, ideas I1–I8 y programa P1–P7.",
+  "description": "Esquema formal de la Teoría de la Creación Autónoma Absoluta del Universo (TCAAU) — Edición canónica revisada del 10 de diciembre de 2026 (405ca50f.pdf · Figura 2 = Diagrama Canónico Horizontal 10 dic 2026 IMG_20261210_020127_bd6fd9c8.jpg, Figura 3 = lámina 3×3 9 dic IMG_20261209_192106_6b2e0d05.jpg, archivo §7.6.5 para 7 dic 778e4253.jpg / 16×2 21cb82f4.png / 1 dic / 28 nov; cierre definitivo de P1–P7, T12 y 16↔8), Informe de Auditoría Técnica IOM v1.10.4 (e49e1913.pdf · 7 pp. · T0/T1/T2/R-2/T4/T5) + Suite Python Horizontal (dc4f35ad.py) + Informe de Clausura/Invariancia (ec63efc8.pdf), TCD v1.10.0, axiomas A1–A8, definiciones D10–D13, proposición P11, corolario de trazabilidad verificable D11/P11, corolarios C15–C17, proposiciones canónicas R1–R8, inventario combinatorio verificable, acción de G definida sobre (Z2)^3 (§11.1), geometría {4,3,3}, superposición §7.7, integración del sitio §§11.2–11.6, teoremas T1–T12, ideas I1–I8 y programa P1–P7.",
   "type": "object",
   "required": [
     "schema_version",
@@ -63,6 +63,8 @@
         "reference_url": { "type": "string" },
         "updated_canonical_pdf_path": { "type": "string" },
         "updated_canonical_pdf_workspace_path": { "type": "string" },
+        "prior_unpublished_dec9_pdf_path": { "type": "string" },
+        "prior_reissued_canonical_pdf_path": { "type": "string" },
         "canonical_pdf_path": { "type": "string" },
         "canonical_pdf_workspace_path": { "type": "string" },
         "table_edition_pdf_path": { "type": "string" },
@@ -82,14 +84,24 @@
         "academic_dictamen_workspace_path": { "type": "string" },
         "technical_audit_report_pdf_path": { "type": "string" },
         "technical_audit_report_workspace_path": { "type": "string" },
+        "clausura_audit_report_pdf_path": { "type": "string" },
+        "clausura_audit_report_workspace_path": { "type": "string" },
+        "v1_10_4_audit_report_pdf_path": { "type": "string" },
+        "v1_10_4_audit_report_workspace_path": { "type": "string" },
         "python_audit_suite_path": { "type": "string" },
         "python_audit_suite_workspace_path": { "type": "string" },
+        "horizontal_python_suite_path": { "type": "string" },
+        "horizontal_python_suite_workspace_path": { "type": "string" },
+        "horizontal_test_note_image_path": { "type": "string" },
+        "horizontal_ci_note_image_path": { "type": "string" },
         "prior_restored_pdf_path": { "type": "string" },
         "prior_canonical_pdf_path": { "type": "string" },
         "prior_lrgf13_pdf_path": { "type": "string" },
         "prior_morning_pdf_path": { "type": "string" },
         "canonical_diagram_path": { "type": "string" },
         "matrix_blocks_diagram_path": { "type": "string" },
+        "figure_3_lamina_diagram_path": { "type": "string" },
+        "prior_20261207_lamina_diagram_path": { "type": "string" },
         "prior_io_diagram_path": { "type": "string" },
         "prior_mixed_diagram_path": { "type": "string" },
         "figure_3_diagram_path": { "type": "string" },
@@ -478,9 +490,12 @@
           "additionalProperties": false,
           "properties": {
             "date": { "type": "string" },
+            "layout": { "type": "string" },
             "figure_label": { "type": "string" },
             "asset_path": { "type": "string" },
             "canonical_pdf_path": { "type": "string" },
+            "figure_3_lamina_path": { "type": "string" },
+            "prior_20261207_lamina_path": { "type": "string" },
             "summary": { "type": "string" },
             "centers_p1_list": {
               "type": "array",
@@ -577,6 +592,8 @@
                 "properties": {
                   "id": { "type": "integer", "minimum": 1, "maximum": 8 },
                   "half": { "type": "string", "enum": ["superior", "inferior"] },
+                  "column": { "type": "string", "enum": ["izquierda", "derecha"] },
+                  "row_index": { "type": "integer", "minimum": 1, "maximum": 4 },
                   "perspectives_row": { "type": "string", "enum": ["top", "bottom"] },
                   "cube_style": { "type": "string", "enum": ["continua", "superpuesta"] },
                   "cube_glyph": { "type": "string", "enum": ["⧠", "⿻"] },
@@ -623,8 +640,10 @@
                 "blocks_count",
                 "halves_count",
                 "cells_per_block",
-                "solid_involution_count",
-                "dotted_evolution_count",
+                "solid_blocks_count",
+                "dotted_blocks_count",
+                "involution_blocks_count",
+                "evolution_blocks_count",
                 "straight_blocks_count",
                 "loop_blocks_count",
                 "arrow_glyphs_total",
@@ -639,8 +658,10 @@
                 "blocks_count": { "type": "integer", "const": 8 },
                 "halves_count": { "type": "integer", "const": 2 },
                 "cells_per_block": { "type": "integer", "const": 9 },
-                "solid_involution_count": { "type": "integer", "const": 4 },
-                "dotted_evolution_count": { "type": "integer", "const": 4 },
+                "solid_blocks_count": { "type": "integer", "const": 4 },
+                "dotted_blocks_count": { "type": "integer", "const": 4 },
+                "involution_blocks_count": { "type": "integer", "const": 4 },
+                "evolution_blocks_count": { "type": "integer", "const": 4 },
                 "straight_blocks_count": { "type": "integer", "const": 4 },
                 "loop_blocks_count": { "type": "integer", "const": 4 },
                 "arrow_glyphs_total": { "type": "integer", "const": 16 },
@@ -2090,6 +2111,161 @@
               }
             },
             "final_verdict": { "type": "string" }
+          }
+        },
+        "clausura_invariance_report": {
+          "type": "object",
+          "required": [
+            "title",
+            "pdf_path",
+            "workspace_path",
+            "cutoff_date",
+            "pages",
+            "scope_axioms",
+            "closure_triad",
+            "summary_verdict_table",
+            "figure_2_invariants_summary",
+            "stratum_segregation_summary",
+            "final_verdict"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "title": { "type": "string" },
+            "pdf_path": { "type": "string" },
+            "workspace_path": { "type": "string" },
+            "cutoff_date": { "type": "string" },
+            "pages": { "type": "integer", "const": 7 },
+            "scope_axioms": {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4,
+              "items": { "type": "string" }
+            },
+            "closure_triad": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "required": ["criterion", "mechanism", "threshold_or_result"],
+                "additionalProperties": false,
+                "properties": {
+                  "criterion": { "type": "string" },
+                  "mechanism": { "type": "string" },
+                  "threshold_or_result": { "type": "string" }
+                }
+              }
+            },
+            "summary_verdict_table": {
+              "type": "array",
+              "minItems": 5,
+              "maxItems": 5,
+              "items": {
+                "type": "object",
+                "required": ["domain", "criterion", "result", "verdict"],
+                "additionalProperties": false,
+                "properties": {
+                  "domain": { "type": "string" },
+                  "criterion": { "type": "string" },
+                  "result": { "type": "string" },
+                  "verdict": { "type": "string" }
+                }
+              }
+            },
+            "figure_2_invariants_summary": {
+              "type": "array",
+              "minItems": 5,
+              "items": { "type": "string" }
+            },
+            "stratum_segregation_summary": { "type": "string" },
+            "final_verdict": { "type": "string" }
+          }
+        },
+        "horizontal_validation_report": {
+          "type": "object",
+          "required": [
+            "title",
+            "pdf_path",
+            "workspace_path",
+            "suite_path",
+            "suite_workspace_path",
+            "test_note_image_path",
+            "ci_workflow_image_path",
+            "cutoff_date",
+            "pages",
+            "protocol_phases",
+            "inventory_metrics_table",
+            "diagram_t4_subphases",
+            "central_axis_note",
+            "regression_tests_t5",
+            "final_dictamen"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "title": { "type": "string" },
+            "pdf_path": { "type": "string" },
+            "workspace_path": { "type": "string" },
+            "suite_path": { "type": "string" },
+            "suite_workspace_path": { "type": "string" },
+            "test_note_image_path": { "type": "string" },
+            "ci_workflow_image_path": { "type": "string" },
+            "cutoff_date": { "type": "string" },
+            "pages": { "type": "integer", "const": 7 },
+            "protocol_phases": {
+              "type": "array",
+              "minItems": 6,
+              "maxItems": 6,
+              "items": {
+                "type": "object",
+                "required": ["phase", "scope", "result", "status"],
+                "additionalProperties": false,
+                "properties": {
+                  "phase": { "type": "string" },
+                  "scope": { "type": "string" },
+                  "result": { "type": "string" },
+                  "status": { "type": "string" }
+                }
+              }
+            },
+            "inventory_metrics_table": {
+              "type": "array",
+              "minItems": 10,
+              "maxItems": 10,
+              "items": {
+                "type": "object",
+                "required": ["metric", "expected", "audited", "status"],
+                "additionalProperties": false,
+                "properties": {
+                  "metric": { "type": "string" },
+                  "expected": { "type": "integer" },
+                  "audited": { "type": "integer" },
+                  "status": { "type": "string" }
+                }
+              }
+            },
+            "diagram_t4_subphases": {
+              "type": "array",
+              "minItems": 7,
+              "items": { "type": "string" }
+            },
+            "central_axis_note": { "type": "string" },
+            "regression_tests_t5": {
+              "type": "array",
+              "minItems": 7,
+              "maxItems": 7,
+              "items": {
+                "type": "object",
+                "required": ["id", "name", "outcome", "status"],
+                "additionalProperties": false,
+                "properties": {
+                  "id": { "type": "string" },
+                  "name": { "type": "string" },
+                  "outcome": { "type": "string" },
+                  "status": { "type": "string" }
+                }
+              }
+            },
+            "final_dictamen": { "type": "string" }
           }
         }
       }

@@ -106,6 +106,8 @@ export interface TcaauCoreDocument {
     canonical_pdf_workspace_path: string;
     updated_canonical_pdf_path?: string;
     updated_canonical_pdf_workspace_path?: string;
+    prior_unpublished_dec9_pdf_path?: string;
+    prior_reissued_canonical_pdf_path?: string;
     table_edition_pdf_path?: string;
     table_edition_workspace_path?: string;
     prior_table_edition_pdf_path?: string;
@@ -123,14 +125,24 @@ export interface TcaauCoreDocument {
     academic_dictamen_workspace_path?: string;
     technical_audit_report_pdf_path?: string;
     technical_audit_report_workspace_path?: string;
+    clausura_audit_report_pdf_path?: string;
+    clausura_audit_report_workspace_path?: string;
+    v1_10_4_audit_report_pdf_path?: string;
+    v1_10_4_audit_report_workspace_path?: string;
     python_audit_suite_path?: string;
     python_audit_suite_workspace_path?: string;
+    horizontal_python_suite_path?: string;
+    horizontal_python_suite_workspace_path?: string;
+    horizontal_test_note_image_path?: string;
+    horizontal_ci_note_image_path?: string;
     prior_restored_pdf_path?: string;
     prior_canonical_pdf_path?: string;
     prior_lrgf13_pdf_path?: string;
     prior_morning_pdf_path?: string;
     canonical_diagram_path: string;
     matrix_blocks_diagram_path?: string;
+    figure_3_lamina_diagram_path?: string;
+    prior_20261207_lamina_diagram_path?: string;
     prior_io_diagram_path?: string;
     prior_mixed_diagram_path?: string;
     figure_3_diagram_path: string;
@@ -232,9 +244,12 @@ export interface TcaauCoreDocument {
     };
     matrix_blocks_diagram_8?: {
       date: string;
+      layout?: 'horizontal_bilateral';
       figure_label: string;
       asset_path: string;
       canonical_pdf_path?: string;
+      figure_3_lamina_path?: string;
+      prior_20261207_lamina_path?: string;
       summary: string;
       centers_p1_list?: string[];
       missing_t01_center?: string;
@@ -268,6 +283,8 @@ export interface TcaauCoreDocument {
       blocks: Array<{
         id: number;
         half: 'superior' | 'inferior';
+        column?: 'izquierda' | 'derecha';
+        row_index?: 1 | 2 | 3 | 4;
         perspectives_row: 'top' | 'bottom';
         cube_style: 'continua' | 'superpuesta';
         cube_glyph: '⧠' | '⿻';
@@ -290,8 +307,10 @@ export interface TcaauCoreDocument {
         blocks_count: number;
         halves_count: number;
         cells_per_block: number;
-        solid_involution_count: number;
-        dotted_evolution_count: number;
+        solid_blocks_count: number;
+        dotted_blocks_count: number;
+        involution_blocks_count: number;
+        evolution_blocks_count: number;
         straight_blocks_count: number;
         loop_blocks_count: number;
         arrow_glyphs_total: number;
@@ -837,6 +856,60 @@ export interface TcaauCoreDocument {
       };
       final_verdict: string;
     };
+    clausura_invariance_report?: {
+      title: string;
+      pdf_path: string;
+      workspace_path: string;
+      cutoff_date: string;
+      pages: number;
+      scope_axioms: string[];
+      closure_triad: Array<{
+        criterion: string;
+        mechanism: string;
+        threshold_or_result: string;
+      }>;
+      summary_verdict_table: Array<{
+        domain: string;
+        criterion: string;
+        result: string;
+        verdict: string;
+      }>;
+      figure_2_invariants_summary: string[];
+      stratum_segregation_summary: string;
+      final_verdict: string;
+    };
+    horizontal_validation_report?: {
+      title: string;
+      pdf_path: string;
+      workspace_path: string;
+      suite_path: string;
+      suite_workspace_path: string;
+      test_note_image_path: string;
+      ci_workflow_image_path: string;
+      cutoff_date: string;
+      pages: number;
+      protocol_phases: Array<{
+        phase: string;
+        scope: string;
+        result: string;
+        status: string;
+      }>;
+      inventory_metrics_table: Array<{
+        metric: string;
+        expected: number;
+        audited: number;
+        status: string;
+      }>;
+      diagram_t4_subphases: string[];
+      central_axis_note: string;
+      regression_tests_t5: Array<{
+        id: string;
+        name: string;
+        outcome: string;
+        status: string;
+      }>;
+      final_dictamen: string;
+    };
   };
 }
 
@@ -892,8 +965,10 @@ export interface TcaauCoreVerification {
   matrixBlocksDiagramVerified: {
     assetPathMatches: boolean;
     blocksCount: number;
-    solidInvolutionCount: number;
-    dottedEvolutionCount: number;
+    solidBlocksCount: number;
+    dottedBlocksCount: number;
+    involutionBlocksCount: number;
+    evolutionBlocksCount: number;
     straightBlocksCount: number;
     loopBlocksCount: number;
     arrowGlyphsTotal: number;
@@ -946,7 +1021,10 @@ export interface TcaauCoreVerification {
     ontologicalDictamenPdfExists: boolean;
     academicDictamenPdfExists: boolean;
     technicalAuditReportPdfExists: boolean;
+    clausuraAuditReportPdfExists: boolean;
+    v1104AuditReportPdfExists: boolean;
     pythonAuditSuiteExists: boolean;
+    horizontalPythonSuiteExists: boolean;
     tableEditionPdfExists: boolean;
     priorTableEditionPdfExists: boolean;
     companionHtmlSiteExists: boolean;
@@ -955,6 +1033,8 @@ export interface TcaauCoreVerification {
     dictamenVerified: boolean;
     academicDictamenVerified: boolean;
     integralAuditReportVerified: boolean;
+    clausuraInvarianceReportVerified: boolean;
+    horizontalValidationReportVerified: boolean;
     pythonAuditSuiteVerified: boolean;
     pythonAuditSuiteC1MatchesLiveEngine: boolean;
     verified: boolean;
@@ -976,6 +1056,8 @@ export interface TcaauCoreVerification {
 
 export interface TcaauCoreFilePresence {
   updatedCanonicalPdf?: boolean;
+  priorUnpublishedDec9Pdf?: boolean;
+  priorReissuedCanonicalPdf?: boolean;
   canonicalPdf: boolean;
   tableEditionPdf?: boolean;
   priorTableEditionPdf?: boolean;
@@ -985,10 +1067,17 @@ export interface TcaauCoreFilePresence {
   ontologicalDictamenPdf?: boolean;
   academicDictamenPdf?: boolean;
   technicalAuditReportPdf?: boolean;
+  clausuraAuditReportPdf?: boolean;
+  v1104AuditReportPdf?: boolean;
   pythonAuditSuite?: boolean;
+  horizontalPythonSuite?: boolean;
+  horizontalTestNoteImage?: boolean;
+  horizontalCiNoteImage?: boolean;
   tcdAuditedSource?: boolean;
   priorTcdAuditedSource?: boolean;
   matrixBlocksDiagram?: boolean;
+  figure3LaminaDiagram?: boolean;
+  prior20261207LaminaDiagram?: boolean;
   canonicalDiagram: boolean;
   manifest: boolean;
 }
@@ -1341,6 +1430,8 @@ export function verifyTcaauCore(
           live &&
             b.id === live.id &&
             b.half === live.half &&
+            (!b.column || b.column === live.column) &&
+            (!b.row_index || b.row_index === live.rowIndex) &&
             b.perspectives_row === live.perspectivesRow &&
             b.cube_style === live.cubeStyle &&
             b.cube_glyph === live.cubeGlyph &&
@@ -1364,8 +1455,10 @@ export function verifyTcaauCore(
   const matrixBlocksDiagramVerified = {
     assetPathMatches: matrixAssetPathMatches,
     blocksCount: matrixDiag?.blocks.length ?? 0,
-    solidInvolutionCount: liveMatrix.verification.solidInvolutionCount,
-    dottedEvolutionCount: liveMatrix.verification.dottedEvolutionCount,
+    solidBlocksCount: liveMatrix.verification.solidBlocksCount,
+    dottedBlocksCount: liveMatrix.verification.dottedBlocksCount,
+    involutionBlocksCount: liveMatrix.verification.involutionBlocksCount,
+    evolutionBlocksCount: liveMatrix.verification.evolutionBlocksCount,
     straightBlocksCount: liveMatrix.verification.straightBlocksCount,
     loopBlocksCount: liveMatrix.verification.loopBlocksCount,
     arrowGlyphsTotal: liveMatrix.verification.arrowGlyphsTotal,
@@ -1381,6 +1474,7 @@ export function verifyTcaauCore(
         matrixInv &&
         matrixAssetPathMatches &&
         matrixBlocksMatchEngine &&
+        matrixDiag.layout === 'horizontal_bilateral' &&
         matrixDiag.cube_duals.top.exterior_glyph === '⧠' &&
         matrixDiag.cube_duals.top.interior_glyph === '⿻' &&
         matrixDiag.cube_duals.bottom.exterior_glyph === '⿻' &&
@@ -1388,8 +1482,10 @@ export function verifyTcaauCore(
         matrixInv.blocks_count === 8 &&
         matrixInv.halves_count === 2 &&
         matrixInv.cells_per_block === 9 &&
-        matrixInv.solid_involution_count === 4 &&
-        matrixInv.dotted_evolution_count === 4 &&
+        matrixInv.solid_blocks_count === 4 &&
+        matrixInv.dotted_blocks_count === 4 &&
+        matrixInv.involution_blocks_count === 4 &&
+        matrixInv.evolution_blocks_count === 4 &&
         matrixInv.straight_blocks_count === 4 &&
         matrixInv.loop_blocks_count === 4 &&
         matrixInv.arrow_glyphs_total === 16 &&
@@ -1403,7 +1499,7 @@ export function verifyTcaauCore(
           matrixDiag.canonical_pdf_path === core.canonical_edition.updated_canonical_pdf_path) &&
         (!matrixDiag.centers_p1_list || matrixDiag.centers_p1_list.length === 12) &&
         (!matrixDiag.open_analytical_items || matrixDiag.open_analytical_items.length === 6) &&
-        (!matrixDiag.closed_items_20261208 || matrixDiag.closed_items_20261208.length >= 3) &&
+        (!matrixDiag.closed_items_20261208 || matrixDiag.closed_items_20261208.length >= 4) &&
         liveMatrix.verification.verified
     ),
   };
@@ -1448,10 +1544,22 @@ export function verifyTcaauCore(
     ? (options.filePresence.technicalAuditReportPdf ?? Boolean(options.filePresence.canonicalPdf))
     : (!core.canonical_edition.technical_audit_report_workspace_path ||
         nodeFileExists(core.canonical_edition.technical_audit_report_workspace_path));
+  const clausuraAuditReportPdfExists = options?.filePresence
+    ? (options.filePresence.clausuraAuditReportPdf ?? Boolean(options.filePresence.canonicalPdf))
+    : (!core.canonical_edition.clausura_audit_report_workspace_path ||
+        nodeFileExists(core.canonical_edition.clausura_audit_report_workspace_path));
+  const v1104AuditReportPdfExists = options?.filePresence
+    ? (options.filePresence.v1104AuditReportPdf ?? Boolean(options.filePresence.canonicalPdf))
+    : (!core.canonical_edition.v1_10_4_audit_report_workspace_path ||
+        nodeFileExists(core.canonical_edition.v1_10_4_audit_report_workspace_path));
   const pythonAuditSuiteExists = options?.filePresence
     ? (options.filePresence.pythonAuditSuite ?? Boolean(options.filePresence.canonicalPdf))
     : (!core.canonical_edition.python_audit_suite_workspace_path ||
         nodeFileExists(core.canonical_edition.python_audit_suite_workspace_path));
+  const horizontalPythonSuiteExists = options?.filePresence
+    ? (options.filePresence.horizontalPythonSuite ?? Boolean(options.filePresence.canonicalPdf))
+    : (!core.canonical_edition.horizontal_python_suite_workspace_path ||
+        nodeFileExists(core.canonical_edition.horizontal_python_suite_workspace_path));
   const tableEditionPdfExists = options?.filePresence
     ? (options.filePresence.tableEditionPdf ?? Boolean(options.filePresence.canonicalPdf))
     : (!core.canonical_edition.table_edition_workspace_path ||
@@ -1477,10 +1585,24 @@ export function verifyTcaauCore(
     ? (options.filePresence.updatedCanonicalPdf ?? Boolean(options.filePresence.canonicalPdf))
     : (!core.canonical_edition.updated_canonical_pdf_workspace_path ||
         nodeFileExists(core.canonical_edition.updated_canonical_pdf_workspace_path));
+  const priorUnpublishedDec9PdfExists = options?.filePresence
+    ? (options.filePresence.priorUnpublishedDec9Pdf ?? Boolean(options.filePresence.canonicalPdf))
+    : (!core.canonical_edition.prior_unpublished_dec9_pdf_path ||
+        nodeFileExists(
+          `public/${core.canonical_edition.prior_unpublished_dec9_pdf_path.replace(/^\/+/, '')}`
+        ));
+  const priorReissuedCanonicalPdfExists = options?.filePresence
+    ? (options.filePresence.priorReissuedCanonicalPdf ?? Boolean(options.filePresence.canonicalPdf))
+    : (!core.canonical_edition.prior_reissued_canonical_pdf_path ||
+        nodeFileExists(
+          `public/${core.canonical_edition.prior_reissued_canonical_pdf_path.replace(/^\/+/, '')}`
+        ));
 
   const canonicalPdfExists = options?.filePresence
     ? Boolean(options.filePresence.canonicalPdf) &&
       updatedCanonicalPdfExists &&
+      priorUnpublishedDec9PdfExists &&
+      priorReissuedCanonicalPdfExists &&
       tableEditionPdfExists &&
       priorTableEditionPdfExists &&
       companionHtmlSiteExists &&
@@ -1489,11 +1611,16 @@ export function verifyTcaauCore(
       ontologicalDictamenPdfExists &&
       academicDictamenPdfExists &&
       technicalAuditReportPdfExists &&
+      clausuraAuditReportPdfExists &&
+      v1104AuditReportPdfExists &&
       pythonAuditSuiteExists &&
+      horizontalPythonSuiteExists &&
       tcdAuditedSourceExists &&
       priorTcdAuditedSourceExists
     : nodeFileExists(core.canonical_edition.canonical_pdf_workspace_path) &&
       updatedCanonicalPdfExists &&
+      priorUnpublishedDec9PdfExists &&
+      priorReissuedCanonicalPdfExists &&
       tableEditionPdfExists &&
       priorTableEditionPdfExists &&
       companionHtmlSiteExists &&
@@ -1502,7 +1629,10 @@ export function verifyTcaauCore(
       ontologicalDictamenPdfExists &&
       academicDictamenPdfExists &&
       technicalAuditReportPdfExists &&
+      clausuraAuditReportPdfExists &&
+      v1104AuditReportPdfExists &&
       pythonAuditSuiteExists &&
+      horizontalPythonSuiteExists &&
       tcdAuditedSourceExists &&
       priorTcdAuditedSourceExists &&
       (!core.canonical_edition.prior_restored_pdf_path ||
@@ -1527,12 +1657,45 @@ export function verifyTcaauCore(
         nodeFileExists(
           `public/${core.canonical_edition.matrix_blocks_diagram_path.replace(/^\/+/, '')}`
         ));
+  const figure3LaminaDiagramExists = options?.filePresence
+    ? (options.filePresence.figure3LaminaDiagram ?? Boolean(options.filePresence.canonicalDiagram))
+    : (!core.canonical_edition.figure_3_lamina_diagram_path ||
+        nodeFileExists(
+          `public/${core.canonical_edition.figure_3_lamina_diagram_path.replace(/^\/+/, '')}`
+        ));
+  const prior20261207LaminaDiagramExists = options?.filePresence
+    ? (options.filePresence.prior20261207LaminaDiagram ?? Boolean(options.filePresence.canonicalDiagram))
+    : (!core.canonical_edition.prior_20261207_lamina_diagram_path ||
+        nodeFileExists(
+          `public/${core.canonical_edition.prior_20261207_lamina_diagram_path.replace(/^\/+/, '')}`
+        ));
+  const horizontalTestNoteImageExists = options?.filePresence
+    ? (options.filePresence.horizontalTestNoteImage ?? Boolean(options.filePresence.canonicalDiagram))
+    : (!core.canonical_edition.horizontal_test_note_image_path ||
+        nodeFileExists(
+          `public/${core.canonical_edition.horizontal_test_note_image_path.replace(/^\/+/, '')}`
+        ));
+  const horizontalCiNoteImageExists = options?.filePresence
+    ? (options.filePresence.horizontalCiNoteImage ?? Boolean(options.filePresence.canonicalDiagram))
+    : (!core.canonical_edition.horizontal_ci_note_image_path ||
+        nodeFileExists(
+          `public/${core.canonical_edition.horizontal_ci_note_image_path.replace(/^\/+/, '')}`
+        ));
   const canonicalDiagramExists = options?.filePresence
-    ? Boolean(options.filePresence.canonicalDiagram) && matrixBlocksDiagramExists
+    ? Boolean(options.filePresence.canonicalDiagram) &&
+      matrixBlocksDiagramExists &&
+      figure3LaminaDiagramExists &&
+      prior20261207LaminaDiagramExists &&
+      horizontalTestNoteImageExists &&
+      horizontalCiNoteImageExists
     : nodeFileExists(
         `public/${core.canonical_edition.canonical_diagram_path.replace(/^\/+/, '')}`
       ) &&
       matrixBlocksDiagramExists &&
+      figure3LaminaDiagramExists &&
+      prior20261207LaminaDiagramExists &&
+      horizontalTestNoteImageExists &&
+      horizontalCiNoteImageExists &&
       (!core.canonical_edition.prior_io_diagram_path ||
         nodeFileExists(
           `public/${core.canonical_edition.prior_io_diagram_path.replace(/^\/+/, '')}`
@@ -1736,6 +1899,34 @@ export function verifyTcaauCore(
       report.final_verdict
   );
 
+  const clausuraReport = erb?.clausura_invariance_report;
+  const clausuraInvarianceReportVerified = Boolean(
+    clausuraReport &&
+      clausuraReport.pages === 7 &&
+      clausuraReport.cutoff_date === '2026-12-09' &&
+      clausuraReport.scope_axioms.length === 4 &&
+      clausuraReport.closure_triad.length === 3 &&
+      clausuraReport.summary_verdict_table.length === 5 &&
+      clausuraReport.figure_2_invariants_summary.length === 5 &&
+      Boolean(clausuraReport.stratum_segregation_summary) &&
+      Boolean(clausuraReport.final_verdict)
+  );
+
+  const horizReport = erb?.horizontal_validation_report;
+  const horizontalValidationReportVerified = Boolean(
+    horizReport &&
+      horizReport.pages === 7 &&
+      horizReport.cutoff_date === '2026-12-10' &&
+      horizReport.protocol_phases.length === 6 &&
+      horizReport.inventory_metrics_table.length === 10 &&
+      horizReport.diagram_t4_subphases.length === 7 &&
+      horizReport.regression_tests_t5.length === 7 &&
+      Boolean(horizReport.central_axis_note) &&
+      Boolean(horizReport.test_note_image_path) &&
+      Boolean(horizReport.ci_workflow_image_path) &&
+      Boolean(horizReport.final_dictamen)
+  );
+
   const resonancesAndBordersVerified = {
     resonancesCount,
     lexicalRulesCount,
@@ -1754,7 +1945,10 @@ export function verifyTcaauCore(
     ontologicalDictamenPdfExists,
     academicDictamenPdfExists,
     technicalAuditReportPdfExists,
+    clausuraAuditReportPdfExists,
+    v1104AuditReportPdfExists,
     pythonAuditSuiteExists,
+    horizontalPythonSuiteExists,
     tableEditionPdfExists,
     priorTableEditionPdfExists,
     companionHtmlSiteExists,
@@ -1763,11 +1957,13 @@ export function verifyTcaauCore(
     dictamenVerified,
     academicDictamenVerified,
     integralAuditReportVerified,
+    clausuraInvarianceReportVerified,
+    horizontalValidationReportVerified,
     pythonAuditSuiteVerified,
     pythonAuditSuiteC1MatchesLiveEngine,
     verified: Boolean(
       erb &&
-        erb.source_documents?.length >= 14 &&
+        erb.source_documents?.length >= 23 &&
         firewallPresent &&
         circuitTotalSteps === 20 &&
         trajectoriesCount === 4 &&
@@ -1785,13 +1981,18 @@ export function verifyTcaauCore(
         ontologicalDictamenPdfExists &&
         academicDictamenPdfExists &&
         technicalAuditReportPdfExists &&
+        clausuraAuditReportPdfExists &&
+        v1104AuditReportPdfExists &&
         pythonAuditSuiteExists &&
+        horizontalPythonSuiteExists &&
         tableEditionPdfExists &&
         priorTableEditionPdfExists &&
         companionHtmlSiteExists &&
         dictamenVerified &&
         academicDictamenVerified &&
         integralAuditReportVerified &&
+        clausuraInvarianceReportVerified &&
+        horizontalValidationReportVerified &&
         pythonAuditSuiteVerified &&
         erb.audit_digests?.g_invariance_nominal === '390/390' &&
         erb.audit_digests?.g_invariance_negative_control === '389/390' &&

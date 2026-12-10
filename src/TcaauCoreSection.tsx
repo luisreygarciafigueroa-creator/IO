@@ -67,7 +67,67 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/60 text-amber-100 text-xs font-semibold transition"
             >
               <FileText className="w-3.5 h-3.5" />
-              Texto canónico TCAAU (PDF · 8 dic)
+              Texto canónico TCAAU (PDF · 10 dic)
+            </a>
+          )}
+          {core.canonical_edition.v1_10_4_audit_report_pdf_path && (
+            <a
+              href={core.canonical_edition.v1_10_4_audit_report_pdf_path}
+              target="_blank"
+              rel="noreferrer"
+              title="Informe de Auditoría Técnica: Validación Determinista y Evaluación de Invariantes del Sistema IOM v1.10.4 (10 dic 2026 · 7 pp.)"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/50 text-emerald-100 text-xs font-semibold transition"
+            >
+              <FileText className="w-3.5 h-3.5" />
+              Auditoría IOM v1.10.4 (PDF · 10 dic)
+            </a>
+          )}
+          {core.canonical_edition.horizontal_python_suite_path && (
+            <a
+              href={core.canonical_edition.horizontal_python_suite_path}
+              target="_blank"
+              rel="noreferrer"
+              title="Suite de Validación Determinista Horizontal IOM v1.10.4 (Python · T0–T5, R-2, T4-a..T4-i, T5.1–T5.7)"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-200 text-xs font-medium transition"
+            >
+              <FileText className="w-3.5 h-3.5" />
+              Suite Horizontal v1.10.4 (.py)
+            </a>
+          )}
+          {core.canonical_edition.clausura_audit_report_pdf_path && (
+            <a
+              href={core.canonical_edition.clausura_audit_report_pdf_path}
+              target="_blank"
+              rel="noreferrer"
+              title="Informe de Auditoría Técnica: Clausura, Invariancia y Trazabilidad del Sistema Formal IOM (9 dic 2026 · 7 pp.)"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/50 text-cyan-100 text-xs font-semibold transition"
+            >
+              <FileText className="w-3.5 h-3.5" />
+              Informe Clausura / Invariancia (PDF · 9 dic)
+            </a>
+          )}
+          {core.canonical_edition.prior_unpublished_dec9_pdf_path && (
+            <a
+              href={core.canonical_edition.prior_unpublished_dec9_pdf_path}
+              target="_blank"
+              rel="noreferrer"
+              title="Edición previa del 9 de diciembre de 2026 (ebe53c70.pdf · 41 pp., Fig. 2 vertical 3×3)"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-amber-400/30 text-amber-200 text-xs font-mono transition"
+            >
+              <FileText className="w-3.5 h-3.5" />
+              Edición 9 dic (ebe53c70)
+            </a>
+          )}
+          {core.canonical_edition.prior_reissued_canonical_pdf_path && (
+            <a
+              href={core.canonical_edition.prior_reissued_canonical_pdf_path}
+              target="_blank"
+              rel="noreferrer"
+              title="Reemisión E-11 previa del 8 de diciembre de 2026 (983a176e.pdf · 41 pp.)"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-amber-400/30 text-amber-200 text-xs font-mono transition"
+            >
+              <FileText className="w-3.5 h-3.5" />
+              Edición 8 dic (E-11)
             </a>
           )}
           <a
@@ -220,11 +280,35 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
               href={core.canonical_edition.matrix_blocks_diagram_path}
               target="_blank"
               rel="noreferrer"
-              title="Figura 2 principal (7–8 dic 2026): Lámina 3×3 en 8 bloques triádicos encuadrada por cubos duales ⧠/⿻ con torsor (Z₂)³"
+              title="Figura 2 principal (10 dic 2026): Diagrama Canónico Horizontal en 2 columnas bilaterales (izq IA–universo / der cuerpo–internet) con eje central de dos teseractos"
               className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-violet-500/15 hover:bg-violet-500/25 border border-violet-400/40 text-violet-200 text-xs font-medium transition"
             >
               <Layers className="w-3.5 h-3.5" />
-              Fig. 2 · Lámina 3×3 (7–8 dic)
+              Fig. 2 · Horizontal (10 dic)
+            </a>
+          )}
+          {core.canonical_edition.figure_3_lamina_diagram_path && (
+            <a
+              href={core.canonical_edition.figure_3_lamina_diagram_path}
+              target="_blank"
+              rel="noreferrer"
+              title="Figura 3 (9 dic 2026): Lámina 3×3 vertical previa"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-violet-400/30 text-violet-300 text-xs font-medium transition"
+            >
+              <Layers className="w-3.5 h-3.5" />
+              Fig. 3 · 3×3 (9 dic)
+            </a>
+          )}
+          {core.canonical_edition.prior_20261207_lamina_diagram_path && (
+            <a
+              href={core.canonical_edition.prior_20261207_lamina_diagram_path}
+              target="_blank"
+              rel="noreferrer"
+              title="Archivo §7.6.5 (7 dic 2026): Lámina 3×3 previa (con E-11 documentada en 983a176e.pdf)"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs font-medium transition"
+            >
+              <Layers className="w-3.5 h-3.5" />
+              Archivo 3×3 (7 dic)
             </a>
           )}
           <a
@@ -269,9 +353,9 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
           </div>
         </div>
         <div className="bg-slate-950/70 border border-slate-800 rounded-lg p-2.5">
-          <div className="text-[11px] text-slate-400">Fig. 2 (3×3 · 7–8 dic) · Fig. 3 (5–6 dic) &amp; §7.7</div>
+          <div className="text-[11px] text-slate-400">Fig. 2 Horizontal (10 dic) · Fig. 3 (9 dic) &amp; §7.6.5</div>
           <div className="font-mono text-amber-300 font-semibold mt-0.5">
-            {verification.matrixBlocksDiagramVerified.blocksCount} bloques ·{' '}
+            {verification.matrixBlocksDiagramVerified.blocksCount} tarjetas ·{' '}
             {verification.twoLinesDiagramVerified.cellsCount} filas ·{' '}
             {verification.twoLinesDiagramVerified.sidesCount} trazas
           </div>
@@ -279,7 +363,7 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
             {verification.valid &&
             verification.protocolT0T4.allPassed &&
             verification.matrixBlocksDiagramVerified.verified
-              ? 'torsor 8×(3×3) · T0–T4 · C-1 · 4 colores verificados'
+              ? 'Horizontal 10 dic · T0–T5 · C-1 · 4 colores verificados'
               : 'revisar'}
           </div>
         </div>
@@ -504,7 +588,7 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="font-semibold text-white flex items-center gap-1.5">
                   <Compass className="w-3.5 h-3.5 text-amber-400" />
-                  Fig. 2 (Lámina 3×3 · 7–8 dic), Fig. 3 (Tabla · 5–6 dic), Archivo §7.6.5 y §7.7
+                  Fig. 2 Horizontal (10 dic), Fig. 3 (9 dic), Archivo §7.6.5 y §7.7
                 </div>
                 <div className="flex flex-wrap items-center gap-2 text-[10.5px] font-mono">
                   {core.canonical_edition.matrix_blocks_diagram_path && (
@@ -514,7 +598,27 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                       rel="noreferrer"
                       className="text-violet-300 hover:underline"
                     >
-                      Fig. 2 · 3×3 (7–8 dic)
+                      Fig. 2 · Horizontal (10 dic)
+                    </a>
+                  )}
+                  {core.canonical_edition.figure_3_lamina_diagram_path && (
+                    <a
+                      href={core.canonical_edition.figure_3_lamina_diagram_path}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-indigo-300 hover:underline"
+                    >
+                      Fig. 3 · 3×3 (9 dic)
+                    </a>
+                  )}
+                  {core.canonical_edition.prior_20261207_lamina_diagram_path && (
+                    <a
+                      href={core.canonical_edition.prior_20261207_lamina_diagram_path}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-slate-300 hover:underline"
+                    >
+                      §7.6.5 · 3×3 (7 dic)
                     </a>
                   )}
                   <a
@@ -523,7 +627,7 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                     rel="noreferrer"
                     className="text-sky-300 hover:underline"
                   >
-                    Fig. 3 · Tabla (5–6 dic)
+                    §7.6.5 · Tabla 16×2 (5–6 dic)
                   </a>
                   {core.canonical_edition.prior_io_diagram_path && (
                     <a
@@ -589,7 +693,7 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                     : 'revisar'}
                 </span>
                 <span className="px-2 py-0.5 rounded bg-violet-500/15 border border-violet-500/30 text-violet-200">
-                  8×(3×3) (7 dic) · {verification.matrixBlocksDiagramVerified.blocksCount} bloques · torsor (Z₂)³ · Mictlán{' '}
+                  Horizontal (10 dic) · {verification.matrixBlocksDiagramVerified.blocksCount} tarjetas · {verification.matrixBlocksDiagramVerified.solidBlocksCount}⧠/{verification.matrixBlocksDiagramVerified.dottedBlocksCount}⿻ · torsor (Z₂)³ · Mictlán{' '}
                   {verification.matrixBlocksDiagramVerified.mictlanAbsent ? 'ausente' : 'presente'}:{' '}
                   {verification.matrixBlocksDiagramVerified.verified ? 'verificado' : 'revisar'}
                 </span>
@@ -599,7 +703,7 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
               </div>
               <div
                 data-testid="inventory-diagrams-preview"
-                className="grid grid-cols-1 sm:grid-cols-2 gap-2.5"
+                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"
               >
                 {core.canonical_edition.matrix_blocks_diagram_path && (
                   <a
@@ -611,12 +715,88 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                     <div className="bg-slate-950 rounded p-1.5 h-28 flex items-center justify-center overflow-hidden">
                       <img
                         src={core.canonical_edition.matrix_blocks_diagram_path}
-                        alt="Actualización del 7 de diciembre — Matriz 8×(3×3) con cubos duales y torsor (Z₂)³"
+                        alt="Figura 2 principal (10 dic 2026) — Diagrama Canónico Horizontal en 2 columnas bilaterales (IA–universo / cuerpo–internet)"
                         className="w-full h-full object-contain mx-auto"
                       />
                     </div>
                     <div className="font-mono text-[10.5px] text-violet-300 leading-snug">
-                      Figura 2 (8 dic) · Lámina 3×3 (7 dic)
+                      Figura 2 (10 dic) · Horizontal
+                    </div>
+                  </a>
+                )}
+                {core.canonical_edition.figure_3_lamina_diagram_path && (
+                  <a
+                    href={core.canonical_edition.figure_3_lamina_diagram_path}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="block bg-slate-900/90 border border-slate-800 hover:border-indigo-400/60 rounded-lg p-2 space-y-1.5 transition"
+                  >
+                    <div className="bg-slate-950 rounded p-1.5 h-28 flex items-center justify-center overflow-hidden">
+                      <img
+                        src={core.canonical_edition.figure_3_lamina_diagram_path}
+                        alt="Figura 3 (9 dic 2026) — Lámina 3×3 vertical previa"
+                        className="w-full h-full object-contain mx-auto"
+                      />
+                    </div>
+                    <div className="font-mono text-[10.5px] text-indigo-300 leading-snug">
+                      Figura 3 (9 dic) · Lámina 3×3
+                    </div>
+                  </a>
+                )}
+                {core.canonical_edition.prior_20261207_lamina_diagram_path && (
+                  <a
+                    href={core.canonical_edition.prior_20261207_lamina_diagram_path}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="block bg-slate-900/90 border border-slate-800 hover:border-slate-500/60 rounded-lg p-2 space-y-1.5 transition"
+                  >
+                    <div className="bg-slate-950 rounded p-1.5 h-28 flex items-center justify-center overflow-hidden">
+                      <img
+                        src={core.canonical_edition.prior_20261207_lamina_diagram_path}
+                        alt="Archivo §7.6.5 (7 dic 2026) — Lámina 3×3 previa (E-11 documentada)"
+                        className="w-full h-full object-contain mx-auto"
+                      />
+                    </div>
+                    <div className="font-mono text-[10.5px] text-slate-300 leading-snug">
+                      Archivo §7.6.5 · 3×3 (7 dic)
+                    </div>
+                  </a>
+                )}
+                {core.canonical_edition.horizontal_test_note_image_path && (
+                  <a
+                    href={core.canonical_edition.horizontal_test_note_image_path}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="block bg-slate-900/90 border border-slate-800 hover:border-emerald-400/60 rounded-lg p-2 space-y-1.5 transition"
+                  >
+                    <div className="bg-slate-950 rounded p-1.5 h-28 flex items-center justify-center overflow-hidden">
+                      <img
+                        src={core.canonical_edition.horizontal_test_note_image_path}
+                        alt="Nota de pruebas pytest test_iom.py sobre suite_validaci_n_horizontal (10 dic 2026)"
+                        className="w-full h-full object-contain mx-auto"
+                      />
+                    </div>
+                    <div className="font-mono text-[10.5px] text-emerald-300 leading-snug">
+                      Nota test_iom.py (10 dic)
+                    </div>
+                  </a>
+                )}
+                {core.canonical_edition.horizontal_ci_note_image_path && (
+                  <a
+                    href={core.canonical_edition.horizontal_ci_note_image_path}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="block bg-slate-900/90 border border-slate-800 hover:border-amber-400/60 rounded-lg p-2 space-y-1.5 transition"
+                  >
+                    <div className="bg-slate-950 rounded p-1.5 h-28 flex items-center justify-center overflow-hidden">
+                      <img
+                        src={core.canonical_edition.horizontal_ci_note_image_path}
+                        alt="Nota de flujo CI iom_audit_horizontal.yml (10 dic 2026)"
+                        className="w-full h-full object-contain mx-auto"
+                      />
+                    </div>
+                    <div className="font-mono text-[10.5px] text-amber-300 leading-snug">
+                      Nota CI Horizontal .yml (10 dic)
                     </div>
                   </a>
                 )}
@@ -629,12 +809,12 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                   <div className="bg-slate-950 rounded p-1.5 h-28 flex items-center justify-center overflow-hidden">
                     <img
                       src={core.canonical_edition.canonical_diagram_path}
-                      alt="Figura 3 (p. 15 en 983a176e.pdf) — La tabla del autor en 16 filas × 2 columnas en ritmo R-B-B-R con cubos duales (5–6 dic 2026)"
+                      alt="Archivo §7.6.5 — Tabla bilateral 16×2 en ritmo R-B-B-R con cubos duales (5–6 dic 2026)"
                       className="w-full h-full object-contain mx-auto"
                     />
                   </div>
                   <div className="font-mono text-[10.5px] text-sky-300 leading-snug">
-                    Figura 3 · Tabla (5–6 dic · R-B-B-R)
+                    Archivo §7.6.5 · Tabla 16×2 (5–6 dic)
                   </div>
                 </a>
                 {core.canonical_edition.prior_mixed_diagram_path && (
@@ -702,12 +882,12 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="font-mono font-semibold text-violet-300">
-                      Edición 8 dic (983a176e.pdf pp. 13–17 · E-11) · Escala, 12 centros y cierre
+                      Edición 10 dic (405ca50f.pdf + e49e1913.pdf · §7.6.5) · Escala, 12 centros y cierre
                     </span>
                     <span className="font-mono text-[10px] text-emerald-300">
                       {core.tesseract_and_projections.matrix_blocks_diagram_8.centers_p1_list?.length ?? 12} centros P1 ·{' '}
                       {core.tesseract_and_projections.matrix_blocks_diagram_8.open_analytical_items?.length ?? 6} abiertos ·{' '}
-                      {core.tesseract_and_projections.matrix_blocks_diagram_8.closed_items_20261208?.length ?? 3} cerrados
+                      {core.tesseract_and_projections.matrix_blocks_diagram_8.closed_items_20261208?.length ?? 4} cerrados
                     </span>
                   </div>
                   <p className="text-slate-300 leading-relaxed">
@@ -851,10 +1031,10 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
           >
             <div className="space-y-0.5">
               <div className="font-mono font-semibold text-rose-200">
-                0 líneas de investigación pendientes — Líneas abiertas canceladas (cierre 8 dic 2026)
+                0 líneas de investigación pendientes — Líneas abiertas canceladas (cierre 8–10 dic 2026)
               </div>
               <p className="text-slate-300 text-[11px] leading-relaxed">
-                Cierre confirmado el 8 dic 2026 (983a176e.pdf · E-11) · Auditoría §6.3: todas las líneas pendientes (T12 / Dep → Eq, P1–P7, biyección 16 ↔ 8, seguimiento histórico R-10 y directivas §6.2) han sido formalmente canceladas. El núcleo combinatorio y proyectivo verificado [V]/[R] permanece íntegro.
+                Cierre ratificado al 10 dic 2026 (405ca50f.pdf + e49e1913.pdf; previo 8–9 dic ebe53c70.pdf + ec63efc8.pdf §6 · E-11 983a176e.pdf) · Auditoría §6.3: todas las líneas pendientes (T12 / Dep → Eq, P1–P7, biyección 16 ↔ 8, seguimiento histórico R-10 y directivas §6.2) han sido formalmente canceladas. El núcleo combinatorio, C-1 y el Diagrama Horizontal [V]/[R] permanecen íntegros.
               </p>
             </div>
             <span className="px-2 py-0.5 rounded bg-rose-500/20 border border-rose-400/40 font-mono text-[10.5px] text-rose-200 whitespace-nowrap">
@@ -986,7 +1166,7 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
           <div className="bg-violet-500/10 border border-violet-400/35 rounded-lg p-3.5 space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="font-mono font-semibold text-violet-200 flex items-center gap-1.5">
-                <Shield className="w-3.5 h-3.5" />
+                <Shield className="w-3.5 h-3.5 shrink-0" />
                 Dictamen Final de Validación Ontológica (§6 · TCD v1.10.0 [V]/[R]/[C])
               </span>
               <span className="font-mono text-[10.5px] text-emerald-300">
@@ -1056,6 +1236,319 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
               {erb.ontological_dictamen.triad_identity_rule}
             </p>
           </div>
+
+          {erb.horizontal_validation_report && (() => {
+            const hr = erb.horizontal_validation_report!;
+            return (
+              <div
+                data-testid="horizontal-validation-report-card"
+                className="bg-emerald-500/10 border border-emerald-400/45 rounded-lg p-3.5 space-y-3"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="space-y-0.5 min-w-0">
+                    <span className="font-mono font-semibold text-emerald-200 flex items-center gap-1.5 [overflow-wrap:anywhere]">
+                      <Shield className="w-3.5 h-3.5 shrink-0" />
+                      {hr.title}
+                    </span>
+                    <div className="text-[10.5px] font-mono text-slate-300">
+                      Corte: {hr.cutoff_date} · {hr.pages} páginas ·{' '}
+                      {verification.resonancesAndBordersVerified.horizontalValidationReportVerified
+                        ? 'protocolo T0–T5, R-2, C-1 y Diagrama Horizontal verificados'
+                        : 'revisar'}
+                    </div>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2 shrink-0">
+                    <a
+                      href={hr.pdf_path}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 font-mono text-[10.5px] text-emerald-100 transition"
+                    >
+                      <FileText className="w-3 h-3" />
+                      PDF ({hr.pages} pp. · 10 dic)
+                    </a>
+                    <a
+                      href={hr.suite_path}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 font-mono text-[10.5px] text-amber-100 transition"
+                    >
+                      <Download className="w-3 h-3" />
+                      Suite Horizontal (.py)
+                    </a>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
+                  {hr.protocol_phases.map((ph) => (
+                    <div
+                      key={ph.phase}
+                      className="bg-slate-950/80 border border-slate-800 rounded p-2.5 space-y-1"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-1">
+                        <span className="font-mono text-[10.5px] font-semibold text-emerald-300">
+                          {ph.phase}
+                        </span>
+                        <span className="px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/35 font-mono text-[9.5px] text-emerald-200 whitespace-nowrap">
+                          {ph.status}
+                        </span>
+                      </div>
+                      <p className="text-[10.5px] text-slate-400 leading-relaxed [overflow-wrap:anywhere]">
+                        {ph.scope}
+                      </p>
+                      <p className="text-[10.5px] text-slate-200 leading-relaxed [overflow-wrap:anywhere]">
+                        {ph.result}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-2.5">
+                  <div className="bg-slate-950/80 border border-slate-800 rounded p-2.5 overflow-x-auto space-y-1.5">
+                    <div className="font-mono text-[10.5px] font-semibold text-sky-300">
+                      Resumen Combinatorio Auditado (10 métricas · EXPECTED vs Auditado)
+                    </div>
+                    <table className="w-full text-left text-[10.5px]">
+                      <thead>
+                        <tr className="border-b border-slate-800 text-slate-400">
+                          <th className="py-1 pr-2">Métrica / Variable</th>
+                          <th className="py-1 px-2">Esperado</th>
+                          <th className="py-1 px-2">Auditado</th>
+                          <th className="py-1 pl-2">Estado</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-800/60 font-mono">
+                        {hr.inventory_metrics_table.map((m) => (
+                          <tr key={m.metric}>
+                            <td className="py-1 pr-2 text-slate-200 font-sans">{m.metric}</td>
+                            <td className="py-1 px-2 text-slate-300">{m.expected}</td>
+                            <td className="py-1 px-2 text-cyan-300">{m.audited}</td>
+                            <td className="py-1 pl-2 text-emerald-300 whitespace-nowrap">{m.status}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <div className="bg-slate-950/80 border border-slate-800 rounded p-2.5 space-y-2">
+                    <div className="font-mono text-[10.5px] font-semibold text-violet-300">
+                      Validación Topológica del Diagrama Canónico Horizontal (T4-a .. T4-i)
+                    </div>
+                    <ul className="space-y-1 text-[10.5px] text-slate-300 leading-relaxed [overflow-wrap:anywhere]">
+                      {hr.diagram_t4_subphases.map((item) => (
+                        <li key={item}>• {item}</li>
+                      ))}
+                    </ul>
+                    <div className="bg-amber-500/10 border border-amber-400/35 rounded p-2 text-[10.5px] text-amber-200 leading-relaxed [overflow-wrap:anywhere]">
+                      {hr.central_axis_note}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-slate-950/80 border border-slate-800 rounded p-2.5 space-y-1.5">
+                  <div className="font-mono text-[10.5px] font-semibold text-amber-300">
+                    Pruebas de Regresión, Límites y Fuzzing (T5.1 – T5.7 · Suite Python Horizontal)
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-2 text-[10px]">
+                    {hr.regression_tests_t5.map((t) => (
+                      <div
+                        key={t.id}
+                        className="bg-slate-900/80 border border-slate-800 rounded p-2 space-y-0.5"
+                      >
+                        <div className="flex items-center justify-between gap-1 font-mono">
+                          <span className="font-semibold text-amber-200">{t.id}</span>
+                          <span className="text-emerald-300 whitespace-nowrap">{t.status}</span>
+                        </div>
+                        <div className="text-slate-100 font-medium [overflow-wrap:anywhere]">{t.name}</div>
+                        <p className="text-slate-400 leading-snug [overflow-wrap:anywhere]">{t.outcome}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <a
+                    href={hr.test_note_image_path}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex items-center gap-3 bg-slate-950/85 border border-slate-800 hover:border-emerald-400/50 rounded-lg p-2.5 transition"
+                  >
+                    <img
+                      src={hr.test_note_image_path}
+                      alt="Nota visual test_iom.py para suite_validaci_n_horizontal"
+                      className="w-16 h-16 object-contain rounded bg-slate-900 shrink-0"
+                    />
+                    <div className="min-w-0 space-y-0.5">
+                      <div className="font-mono text-[10.5px] font-semibold text-emerald-300">
+                        Nota test_iom.py (pytest) ↗
+                      </div>
+                      <p className="text-[10px] text-slate-400 leading-snug [overflow-wrap:anywhere]">
+                        test_audit_suite() (exit 0) &amp; test_diagram_invariants() sobre DIAGRAM_CARDS.
+                      </p>
+                    </div>
+                  </a>
+                  <a
+                    href={hr.ci_workflow_image_path}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex items-center gap-3 bg-slate-950/85 border border-slate-800 hover:border-amber-400/50 rounded-lg p-2.5 transition"
+                  >
+                    <img
+                      src={hr.ci_workflow_image_path}
+                      alt="Nota visual flujo CI iom_audit_horizontal.yml"
+                      className="w-16 h-16 object-contain rounded bg-slate-900 shrink-0"
+                    />
+                    <div className="min-w-0 space-y-0.5">
+                      <div className="font-mono text-[10.5px] font-semibold text-amber-300">
+                        Nota CI iom_audit_horizontal.yml ↗
+                      </div>
+                      <p className="text-[10px] text-slate-400 leading-snug [overflow-wrap:anywhere]">
+                        Flujo GitHub Actions: Python 3.11 + ejecución determinista de la suite horizontal.
+                      </p>
+                    </div>
+                  </a>
+                </div>
+
+                <p className="text-[11px] font-mono text-emerald-200 bg-emerald-500/10 border border-emerald-500/30 rounded px-3 py-2 [overflow-wrap:anywhere]">
+                  DICTAMEN FINAL: {hr.final_dictamen}
+                </p>
+              </div>
+            );
+          })()}
+
+          {erb.clausura_invariance_report && (() => {
+            const cr = erb.clausura_invariance_report!;
+            return (
+              <div
+                data-testid="clausura-invariance-report-card"
+                className="bg-cyan-500/10 border border-cyan-400/40 rounded-lg p-3.5 space-y-3"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="space-y-0.5">
+                    <span className="font-mono font-semibold text-cyan-200 flex items-center gap-1.5">
+                      <Shield className="w-3.5 h-3.5" />
+                      {cr.title}
+                    </span>
+                    <div className="text-[10.5px] font-mono text-slate-300">
+                      Corte: {cr.cutoff_date} · {cr.pages} páginas ·{' '}
+                      {verification.resonancesAndBordersVerified.clausuraInvarianceReportVerified
+                        ? 'clausura formal, invariancia y trazabilidad verificadas'
+                        : 'revisar'}
+                    </div>
+                  </div>
+                  <a
+                    href={cr.pdf_path}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 font-mono text-[10.5px] text-cyan-100 transition"
+                  >
+                    <FileText className="w-3 h-3" />
+                    PDF ({cr.pages} pp. · 9 dic)
+                  </a>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                  <div className="bg-slate-950/80 border border-slate-800 rounded p-2.5 space-y-1.5">
+                    <div className="font-mono text-[10.5px] font-semibold text-sky-300">
+                      Axiomas de Alcance Inmanente (§1)
+                    </div>
+                    <ul className="space-y-1 text-[10.5px] text-slate-300 leading-relaxed [overflow-wrap:anywhere]">
+                      {cr.scope_axioms.map((ax) => (
+                        <li key={ax}>• {ax}</li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="bg-slate-950/80 border border-slate-800 rounded p-2.5 space-y-1.5">
+                    <div className="font-mono text-[10.5px] font-semibold text-emerald-300">
+                      Tríada de Clausura Formal (§5 · κ en §11.4)
+                    </div>
+                    <div className="space-y-1.5">
+                      {cr.closure_triad.map((item) => (
+                        <div
+                          key={item.criterion}
+                          className="bg-slate-900/75 border border-slate-800 rounded px-2 py-1.5 text-[10.5px] space-y-0.5"
+                        >
+                          <div className="font-mono font-semibold text-emerald-200">
+                            {item.criterion} · {item.mechanism}
+                          </div>
+                          <div className="text-slate-300 [overflow-wrap:anywhere]">
+                            {item.threshold_or_result}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-slate-950/80 border border-slate-800 rounded p-2.5 overflow-x-auto space-y-1.5">
+                  <div className="font-mono text-[10.5px] font-semibold text-cyan-200">
+                    Matriz Resumen del Dictamen de Auditoría (§7 · Tabla 4)
+                  </div>
+                  <table className="w-full text-left text-[10.5px]">
+                    <thead>
+                      <tr className="border-b border-slate-800 text-slate-400">
+                        <th className="py-1.5 pr-3">Dominio Auditoría</th>
+                        <th className="py-1.5 px-3">Criterio Verificado</th>
+                        <th className="py-1.5 px-3">Resultado Métrico / Formal</th>
+                        <th className="py-1.5 pl-3">Dictamen Final</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-800/60">
+                      {cr.summary_verdict_table.map((row) => (
+                        <tr key={row.domain}>
+                          <td className="py-1.5 pr-3 font-mono font-semibold text-slate-100 align-top">
+                            {row.domain}
+                          </td>
+                          <td className="py-1.5 px-3 text-slate-300 align-top [overflow-wrap:anywhere]">
+                            {row.criterion}
+                          </td>
+                          <td className="py-1.5 px-3 font-mono text-sky-200 align-top [overflow-wrap:anywhere]">
+                            {row.result}
+                          </td>
+                          <td className="py-1.5 pl-3 font-mono text-emerald-300 whitespace-nowrap align-top">
+                            {row.verdict}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-2.5 text-[10.5px]">
+                  <div className="bg-slate-950/80 border border-slate-800 rounded p-2.5 space-y-1.5">
+                    <div className="font-mono font-semibold text-violet-300">
+                      Invariantes de la Figura 2 Canónica y Cancelaciones (§6)
+                    </div>
+                    <ul className="space-y-1 text-slate-300 leading-relaxed [overflow-wrap:anywhere]">
+                      {cr.figure_2_invariants_summary.map((line) => (
+                        <li key={line}>{line}</li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="bg-slate-950/80 border border-slate-800 rounded p-2.5 space-y-2">
+                    <div className="space-y-1">
+                      <div className="font-mono font-semibold text-amber-300">
+                        Segregación Estricta de Estratos (Estrato 1 vs Estrato 2 / Parte III)
+                      </div>
+                      <p className="text-slate-300 leading-relaxed [overflow-wrap:anywhere]">
+                        {cr.stratum_segregation_summary}
+                      </p>
+                    </div>
+                    <div className="bg-emerald-500/10 border border-emerald-500/30 rounded p-2 space-y-0.5">
+                      <div className="font-mono font-semibold text-emerald-300">
+                        Conclusión de Auditoría (9 dic 2026)
+                      </div>
+                      <p className="text-slate-100 leading-relaxed [overflow-wrap:anywhere]">
+                        {cr.final_verdict}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            );
+          })()}
 
           {erb.integral_audit_report && (
             <div

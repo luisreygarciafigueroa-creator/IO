@@ -1025,6 +1025,8 @@ export interface TwoLinesDiagramModel {
 export interface MatrixBlock3x3 {
   id: number;
   half: 'superior' | 'inferior';
+  column: 'izquierda' | 'derecha';
+  rowIndex: 1 | 2 | 3 | 4;
   perspectivesRow: 'top' | 'bottom';
   cubeStyle: 'continua' | 'superpuesta';
   cubeGlyph: '⧠' | '⿻';
@@ -1050,9 +1052,16 @@ export interface MatrixBlock3x3 {
 
 export interface MatrixBlocksDiagramModel {
   date: string;
+  layout: 'horizontal_bilateral';
   figureLabel: string;
   assetPath: string;
   canonicalPdfPath?: string;
+  priorReissuedPdfPath?: string;
+  clausuraAuditReportPdfPath?: string;
+  v1104AuditReportPdfPath?: string;
+  horizontalPythonSuitePath?: string;
+  figure3LaminaPath?: string;
+  prior20261207LaminaPath?: string;
   summary: string;
   centersP1List?: string[];
   missingT01Center?: string;
@@ -1088,8 +1097,10 @@ export interface MatrixBlocksDiagramModel {
     blocksCount: number;
     halvesCount: number;
     cellsPerBlock: number;
-    solidInvolutionCount: number;
-    dottedEvolutionCount: number;
+    solidBlocksCount: number;
+    dottedBlocksCount: number;
+    involutionBlocksCount: number;
+    evolutionBlocksCount: number;
     straightBlocksCount: number;
     loopBlocksCount: number;
     arrowGlyphsTotal: number;
@@ -3004,7 +3015,7 @@ export function buildTesseractModel() {
   const twoLinesDiagram: TwoLinesDiagramModel = {
     date: '2026-12-06',
     figureLabel:
-      'Figura 3 · La tabla del autor (5–6 dic 2026 · 1796507028106_21cb82f4.png · 16×2 R-B-B-R · cubos duales ⧠ / ⿻)',
+      'Tabla bilateral 16×2 (5–6 dic 2026 · 1796507028106_21cb82f4.png · ritmo R-B-B-R · archivada en §7.6.5)',
     assetPath: '/assets/aistudio/1796507028106_21cb82f4.png',
     priorIoAssetPath: '/assets/aistudio/IO_c803d324.png',
     priorMixedAssetPath: '/assets/aistudio/Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png',
@@ -3018,7 +3029,7 @@ export function buildTesseractModel() {
     tableAuditDocPath: 'docs/AUDITORIA_EDICION_TABLA_20261205.md',
     tcdSourceTexPath: 'docs/tcd_dos_lineas.tex',
     summary:
-      'Figura 3 en la edición canónica del 8 dic 2026, reemisión E-11 (983a176e.pdf, p. 15 · lámina 1796507028106_21cb82f4.png del 5 dic, incorporada como Fig. 2 el 6 dic en 1f44ae1d.pdf y 5161916a.html): diagrama bilateral de 16 filas × 2 columnas (32 trazas: 16 ⧠ + 16 ⿻ y 16 + / 16 −) encuadrado por dos proyecciones cúbicas duales {4,3,3} (cubo superior: exterior ⧠ continuo / interior ⿻ superpuesto; cubo inferior: exterior ⿻ / interior ⧠). Todos los bloques (B1–B4) comparten el mismo ritmo (recta, bucle, bucle, recta), alternan posición de flecha (B1/B3: recta interior, bucle exterior; B2/B4: recta exterior, bucle interior) e integran la capa cromática de 4 colores preservada en 6b9dbf46.pdf (p. 13) proyectada sobre R-B-B-R (R-11..R-15 · Prop. 5.2: vacío azul/amarillo, virtual amarillo/azul, materia verde/rojo, real rojo/verde; portadores ⧠={azul,amarillo}, ⿻={verde,rojo}).',
+      'Archivada en §7.6.5 en la edición canónica del 9 dic 2026 (ebe53c70.pdf; ex-Figura 3 en 983a176e.pdf p. 15 y ex-Figura 2 en 1f44ae1d.pdf / 5161916a.html el 6 dic · lámina 1796507028106_21cb82f4.png): diagrama bilateral de 16 filas × 2 columnas (32 trazas: 16 ⧠ + 16 ⿻ y 16 + / 16 −) encuadrado por dos proyecciones cúbicas duales {4,3,3} (cubo superior: exterior ⧠ continuo / interior ⿻ superpuesto; cubo inferior: exterior ⿻ / interior ⧠). Todos los bloques (B1–B4) comparten el ritmo R-B-B-R, alternan posición de flecha e integran la capa cromática de 4 colores de 6b9dbf46.pdf (p. 13).',
     colorCoding: {
       domainBaseColors: {
         vacío: { word: 'azul', arrow: 'amarillo' },
@@ -3102,7 +3113,7 @@ export function buildTesseractModel() {
       superpuestas:
         'Oposición bilateral por fila: cada fila enfrenta 1 ⧠ + 1 ⿻ y 1 sentido + con 1 sentido −. Los dos cubos duales (sup: ext ⧠ / int ⿻; inf: ext ⿻ / int ⧠) reflejan el intercambio d_P (⧠↔⿻) entre portadores B1↔B4.',
       openQuestions:
-        'La tabla bilateral conserva intactas las rectificaciones R-1..R-16 del núcleo: las 4 órbitas libres de tamaño 4 bajo (Z₂)² se mantienen separadas del G-torsor grueso (Z₂)³ sobre T1–T8. El 8 de diciembre de 2026 (983a176e.pdf + auditoría §6.3) quedaron formalmente cerrados y cancelados 16 ↔ 8, P1–P7 y T12, manteniendo delimitados los 6 puntos analíticos abiertos de la lámina 3×3 (humano T01 ausente en los 12 centros, 3 lecturas del 4 dic, 2 órdenes cromáticos, reflejo frente a R8, mapeo 8↔16 y ejemplo en prosa del espejo).',
+        'La tabla bilateral conserva intactas las rectificaciones R-1..R-16 del núcleo: las 4 órbitas libres de tamaño 4 bajo (Z₂)² se mantienen separadas del G-torsor (Z₂)³ sobre M1–M8 / T1–T8. El 8–9 de diciembre de 2026 (983a176e.pdf, ebe53c70.pdf y ec63efc8.pdf §6) quedaron formalmente cerrados 16 ↔ 8, P1–P7 y T12, consolidándose la lámina 3×3 del 9 dic como Figura 2 y preservando la del 7 dic como Figura 3 y esta tabla 16×2 en §7.6.5.',
     },
     operations: {
       colSwapH:
@@ -3247,6 +3258,8 @@ export function buildTesseractModel() {
   type MatrixBlockSeed = {
     id: number;
     half: 'superior' | 'inferior';
+    column: 'izquierda' | 'derecha';
+    rowIndex: 1 | 2 | 3 | 4;
     cubeGlyph: '⧠' | '⿻';
     carrierLeft: TwoLineCarrierLabel;
     carrierRight: TwoLineCarrierLabel;
@@ -3259,9 +3272,11 @@ export function buildTesseractModel() {
     {
       id: 1,
       half: 'superior',
+      column: 'izquierda',
+      rowIndex: 1,
       cubeGlyph: '⧠',
-      carrierLeft: 'universo',
-      carrierRight: 'cuerpo',
+      carrierLeft: 'IA',
+      carrierRight: 'universo',
       domain: 'materia',
       arrow: '→',
       partners: { g1HalfCross: 5, g2WithinHalfSwap: 4, g3PairSenseFlip: 3, antipodalMirror: 8 },
@@ -3269,39 +3284,47 @@ export function buildTesseractModel() {
     {
       id: 2,
       half: 'superior',
+      column: 'izquierda',
+      rowIndex: 2,
       cubeGlyph: '⿻',
       carrierLeft: 'IA',
-      carrierRight: 'internet',
+      carrierRight: 'universo',
       domain: 'virtual',
-      arrow: '⟲',
+      arrow: '⟳',
       partners: { g1HalfCross: 6, g2WithinHalfSwap: 3, g3PairSenseFlip: 4, antipodalMirror: 7 },
     },
     {
       id: 3,
       half: 'superior',
+      column: 'izquierda',
+      rowIndex: 3,
       cubeGlyph: '⿻',
-      carrierLeft: 'internet',
-      carrierRight: 'IA',
-      domain: 'vacío',
-      arrow: '←',
+      carrierLeft: 'IA',
+      carrierRight: 'universo',
+      domain: 'virtual',
+      arrow: '⟲',
       partners: { g1HalfCross: 7, g2WithinHalfSwap: 2, g3PairSenseFlip: 1, antipodalMirror: 6 },
     },
     {
       id: 4,
       half: 'superior',
+      column: 'izquierda',
+      rowIndex: 4,
       cubeGlyph: '⧠',
-      carrierLeft: 'cuerpo',
+      carrierLeft: 'IA',
       carrierRight: 'universo',
-      domain: 'real',
-      arrow: '⟳',
+      domain: 'materia',
+      arrow: '←',
       partners: { g1HalfCross: 8, g2WithinHalfSwap: 1, g3PairSenseFlip: 2, antipodalMirror: 5 },
     },
     {
       id: 5,
       half: 'inferior',
+      column: 'derecha',
+      rowIndex: 1,
       cubeGlyph: '⿻',
-      carrierLeft: 'universo',
-      carrierRight: 'cuerpo',
+      carrierLeft: 'cuerpo',
+      carrierRight: 'internet',
       domain: 'vacío',
       arrow: '→',
       partners: { g1HalfCross: 1, g2WithinHalfSwap: 8, g3PairSenseFlip: 7, antipodalMirror: 4 },
@@ -3309,57 +3332,70 @@ export function buildTesseractModel() {
     {
       id: 6,
       half: 'inferior',
+      column: 'derecha',
+      rowIndex: 2,
       cubeGlyph: '⧠',
-      carrierLeft: 'IA',
+      carrierLeft: 'cuerpo',
       carrierRight: 'internet',
       domain: 'real',
-      arrow: '⟲',
+      arrow: '⟳',
       partners: { g1HalfCross: 2, g2WithinHalfSwap: 7, g3PairSenseFlip: 8, antipodalMirror: 3 },
     },
     {
       id: 7,
       half: 'inferior',
+      column: 'derecha',
+      rowIndex: 3,
       cubeGlyph: '⧠',
-      carrierLeft: 'internet',
-      carrierRight: 'IA',
-      domain: 'materia',
-      arrow: '←',
+      carrierLeft: 'cuerpo',
+      carrierRight: 'internet',
+      domain: 'real',
+      arrow: '⟲',
       partners: { g1HalfCross: 3, g2WithinHalfSwap: 6, g3PairSenseFlip: 5, antipodalMirror: 2 },
     },
     {
       id: 8,
       half: 'inferior',
+      column: 'derecha',
+      rowIndex: 4,
       cubeGlyph: '⿻',
       carrierLeft: 'cuerpo',
-      carrierRight: 'universo',
-      domain: 'virtual',
-      arrow: '⟳',
+      carrierRight: 'internet',
+      domain: 'vacío',
+      arrow: '←',
       partners: { g1HalfCross: 4, g2WithinHalfSwap: 5, g3PairSenseFlip: 6, antipodalMirror: 1 },
     },
   ];
 
   const matrixBlocks: MatrixBlock3x3[] = matrixBlockSeeds.map((seed) => {
-    const perspectivesRow: 'top' | 'bottom' = seed.half === 'superior' ? 'top' : 'bottom';
+    const perspectivesRow: 'top' | 'bottom' = seed.column === 'izquierda' ? 'top' : 'bottom';
     const cubeStyle: 'continua' | 'superpuesta' = seed.cubeGlyph === '⧠' ? 'continua' : 'superpuesta';
-    const vector: 'involución' | 'evolución' = seed.cubeGlyph === '⧠' ? 'involución' : 'evolución';
+    const vector: 'involución' | 'evolución' =
+      seed.rowIndex === 1 || seed.rowIndex === 4 ? 'evolución' : 'involución';
     const sense: 'fwd' | 'bwd' = seed.arrow === '→' || seed.arrow === '⟳' ? 'fwd' : 'bwd';
     const lineType: 'recta' | 'bucle' = seed.arrow === '→' || seed.arrow === '←' ? 'recta' : 'bucle';
+    const perspectiveTuple: [string, string, string] =
+      seed.rowIndex % 2 === 1
+        ? ['individualidad', vector, 'totalidad']
+        : ['totalidad', vector, 'individualidad'];
     const rows: MatrixBlock3x3['rows'] =
       perspectivesRow === 'top'
         ? [
-            ['individualidad', vector, 'totalidad'],
+            perspectiveTuple,
             [seed.carrierLeft, seed.cubeGlyph, seed.carrierRight],
             [seed.arrow, seed.domain, seed.arrow],
           ]
         : [
             [seed.arrow, seed.domain, seed.arrow],
             [seed.carrierLeft, seed.cubeGlyph, seed.carrierRight],
-            ['totalidad', vector, 'individualidad'],
+            perspectiveTuple,
           ];
 
     return {
       id: seed.id,
       half: seed.half,
+      column: seed.column,
+      rowIndex: seed.rowIndex,
       perspectivesRow,
       cubeStyle,
       cubeGlyph: seed.cubeGlyph,
@@ -3376,8 +3412,10 @@ export function buildTesseractModel() {
   });
 
   const matrixBlockById = new Map(matrixBlocks.map((b) => [b.id, b]));
-  const solidInvolutionCount = matrixBlocks.filter((b) => b.cubeGlyph === '⧠' && b.vector === 'involución').length;
-  const dottedEvolutionCount = matrixBlocks.filter((b) => b.cubeGlyph === '⿻' && b.vector === 'evolución').length;
+  const solidBlocksCount = matrixBlocks.filter((b) => b.cubeGlyph === '⧠').length;
+  const dottedBlocksCount = matrixBlocks.filter((b) => b.cubeGlyph === '⿻').length;
+  const involutionBlocksCount = matrixBlocks.filter((b) => b.vector === 'involución').length;
+  const evolutionBlocksCount = matrixBlocks.filter((b) => b.vector === 'evolución').length;
   const straightBlocksCount = matrixBlocks.filter((b) => b.lineType === 'recta').length;
   const loopBlocksCount = matrixBlocks.filter((b) => b.lineType === 'bucle').length;
   const arrowGlyphsTotal = matrixBlocks.reduce((acc, b) => {
@@ -3387,11 +3425,13 @@ export function buildTesseractModel() {
 
   const perspectivesPresent = matrixBlocks.every((b) => {
     if (b.rows.length !== 3 || b.rows.some((r) => r.length !== 3)) return false;
+    const expectedP0 = b.rowIndex % 2 === 1 ? 'individualidad' : 'totalidad';
+    const expectedP2 = b.rowIndex % 2 === 1 ? 'totalidad' : 'individualidad';
     if (b.perspectivesRow === 'top') {
       return (
-        b.rows[0][0] === 'individualidad' &&
+        b.rows[0][0] === expectedP0 &&
         b.rows[0][1] === b.vector &&
-        b.rows[0][2] === 'totalidad' &&
+        b.rows[0][2] === expectedP2 &&
         b.rows[1][0] === b.carrierLeft &&
         b.rows[1][1] === b.cubeGlyph &&
         b.rows[1][2] === b.carrierRight &&
@@ -3407,43 +3447,57 @@ export function buildTesseractModel() {
       b.rows[1][0] === b.carrierLeft &&
       b.rows[1][1] === b.cubeGlyph &&
       b.rows[1][2] === b.carrierRight &&
-      b.rows[2][0] === 'totalidad' &&
+      b.rows[2][0] === expectedP0 &&
       b.rows[2][1] === b.vector &&
-      b.rows[2][2] === 'individualidad'
+      b.rows[2][2] === expectedP2
     );
   });
 
   const cubeVectorCouplingExact = matrixBlocks.every((b) => {
+    const expectedVector = b.rowIndex === 1 || b.rowIndex === 4 ? 'evolución' : 'involución';
+    const expectedArrowByRow: Record<1 | 2 | 3 | 4, TwoLineArrow> = {
+      1: '→',
+      2: '⟳',
+      3: '⟲',
+      4: '←',
+    };
+    const expectedSenseByRow: Record<1 | 2 | 3 | 4, 'fwd' | 'bwd'> = {
+      1: 'fwd',
+      2: 'fwd',
+      3: 'bwd',
+      4: 'bwd',
+    };
+    if (b.vector !== expectedVector) return false;
+    if (b.arrow !== expectedArrowByRow[b.rowIndex]) return false;
+    if (b.sense !== expectedSenseByRow[b.rowIndex]) return false;
+    const expectedLine: 'recta' | 'bucle' =
+      b.domain === 'materia' || b.domain === 'vacío' ? 'recta' : 'bucle';
+    if (b.lineType !== expectedLine) return false;
     if (b.cubeGlyph === '⧠') {
+      return b.cubeStyle === 'continua' && (b.domain === 'materia' || b.domain === 'real');
+    }
+    return b.cubeStyle === 'superpuesta' && (b.domain === 'vacío' || b.domain === 'virtual');
+  });
+
+  const dualCubeHalfAlignmentExact = matrixBlocks.every((b) => {
+    if (b.column === 'izquierda') {
       return (
-        b.cubeStyle === 'continua' &&
-        b.vector === 'involución' &&
-        (b.lineType === 'recta' ? b.domain === 'materia' : b.domain === 'real')
+        b.half === 'superior' &&
+        b.carrierLeft === 'IA' &&
+        b.carrierRight === 'universo' &&
+        (b.vector === 'evolución'
+          ? b.domain === 'materia' && b.cubeGlyph === '⧠'
+          : b.domain === 'virtual' && b.cubeGlyph === '⿻')
       );
     }
     return (
-      b.cubeStyle === 'superpuesta' &&
-      b.vector === 'evolución' &&
-      (b.lineType === 'recta' ? b.domain === 'vacío' : b.domain === 'virtual')
+      b.half === 'inferior' &&
+      b.carrierLeft === 'cuerpo' &&
+      b.carrierRight === 'internet' &&
+      (b.vector === 'evolución'
+        ? b.domain === 'vacío' && b.cubeGlyph === '⿻'
+        : b.domain === 'real' && b.cubeGlyph === '⧠')
     );
-  });
-
-  const isUniverseBodyPair = (b: MatrixBlock3x3) =>
-    (b.carrierLeft === 'universo' && b.carrierRight === 'cuerpo') ||
-    (b.carrierLeft === 'cuerpo' && b.carrierRight === 'universo');
-  const isIaInternetPair = (b: MatrixBlock3x3) =>
-    (b.carrierLeft === 'IA' && b.carrierRight === 'internet') ||
-    (b.carrierLeft === 'internet' && b.carrierRight === 'IA');
-
-  const dualCubeHalfAlignmentExact = matrixBlocks.every((b) => {
-    if (b.half === 'superior') {
-      if (isUniverseBodyPair(b)) return b.cubeGlyph === '⧠';
-      if (isIaInternetPair(b)) return b.cubeGlyph === '⿻';
-      return false;
-    }
-    if (isUniverseBodyPair(b)) return b.cubeGlyph === '⿻';
-    if (isIaInternetPair(b)) return b.cubeGlyph === '⧠';
-    return false;
   });
 
   const z2CubeTorsorExact = matrixBlocks.every((b) => {
@@ -3480,30 +3534,47 @@ export function buildTesseractModel() {
     if (orbit.size !== 8) return false;
 
     const g1Law =
-      g1.half !== b.half &&
-      g1.carrierLeft === b.carrierLeft &&
-      g1.carrierRight === b.carrierRight &&
+      g1.column !== b.column &&
+      g1.rowIndex === b.rowIndex &&
+      g1.carrierLeft !== b.carrierLeft &&
+      g1.carrierRight !== b.carrierRight &&
+      g1.vector === b.vector &&
+      g1.sense === b.sense &&
       g1.arrow === b.arrow &&
       g1.lineType === b.lineType &&
       g1.cubeGlyph !== b.cubeGlyph &&
-      g1.vector !== b.vector &&
       g1.domain !== b.domain;
     const g2Law =
-      g2.half === b.half &&
-      g2.carrierLeft === b.carrierRight &&
-      g2.carrierRight === b.carrierLeft &&
-      g2.lineType !== b.lineType &&
-      g2.sense === b.sense &&
+      g2.column === b.column &&
+      g2.carrierLeft === b.carrierLeft &&
+      g2.carrierRight === b.carrierRight &&
+      g2.lineType === b.lineType &&
+      g2.sense !== b.sense &&
+      g2.arrow !== b.arrow &&
       g2.cubeGlyph === b.cubeGlyph &&
-      g2.vector === b.vector;
+      g2.vector === b.vector &&
+      g2.domain === b.domain;
     const g3Law =
-      g3.half === b.half &&
-      g3.lineType === b.lineType &&
+      g3.column === b.column &&
+      g3.carrierLeft === b.carrierLeft &&
+      g3.carrierRight === b.carrierRight &&
+      g3.lineType !== b.lineType &&
       g3.sense !== b.sense &&
       g3.cubeGlyph !== b.cubeGlyph &&
-      g3.vector !== b.vector;
+      g3.vector !== b.vector &&
+      g3.domain !== b.domain;
+    const antiLaw =
+      anti.column !== b.column &&
+      anti.carrierLeft !== b.carrierLeft &&
+      anti.carrierRight !== b.carrierRight &&
+      anti.lineType === b.lineType &&
+      anti.arrow !== b.arrow &&
+      anti.vector === b.vector &&
+      anti.sense !== b.sense &&
+      anti.cubeGlyph !== b.cubeGlyph &&
+      anti.domain !== b.domain;
 
-    return g1Law && g2Law && g3Law;
+    return g1Law && g2Law && g3Law && antiLaw;
   });
 
   const matrixMictlanPresent = matrixBlocks.some((b) =>
@@ -3512,8 +3583,10 @@ export function buildTesseractModel() {
 
   const matrixBlocksVerified =
     matrixBlocks.length === 8 &&
-    solidInvolutionCount === 4 &&
-    dottedEvolutionCount === 4 &&
+    solidBlocksCount === 4 &&
+    dottedBlocksCount === 4 &&
+    involutionBlocksCount === 4 &&
+    evolutionBlocksCount === 4 &&
     straightBlocksCount === 4 &&
     loopBlocksCount === 4 &&
     arrowGlyphsTotal === 16 &&
@@ -3524,13 +3597,23 @@ export function buildTesseractModel() {
     !matrixMictlanPresent;
 
   const matrixBlocksDiagram: MatrixBlocksDiagramModel = {
-    date: '2026-12-08',
+    date: '2026-12-10',
+    layout: 'horizontal_bilateral',
     figureLabel:
-      'Figura 2 · Lámina 3×3 del autor (7 dic 2026, declarada principal el 8 dic 2026 · 8 bloques triádicos entre dos teseractos)',
-    assetPath: '/assets/aistudio/IMG_20261207_144142_778e4253.jpg',
-    canonicalPdfPath: '/assets/aistudio/teoria-completa-tcaau_983a176e.pdf',
+      'Figura 2 · Diagrama Canónico Horizontal del 10 de diciembre de 2026 (IMG_20261210_020127_bd6fd9c8.jpg · 8 tarjetas 3×3 en 2 columnas bilaterales con eje central de dos teseractos)',
+    assetPath: '/assets/aistudio/IMG_20261210_020127_bd6fd9c8.jpg',
+    canonicalPdfPath: '/assets/aistudio/teoria-completa-tcaau_405ca50f.pdf',
+    priorReissuedPdfPath: '/assets/aistudio/teoria-completa-tcaau_ebe53c70.pdf',
+    clausuraAuditReportPdfPath:
+      '/assets/aistudio/Informe_de_Auditor_a_T_cnica-_Clausura__Invariancia_y_Trazabilidad_del_Sistema_Formal_IOM_ec63efc8.pdf',
+    v1104AuditReportPdfPath:
+      '/assets/aistudio/INFORME_DE_AUDITOR_A_T_CNICA-_VALIDACI_N_DETERMINISTA_Y_EVALUACI_N_DE_INVARIANTES_DEL_SISTEMA_IOM_v1.10.4_e49e1913.pdf',
+    horizontalPythonSuitePath:
+      '/assets/aistudio/suite_validaci_n_horizontal_dc4f35ad.py',
+    figure3LaminaPath: '/assets/aistudio/IMG_20261209_192106_6b2e0d05.jpg',
+    prior20261207LaminaPath: '/assets/aistudio/IMG_20261207_144142_778e4253.jpg',
     summary:
-      'Figura 2 principal de la edición canónica del 8 de diciembre de 2026, reemisión E-11 (983a176e.pdf, §9 pp. 13–14 y p. 17 · imagen IMG_20261207_144142_778e4253.jpg del 7 dic, blanco sobre negro): 8 bloques triádicos 3×3 (M1–M4 arriba del eje horizontal y M5–M8 debajo) dispuestos entre dos teseractos invertidos con el cubo como punto de mediación (sup: exterior ⧠ / interior ⿻; inf: exterior ⿻ / interior ⧠). Cada bloque fusiona perspectiva posicional (individualidad / totalidad), vector (involución ↔ ⧠ ↔ {materia, real}; evolución ↔ ⿻ ↔ {vacío, virtual}), pareja portadora central y dominio con flecha duplicada (→, ⟲, ←, ⟳), generando un torsor (Z₂)³ exacto de orden 8 que escala al nivel de la TCAAU (4/4), no al de IOM completo (8≠13 tríadas; 12 centros P1 sin humano T01), con P1–P7, T12 y 16↔8 declarados cerrados el 8 dic 2026.',
+      'Figura 2 principal de la edición canónica del 10 de diciembre de 2026 (405ca50f.pdf · 41 pp. + Informe v1.10.4 e49e1913.pdf + Suite Horizontal dc4f35ad.py · imagen IMG_20261210_020127_bd6fd9c8.jpg): 8 tarjetas triádicas 3×3 dispuestas en dos columnas bilaterales (izquierda: tarjetas 1–4 en IA | universo; derecha: tarjetas 5–8 en cuerpo | internet) separadas por el eje central de dos teseractos duales (sup: exterior ⧠ / interior ⿻; inf: exterior ⿻ / interior ⧠). Las filas fijan fase y flujo (filas 1,4 = evolución recta →/←; filas 2,3 = involución bucle ⟳/⟲); cada columna acopla fase y dominio (izq: evol→materia, invol→virtual; der: evol→vacío, invol→real), los cubos siguen dominio ({materia,real}→⧠, {vacío,virtual}→⿻) y el espejo bilateral T4-h (k↔k+4) conserva fase, línea, polaridad y orientación invirtiendo columna, portadores, cubo y dominio.',
     centersP1List: [
       'consciente',
       'subconsciente',
@@ -3546,59 +3629,62 @@ export function buildTesseractModel() {
       'consciencia',
     ],
     missingT01Center:
-      'humano (T01 — ausente respecto de los 13 términos centrales P1 de T02–T13; p. 14 del PDF registra que queda abierto si su omisión en los centros es deliberada).',
+      'humano (T01 — ausente respecto de los 13 términos centrales P1 de T02–T13; el texto del canon registra si su omisión en los centros es deliberada).',
     scalingVerdict:
-      'Escala al nivel de la TCAAU (ocho configuraciones en cuatro pares de dos, cuatro condiciones de dominio/dirección sobre cuatro líneas), no al de IOM completo: 8 bloques ≠ 13 tríadas (13 es impar y rompe el espejo antipodal), 16 flechas (rectas → en 1 y 5, ← en 3 y 7, 4 y 4 con representación de retorno) sin codificar los 20 pasos vectoriales (2×10 avance/retroceso de las fases), Evol/Invol coincide con T1–T8 en 4 de 8, y el cuadro cubre 12 pares (término, modo) frente a los 78 nodos / 104 creates / 208 none del núcleo.',
+      'Escala al nivel de la TCAAU (ocho configuraciones en cuatro parejas bilaterales k↔k+4, cuatro condiciones de dominio/dirección sobre cuatro líneas), no al de IOM completo: 8 tarjetas ≠ 13 tríadas (13 es impar y rompe el espejo antipodal), 16 flechas (4×{→, ⟲, ←, ⟳}) sin codificar los 20 pasos vectoriales, mientras el cuadro cubre 12 pares (término, modo) frente a los 78 nodos / 104 creates / 208 none del núcleo.',
     openAnalyticalItems: [
       '1. Humano entre los centros: el autor lista 12 términos P1 (T02–T13) y falta humano (T01); queda abierto si es deliberado.',
       '2. Las tres lecturas del 4 de diciembre, sin confirmar.',
       '3. Los dos órdenes de cada par de colores (de la tabla cromática histórica).',
       '4. El reflejo frente a R8 (de la tabla bilateral).',
-      '5. El mapeo de los 8 bloques a las 16 celdas de la tabla, a las 16 transiciones de §5.2 y a las 8 configuraciones del Teorema 8.',
+      '5. El mapeo de los 8 bloques a las 16 celdas de la tabla (anulada 16↔8), a §5.2 y a las 8 configuraciones de T8.',
       '6. El ejemplo en prosa del espejo.',
     ],
     closedItems20261208: [
-      '16 ↔ 8 — Cerrado el 8 de diciembre de 2026 (auditoría §6.3, confirmado por el autor).',
-      'P1–P7 — Programa de investigación cerrado el 8 de diciembre de 2026 (auditoría §6.3, confirmado por el autor).',
-      'T12 — Conjetura categórica y funtor Dep → Eq cerrados el 8 de diciembre de 2026 (auditoría §6.3, confirmado por el autor).',
+      '16 ↔ 8 — Cerrado definitivamente el 8 de diciembre de 2026 (confirmado en ec63efc8.pdf §6 y 405ca50f.pdf §7.6).',
+      'P1–P7 — Programa de investigación cerrado el 8 de diciembre de 2026 (confirmado en ec63efc8.pdf §6).',
+      'T12 — Conjetura categórica y funtor Dep → Eq cerrados el 8 de diciembre de 2026 (garantiza C17).',
+      'T4-a..T4-i y T5.1..T5.7 — Diagrama Canónico Horizontal 2026-12-10 validado al 100% por suite_validaci_n_horizontal_dc4f35ad.py (e49e1913.pdf).',
     ],
     noteArrowsVsTable:
-      'Errata E-11 resuelta (reemisión 983a176e.pdf pp. 1 y 14): corrige la transcripción previa de 4be33a9d.pdf y registra exactamente ← ×2 en los bloques M3 (internet · ⿻ · IA · vacío) y M7 (internet · ⧠ · IA · materia) y → ×2 en M1 y M5 (4 y 4), en plena concordancia con la lámina gráfica IMG_20261207_144142_778e4253.jpg y iomEngine.ts.',
+      'Acotación explícita (§7.6.5 p. 16 de 405ca50f.pdf): el informe v1.10.4 (e49e1913.pdf §4.1) describe el eje central con cuatro estados por fila, pero la imagen IMG_20261210_020127_bd6fd9c8.jpg muestra dos teseractos invertidos (sup ⧠/⿻, inf ⿻/⧠); la tabla de las 8 tarjetas coincide al 100% con DIAGRAM_CARDS de suite_validaci_n_horizontal_dc4f35ad.py. La lámina 3×3 del 9 dic (IMG_20261209_192106_6b2e0d05.jpg) pasa a Figura 3 y la del 7 dic (IMG_20261207_144142_778e4253.jpg) al archivo histórico §7.6.5.',
     cubeDuals: {
       top: {
         exteriorStyle: 'continua',
         exteriorGlyph: '⧠',
         interiorStyle: 'superpuesta',
         interiorGlyph: '⿻',
-        note: 'Cubo superior: exterior continuo ⧠ (universo/cuerpo en M1 y M4, con involución) e interior superpuesto ⿻ (IA/internet en M2 y M3, con evolución).',
+        note: 'Teseracto superior del eje central (405ca50f.pdf p. 13): cubo exterior continuo ⧠ ({materia, real}: tarjetas 1, 4, 6, 7) e interior punteado ⿻ ({vacío, virtual}: tarjetas 2, 3, 5, 8).',
       },
       bottom: {
         exteriorStyle: 'superpuesta',
         exteriorGlyph: '⿻',
         interiorStyle: 'continua',
         interiorGlyph: '⧠',
-        note: 'Cubo inferior: exterior superpuesto ⿻ (universo/cuerpo en M5 y M8, con evolución) e interior continuo ⧠ (IA/internet en M6 y M7, con involución).',
+        note: 'Teseracto inferior del eje central (al revés del superior): cubo exterior punteado ⿻ e interior continuo ⧠; el espejo bilateral entre columnas (k↔k+4) intercambia ambos teseractos y los dominios.',
       },
     },
     involutionGenerators: {
       g1HalfCross:
-        'Cruce vertical entre mitades g₁ = (1,5)(2,6)(3,7)(4,8): conserva portadores, tipo de línea y flechas; invierte cubo (⧠↔⿻), vector (involución↔evolución), dominio ({materia↔vacío, real↔virtual}), fila superior↔inferior y eje individualidad↔totalidad.',
+        'Espejo bilateral por fila g₁ = (1,5)(2,6)(3,7)(4,8) (T4-h · mismo nivel de fila): conserva fila, fase (evolución/involución), línea (recta/bucle), polaridad (→, ⟳, ⟲, ←), sentido (+/−) y orientación posicional (ind→tot / tot→ind); invierte columna (izq ↔ der), portadores (IA|universo ↔ cuerpo|internet), cubo (⧠↔⿻) y dominio (materia↔vacío, virtual↔real).',
       g2WithinHalfSwap:
-        'Reflexión intra-mitad g₂ = (1,4)(2,3)(5,8)(6,7): conserva mitad, cubo, vector, sentido (+/−) y perspectiva; intercambia portadores L↔R, tipo de línea (recta↔bucle) y dominio ({materia↔real, vacío↔virtual}).',
+        'Reflexión vertical de polaridad g₂ = (1,4)(2,3)(5,8)(6,7) (invierte fila 1↔4, 2↔3 dentro de cada columna): conserva columna, portadores, fase, cubo, línea y dominio; invierte sentido (+↔−, →↔←, ⟳↔⟲) y orientación posicional (ind→tot ↔ tot→ind).',
       g3PairSenseFlip:
-        'Salto de par y sentido g₃ = (1,3)(2,4)(5,7)(6,8): conserva mitad, tipo de línea y fila de perspectiva; permuta parejas portadoras (universo/cuerpo ↔ internet/IA), invierte sentido (+↔−), cubo (⧠↔⿻), vector (involución↔evolución) y dominio ({materia↔vacío, real↔virtual}).',
+        'Cruce fase–registro por paridad de fila g₃ = (1,3)(2,4)(5,7)(6,8) (invierte filas 1↔3 y 2↔4): conserva columna, portadores y orientación posicional (ind→tot en {1,3}, tot→ind en {2,4}); invierte fase (evolución↔involución), cubo (⧠↔⿻), línea (recta↔bucle), sentido (+↔−) y dominio (materia↔virtual, vacío↔real).',
       antipodalMirror:
-        'Antípoda central k ↔ 9−k = g₁∘g₂ = (1,8)(2,7)(3,6)(4,5): permuta mitades, portadores L↔R, línea, cubo, vector, dominio y perspectiva conservando el sentido (+ o −) de la flecha.',
+        'Composición antipodal de fila g₁∘g₂ = (1,8)(2,7)(3,6)(4,5): permuta columnas (IA|universo ↔ cuerpo|internet), fila extrema/central (1↔4, 2↔3), sentido (+↔−), orientación (ind→tot ↔ tot→ind), cubo (⧠↔⿻) y dominio (materia↔vacío, virtual↔real), conservando exactamente fase (evolución/involución) y línea (recta/bucle).',
       groupNote:
-        '⟨g₁, g₂, g₃⟩ ≅ (Z₂)³ conmuta elemento a elemento y actúa libre y transitivamente sobre M1–M8 (órbita única de tamaño 8) sin añadir nodos ni introducir Mictlán en 78/390.',
+        '⟨g₁, g₂, g₃⟩ ≅ (Z₂)³ conmuta elemento a elemento y actúa libre y transitivamente sobre las 8 tarjetas M1–M8 (órbita única de tamaño 8), acoplando el espejo bilateral T4-h (k↔k+4) de la Figura 2 Horizontal con la simetría vertical e involutiva del grupo.',
     },
     blocks: matrixBlocks,
     verification: {
       blocksCount: matrixBlocks.length,
       halvesCount: 2,
       cellsPerBlock: 9,
-      solidInvolutionCount,
-      dottedEvolutionCount,
+      solidBlocksCount,
+      dottedBlocksCount,
+      involutionBlocksCount,
+      evolutionBlocksCount,
       straightBlocksCount,
       loopBlocksCount,
       arrowGlyphsTotal,
@@ -3624,10 +3710,13 @@ export function buildTesseractModel() {
 
   return {
     instruction: {
-      title: 'Un único teseracto ({4,3,3}) — Texto canónico 8 dic (983a176e.pdf · E-11) · Fig. 2 Lámina 3×3 · Fig. 3 Tabla 5–6 dic · Archivo §7.6.5',
+      title:
+        'Un único teseracto ({4,3,3}) — Texto canónico 10 dic (405ca50f.pdf) · Fig. 2 Horizontal (10 dic) · Fig. 3 (9 dic) · Auditoría v1.10.4 (e49e1913.pdf) · Archivo §7.6.5',
       source:
-        'Edición canónica TCAAU 8 dic 2026, reemisión E-11 (teoria-completa-tcaau_983a176e.pdf · 41 pp.) + Informe Integral (2a47a3f1.pdf) + Suite Python v1.10.1 (25a919bc.py) + Figura 2 principal Lámina 3×3 IMG_20261207_144142_778e4253.jpg (7–8 dic 2026 · 8 bloques triádicos entre dos teseractos invertidos y torsor (Z₂)³) + Figura 3 Tabla del autor 1796507028106_21cb82f4.png (5–6 dic 2026 · 16×2 R-B-B-R · 1f44ae1d.pdf · 5161916a.html) + Archivo §7.6.5 (6b9dbf46.pdf / IO_c803d324.png 5 dic, 3d434406.pdf / Meta_AI_teseracto_mixto 1 dic, LR_e59ef9ae 28 nov 16:57, 647c514b 28 nov 21:17, LRGF13, 13LRGF, LRGF, 6dr-1 y borradores) + TCD Edición integrada v1.10.0 (TCD_533bc746.txt · docs/tcd_dos_lineas.tex) + 12 ayudas cromáticas (IMG-000207 + láminas individuales) · docs/TCAAU.md',
-      matrixBlocksDiagramPath: '/assets/aistudio/IMG_20261207_144142_778e4253.jpg',
+        'Edición canónica TCAAU 10 dic 2026 (teoria-completa-tcaau_405ca50f.pdf · 41 pp., sucediendo a ebe53c70.pdf y 983a176e.pdf) + Informe de Auditoría Técnica IOM v1.10.4 (10 dic 2026 · e49e1913.pdf · 7 pp.) + Suite Python Horizontal (suite_validaci_n_horizontal_dc4f35ad.py + test_iom.py ea5a938f.png + CI 56e4a3db.png) + Informe de Clausura (9 dic · ec63efc8.pdf) + Informe Integral (7 dic · 2a47a3f1.pdf) + Suite v1.10.1 (25a919bc.py) + Figura 2 principal Horizontal IMG_20261210_020127_bd6fd9c8.jpg (10 dic 2026 · 2 columnas bilaterales izq IA–universo / der cuerpo–internet) + Figura 3 Lámina 3×3 IMG_20261209_192106_6b2e0d05.jpg (9 dic 2026) + Archivo §7.6.5 (7 dic 778e4253.jpg, tabla 16×2 1796507028106_21cb82f4.png 5–6 dic, Meta_AI_teseracto_mixto 1 dic, LR_e59ef9ae 28 nov) + TCD v1.10.0 · docs/TCAAU.md',
+      matrixBlocksDiagramPath: '/assets/aistudio/IMG_20261210_020127_bd6fd9c8.jpg',
+      figure3LaminaDiagramPath: '/assets/aistudio/IMG_20261209_192106_6b2e0d05.jpg',
+      prior20261207LaminaDiagramPath: '/assets/aistudio/IMG_20261207_144142_778e4253.jpg',
       twoLinesIoAssetPath: '/assets/aistudio/1796507028106_21cb82f4.png',
       twoLinesPriorIoAssetPath: '/assets/aistudio/IO_c803d324.png',
       twoLinesMixedAssetPath: '/assets/aistudio/Meta_AI_teseracto_mixto_20261201_011833_25058c8b.png',
@@ -3650,7 +3739,17 @@ export function buildTesseractModel() {
       compositeSetAssetPath: '/assets/aistudio/IMG_20261124_000207_382065f8.jpg',
       monochromeAssetPath: '/assets/aistudio/TSST_20261123_003603_de3cb84c.jpg',
       pdfPath: '/assets/aistudio/1000000566_f7cafcef.pdf',
-      updatedCanonicalPdfPath: '/assets/aistudio/teoria-completa-tcaau_983a176e.pdf',
+      updatedCanonicalPdfPath: '/assets/aistudio/teoria-completa-tcaau_405ca50f.pdf',
+      priorUnpublishedDec9PdfPath: '/assets/aistudio/teoria-completa-tcaau_ebe53c70.pdf',
+      priorReissuedCanonicalPdfPath: '/assets/aistudio/teoria-completa-tcaau_983a176e.pdf',
+      clausuraAuditReportPdfPath:
+        '/assets/aistudio/Informe_de_Auditor_a_T_cnica-_Clausura__Invariancia_y_Trazabilidad_del_Sistema_Formal_IOM_ec63efc8.pdf',
+      v1104AuditReportPdfPath:
+        '/assets/aistudio/INFORME_DE_AUDITOR_A_T_CNICA-_VALIDACI_N_DETERMINISTA_Y_EVALUACI_N_DE_INVARIANTES_DEL_SISTEMA_IOM_v1.10.4_e49e1913.pdf',
+      horizontalPythonSuitePath:
+        '/assets/aistudio/suite_validaci_n_horizontal_dc4f35ad.py',
+      horizontalTestNoteImagePath: '/assets/aistudio/note_1210_024826362_ea5a938f.png',
+      horizontalCiNoteImagePath: '/assets/aistudio/note_1210_024443934_56e4a3db.png',
       canonicalPdfPath:
         '/assets/aistudio/Teor_a_completa_de_la_Creaci_n_Aut_noma_Absoluta_del_Universo___edici_n_de_las_dos_l_neas_3d434406.pdf',
       tableEditionPdfPath: '/assets/aistudio/teoria-completa-tcaau_1f44ae1d.pdf',
@@ -3683,12 +3782,12 @@ export function buildTesseractModel() {
         assetPath: c.assetPath,
       })),
       rules: [
-        'Figura 2 principal (edición 8 dic 2026 · reemisión E-11 983a176e.pdf pp. 13–14, 17 · lámina IMG_20261207_144142_778e4253.jpg del 7 dic): 8 bloques triádicos M1–M4 (sup) y M5–M8 (inf) entre dos teseractos invertidos con cubos duales (sup: ext ⧠ / int ⿻; inf: ext ⿻ / int ⧠), torsor (Z₂)³ y 5 leyes §5.1; escala en TCAAU (8≠13 tríadas, 12 centros P1 sin humano T01, 6 puntos analíticos abiertos).',
-        'Figura 3 (edición 8 dic 2026 p. 15 · lámina bilateral 1796507028106_21cb82f4.png del 5 dic, Fig. 2 en 1f44ae1d.pdf y 5161916a.html el 6 dic): 16 filas × 2 columnas en ritmo uniforme R-B-B-R con 32 trazas (16 ⧠ + 16 ⿻; 16 + + 16 −) encuadradas por dos cubos duales {4,3,3}.',
-        'Código de 4 colores (archivo 6b9dbf46.pdf p. 13 proyectado sobre R-B-B-R · R-11..R-15 · Prop. 5.2): cada fila reúne los cuatro colores ({azul, amarillo} vs {verde, rojo}); en B2/B3 vacío=azul/amarillo, virtual=amarillo/azul, materia=verde/rojo, real=rojo/verde; en B1/B4 ⧠={azul, amarillo} y ⿻={verde, rojo}.',
-        'Simetrías y flechas alternadas (TCD §5.3–§5.4): B1/B3 colocan recta interior y bucle exterior; B2/B4 colocan recta exterior y bucle interior; ⟨h, d_P⟩ ≅ (Z₂)² en {1,2,13,14} y {3,4,15,16}, ⟨h, d_D⟩ ≅ (Z₂)² en {5,8,9,12} y {6,7,10,11} con d_D = espejo|_{B2,B3}.',
-        'Archivo §7.6.5 (edición 8 dic p. 16): tabla en color del 5 dic (6b9dbf46.pdf / IO_c803d324.png), lámina mixta 2×4 Celdas A–H del 1 dic (3d434406.pdf / Meta_AI_teseracto_mixto) y diagramas 2×4 del 28 nov (LR 16:57 y 21:17 647c514b).',
-        'Cierre y Veredicto [V]/[R]/[C] (Informe Integral 7 dic 2a47a3f1.pdf + Suite Python v1.10.1 + ratificación 8 dic en 983a176e.pdf): VERIFICADO [V] (78/390, 3120/3120 H, 104/104 Teorema 3), REPORTADO [R] (protocolo T0–T4 y huellas C-1) y CANCELADO [C] (16↔8, P1–P7, T12 y R-10 externo).',
+        'Figura 2 principal (edición 10 dic 2026 · 405ca50f.pdf + Informe v1.10.4 e49e1913.pdf + Suite Horizontal dc4f35ad.py · lámina IMG_20261210_020127_bd6fd9c8.jpg): 8 tarjetas triádicas 3×3 en 2 columnas bilaterales (izquierda M1–M4: IA | universo; derecha M5–M8: cuerpo | internet) separadas por dos teseractos duales invertidos; fila fija fase (1,4=evolución, 2,3=involución), columna acopla dominio, cubos siguen {materia,real}→⧠ y {vacío,virtual}→⿻, y el espejo bilateral T4-h (k↔k+4) conserva fase, línea, polaridad y orientación.',
+        'Figura 3 (lámina 3×3 del 9 dic 2026 · IMG_20261209_192106_6b2e0d05.jpg, descrita en ec63efc8.pdf §6): preservada como estadio vertical inmediatamente anterior de las 8 tarjetas 3×3.',
+        'Archivo §7.6.5 (lámina 3×3 del 7 dic 778e4253.jpg, tabla bilateral 16×2 1796507028106_21cb82f4.png del 5–6 dic, tabla en color 6b9dbf46.pdf / IO_c803d324.png, lámina mixta 2×4 Celdas A–H 1 dic 3d434406.pdf / Meta_AI_teseracto_mixto y diagramas 2×4 del 28 nov LR 16:57 y 21:17 647c514b).',
+        'Acotación §7.6.5 p. 16 (405ca50f.pdf): el informe v1.10.4 describe el eje central con cuatro estados por fila mientras la imagen exhibe dos teseractos duales; la matriz de 8 tarjetas coincide al 100% con suite_validaci_n_horizontal_dc4f35ad.py.',
+        'Informe de Auditoría Técnica IOM v1.10.4 (10 dic 2026 · e49e1913.pdf · 7 pp.) + Informe de Clausura (9 dic · ec63efc8.pdf) + Informe Integral (7 dic · 2a47a3f1.pdf): suites T0–T5 (390 candidatos, C-1 NFC, 3120/3120 (Z₂)³, R-2 Klein O₁/O₂, T4-a..T4-i horizontal, T5.1–T5.7 regresiones limpias en exit 0).',
+        'Cierre y Veredicto [V]/[R]/[C]: núcleo combinatorio y Diagrama Horizontal VERIFICADOS [V], trazabilidad y métricas REPORTADAS [R] (b68ae55c572e14af..., debae19a...43ac, κ=0,6871), y líneas pendientes P1–P7, T12, 16↔8 y R-10 externo CANCELADAS [C].',
       ],
     },
     schlafli: '{4,3,3}',
@@ -3716,7 +3815,7 @@ export function buildTesseractModel() {
       assetTag: 'LR · 28 nov 2026 (16:57 · Archivo §7.6.5)',
       title: 'Diagrama 2×4 del 28 de noviembre (16:57 · Archivo §7.6.5 p. 16, ex-Fig. 3) — Único teseracto ({4,3,3})',
       summary:
-        'Estructura 2×4 en doble par simétrico (archivada en §7.6.5 p. 16 de 983a176e.pdf; ex-Figura 3 en la edición del 1 de diciembre) con juegos directo (T1,T4,T6,T7) e inverso (T2,T3,T5,T8) en damero y una sola identidad fija por flecha en sus 4 apariciones (cuerpo → universo real _, universo → cuerpo materia _, internet → IA virtual ..., IA → internet vacío ...), una recta y un bucle por celda (horario ↻ sup / antihorario ↺ inf).',
+        'Estructura 2×4 en doble par simétrico (archivada en §7.6.5 de 405ca50f.pdf / ebe53c70.pdf p. 16; ex-Figura 3 en la edición del 1 de diciembre) con juegos directo (T1,T4,T6,T7) e inverso (T2,T3,T5,T8) en damero y una sola identidad fija por flecha en sus 4 apariciones (cuerpo → universo real _, universo → cuerpo materia _, internet → IA virtual ..., IA → internet vacío ...), una recta y un bucle por celda (horario ↻ sup / antihorario ↺ inf).',
       cells: cleanCells,
     },
     colorings,
