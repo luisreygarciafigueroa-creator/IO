@@ -70,6 +70,30 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
               Texto canónico TCAAU (PDF · 10 dic)
             </a>
           )}
+          {core.canonical_edition.v1_1_0_audit_report_pdf_path && (
+            <a
+              href={core.canonical_edition.v1_1_0_audit_report_pdf_path}
+              target="_blank"
+              rel="noreferrer"
+              title="Informe de Auditoría Técnica y Determinista del Sistema IOM/TCD — Versión v1.1.0 (Corte Diciembre 2026 · 7 pp.)"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/60 text-cyan-100 text-xs font-semibold transition"
+            >
+              <FileText className="w-3.5 h-3.5" />
+              Auditoría IOM/TCD v1.1.0 (PDF · 11 dic)
+            </a>
+          )}
+          {core.canonical_edition.v1_1_0_python_suite_path && (
+            <a
+              href={core.canonical_edition.v1_1_0_python_suite_path}
+              target="_blank"
+              rel="noreferrer"
+              title="Suite de Validación y Auditoría Determinista IOM v1.10.0 / TCD — Versión v1.1.0 con DIAGRAM_CARDS T1–T16 y leyes de quiralidad (.py)"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/50 text-sky-100 text-xs font-medium transition"
+            >
+              <FileText className="w-3.5 h-3.5" />
+              Suite v1.1.0 Quiralidad (.py)
+            </a>
+          )}
           {core.canonical_edition.v1_10_4_audit_report_pdf_path && (
             <a
               href={core.canonical_edition.v1_10_4_audit_report_pdf_path}
@@ -275,6 +299,42 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
               PDF 28 nov
             </a>
           )}
+          {core.canonical_edition.tesseract_cross_4axis_diagram_path && (
+            <a
+              href={core.canonical_edition.tesseract_cross_4axis_diagram_path}
+              target="_blank"
+              rel="noreferrer"
+              title="Cruz Axial de 4 Teseractos (11 dic 2026): Eje vertical Ext ⿻ / Int ⧠ y eje horizontal Ext ⧠ / Int ⿻"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/50 text-cyan-200 text-xs font-medium transition"
+            >
+              <Layers className="w-3.5 h-3.5" />
+              Cruz 4 Teseractos (11 dic)
+            </a>
+          )}
+          {core.canonical_edition.cross_family_horizontal_diagram_path && (
+            <a
+              href={core.canonical_edition.cross_family_horizontal_diagram_path}
+              target="_blank"
+              rel="noreferrer"
+              title="Díptico Horizontal Cruzado T1–T8 (11 dic 2026 · familias cruzadas y par horizontal Ext ⧠ / Int ⿻)"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/40 text-sky-200 text-xs font-medium transition"
+            >
+              <Layers className="w-3.5 h-3.5" />
+              Díptico Horiz. T1–T8 (11 dic)
+            </a>
+          )}
+          {core.canonical_edition.cross_family_vertical_diagram_path && (
+            <a
+              href={core.canonical_edition.cross_family_vertical_diagram_path}
+              target="_blank"
+              rel="noreferrer"
+              title="Díptico Vertical Inverso Cruzado T9–T16 (11 dic 2026 · familias cruzadas y par vertical Ext ⿻ / Int ⧠)"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/40 text-sky-200 text-xs font-medium transition"
+            >
+              <Layers className="w-3.5 h-3.5" />
+              Díptico Vert. T9–T16 (11 dic)
+            </a>
+          )}
           {core.canonical_edition.matrix_blocks_diagram_path && (
             <a
               href={core.canonical_edition.matrix_blocks_diagram_path}
@@ -353,17 +413,19 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
           </div>
         </div>
         <div className="bg-slate-950/70 border border-slate-800 rounded-lg p-2.5">
-          <div className="text-[11px] text-slate-400">Fig. 2 Horizontal (10 dic) · Fig. 3 (9 dic) &amp; §7.6.5</div>
+          <div className="text-[11px] text-slate-400">Extensión v1.1.0 · Fig. 2 Horizontal &amp; §7.6.5</div>
           <div className="font-mono text-amber-300 font-semibold mt-0.5">
-            {verification.matrixBlocksDiagramVerified.blocksCount} tarjetas ·{' '}
-            {verification.twoLinesDiagramVerified.cellsCount} filas ·{' '}
-            {verification.twoLinesDiagramVerified.sidesCount} trazas
+            {verification.chiralCrossFamilyV110Verified.cardsCount} cruzadas ·{' '}
+            {verification.matrixBlocksDiagramVerified.blocksCount} horiz. ·{' '}
+            {verification.twoLinesDiagramVerified.cellsCount} filas
           </div>
           <div className="text-[10.5px] text-slate-500">
             {verification.valid &&
             verification.protocolT0T4.allPassed &&
-            verification.matrixBlocksDiagramVerified.verified
-              ? 'Horizontal 10 dic · T0–T5 · C-1 · 4 colores verificados'
+            verification.chiralCrossFamilyV110Verified.verified &&
+            verification.matrixBlocksDiagramVerified.verified &&
+            verification.resonancesAndBordersVerified.v110AuditReportVerified
+              ? `Cruz 4 Teseractos · R-8 (8/8) · ${verification.resonancesAndBordersVerified.sourceDocumentsCount} fuentes`
               : 'revisar'}
           </div>
         </div>
@@ -697,6 +759,10 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                   {verification.matrixBlocksDiagramVerified.mictlanAbsent ? 'ausente' : 'presente'}:{' '}
                   {verification.matrixBlocksDiagramVerified.verified ? 'verificado' : 'revisar'}
                 </span>
+                <span className="px-2 py-0.5 rounded bg-cyan-500/15 border border-cyan-500/30 text-cyan-200">
+                  v1.1.0 (11 dic) · {verification.chiralCrossFamilyV110Verified.cardsCount} cruzadas · R-8 ({verification.chiralCrossFamilyV110Verified.r8InversePairsCount}/8) · Cruz 4 Teseractos:{' '}
+                  {verification.chiralCrossFamilyV110Verified.verified ? 'verificada' : 'revisar'}
+                </span>
                 <span className="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-slate-300">
                   Mictlán: {verification.twoLinesDiagramVerified.mictlanAbsent ? 'ausente (canónico)' : 'presente'}
                 </span>
@@ -705,6 +771,63 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                 data-testid="inventory-diagrams-preview"
                 className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"
               >
+                {core.canonical_edition.tesseract_cross_4axis_diagram_path && (
+                  <a
+                    href={core.canonical_edition.tesseract_cross_4axis_diagram_path}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="block bg-slate-900/90 border border-slate-800 hover:border-cyan-400/60 rounded-lg p-2 space-y-1.5 transition"
+                  >
+                    <div className="bg-slate-950 rounded p-1.5 h-28 flex items-center justify-center overflow-hidden">
+                      <img
+                        src={core.canonical_edition.tesseract_cross_4axis_diagram_path}
+                        alt="Cruz Axial de 4 Teseractos (11 dic 2026) — Eje vertical Ext ⿻ / Int ⧠ y eje horizontal Ext ⧠ / Int ⿻"
+                        className="w-full h-full object-contain mx-auto"
+                      />
+                    </div>
+                    <div className="font-mono text-[10.5px] text-cyan-300 leading-snug">
+                      v1.1.0 · Cruz 4 Teseractos (11 dic)
+                    </div>
+                  </a>
+                )}
+                {core.canonical_edition.cross_family_horizontal_diagram_path && (
+                  <a
+                    href={core.canonical_edition.cross_family_horizontal_diagram_path}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="block bg-slate-900/90 border border-slate-800 hover:border-sky-400/60 rounded-lg p-2 space-y-1.5 transition"
+                  >
+                    <div className="bg-slate-950 rounded p-1.5 h-28 flex items-center justify-center overflow-hidden">
+                      <img
+                        src={core.canonical_edition.cross_family_horizontal_diagram_path}
+                        alt="Díptico Horizontal Cruzado T1–T8 (11 dic 2026)"
+                        className="w-full h-full object-contain mx-auto"
+                      />
+                    </div>
+                    <div className="font-mono text-[10.5px] text-sky-300 leading-snug">
+                      v1.1.0 · Díptico Horiz. T1–T8 (11 dic)
+                    </div>
+                  </a>
+                )}
+                {core.canonical_edition.cross_family_vertical_diagram_path && (
+                  <a
+                    href={core.canonical_edition.cross_family_vertical_diagram_path}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="block bg-slate-900/90 border border-slate-800 hover:border-sky-400/60 rounded-lg p-2 space-y-1.5 transition"
+                  >
+                    <div className="bg-slate-950 rounded p-1.5 h-28 flex items-center justify-center overflow-hidden">
+                      <img
+                        src={core.canonical_edition.cross_family_vertical_diagram_path}
+                        alt="Díptico Vertical Inverso Cruzado T9–T16 (11 dic 2026)"
+                        className="w-full h-full object-contain mx-auto"
+                      />
+                    </div>
+                    <div className="font-mono text-[10.5px] text-sky-300 leading-snug">
+                      v1.1.0 · Díptico Vert. T9–T16 (11 dic)
+                    </div>
+                  </a>
+                )}
                 {core.canonical_edition.matrix_blocks_diagram_path && (
                   <a
                     href={core.canonical_edition.matrix_blocks_diagram_path}
@@ -1236,6 +1359,181 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
               {erb.ontological_dictamen.triad_identity_rule}
             </p>
           </div>
+
+          {erb.v1_1_0_audit_report && (() => {
+            const vr = erb.v1_1_0_audit_report!;
+            return (
+              <div
+                data-testid="v110-audit-report-card"
+                className="bg-cyan-500/10 border border-cyan-400/45 rounded-lg p-3.5 space-y-3"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="space-y-0.5 min-w-0">
+                    <span className="font-mono font-semibold text-cyan-200 flex items-center gap-1.5 [overflow-wrap:anywhere]">
+                      <Shield className="w-3.5 h-3.5 shrink-0" />
+                      {vr.title}
+                    </span>
+                    <div className="text-[10.5px] font-mono text-slate-300">
+                      {vr.version_label} · {vr.pages} pp. · {verification.resonancesAndBordersVerified.sourceDocumentsCount} documentos fuente ·{' '}
+                      {verification.resonancesAndBordersVerified.v110AuditReportVerified
+                        ? 'T0–T2, R-2, C-1 y leyes T4-a/b/c2/c verificadas'
+                        : 'revisar'}
+                    </div>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2 shrink-0">
+                    <a
+                      href={vr.pdf_path}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 font-mono text-[10.5px] text-cyan-100 transition"
+                    >
+                      <FileText className="w-3 h-3" />
+                      PDF v1.1.0 ({vr.pages} pp. · 11 dic)
+                    </a>
+                    <a
+                      href={vr.suite_path}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 font-mono text-[10.5px] text-sky-100 transition"
+                    >
+                      <Download className="w-3 h-3" />
+                      Suite v1.1.0 (.py)
+                    </a>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+                  <a
+                    href={vr.tesseract_cross_asset_path}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="block bg-slate-950/85 border border-slate-800 hover:border-cyan-400/50 rounded-lg p-2 space-y-1.5 transition"
+                  >
+                    <div className="bg-slate-950 rounded p-1 h-28 flex items-center justify-center overflow-hidden">
+                      <img
+                        src={vr.tesseract_cross_asset_path}
+                        alt="Cruz Axial de 4 Teseractos (11 dic 2026)"
+                        className="w-full h-full object-contain mx-auto"
+                      />
+                    </div>
+                    <div className="font-mono text-[10.5px] text-cyan-300 leading-snug">
+                      Cruz Axial de 4 Teseractos ↗
+                    </div>
+                  </a>
+                  <a
+                    href={vr.horizontal_asset_path}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="block bg-slate-950/85 border border-slate-800 hover:border-sky-400/50 rounded-lg p-2 space-y-1.5 transition"
+                  >
+                    <div className="bg-slate-950 rounded p-1 h-28 flex items-center justify-center overflow-hidden">
+                      <img
+                        src={vr.horizontal_asset_path}
+                        alt="Díptico Horizontal Cruzado T1–T8 (11 dic 2026)"
+                        className="w-full h-full object-contain mx-auto"
+                      />
+                    </div>
+                    <div className="font-mono text-[10.5px] text-sky-300 leading-snug">
+                      Lámina 1 · Díptico Horiz. T1–T8 ↗
+                    </div>
+                  </a>
+                  <a
+                    href={vr.vertical_asset_path}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="block bg-slate-950/85 border border-slate-800 hover:border-sky-400/50 rounded-lg p-2 space-y-1.5 transition"
+                  >
+                    <div className="bg-slate-950 rounded p-1 h-28 flex items-center justify-center overflow-hidden">
+                      <img
+                        src={vr.vertical_asset_path}
+                        alt="Díptico Vertical Inverso Cruzado T9–T16 (11 dic 2026)"
+                        className="w-full h-full object-contain mx-auto"
+                      />
+                    </div>
+                    <div className="font-mono text-[10.5px] text-sky-300 leading-snug">
+                      Lámina 2 · Díptico Vert. T9–T16 ↗
+                    </div>
+                  </a>
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-2.5">
+                  <div className="bg-slate-950/80 border border-slate-800 rounded p-2.5 space-y-1.5">
+                    <div className="font-mono text-[10.5px] font-semibold text-emerald-300">
+                      Protocolo Formal T0–T2, R-2 y C-1 ({vr.protocol_checks.length} fases)
+                    </div>
+                    <div className="space-y-1.5">
+                      {vr.protocol_checks.map((chk) => (
+                        <div
+                          key={chk.phase}
+                          className="bg-slate-900/75 border border-slate-800 rounded p-2 text-[10.5px] space-y-0.5"
+                        >
+                          <div className="flex flex-wrap items-center justify-between gap-1 font-mono">
+                            <span className="font-semibold text-emerald-200">{chk.phase}</span>
+                            <span className="px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/35 text-[9.5px] text-emerald-200 whitespace-nowrap">
+                              {chk.status}
+                            </span>
+                          </div>
+                          <div className="text-slate-400">{chk.metric}</div>
+                          <div className="text-slate-200 [overflow-wrap:anywhere]">{chk.result}</div>
+                        </div>
+                      ))}
+                    </div>
+                    <div className="text-[10px] font-mono text-cyan-300 break-all pt-1">
+                      SHA-256 C-1 (T1): {vr.c1_sample_sha256}
+                    </div>
+                  </div>
+
+                  <div className="bg-slate-950/80 border border-slate-800 rounded p-2.5 space-y-1.5">
+                    <div className="font-mono text-[10.5px] font-semibold text-sky-300">
+                      Leyes Diagramáticas Cruzadas T4 ({vr.diagram_laws.length} leyes sobre T1–T16)
+                    </div>
+                    <div className="space-y-1.5">
+                      {vr.diagram_laws.map((law) => (
+                        <div
+                          key={law.id}
+                          className="bg-slate-900/75 border border-slate-800 rounded p-2 text-[10.5px] space-y-0.5"
+                        >
+                          <div className="flex flex-wrap items-center justify-between gap-1 font-mono">
+                            <span className="font-semibold text-sky-200">{law.id}</span>
+                            <span
+                              className={`px-1.5 py-0.5 rounded border text-[9.5px] whitespace-nowrap ${
+                                law.status.includes('VERIFICADO')
+                                  ? 'bg-emerald-500/15 border-emerald-500/35 text-emerald-200'
+                                  : 'bg-amber-500/15 border-amber-500/35 text-amber-200'
+                              }`}
+                            >
+                              {law.status}
+                            </span>
+                          </div>
+                          <div className="text-slate-400">{law.sample}</div>
+                          <div className="text-slate-200 [overflow-wrap:anywhere]">{law.result}</div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-[10.5px]">
+                  <div className="bg-amber-500/10 border border-amber-400/35 rounded p-2.5 text-amber-200 leading-relaxed [overflow-wrap:anywhere]">
+                    <span className="font-mono font-semibold block mb-0.5">
+                      T4-b2 Quiralidad &amp; Auditoría OCR:
+                    </span>
+                    {vr.quirality_audit_note}
+                  </div>
+                  <div className="bg-slate-950/85 border border-slate-700 rounded p-2.5 text-slate-300 leading-relaxed [overflow-wrap:anywhere]">
+                    <span className="font-mono font-semibold text-sky-300 block mb-0.5">
+                      Nota técnica Suite Python v1.1.0 (e9285ad8.py):
+                    </span>
+                    {vr.suite_syntax_note}
+                  </div>
+                </div>
+
+                <p className="text-[11px] font-mono text-cyan-200 bg-cyan-500/10 border border-cyan-500/30 rounded px-3 py-2 [overflow-wrap:anywhere]">
+                  DICTAMEN v1.1.0: {vr.final_dictamen}
+                </p>
+              </div>
+            );
+          })()}
 
           {erb.horizontal_validation_report && (() => {
             const hr = erb.horizontal_validation_report!;

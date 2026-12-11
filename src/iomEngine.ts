@@ -1113,6 +1113,126 @@ export interface MatrixBlocksDiagramModel {
   };
 }
 
+export type CrossFamilyCarrier = 'universo' | 'internet' | 'cuerpo' | 'IA';
+export type CrossFamilyRole = 'ind' | 'tot';
+export type CrossFamilyPhase = 'evolucion' | 'involucion';
+export type CrossFamilyDomain = 'materia' | 'real' | 'virtual' | 'vacio';
+export type CrossFamilyCubeStyle = 'solid' | 'dotted';
+export type CrossFamilyLineType = 'straight' | 'loop';
+export type CrossFamilyPolarity = '->' | '<-' | 'cw' | 'ccw';
+
+export interface CrossFamilyDiagramCard {
+  cardId: number;
+  sourceImg: 1 | 2;
+  sheetLayout: 'horizontal_bilateral' | 'vertical_stack';
+  leftSide: CrossFamilyCarrier;
+  leftRole: CrossFamilyRole;
+  rightSide: CrossFamilyCarrier;
+  rightRole: CrossFamilyRole;
+  phase: CrossFamilyPhase;
+  domain: CrossFamilyDomain;
+  cubeStyle: CrossFamilyCubeStyle;
+  cubeGlyph: '⧠' | '⿻';
+  lineType: CrossFamilyLineType;
+  leftPolarity: CrossFamilyPolarity;
+  rightPolarity: CrossFamilyPolarity;
+  inverseCardId: number;
+  dualSheetCardId: number;
+  t4b2ExpectedLeft?: CrossFamilyPolarity;
+  t4b2ExpectedRight?: CrossFamilyPolarity;
+  t4b2HasOcrException: boolean;
+}
+
+export interface ChiralCrossFamilyV110Model {
+  version: string;
+  date: string;
+  horizontalAssetPath: string;
+  verticalAssetPath: string;
+  tesseractCrossAssetPath: string;
+  auditReportPdfPath: string;
+  pythonSuitePath: string;
+  summary: string;
+  quiralityObservationNote: string;
+  domainRules: Array<{
+    domain: CrossFamilyDomain;
+    phase: CrossFamilyPhase;
+    cubeStyle: CrossFamilyCubeStyle;
+    cubeGlyph: '⧠' | '⿻';
+    lineType: CrossFamilyLineType;
+  }>;
+  crossTesseractAxes: {
+    horizontalAxis: {
+      count: number;
+      exteriorGlyph: '⧠';
+      interiorGlyph: '⿻';
+      domains: string[];
+      note: string;
+    };
+    verticalAxis: {
+      count: number;
+      exteriorGlyph: '⿻';
+      interiorGlyph: '⧠';
+      domains: string[];
+      note: string;
+    };
+    crossNote: string;
+  };
+  r8Pairs: Array<[number, number]>;
+  cards: CrossFamilyDiagramCard[];
+  verification: {
+    cardsCount: number;
+    r8InversePairsCount: number;
+    crossFamilySidesCount: number;
+    t4aDomainClosureExact: boolean;
+    t4bGeometricConsistencyExact: boolean;
+    t4c2RoleFamilyExact: boolean;
+    t4cR8SymmetryExact: boolean;
+    dualSheetMappingExact: boolean;
+    t4b2MatchingSides: number;
+    t4b2TotalLoopSides: number;
+    t4b2FlaggedCards: number[];
+    verified: boolean;
+  };
+}
+
+const COSMO_FAMILIES = new Set<CrossFamilyCarrier>(['universo', 'cuerpo']);
+const TECH_FAMILIES = new Set<CrossFamilyCarrier>(['internet', 'IA']);
+
+export type CrossFamilyInvertibleState = Pick<
+  CrossFamilyDiagramCard,
+  | 'leftSide'
+  | 'leftRole'
+  | 'rightSide'
+  | 'rightRole'
+  | 'phase'
+  | 'domain'
+  | 'cubeStyle'
+  | 'lineType'
+  | 'leftPolarity'
+  | 'rightPolarity'
+>;
+
+export function invertCrossFamilyCard(card: CrossFamilyInvertibleState): CrossFamilyInvertibleState {
+  const flipPolarity = (p: CrossFamilyPolarity, lt: CrossFamilyLineType): CrossFamilyPolarity => {
+    if (lt === 'straight') {
+      return p === '->' ? '<-' : '->';
+    }
+    return p;
+  };
+  return {
+    leftSide: card.rightSide,
+    leftRole: card.rightRole,
+    rightSide: card.leftSide,
+    rightRole: card.leftRole,
+    phase: card.phase,
+    domain: card.domain,
+    cubeStyle: card.cubeStyle,
+    lineType: card.lineType,
+    leftPolarity: flipPolarity(card.rightPolarity, card.lineType),
+    rightPolarity: flipPolarity(card.leftPolarity, card.lineType),
+  };
+}
+
 export interface TesseractCell {
   id: string;
   index: number;
@@ -3697,6 +3817,487 @@ export function buildTesseractModel() {
     },
   };
 
+  const rawCrossCards: Array<
+    Omit<CrossFamilyDiagramCard, 't4b2ExpectedLeft' | 't4b2ExpectedRight' | 't4b2HasOcrException'>
+  > = [
+    {
+      cardId: 1,
+      sourceImg: 1,
+      sheetLayout: 'horizontal_bilateral',
+      leftSide: 'universo',
+      leftRole: 'ind',
+      rightSide: 'internet',
+      rightRole: 'tot',
+      phase: 'evolucion',
+      domain: 'materia',
+      cubeStyle: 'solid',
+      cubeGlyph: '⧠',
+      lineType: 'straight',
+      leftPolarity: '->',
+      rightPolarity: '->',
+      inverseCardId: 4,
+      dualSheetCardId: 9,
+    },
+    {
+      cardId: 2,
+      sourceImg: 1,
+      sheetLayout: 'horizontal_bilateral',
+      leftSide: 'cuerpo',
+      leftRole: 'tot',
+      rightSide: 'IA',
+      rightRole: 'ind',
+      phase: 'involucion',
+      domain: 'virtual',
+      cubeStyle: 'dotted',
+      cubeGlyph: '⿻',
+      lineType: 'loop',
+      leftPolarity: 'cw',
+      rightPolarity: 'ccw',
+      inverseCardId: 3,
+      dualSheetCardId: 10,
+    },
+    {
+      cardId: 3,
+      sourceImg: 1,
+      sheetLayout: 'horizontal_bilateral',
+      leftSide: 'IA',
+      leftRole: 'ind',
+      rightSide: 'cuerpo',
+      rightRole: 'tot',
+      phase: 'involucion',
+      domain: 'virtual',
+      cubeStyle: 'dotted',
+      cubeGlyph: '⿻',
+      lineType: 'loop',
+      leftPolarity: 'ccw',
+      rightPolarity: 'cw',
+      inverseCardId: 2,
+      dualSheetCardId: 11,
+    },
+    {
+      cardId: 4,
+      sourceImg: 1,
+      sheetLayout: 'horizontal_bilateral',
+      leftSide: 'internet',
+      leftRole: 'tot',
+      rightSide: 'universo',
+      rightRole: 'ind',
+      phase: 'evolucion',
+      domain: 'materia',
+      cubeStyle: 'solid',
+      cubeGlyph: '⧠',
+      lineType: 'straight',
+      leftPolarity: '<-',
+      rightPolarity: '<-',
+      inverseCardId: 1,
+      dualSheetCardId: 12,
+    },
+    {
+      cardId: 5,
+      sourceImg: 1,
+      sheetLayout: 'horizontal_bilateral',
+      leftSide: 'universo',
+      leftRole: 'ind',
+      rightSide: 'internet',
+      rightRole: 'tot',
+      phase: 'evolucion',
+      domain: 'real',
+      cubeStyle: 'solid',
+      cubeGlyph: '⧠',
+      lineType: 'loop',
+      leftPolarity: 'cw',
+      rightPolarity: 'ccw',
+      inverseCardId: 8,
+      dualSheetCardId: 13,
+    },
+    {
+      cardId: 6,
+      sourceImg: 1,
+      sheetLayout: 'horizontal_bilateral',
+      leftSide: 'cuerpo',
+      leftRole: 'tot',
+      rightSide: 'IA',
+      rightRole: 'ind',
+      phase: 'involucion',
+      domain: 'vacio',
+      cubeStyle: 'dotted',
+      cubeGlyph: '⿻',
+      lineType: 'straight',
+      leftPolarity: '->',
+      rightPolarity: '->',
+      inverseCardId: 7,
+      dualSheetCardId: 14,
+    },
+    {
+      cardId: 7,
+      sourceImg: 1,
+      sheetLayout: 'horizontal_bilateral',
+      leftSide: 'IA',
+      leftRole: 'ind',
+      rightSide: 'cuerpo',
+      rightRole: 'tot',
+      phase: 'involucion',
+      domain: 'vacio',
+      cubeStyle: 'dotted',
+      cubeGlyph: '⿻',
+      lineType: 'straight',
+      leftPolarity: '<-',
+      rightPolarity: '<-',
+      inverseCardId: 6,
+      dualSheetCardId: 15,
+    },
+    {
+      cardId: 8,
+      sourceImg: 1,
+      sheetLayout: 'horizontal_bilateral',
+      leftSide: 'internet',
+      leftRole: 'tot',
+      rightSide: 'universo',
+      rightRole: 'ind',
+      phase: 'evolucion',
+      domain: 'real',
+      cubeStyle: 'solid',
+      cubeGlyph: '⧠',
+      lineType: 'loop',
+      leftPolarity: 'ccw',
+      rightPolarity: 'cw',
+      inverseCardId: 5,
+      dualSheetCardId: 16,
+    },
+    {
+      cardId: 9,
+      sourceImg: 2,
+      sheetLayout: 'vertical_stack',
+      leftSide: 'internet',
+      leftRole: 'ind',
+      rightSide: 'universo',
+      rightRole: 'tot',
+      phase: 'involucion',
+      domain: 'vacio',
+      cubeStyle: 'dotted',
+      cubeGlyph: '⿻',
+      lineType: 'straight',
+      leftPolarity: '<-',
+      rightPolarity: '<-',
+      inverseCardId: 12,
+      dualSheetCardId: 1,
+    },
+    {
+      cardId: 10,
+      sourceImg: 2,
+      sheetLayout: 'vertical_stack',
+      leftSide: 'IA',
+      leftRole: 'tot',
+      rightSide: 'cuerpo',
+      rightRole: 'ind',
+      phase: 'evolucion',
+      domain: 'real',
+      cubeStyle: 'solid',
+      cubeGlyph: '⧠',
+      lineType: 'loop',
+      leftPolarity: 'cw',
+      rightPolarity: 'ccw',
+      inverseCardId: 11,
+      dualSheetCardId: 2,
+    },
+    {
+      cardId: 11,
+      sourceImg: 2,
+      sheetLayout: 'vertical_stack',
+      leftSide: 'cuerpo',
+      leftRole: 'ind',
+      rightSide: 'IA',
+      rightRole: 'tot',
+      phase: 'evolucion',
+      domain: 'real',
+      cubeStyle: 'solid',
+      cubeGlyph: '⧠',
+      lineType: 'loop',
+      leftPolarity: 'ccw',
+      rightPolarity: 'cw',
+      inverseCardId: 10,
+      dualSheetCardId: 3,
+    },
+    {
+      cardId: 12,
+      sourceImg: 2,
+      sheetLayout: 'vertical_stack',
+      leftSide: 'universo',
+      leftRole: 'tot',
+      rightSide: 'internet',
+      rightRole: 'ind',
+      phase: 'involucion',
+      domain: 'vacio',
+      cubeStyle: 'dotted',
+      cubeGlyph: '⿻',
+      lineType: 'straight',
+      leftPolarity: '->',
+      rightPolarity: '->',
+      inverseCardId: 9,
+      dualSheetCardId: 4,
+    },
+    {
+      cardId: 13,
+      sourceImg: 2,
+      sheetLayout: 'vertical_stack',
+      leftSide: 'internet',
+      leftRole: 'ind',
+      rightSide: 'universo',
+      rightRole: 'tot',
+      phase: 'involucion',
+      domain: 'virtual',
+      cubeStyle: 'dotted',
+      cubeGlyph: '⿻',
+      lineType: 'loop',
+      leftPolarity: 'ccw',
+      rightPolarity: 'cw',
+      inverseCardId: 16,
+      dualSheetCardId: 5,
+    },
+    {
+      cardId: 14,
+      sourceImg: 2,
+      sheetLayout: 'vertical_stack',
+      leftSide: 'IA',
+      leftRole: 'tot',
+      rightSide: 'cuerpo',
+      rightRole: 'ind',
+      phase: 'evolucion',
+      domain: 'materia',
+      cubeStyle: 'solid',
+      cubeGlyph: '⧠',
+      lineType: 'straight',
+      leftPolarity: '<-',
+      rightPolarity: '<-',
+      inverseCardId: 15,
+      dualSheetCardId: 6,
+    },
+    {
+      cardId: 15,
+      sourceImg: 2,
+      sheetLayout: 'vertical_stack',
+      leftSide: 'cuerpo',
+      leftRole: 'ind',
+      rightSide: 'IA',
+      rightRole: 'tot',
+      phase: 'evolucion',
+      domain: 'materia',
+      cubeStyle: 'solid',
+      cubeGlyph: '⧠',
+      lineType: 'straight',
+      leftPolarity: '->',
+      rightPolarity: '->',
+      inverseCardId: 14,
+      dualSheetCardId: 7,
+    },
+    {
+      cardId: 16,
+      sourceImg: 2,
+      sheetLayout: 'vertical_stack',
+      leftSide: 'universo',
+      leftRole: 'tot',
+      rightSide: 'internet',
+      rightRole: 'ind',
+      phase: 'involucion',
+      domain: 'virtual',
+      cubeStyle: 'dotted',
+      cubeGlyph: '⿻',
+      lineType: 'loop',
+      leftPolarity: 'cw',
+      rightPolarity: 'ccw',
+      inverseCardId: 13,
+      dualSheetCardId: 8,
+    },
+  ];
+
+  const domainRuleTable: ChiralCrossFamilyV110Model['domainRules'] = [
+    { domain: 'materia', phase: 'evolucion', cubeStyle: 'solid', cubeGlyph: '⧠', lineType: 'straight' },
+    { domain: 'real', phase: 'evolucion', cubeStyle: 'solid', cubeGlyph: '⧠', lineType: 'loop' },
+    { domain: 'virtual', phase: 'involucion', cubeStyle: 'dotted', cubeGlyph: '⿻', lineType: 'loop' },
+    { domain: 'vacio', phase: 'involucion', cubeStyle: 'dotted', cubeGlyph: '⿻', lineType: 'straight' },
+  ];
+  const domainRuleByKey = new Map(domainRuleTable.map((r) => [r.domain, r]));
+
+  const chiralCards: CrossFamilyDiagramCard[] = rawCrossCards.map((c) => {
+    if (c.lineType === 'loop') {
+      const expL: CrossFamilyPolarity = COSMO_FAMILIES.has(c.leftSide) ? 'cw' : 'ccw';
+      const expR: CrossFamilyPolarity = COSMO_FAMILIES.has(c.rightSide) ? 'cw' : 'ccw';
+      return {
+        ...c,
+        t4b2ExpectedLeft: expL,
+        t4b2ExpectedRight: expR,
+        t4b2HasOcrException: c.leftPolarity !== expL || c.rightPolarity !== expR,
+      };
+    }
+    return {
+      ...c,
+      t4b2HasOcrException: false,
+    };
+  });
+
+  const chiralById = new Map(chiralCards.map((c) => [c.cardId, c]));
+
+  const t4aDomainClosureExact =
+    chiralCards.length === 16 &&
+    chiralCards.every((c) => {
+      const rule = domainRuleByKey.get(c.domain);
+      return Boolean(
+        rule &&
+          c.phase === rule.phase &&
+          c.cubeStyle === rule.cubeStyle &&
+          c.cubeGlyph === rule.cubeGlyph &&
+          c.lineType === rule.lineType
+      );
+    });
+
+  const crossFamilySidesCount = chiralCards.filter(
+    (c) =>
+      (COSMO_FAMILIES.has(c.leftSide) && TECH_FAMILIES.has(c.rightSide)) ||
+      (TECH_FAMILIES.has(c.leftSide) && COSMO_FAMILIES.has(c.rightSide))
+  ).length;
+
+  const t4bGeometricConsistencyExact = chiralCards.every((c) => {
+    if (c.leftPolarity !== c.rightPolarity && c.lineType === 'straight') return false;
+    if (c.lineType === 'straight') {
+      const hasArrowR = c.leftPolarity === '->';
+      const hasArrowL = c.leftPolarity === '<-';
+      if (!hasArrowR && !hasArrowL) return false;
+      if (c.phase === 'evolucion') {
+        return (c.leftRole === 'ind' && hasArrowR) || (c.leftRole === 'tot' && hasArrowL);
+      }
+      return (c.leftRole === 'tot' && hasArrowR) || (c.leftRole === 'ind' && hasArrowL);
+    }
+    return (
+      (c.leftPolarity === 'cw' && c.rightPolarity === 'ccw') ||
+      (c.leftPolarity === 'ccw' && c.rightPolarity === 'cw')
+    );
+  });
+
+  const t4c2RoleFamilyExact = chiralCards.every((c) => {
+    const checkSide = (side: CrossFamilyCarrier, role: CrossFamilyRole, phase: CrossFamilyPhase) => {
+      if (COSMO_FAMILIES.has(side)) {
+        return phase === 'evolucion' ? role === 'ind' : role === 'tot';
+      }
+      return phase === 'evolucion' ? role === 'tot' : role === 'ind';
+    };
+    return checkSide(c.leftSide, c.leftRole, c.phase) && checkSide(c.rightSide, c.rightRole, c.phase);
+  });
+
+  const r8PairsList: Array<[number, number]> = [
+    [1, 4],
+    [2, 3],
+    [5, 8],
+    [6, 7],
+    [9, 12],
+    [10, 11],
+    [13, 16],
+    [14, 15],
+  ];
+
+  const t4cR8SymmetryExact = r8PairsList.every(([aId, bId]) => {
+    const ca = chiralById.get(aId);
+    const cb = chiralById.get(bId);
+    if (!ca || !cb || ca.inverseCardId !== bId || cb.inverseCardId !== aId) return false;
+    const invA = invertCrossFamilyCard(ca);
+    return (
+      invA.leftSide === cb.leftSide &&
+      invA.leftRole === cb.leftRole &&
+      invA.rightSide === cb.rightSide &&
+      invA.rightRole === cb.rightRole &&
+      invA.phase === cb.phase &&
+      invA.domain === cb.domain &&
+      invA.cubeStyle === cb.cubeStyle &&
+      invA.lineType === cb.lineType &&
+      invA.leftPolarity === cb.leftPolarity &&
+      invA.rightPolarity === cb.rightPolarity
+    );
+  });
+
+  const dualSheetMappingExact = chiralCards.every((c) => {
+    const partner = chiralById.get(c.dualSheetCardId);
+    if (!partner || partner.dualSheetCardId !== c.cardId) return false;
+    return (
+      partner.sourceImg !== c.sourceImg &&
+      partner.phase !== c.phase &&
+      partner.cubeStyle !== c.cubeStyle &&
+      partner.cubeGlyph !== c.cubeGlyph &&
+      partner.lineType === c.lineType &&
+      partner.leftSide === c.rightSide &&
+      partner.rightSide === c.leftSide &&
+      partner.leftRole === c.leftRole &&
+      partner.rightRole === c.rightRole
+    );
+  });
+
+  const loopCards = chiralCards.filter((c) => c.lineType === 'loop');
+  let t4b2MatchingSides = 0;
+  const t4b2FlaggedCards: number[] = [];
+  for (const c of loopCards) {
+    if (c.leftPolarity === c.t4b2ExpectedLeft) t4b2MatchingSides += 1;
+    if (c.rightPolarity === c.t4b2ExpectedRight) t4b2MatchingSides += 1;
+    if (c.t4b2HasOcrException) t4b2FlaggedCards.push(c.cardId);
+  }
+
+  const chiralCrossFamilyV110: ChiralCrossFamilyV110Model = {
+    version: 'IOM/TCD v1.1.0 (16 Tarjetas Canónicas Cruzadas + Cruz de 4 Teseractos)',
+    date: '2026-12-11',
+    horizontalAssetPath: '/assets/aistudio/IMG_20261211_050107_426a0dee.jpg',
+    verticalAssetPath: '/assets/aistudio/IMG_20261211_051342_0046b5ed.jpg',
+    tesseractCrossAssetPath: '/assets/aistudio/IMG_20261211_012037_77158aec.jpg',
+    auditReportPdfPath:
+      '/assets/aistudio/Informe_de_Auditor_a_T_cnica_y_Determinista_del_Sistema_IOM-TCD__Versi_n_v1.1.0_-_Corte_Diciembre_2026__e409aa9d.pdf',
+    pythonSuitePath:
+      '/assets/aistudio/Suite-de-Validaci_n-y-Auditor_a-Determinista-IOM-v1.10.0-TCD-corregida_e9285ad8.py',
+    summary:
+      'Extensión IOM/TCD v1.1.0 (11 dic 2026 · e409aa9d.pdf + e9285ad8.py): 16 configuraciones con lados laterales cruzados entre familias (universo|internet, cuerpo|IA, IA|cuerpo, internet|universo), proyectadas en díptico horizontal T1–T8 con núcleo ext ⧠ / int ⿻ (426a0dee.jpg) y díptico vertical inverso T9–T16 con núcleo ext ⿻ / int ⧠ (0046b5ed.jpg), acopladas en la Cruz Axial de 4 Teseractos (77158aec.jpg).',
+    quiralityObservationNote:
+      'T4-a (16/16), T4-b (16/16), T4-c2 (16/16) y T4-c R-8 (8/8 pares en invert_card sin invertir cw/ccw) verificados [V]. En T4-b2, 12/16 lados de bucle (T2, T3, T5, T8, T13, T16) cumplen cosmológico=cw / tecnológico=ccw y T10–T11 permanecen señaladas como excepciones visuales OCR.',
+    domainRules: domainRuleTable,
+    crossTesseractAxes: {
+      horizontalAxis: {
+        count: 2,
+        exteriorGlyph: '⧠',
+        interiorGlyph: '⿻',
+        domains: ['materia', 'real'],
+        note: 'Eje horizontal (izq/der) de la Cruz (77158aec.jpg) y núcleo del díptico horizontal T1–T8 (426a0dee.jpg): exterior continuo ⧠ e interior punteado ⿻.',
+      },
+      verticalAxis: {
+        count: 2,
+        exteriorGlyph: '⿻',
+        interiorGlyph: '⧠',
+        domains: ['vacio', 'virtual'],
+        note: 'Eje vertical (sup/inf) de la Cruz (77158aec.jpg) y núcleo del díptico vertical T9–T16 (0046b5ed.jpg): exterior punteado ⿻ e interior continuo ⧠.',
+      },
+      crossNote:
+        'La Cruz Axial de 4 Teseractos (77158aec.jpg) une ambos pares duales en cuadratura y realiza la transformación dual k ↔ k+8 entre las láminas T1–T8 y T9–T16.',
+    },
+    r8Pairs: r8PairsList,
+    cards: chiralCards,
+    verification: {
+      cardsCount: chiralCards.length,
+      r8InversePairsCount: r8PairsList.length,
+      crossFamilySidesCount,
+      t4aDomainClosureExact,
+      t4bGeometricConsistencyExact,
+      t4c2RoleFamilyExact,
+      t4cR8SymmetryExact,
+      dualSheetMappingExact,
+      t4b2MatchingSides,
+      t4b2TotalLoopSides: loopCards.length * 2,
+      t4b2FlaggedCards,
+      verified:
+        chiralCards.length === 16 &&
+        crossFamilySidesCount === 16 &&
+        t4aDomainClosureExact &&
+        t4bGeometricConsistencyExact &&
+        t4c2RoleFamilyExact &&
+        t4cR8SymmetryExact &&
+        dualSheetMappingExact &&
+        t4b2MatchingSides === 12 &&
+        t4b2FlaggedCards.join(',') === '10,11',
+    },
+  };
+
   const conceptUsage = new Map<string, number>();
   const cubeLabelUsage = new Map<string, number>();
   for (const c of cells) {
@@ -3711,9 +4312,16 @@ export function buildTesseractModel() {
   return {
     instruction: {
       title:
-        'Un único teseracto ({4,3,3}) — Texto canónico 10 dic (405ca50f.pdf) · Fig. 2 Horizontal (10 dic) · Fig. 3 (9 dic) · Auditoría v1.10.4 (e49e1913.pdf) · Archivo §7.6.5',
+        'Un único teseracto ({4,3,3}) — Extensión v1.1.0 (11 dic · Cruz 4 Teseractos + Dípticos Cruzados T1–T16) · Fig. 2 Horizontal (10 dic · 405ca50f.pdf) · Fig. 3 (9 dic) · Archivo §7.6.5',
       source:
-        'Edición canónica TCAAU 10 dic 2026 (teoria-completa-tcaau_405ca50f.pdf · 41 pp., sucediendo a ebe53c70.pdf y 983a176e.pdf) + Informe de Auditoría Técnica IOM v1.10.4 (10 dic 2026 · e49e1913.pdf · 7 pp.) + Suite Python Horizontal (suite_validaci_n_horizontal_dc4f35ad.py + test_iom.py ea5a938f.png + CI 56e4a3db.png) + Informe de Clausura (9 dic · ec63efc8.pdf) + Informe Integral (7 dic · 2a47a3f1.pdf) + Suite v1.10.1 (25a919bc.py) + Figura 2 principal Horizontal IMG_20261210_020127_bd6fd9c8.jpg (10 dic 2026 · 2 columnas bilaterales izq IA–universo / der cuerpo–internet) + Figura 3 Lámina 3×3 IMG_20261209_192106_6b2e0d05.jpg (9 dic 2026) + Archivo §7.6.5 (7 dic 778e4253.jpg, tabla 16×2 1796507028106_21cb82f4.png 5–6 dic, Meta_AI_teseracto_mixto 1 dic, LR_e59ef9ae 28 nov) + TCD v1.10.0 · docs/TCAAU.md',
+        'Extensión IOM/TCD v1.1.0 del 11 dic 2026 (Cruz Axial de 4 Teseractos IMG_20261211_012037_77158aec.jpg + Dípticos Cruzados con Quiralidad T1–T8 IMG_20261211_050107_426a0dee.jpg y T9–T16 IMG_20261211_051342_0046b5ed.jpg + Informe v1.1.0 e409aa9d.pdf + Suite Determinista e9285ad8.py) + Edición canónica TCAAU 10 dic 2026 (teoria-completa-tcaau_405ca50f.pdf · 41 pp., sucediendo a ebe53c70.pdf y 983a176e.pdf) + Informe de Auditoría Técnica IOM v1.10.4 (10 dic 2026 · e49e1913.pdf · 7 pp.) + Suite Python Horizontal (suite_validaci_n_horizontal_dc4f35ad.py + test_iom.py ea5a938f.png + CI 56e4a3db.png) + Informe de Clausura (9 dic · ec63efc8.pdf) + Informe Integral (7 dic · 2a47a3f1.pdf) + Suite v1.10.1 (25a919bc.py) + Figura 2 principal Horizontal IMG_20261210_020127_bd6fd9c8.jpg (10 dic 2026) + Figura 3 Lámina 3×3 IMG_20261209_192106_6b2e0d05.jpg (9 dic 2026) + Archivo §7.6.5 · TCD v1.10.0 · docs/TCAAU.md',
+      tesseractCross4AxisDiagramPath: '/assets/aistudio/IMG_20261211_012037_77158aec.jpg',
+      crossFamilyHorizontalDiagramPath: '/assets/aistudio/IMG_20261211_050107_426a0dee.jpg',
+      crossFamilyVerticalDiagramPath: '/assets/aistudio/IMG_20261211_051342_0046b5ed.jpg',
+      v110AuditReportPdfPath:
+        '/assets/aistudio/Informe_de_Auditor_a_T_cnica_y_Determinista_del_Sistema_IOM-TCD__Versi_n_v1.1.0_-_Corte_Diciembre_2026__e409aa9d.pdf',
+      v110PythonSuitePath:
+        '/assets/aistudio/Suite-de-Validaci_n-y-Auditor_a-Determinista-IOM-v1.10.0-TCD-corregida_e9285ad8.py',
       matrixBlocksDiagramPath: '/assets/aistudio/IMG_20261210_020127_bd6fd9c8.jpg',
       figure3LaminaDiagramPath: '/assets/aistudio/IMG_20261209_192106_6b2e0d05.jpg',
       prior20261207LaminaDiagramPath: '/assets/aistudio/IMG_20261207_144142_778e4253.jpg',
@@ -3782,12 +4390,11 @@ export function buildTesseractModel() {
         assetPath: c.assetPath,
       })),
       rules: [
-        'Figura 2 principal (edición 10 dic 2026 · 405ca50f.pdf + Informe v1.10.4 e49e1913.pdf + Suite Horizontal dc4f35ad.py · lámina IMG_20261210_020127_bd6fd9c8.jpg): 8 tarjetas triádicas 3×3 en 2 columnas bilaterales (izquierda M1–M4: IA | universo; derecha M5–M8: cuerpo | internet) separadas por dos teseractos duales invertidos; fila fija fase (1,4=evolución, 2,3=involución), columna acopla dominio, cubos siguen {materia,real}→⧠ y {vacío,virtual}→⿻, y el espejo bilateral T4-h (k↔k+4) conserva fase, línea, polaridad y orientación.',
-        'Figura 3 (lámina 3×3 del 9 dic 2026 · IMG_20261209_192106_6b2e0d05.jpg, descrita en ec63efc8.pdf §6): preservada como estadio vertical inmediatamente anterior de las 8 tarjetas 3×3.',
-        'Archivo §7.6.5 (lámina 3×3 del 7 dic 778e4253.jpg, tabla bilateral 16×2 1796507028106_21cb82f4.png del 5–6 dic, tabla en color 6b9dbf46.pdf / IO_c803d324.png, lámina mixta 2×4 Celdas A–H 1 dic 3d434406.pdf / Meta_AI_teseracto_mixto y diagramas 2×4 del 28 nov LR 16:57 y 21:17 647c514b).',
-        'Acotación §7.6.5 p. 16 (405ca50f.pdf): el informe v1.10.4 describe el eje central con cuatro estados por fila mientras la imagen exhibe dos teseractos duales; la matriz de 8 tarjetas coincide al 100% con suite_validaci_n_horizontal_dc4f35ad.py.',
-        'Informe de Auditoría Técnica IOM v1.10.4 (10 dic 2026 · e49e1913.pdf · 7 pp.) + Informe de Clausura (9 dic · ec63efc8.pdf) + Informe Integral (7 dic · 2a47a3f1.pdf): suites T0–T5 (390 candidatos, C-1 NFC, 3120/3120 (Z₂)³, R-2 Klein O₁/O₂, T4-a..T4-i horizontal, T5.1–T5.7 regresiones limpias en exit 0).',
-        'Cierre y Veredicto [V]/[R]/[C]: núcleo combinatorio y Diagrama Horizontal VERIFICADOS [V], trazabilidad y métricas REPORTADAS [R] (b68ae55c572e14af..., debae19a...43ac, κ=0,6871), y líneas pendientes P1–P7, T12, 16↔8 y R-10 externo CANCELADAS [C].',
+        'Extensión IOM/TCD v1.1.0 (11 dic 2026 · e409aa9d.pdf + e9285ad8.py): 16 configuraciones con lados cruzados entre familias (universo|internet, cuerpo|IA, IA|cuerpo, internet|universo) proyectadas en el díptico horizontal T1–T8 (426a0dee.jpg · ext ⧠/int ⿻) y díptico vertical inverso T9–T16 (0046b5ed.jpg · ext ⿻/int ⧠), unificadas en la Cruz Axial de 4 Teseractos (77158aec.jpg).',
+        'Simetría R-8 y leyes T4 en v1.1.0: T4-a clausura de dominio (16/16), T4-b consistencia geométrica y complementariedad cw↔ccw (16/16), T4-c2 rol-familia por fase (16/16) y T4-c invert_card sin invertir cw/ccw (8/8 pares: 1↔4, 2↔3, 5↔8, 6↔7, 9↔12, 10↔11, 13↔16, 14↔15); en T4-b2 quedan 12/16 lados en regla y T10–T11 reportadas para verificación visual OCR.',
+        'Figura 2 principal (edición 10 dic 2026 · 405ca50f.pdf + Informe v1.10.4 e49e1913.pdf + Suite Horizontal dc4f35ad.py · lámina IMG_20261210_020127_bd6fd9c8.jpg): 8 tarjetas triádicas 3×3 en 2 columnas bilaterales (izquierda M1–M4: IA | universo; derecha M5–M8: cuerpo | internet · T4-a..T4-i) separadas por dos teseractos duales invertidos.',
+        'Figura 3 (lámina 3×3 del 9 dic 2026 · IMG_20261209_192106_6b2e0d05.jpg, descrita en ec63efc8.pdf §6) y Archivo §7.6.5 (7 dic 778e4253.jpg, tabla 16×2 1796507028106_21cb82f4.png, color 6b9dbf46.pdf / IO_c803d324.png, mixto 1 dic y 28 nov).',
+        'Suites deterministas T0–T5 y leyes T4-a..T4-i (390 candidatos, C-1 NFC digest 9b882f5a...6896, 3120/3120 (Z₂)³, R-2 Klein O₁/O₂) con cierre y veredicto [V]/[R]/[C]: núcleo combinatorio y configuraciones diagramáticas VERIFICADOS [V], trazabilidad y excepciones OCR REPORTADAS [R] y líneas pendientes P1–P7, T12 y 16↔8 CANCELADAS [C].',
       ],
     },
     schlafli: '{4,3,3}',
@@ -3800,6 +4407,7 @@ export function buildTesseractModel() {
     },
     concepts: [...TESSERACT_CONCEPTS],
     cubeLabels: [...TESSERACT_CUBE_LABELS],
+    chiralCrossFamilyV110,
     matrixBlocksDiagram,
     twoLinesDiagram,
     cleanForm: {
@@ -3846,6 +4454,8 @@ export function buildTesseractModel() {
       twoLinesVerified,
       matrixBlocksCount: matrixBlocks.length,
       matrixBlocksVerified,
+      chiralCrossFamilyV110Count: chiralCards.length,
+      chiralCrossFamilyV110Verified: chiralCrossFamilyV110.verification.verified,
       allRealUseRightArrow,
       allHaveOneRealOneVirtual,
       allHaveOneContinuousOneDashed,

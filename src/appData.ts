@@ -64,10 +64,15 @@ export async function resolveFilePresence(): Promise<TcaauCoreFilePresence> {
     technicalAuditReportPdf,
     clausuraAuditReportPdf,
     v1104AuditReportPdf,
+    v110AuditReportPdf,
     pythonAuditSuite,
     horizontalPythonSuite,
+    v110PythonSuite,
     horizontalTestNoteImage,
     horizontalCiNoteImage,
+    crossFamilyHorizontalDiagram,
+    crossFamilyVerticalDiagram,
+    tesseractCross4AxisDiagram,
     tcdAuditedSource,
     priorTcdAuditedSource,
     canonicalDiagramBilateral,
@@ -111,11 +116,20 @@ export async function resolveFilePresence(): Promise<TcaauCoreFilePresence> {
       '/assets/aistudio/INFORME_DE_AUDITOR_A_T_CNICA-_VALIDACI_N_DETERMINISTA_Y_EVALUACI_N_DE_INVARIANTES_DEL_SISTEMA_IOM_v1.10.4_e49e1913.pdf'
     ),
     assetExists(
+      '/assets/aistudio/Informe_de_Auditor_a_T_cnica_y_Determinista_del_Sistema_IOM-TCD__Versi_n_v1.1.0_-_Corte_Diciembre_2026__e409aa9d.pdf'
+    ),
+    assetExists(
       '/assets/aistudio/Suite-de-Validaci_n-y-Auditor_a-Determinista-IOM-v1.10.0-TCD-corregida_25a919bc.py'
     ),
     assetExists('/assets/aistudio/suite_validaci_n_horizontal_dc4f35ad.py'),
+    assetExists(
+      '/assets/aistudio/Suite-de-Validaci_n-y-Auditor_a-Determinista-IOM-v1.10.0-TCD-corregida_e9285ad8.py'
+    ),
     assetExists('/assets/aistudio/note_1210_024826362_ea5a938f.png'),
     assetExists('/assets/aistudio/note_1210_024443934_56e4a3db.png'),
+    assetExists('/assets/aistudio/IMG_20261211_050107_426a0dee.jpg'),
+    assetExists('/assets/aistudio/IMG_20261211_051342_0046b5ed.jpg'),
+    assetExists('/assets/aistudio/IMG_20261211_012037_77158aec.jpg'),
     assetExists('/assets/aistudio/TCD_533bc746.txt'),
     assetExists('/assets/aistudio/Paste_December_02__2026_-_4_54PM_5d874758'),
     assetExists('/assets/aistudio/1796507028106_21cb82f4.png'),
@@ -141,10 +155,15 @@ export async function resolveFilePresence(): Promise<TcaauCoreFilePresence> {
     technicalAuditReportPdf,
     clausuraAuditReportPdf,
     v1104AuditReportPdf,
+    v110AuditReportPdf,
     pythonAuditSuite,
     horizontalPythonSuite,
+    v110PythonSuite,
     horizontalTestNoteImage,
     horizontalCiNoteImage,
+    crossFamilyHorizontalDiagram,
+    crossFamilyVerticalDiagram,
+    tesseractCross4AxisDiagram,
     tcdAuditedSource,
     priorTcdAuditedSource,
     matrixBlocksDiagram,
@@ -153,6 +172,9 @@ export async function resolveFilePresence(): Promise<TcaauCoreFilePresence> {
     canonicalDiagram:
       canonicalDiagramBilateral &&
       matrixBlocksDiagram &&
+      crossFamilyHorizontalDiagram &&
+      crossFamilyVerticalDiagram &&
+      tesseractCross4AxisDiagram &&
       figure3LaminaDiagram &&
       prior20261207LaminaDiagram &&
       horizontalTestNoteImage &&

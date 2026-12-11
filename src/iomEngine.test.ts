@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildTesseractModel, evaluatePairRule } from './iomEngine';
+import { buildTesseractModel, evaluatePairRule, invertCrossFamilyCard } from './iomEngine';
 
 test('buildTesseractModel enforces canonical 8-tesseract specification and invariants', () => {
   const model = buildTesseractModel();
@@ -740,6 +740,80 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
     ['cuerpo', '⿻', 'internet'],
     ['totalidad', 'evolución', 'individualidad'],
   ]);
+
+  // Verify IOM/TCD v1.1.0 (Dec 11, 2026): 16 cross-family cards, 4-tesseract cross, R-8 & T4 laws
+  assert.equal(
+    model.instruction.tesseractCross4AxisDiagramPath,
+    '/assets/aistudio/IMG_20261211_012037_77158aec.jpg'
+  );
+  assert.equal(
+    model.instruction.crossFamilyHorizontalDiagramPath,
+    '/assets/aistudio/IMG_20261211_050107_426a0dee.jpg'
+  );
+  assert.equal(
+    model.instruction.crossFamilyVerticalDiagramPath,
+    '/assets/aistudio/IMG_20261211_051342_0046b5ed.jpg'
+  );
+  assert.equal(
+    model.instruction.v110AuditReportPdfPath,
+    '/assets/aistudio/Informe_de_Auditor_a_T_cnica_y_Determinista_del_Sistema_IOM-TCD__Versi_n_v1.1.0_-_Corte_Diciembre_2026__e409aa9d.pdf'
+  );
+  assert.equal(
+    model.instruction.v110PythonSuitePath,
+    '/assets/aistudio/Suite-de-Validaci_n-y-Auditor_a-Determinista-IOM-v1.10.0-TCD-corregida_e9285ad8.py'
+  );
+  assert.equal(model.verification.chiralCrossFamilyV110Count, 16);
+  assert.equal(model.verification.chiralCrossFamilyV110Verified, true);
+
+  const chiral = model.chiralCrossFamilyV110;
+  assert.equal(chiral.date, '2026-12-11');
+  assert.equal(chiral.cards.length, 16);
+  assert.equal(chiral.domainRules.length, 4);
+  assert.equal(chiral.r8Pairs.length, 8);
+  assert.equal(chiral.crossTesseractAxes.horizontalAxis.exteriorGlyph, '⧠');
+  assert.equal(chiral.crossTesseractAxes.horizontalAxis.interiorGlyph, '⿻');
+  assert.equal(chiral.crossTesseractAxes.verticalAxis.exteriorGlyph, '⿻');
+  assert.equal(chiral.crossTesseractAxes.verticalAxis.interiorGlyph, '⧠');
+  assert.equal(chiral.verification.cardsCount, 16);
+  assert.equal(chiral.verification.r8InversePairsCount, 8);
+  assert.equal(chiral.verification.crossFamilySidesCount, 16);
+  assert.equal(chiral.verification.t4aDomainClosureExact, true);
+  assert.equal(chiral.verification.t4bGeometricConsistencyExact, true);
+  assert.equal(chiral.verification.t4c2RoleFamilyExact, true);
+  assert.equal(chiral.verification.t4cR8SymmetryExact, true);
+  assert.equal(chiral.verification.dualSheetMappingExact, true);
+  assert.equal(chiral.verification.t4b2MatchingSides, 12);
+  assert.equal(chiral.verification.t4b2TotalLoopSides, 16);
+  assert.deepEqual(chiral.verification.t4b2FlaggedCards, [10, 11]);
+  assert.equal(chiral.verification.verified, true);
+
+  const chiralById = new Map(chiral.cards.map((c) => [c.cardId, c]));
+  for (const card of chiral.cards) {
+    const inverted = invertCrossFamilyCard(card);
+    const partner = chiralById.get(card.inverseCardId);
+    assert.ok(partner, `Missing R-8 inverse partner for T${card.cardId}`);
+    assert.equal(inverted.leftSide, partner.leftSide);
+    assert.equal(inverted.leftRole, partner.leftRole);
+    assert.equal(inverted.rightSide, partner.rightSide);
+    assert.equal(inverted.rightRole, partner.rightRole);
+    assert.equal(inverted.leftPolarity, partner.leftPolarity);
+    assert.equal(inverted.rightPolarity, partner.rightPolarity);
+    assert.equal(inverted.phase, partner.phase);
+    assert.equal(inverted.domain, partner.domain);
+
+    const dual = chiralById.get(card.dualSheetCardId);
+    assert.ok(dual, `Missing dual sheet partner for T${card.cardId}`);
+    assert.equal(dual.dualSheetCardId, card.cardId);
+    assert.notEqual(dual.sourceImg, card.sourceImg);
+    assert.notEqual(dual.cubeStyle, card.cubeStyle);
+
+    // Double R-8 application returns original card
+    const roundTrip = invertCrossFamilyCard(inverted);
+    assert.equal(roundTrip.leftSide, card.leftSide);
+    assert.equal(roundTrip.rightSide, card.rightSide);
+    assert.equal(roundTrip.leftPolarity, card.leftPolarity);
+    assert.equal(roundTrip.rightPolarity, card.rightPolarity);
+  }
 });
 
 test('evaluatePairRule derives expected mirrorOf, creates, and none relations', () => {
