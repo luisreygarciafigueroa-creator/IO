@@ -58,6 +58,54 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          {core.canonical_edition.v1_1_0_exclusive_audit_report_pdf_path && (
+            <a
+              href={core.canonical_edition.v1_1_0_exclusive_audit_report_pdf_path}
+              target="_blank"
+              rel="noreferrer"
+              title="Informe de Auditoría Determinista v1.1.0 (12 dic 2026 · e70c94af.pdf · 7 pp. · Referencia Canónica Exclusiva 16 Tarjetas · Exit Code 0 · 0 discrepancias)"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/60 text-emerald-100 text-xs font-semibold transition"
+            >
+              <FileText className="w-3.5 h-3.5" />
+              Auditoría Determinista v1.1.0 (PDF · 12 dic)
+            </a>
+          )}
+          {core.canonical_edition.v1_1_0_exclusive_python_suite_path && (
+            <a
+              href={core.canonical_edition.v1_1_0_exclusive_python_suite_path}
+              target="_blank"
+              rel="noreferrer"
+              title="Suite de Validación y Auditoría Determinista 16 Tarjetas v1.1.0 (12 dic 2026 · suite_validaci_n_d917b1d7.py · 223 líneas · Exit Code 0)"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/45 text-emerald-100 text-xs font-medium transition"
+            >
+              <Download className="w-3.5 h-3.5" />
+              Suite 16 Tarjetas v1.1.0 (.py)
+            </a>
+          )}
+          {core.canonical_edition.exclusive_vertical_diagram_path && (
+            <a
+              href={core.canonical_edition.exclusive_vertical_diagram_path}
+              target="_blank"
+              rel="noreferrer"
+              title="Imagen 1 · Columna Vertical Exclusiva 1–8 (12 dic 2026 · dfb68466.jpg · Ext ⿻ / Int ⧠)"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-teal-500/15 hover:bg-teal-500/25 border border-teal-400/45 text-teal-100 text-xs font-medium transition"
+            >
+              <Layers className="w-3.5 h-3.5" />
+              Lámina 1 Vertical 1–8 (12 dic)
+            </a>
+          )}
+          {core.canonical_edition.exclusive_horizontal_diagram_path && (
+            <a
+              href={core.canonical_edition.exclusive_horizontal_diagram_path}
+              target="_blank"
+              rel="noreferrer"
+              title="Imagen 2 · Cuadrícula Izq/Der Exclusiva 9–16 (12 dic 2026 · f70e29e0.jpg · Ext ⧠ / Int ⿻)"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-teal-500/15 hover:bg-teal-500/25 border border-teal-400/45 text-teal-100 text-xs font-medium transition"
+            >
+              <Layers className="w-3.5 h-3.5" />
+              Lámina 2 Cuadrícula 9–16 (12 dic)
+            </a>
+          )}
           {core.canonical_edition.updated_canonical_pdf_path && (
             <a
               href={core.canonical_edition.updated_canonical_pdf_path}
@@ -67,7 +115,19 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/60 text-amber-100 text-xs font-semibold transition"
             >
               <FileText className="w-3.5 h-3.5" />
-              Texto canónico TCAAU (PDF · 10 dic)
+              Texto canónico TCAAU v1.1.0 (PDF · 11 dic)
+            </a>
+          )}
+          {core.canonical_edition.prior_dec10_canonical_pdf_path && (
+            <a
+              href={core.canonical_edition.prior_dec10_canonical_pdf_path}
+              target="_blank"
+              rel="noreferrer"
+              title="Edición previa del 10 de diciembre de 2026 (405ca50f.pdf · 41 pp., Fig. 2 Horizontal bd6fd9c8.jpg archivada en §7.6.5 p. 16)"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-amber-400/30 text-amber-200 text-xs font-mono transition"
+            >
+              <FileText className="w-3.5 h-3.5" />
+              Edición 10 dic (405ca50f)
             </a>
           )}
           {core.canonical_edition.v1_1_0_audit_report_pdf_path && (
@@ -304,11 +364,11 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
               href={core.canonical_edition.tesseract_cross_4axis_diagram_path}
               target="_blank"
               rel="noreferrer"
-              title="Cruz Axial de 4 Teseractos (11 dic 2026): Eje vertical Ext ⿻ / Int ⧠ y eje horizontal Ext ⧠ / Int ⿻"
+              title="Cruz de 4 Teseractos (16e7caed.pdf p. 13 · 11 dic 2026): Eje vertical Ext ⿻ / Int ⧠ y eje horizontal Ext ⧠ / Int ⿻"
               className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/50 text-cyan-200 text-xs font-medium transition"
             >
               <Layers className="w-3.5 h-3.5" />
-              Cruz 4 Teseractos (11 dic)
+              Cruz 4 Teseractos p. 13 (11 dic)
             </a>
           )}
           {core.canonical_edition.cross_family_horizontal_diagram_path && (
@@ -316,11 +376,11 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
               href={core.canonical_edition.cross_family_horizontal_diagram_path}
               target="_blank"
               rel="noreferrer"
-              title="Díptico Horizontal Cruzado T1–T8 (11 dic 2026 · familias cruzadas y par horizontal Ext ⧠ / Int ⿻)"
+              title="Figura 2 · Diagrama Canónico v1.1.0 Horizontal T1–T8 (16e7caed.pdf · 11 dic 2026 · familias cruzadas y par horizontal Ext ⧠ / Int ⿻)"
               className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/40 text-sky-200 text-xs font-medium transition"
             >
               <Layers className="w-3.5 h-3.5" />
-              Díptico Horiz. T1–T8 (11 dic)
+              Fig. 2 · Horiz. v1.1.0 T1–T8 (11 dic)
             </a>
           )}
           {core.canonical_edition.cross_family_vertical_diagram_path && (
@@ -328,11 +388,11 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
               href={core.canonical_edition.cross_family_vertical_diagram_path}
               target="_blank"
               rel="noreferrer"
-              title="Díptico Vertical Inverso Cruzado T9–T16 (11 dic 2026 · familias cruzadas y par vertical Ext ⿻ / Int ⧠)"
+              title="Figura 3 · Disposición Vertical v1.1.0 T9–T16 (16e7caed.pdf · 11 dic 2026 · familias cruzadas y par vertical Ext ⿻ / Int ⧠)"
               className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/40 text-sky-200 text-xs font-medium transition"
             >
               <Layers className="w-3.5 h-3.5" />
-              Díptico Vert. T9–T16 (11 dic)
+              Fig. 3 · Vert. v1.1.0 T9–T16 (11 dic)
             </a>
           )}
           {core.canonical_edition.matrix_blocks_diagram_path && (
@@ -340,11 +400,11 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
               href={core.canonical_edition.matrix_blocks_diagram_path}
               target="_blank"
               rel="noreferrer"
-              title="Figura 2 principal (10 dic 2026): Diagrama Canónico Horizontal en 2 columnas bilaterales (izq IA–universo / der cuerpo–internet) con eje central de dos teseractos"
+              title="Archivo §7.6.5 (ex-Fig. 2 en 405ca50f.pdf · 10 dic 2026): Diagrama Canónico Horizontal en 2 columnas bilaterales (izq IA–universo / der cuerpo–internet)"
               className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-violet-500/15 hover:bg-violet-500/25 border border-violet-400/40 text-violet-200 text-xs font-medium transition"
             >
               <Layers className="w-3.5 h-3.5" />
-              Fig. 2 · Horizontal (10 dic)
+              §7.6.5 · Horizontal (10 dic)
             </a>
           )}
           {core.canonical_edition.figure_3_lamina_diagram_path && (
@@ -352,11 +412,11 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
               href={core.canonical_edition.figure_3_lamina_diagram_path}
               target="_blank"
               rel="noreferrer"
-              title="Figura 3 (9 dic 2026): Lámina 3×3 vertical previa"
+              title="Archivo §7.6.5 (9 dic 2026 · ex-Fig. 3 en 405ca50f.pdf): Lámina 3×3 vertical previa"
               className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-violet-400/30 text-violet-300 text-xs font-medium transition"
             >
               <Layers className="w-3.5 h-3.5" />
-              Fig. 3 · 3×3 (9 dic)
+              §7.6.5 · 3×3 (9 dic)
             </a>
           )}
           {core.canonical_edition.prior_20261207_lamina_diagram_path && (
@@ -413,19 +473,21 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
           </div>
         </div>
         <div className="bg-slate-950/70 border border-slate-800 rounded-lg p-2.5">
-          <div className="text-[11px] text-slate-400">Extensión v1.1.0 · Fig. 2 Horizontal &amp; §7.6.5</div>
+          <div className="text-[11px] text-slate-400">Edición v1.1.0 (12 dic) · Exclusiva &amp; §7.6.5</div>
           <div className="font-mono text-amber-300 font-semibold mt-0.5">
-            {verification.chiralCrossFamilyV110Verified.cardsCount} cruzadas ·{' '}
+            {verification.exclusive16CardsV110Verified.cardsCount} exclusivas ·{' '}
             {verification.matrixBlocksDiagramVerified.blocksCount} horiz. ·{' '}
             {verification.twoLinesDiagramVerified.cellsCount} filas
           </div>
           <div className="text-[10.5px] text-slate-500">
             {verification.valid &&
             verification.protocolT0T4.allPassed &&
+            verification.exclusive16CardsV110Verified.verified &&
             verification.chiralCrossFamilyV110Verified.verified &&
             verification.matrixBlocksDiagramVerified.verified &&
+            verification.resonancesAndBordersVerified.v110ExclusiveAuditReportVerified &&
             verification.resonancesAndBordersVerified.v110AuditReportVerified
-              ? `Cruz 4 Teseractos · R-8 (8/8) · ${verification.resonancesAndBordersVerified.sourceDocumentsCount} fuentes`
+              ? `Exit ${verification.exclusive16CardsV110Verified.exitCode} · R-8 (8/8) · ${verification.resonancesAndBordersVerified.sourceDocumentsCount} fuentes`
               : 'revisar'}
           </div>
         </div>
@@ -650,7 +712,7 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="font-semibold text-white flex items-center gap-1.5">
                   <Compass className="w-3.5 h-3.5 text-amber-400" />
-                  Fig. 2 Horizontal (10 dic), Fig. 3 (9 dic), Archivo §7.6.5 y §7.7
+                  Fig. 2–3 v1.1.0 (11 dic), Archivo §7.6.5 (10/9/7 dic) y §7.7
                 </div>
                 <div className="flex flex-wrap items-center gap-2 text-[10.5px] font-mono">
                   {core.canonical_edition.matrix_blocks_diagram_path && (
@@ -660,7 +722,7 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                       rel="noreferrer"
                       className="text-violet-300 hover:underline"
                     >
-                      Fig. 2 · Horizontal (10 dic)
+                      §7.6.5 · Horizontal (10 dic)
                     </a>
                   )}
                   {core.canonical_edition.figure_3_lamina_diagram_path && (
@@ -670,7 +732,7 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                       rel="noreferrer"
                       className="text-indigo-300 hover:underline"
                     >
-                      Fig. 3 · 3×3 (9 dic)
+                      §7.6.5 · 3×3 (9 dic)
                     </a>
                   )}
                   {core.canonical_edition.prior_20261207_lamina_diagram_path && (
@@ -755,12 +817,12 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                     : 'revisar'}
                 </span>
                 <span className="px-2 py-0.5 rounded bg-violet-500/15 border border-violet-500/30 text-violet-200">
-                  Horizontal (10 dic) · {verification.matrixBlocksDiagramVerified.blocksCount} tarjetas · {verification.matrixBlocksDiagramVerified.solidBlocksCount}⧠/{verification.matrixBlocksDiagramVerified.dottedBlocksCount}⿻ · torsor (Z₂)³ · Mictlán{' '}
+                  §7.6.5 Horiz. (10 dic) · {verification.matrixBlocksDiagramVerified.blocksCount} tarjetas · {verification.matrixBlocksDiagramVerified.solidBlocksCount}⧠/{verification.matrixBlocksDiagramVerified.dottedBlocksCount}⿻ · torsor (Z₂)³ · Mictlán{' '}
                   {verification.matrixBlocksDiagramVerified.mictlanAbsent ? 'ausente' : 'presente'}:{' '}
                   {verification.matrixBlocksDiagramVerified.verified ? 'verificado' : 'revisar'}
                 </span>
                 <span className="px-2 py-0.5 rounded bg-cyan-500/15 border border-cyan-500/30 text-cyan-200">
-                  v1.1.0 (11 dic) · {verification.chiralCrossFamilyV110Verified.cardsCount} cruzadas · R-8 ({verification.chiralCrossFamilyV110Verified.r8InversePairsCount}/8) · Cruz 4 Teseractos:{' '}
+                  v1.1.0 (11 dic · 16e7caed.pdf) · {verification.chiralCrossFamilyV110Verified.cardsCount} cruzadas · R-8 ({verification.chiralCrossFamilyV110Verified.r8InversePairsCount}/8) · Cruz 4 Teseractos:{' '}
                   {verification.chiralCrossFamilyV110Verified.verified ? 'verificada' : 'revisar'}
                 </span>
                 <span className="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-slate-300">
@@ -781,12 +843,12 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                     <div className="bg-slate-950 rounded p-1.5 h-28 flex items-center justify-center overflow-hidden">
                       <img
                         src={core.canonical_edition.tesseract_cross_4axis_diagram_path}
-                        alt="Cruz Axial de 4 Teseractos (11 dic 2026) — Eje vertical Ext ⿻ / Int ⧠ y eje horizontal Ext ⧠ / Int ⿻"
+                        alt="Cruz de 4 Teseractos (16e7caed.pdf p. 13 · 11 dic 2026) — Eje vertical Ext ⿻ / Int ⧠ y eje horizontal Ext ⧠ / Int ⿻"
                         className="w-full h-full object-contain mx-auto"
                       />
                     </div>
                     <div className="font-mono text-[10.5px] text-cyan-300 leading-snug">
-                      v1.1.0 · Cruz 4 Teseractos (11 dic)
+                      v1.1.0 p. 13 · Cruz 4 Teseractos (11 dic)
                     </div>
                   </a>
                 )}
@@ -800,12 +862,12 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                     <div className="bg-slate-950 rounded p-1.5 h-28 flex items-center justify-center overflow-hidden">
                       <img
                         src={core.canonical_edition.cross_family_horizontal_diagram_path}
-                        alt="Díptico Horizontal Cruzado T1–T8 (11 dic 2026)"
+                        alt="Figura 2 v1.1.0 — Diagrama Canónico Horizontal Cruzado T1–T8 (11 dic 2026)"
                         className="w-full h-full object-contain mx-auto"
                       />
                     </div>
                     <div className="font-mono text-[10.5px] text-sky-300 leading-snug">
-                      v1.1.0 · Díptico Horiz. T1–T8 (11 dic)
+                      Fig. 2 · Horiz. v1.1.0 T1–T8 (11 dic)
                     </div>
                   </a>
                 )}
@@ -819,12 +881,12 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                     <div className="bg-slate-950 rounded p-1.5 h-28 flex items-center justify-center overflow-hidden">
                       <img
                         src={core.canonical_edition.cross_family_vertical_diagram_path}
-                        alt="Díptico Vertical Inverso Cruzado T9–T16 (11 dic 2026)"
+                        alt="Figura 3 v1.1.0 — Disposición Vertical Inversa Cruzada T9–T16 (11 dic 2026)"
                         className="w-full h-full object-contain mx-auto"
                       />
                     </div>
                     <div className="font-mono text-[10.5px] text-sky-300 leading-snug">
-                      v1.1.0 · Díptico Vert. T9–T16 (11 dic)
+                      Fig. 3 · Vert. v1.1.0 T9–T16 (11 dic)
                     </div>
                   </a>
                 )}
@@ -838,12 +900,12 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                     <div className="bg-slate-950 rounded p-1.5 h-28 flex items-center justify-center overflow-hidden">
                       <img
                         src={core.canonical_edition.matrix_blocks_diagram_path}
-                        alt="Figura 2 principal (10 dic 2026) — Diagrama Canónico Horizontal en 2 columnas bilaterales (IA–universo / cuerpo–internet)"
+                        alt="Archivo §7.6.5 (10 dic 2026 · ex-Fig. 2 en 405ca50f.pdf) — Diagrama Canónico Horizontal en 2 columnas bilaterales"
                         className="w-full h-full object-contain mx-auto"
                       />
                     </div>
                     <div className="font-mono text-[10.5px] text-violet-300 leading-snug">
-                      Figura 2 (10 dic) · Horizontal
+                      Archivo §7.6.5 · Horizontal (10 dic)
                     </div>
                   </a>
                 )}
@@ -857,12 +919,12 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                     <div className="bg-slate-950 rounded p-1.5 h-28 flex items-center justify-center overflow-hidden">
                       <img
                         src={core.canonical_edition.figure_3_lamina_diagram_path}
-                        alt="Figura 3 (9 dic 2026) — Lámina 3×3 vertical previa"
+                        alt="Archivo §7.6.5 (9 dic 2026 · ex-Fig. 3 en 405ca50f.pdf) — Lámina 3×3 vertical previa"
                         className="w-full h-full object-contain mx-auto"
                       />
                     </div>
                     <div className="font-mono text-[10.5px] text-indigo-300 leading-snug">
-                      Figura 3 (9 dic) · Lámina 3×3
+                      Archivo §7.6.5 · 3×3 (9 dic)
                     </div>
                   </a>
                 )}
@@ -1005,7 +1067,7 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="font-mono font-semibold text-violet-300">
-                      Edición 10 dic (405ca50f.pdf + e49e1913.pdf · §7.6.5) · Escala, 12 centros y cierre
+                      Edición 10 dic (405ca50f.pdf + e49e1913.pdf · archivada §7.6.5 en 16e7caed.pdf) · Escala, 12 centros y cierre
                     </span>
                     <span className="font-mono text-[10px] text-emerald-300">
                       {core.tesseract_and_projections.matrix_blocks_diagram_8.centers_p1_list?.length ?? 12} centros P1 ·{' '}
@@ -1154,10 +1216,10 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
           >
             <div className="space-y-0.5">
               <div className="font-mono font-semibold text-rose-200">
-                0 líneas de investigación pendientes — Líneas abiertas canceladas (cierre 8–10 dic 2026)
+                0 líneas de investigación pendientes — Líneas abiertas canceladas (cierre 8–11 dic 2026)
               </div>
               <p className="text-slate-300 text-[11px] leading-relaxed">
-                Cierre ratificado al 10 dic 2026 (405ca50f.pdf + e49e1913.pdf; previo 8–9 dic ebe53c70.pdf + ec63efc8.pdf §6 · E-11 983a176e.pdf) · Auditoría §6.3: todas las líneas pendientes (T12 / Dep → Eq, P1–P7, biyección 16 ↔ 8, seguimiento histórico R-10 y directivas §6.2) han sido formalmente canceladas. El núcleo combinatorio, C-1 y el Diagrama Horizontal [V]/[R] permanecen íntegros.
+                Cierre ratificado en edición v1.1.0 del 11 dic 2026 (16e7caed.pdf + e409aa9d.pdf; previo 10 dic 405ca50f.pdf + e49e1913.pdf; 8–9 dic ebe53c70.pdf + ec63efc8.pdf §6 · E-11 983a176e.pdf): todas las líneas pendientes (T12 / Dep → Eq, P1–P7, biyección 16 ↔ 8, seguimiento histórico R-10 y directivas §6.2) han sido formalmente canceladas. El núcleo combinatorio, C-1 y el canon diagramático [V]/[R] permanecen íntegros.
               </p>
             </div>
             <span className="px-2 py-0.5 rounded bg-rose-500/20 border border-rose-400/40 font-mono text-[10.5px] text-rose-200 whitespace-nowrap">
@@ -1359,6 +1421,152 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
               {erb.ontological_dictamen.triad_identity_rule}
             </p>
           </div>
+
+          {erb.v1_1_0_exclusive_audit_report && (() => {
+            const ex = erb.v1_1_0_exclusive_audit_report!;
+            return (
+              <div
+                data-testid="v110-exclusive-audit-report-card"
+                className="bg-emerald-500/10 border border-emerald-400/50 rounded-lg p-3.5 space-y-3"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="space-y-0.5 min-w-0">
+                    <span className="font-mono font-semibold text-emerald-200 flex items-center gap-1.5 [overflow-wrap:anywhere]">
+                      <Shield className="w-3.5 h-3.5 shrink-0" />
+                      {ex.title}
+                    </span>
+                    <div className="text-[10.5px] font-mono text-slate-300">
+                      {ex.version_label} · {ex.pages} pp. · {ex.discrepancies_count} discrepancias · Exit Code {ex.exit_code} ·{' '}
+                      {verification.resonancesAndBordersVerified.sourceDocumentsCount} documentos fuente ·{' '}
+                      {verification.resonancesAndBordersVerified.v110ExclusiveAuditReportVerified
+                        ? 'T4-a, T4-b y T4-c (8/8 pares inversos) verificados'
+                        : 'revisar'}
+                    </div>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2 shrink-0">
+                    <a
+                      href={ex.pdf_path}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/45 font-mono text-[10.5px] text-emerald-100 transition"
+                    >
+                      <FileText className="w-3 h-3" />
+                      PDF Exclusivo ({ex.pages} pp. · 12 dic)
+                    </a>
+                    <a
+                      href={ex.suite_path}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-teal-500/20 hover:bg-teal-500/30 border border-teal-400/45 font-mono text-[10.5px] text-teal-100 transition"
+                    >
+                      <Download className="w-3 h-3" />
+                      Suite 16 Tarjetas (.py)
+                    </a>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                  <a
+                    href={ex.vertical_asset_path}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="block bg-slate-950/85 border border-slate-800 hover:border-emerald-400/50 rounded-lg p-2 space-y-1.5 transition"
+                  >
+                    <div className="bg-slate-950 rounded p-1 h-32 flex items-center justify-center overflow-hidden">
+                      <img
+                        src={ex.vertical_asset_path}
+                        alt="Imagen 1 · Columna Vertical Tarjetas 1–8 (12 dic 2026)"
+                        className="w-full h-full object-contain mx-auto"
+                      />
+                    </div>
+                    <div className="font-mono text-[10.5px] text-emerald-300 leading-snug">
+                      Imagen 1 · Columna Vertical (Cards 1–8 · Ext ⿻ / Int ⧠) ↗
+                    </div>
+                  </a>
+                  <a
+                    href={ex.horizontal_asset_path}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="block bg-slate-950/85 border border-slate-800 hover:border-teal-400/50 rounded-lg p-2 space-y-1.5 transition"
+                  >
+                    <div className="bg-slate-950 rounded p-1 h-32 flex items-center justify-center overflow-hidden">
+                      <img
+                        src={ex.horizontal_asset_path}
+                        alt="Imagen 2 · Cuadrícula Izq/Der Tarjetas 9–16 (12 dic 2026)"
+                        className="w-full h-full object-contain mx-auto"
+                      />
+                    </div>
+                    <div className="font-mono text-[10.5px] text-teal-300 leading-snug">
+                      Imagen 2 · Cuadrícula Izq/Der (Cards 9–16 · Ext ⧠ / Int ⿻) ↗
+                    </div>
+                  </a>
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-2.5">
+                  <div className="bg-slate-950/80 border border-slate-800 rounded p-2.5 space-y-2">
+                    <div className="font-mono text-[10.5px] font-semibold text-emerald-300">
+                      T4-a Clausura Dominio→Fase/Cubo/Línea ({ex.rules_t4a.length} reglas) y T4-b Geometría ({ex.geometry_t4b.length})
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                      {ex.rules_t4a.map((rule) => (
+                        <div
+                          key={rule.domain}
+                          className="bg-slate-900/75 border border-slate-800 rounded p-1.5 text-[10px] font-mono space-y-0.5"
+                        >
+                          <div className="flex items-center justify-between gap-1">
+                            <span className="font-semibold text-emerald-200">{rule.domain}</span>
+                            <span className="text-emerald-300">{rule.status}</span>
+                          </div>
+                          <div className="text-slate-300">
+                            {rule.phase} · {rule.cube_style} · {rule.line_type}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                    <div className="space-y-1">
+                      {ex.geometry_t4b.map((geo) => (
+                        <div
+                          key={geo.line_type}
+                          className="bg-slate-900/75 border border-slate-800 rounded p-1.5 text-[10px] space-y-0.5"
+                        >
+                          <div className="flex items-center justify-between gap-1 font-mono">
+                            <span className="font-semibold text-teal-200">{geo.line_type}</span>
+                            <span className="text-emerald-300">{geo.status}</span>
+                          </div>
+                          <div className="text-slate-300 [overflow-wrap:anywhere]">{geo.rule}</div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="bg-slate-950/80 border border-slate-800 rounded p-2.5 space-y-1.5">
+                    <div className="font-mono text-[10.5px] font-semibold text-teal-300">
+                      T4-c Simetría e Inversión ({ex.inverse_pairs_t4c.length}/8 pares inversos · Matriz {ex.card_matrix.length}/16 [V])
+                    </div>
+                    <div className="grid grid-cols-1 gap-1 max-h-56 overflow-y-auto pr-1">
+                      {ex.inverse_pairs_t4c.map((pair) => (
+                        <div
+                          key={pair.pair_index}
+                          className="bg-slate-900/75 border border-slate-800 rounded px-2 py-1 text-[10px] flex flex-wrap items-center justify-between gap-1"
+                        >
+                          <span className="text-slate-200 font-mono [overflow-wrap:anywhere]">
+                            Par {pair.pair_index}: {pair.summary}
+                          </span>
+                          <span className="font-mono text-emerald-300 whitespace-nowrap">
+                            {pair.status}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                <p className="text-[11px] font-mono text-emerald-200 bg-emerald-500/10 border border-emerald-500/30 rounded px-3 py-2 [overflow-wrap:anywhere]">
+                  {ex.final_dictamen}
+                </p>
+              </div>
+            );
+          })()}
 
           {erb.v1_1_0_audit_report && (() => {
             const vr = erb.v1_1_0_audit_report!;

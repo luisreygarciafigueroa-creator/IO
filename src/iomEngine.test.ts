@@ -1,6 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildTesseractModel, evaluatePairRule, invertCrossFamilyCard } from './iomEngine';
+import {
+  buildTesseractModel,
+  evaluatePairRule,
+  invertCrossFamilyCard,
+  invertExclusiveV110Card,
+} from './iomEngine';
 
 test('buildTesseractModel enforces canonical 8-tesseract specification and invariants', () => {
   const model = buildTesseractModel();
@@ -504,6 +509,15 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
   assert.ok(
     model.instruction.rules.some(
       (r) =>
+        r.includes('16e7caed.pdf') &&
+        r.includes('426a0dee.jpg') &&
+        r.includes('0046b5ed.jpg') &&
+        r.includes('77158aec.jpg')
+    )
+  );
+  assert.ok(
+    model.instruction.rules.some(
+      (r) =>
         r.includes('405ca50f.pdf') &&
         r.includes('e49e1913.pdf') &&
         r.includes('dc4f35ad.py') &&
@@ -662,6 +676,10 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
 
   assert.equal(
     model.instruction.updatedCanonicalPdfPath,
+    '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_v1.1.0__11_de_diciembre_de_2026_16e7caed.pdf'
+  );
+  assert.equal(
+    model.instruction.priorDec10CanonicalPdfPath,
     '/assets/aistudio/teoria-completa-tcaau_405ca50f.pdf'
   );
   assert.equal(
@@ -767,6 +785,13 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
 
   const chiral = model.chiralCrossFamilyV110;
   assert.equal(chiral.date, '2026-12-11');
+  assert.equal(
+    chiral.canonicalPdfPath,
+    '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_v1.1.0__11_de_diciembre_de_2026_16e7caed.pdf'
+  );
+  assert.ok(chiral.scalingSummary?.includes('8 configuraciones lógicas'));
+  assert.ok(chiral.section765AuditNote?.includes('§7.6.5'));
+  assert.equal(chiral.openAnalyticalItems?.length, 7);
   assert.equal(chiral.cards.length, 16);
   assert.equal(chiral.domainRules.length, 4);
   assert.equal(chiral.r8Pairs.length, 8);
@@ -813,6 +838,88 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
     assert.equal(roundTrip.rightSide, card.rightSide);
     assert.equal(roundTrip.leftPolarity, card.leftPolarity);
     assert.equal(roundTrip.rightPolarity, card.rightPolarity);
+  }
+
+  // Verify Dec 12, 2026 Exclusive Reference (16 DiagramCard, e70c94af.pdf + suite_validaci_n_d917b1d7.py)
+  assert.equal(
+    model.instruction.exclusiveVerticalDiagramPath,
+    '/assets/aistudio/IMG_20261212_050121_dfb68466.jpg'
+  );
+  assert.equal(
+    model.instruction.exclusiveHorizontalDiagramPath,
+    '/assets/aistudio/IMG_20261212_004712_f70e29e0.jpg'
+  );
+  assert.equal(
+    model.instruction.v110ExclusiveAuditReportPdfPath,
+    '/assets/aistudio/Informe_de_Auditor_a_Determinista-_Evaluaci_n_y_Validaci_n_T_cnica_del_Sistema_IOM-TCD_v1.1.0_e70c94af.pdf'
+  );
+  assert.equal(
+    model.instruction.v110ExclusivePythonSuitePath,
+    '/assets/aistudio/suite_validaci_n_d917b1d7.py'
+  );
+  assert.ok(
+    model.instruction.rules.some(
+      (r) => r.includes('e70c94af.pdf') && r.includes('d917b1d7.py') && r.includes('dfb68466.jpg') && r.includes('f70e29e0.jpg')
+    )
+  );
+  assert.equal(model.verification.exclusive16CardsV110Count, 16);
+  assert.equal(model.verification.exclusive16CardsV110Verified, true);
+
+  const excl = model.exclusive16CardsV110;
+  assert.equal(excl.date, '2026-12-12');
+  assert.equal(excl.cards.length, 16);
+  assert.equal(excl.domainRules.length, 4);
+  assert.equal(excl.r8Pairs.length, 8);
+  assert.equal(excl.dualPairsK17.length, 8);
+  assert.equal(excl.verification.cardsCount, 16);
+  assert.equal(excl.verification.r8InversePairsCount, 8);
+  assert.equal(excl.verification.dualPairsK17Count, 8);
+  assert.equal(excl.verification.crossFamilySidesCount, 16);
+  assert.equal(excl.verification.t4aDomainClosureExact, true);
+  assert.equal(excl.verification.t4bGeometricConsistencyExact, true);
+  assert.equal(excl.verification.t4cR8SymmetryExact, true);
+  assert.equal(excl.verification.dualSheetK17Exact, true);
+  assert.equal(excl.verification.discrepanciesCount, 0);
+  assert.equal(excl.verification.exitCode, 0);
+  assert.equal(excl.verification.verified, true);
+
+  const exclById = new Map(excl.cards.map((c) => [c.cardId, c]));
+  for (const card of excl.cards) {
+    assert.equal(card.leftPolarity, card.rightPolarity, `Card ${card.cardId} polarities must match`);
+    assert.equal(card.dualSheetCardId, 17 - card.cardId, `Dual k<->17-k mismatch for Card ${card.cardId}`);
+    const dual = exclById.get(card.dualSheetCardId);
+    assert.ok(dual);
+    assert.notEqual(dual.sourceImg, card.sourceImg);
+    assert.notEqual(dual.domain, card.domain);
+    assert.notEqual(dual.phase, card.phase);
+    assert.notEqual(dual.cubeStyle, card.cubeStyle);
+    assert.notEqual(dual.lineType, card.lineType);
+    assert.equal(dual.leftSide, card.rightSide);
+    assert.equal(dual.rightSide, card.leftSide);
+    assert.equal(dual.leftRole, card.leftRole);
+    assert.equal(dual.rightRole, card.rightRole);
+
+    const inv = invertExclusiveV110Card(card);
+    const partner = exclById.get(card.inverseCardId);
+    assert.ok(partner, `Missing inverse partner for Card ${card.cardId}`);
+    assert.equal(inv.leftSide, partner.leftSide);
+    assert.equal(inv.leftRole, partner.leftRole);
+    assert.equal(inv.rightSide, partner.rightSide);
+    assert.equal(inv.rightRole, partner.rightRole);
+    assert.equal(inv.leftPolarity, partner.leftPolarity);
+    assert.equal(inv.rightPolarity, partner.rightPolarity);
+    assert.equal(inv.phase, partner.phase);
+    assert.equal(inv.domain, partner.domain);
+
+    // Double application recovers original card and flips both ->/<-> and cw/ccw
+    const back = invertExclusiveV110Card(inv);
+    assert.equal(back.leftSide, card.leftSide);
+    assert.equal(back.rightSide, card.rightSide);
+    assert.equal(back.leftPolarity, card.leftPolarity);
+    assert.equal(back.rightPolarity, card.rightPolarity);
+    if (card.lineType === 'loop') {
+      assert.notEqual(inv.leftPolarity, card.leftPolarity);
+    }
   }
 });
 

@@ -15,6 +15,10 @@ test('tcaauCore extracts complete canonical formal core (A1–A8, D10–D13, Cor
 
   assert.equal(
     core.canonical_edition.updated_canonical_pdf_path,
+    '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_v1.1.0__11_de_diciembre_de_2026_16e7caed.pdf'
+  );
+  assert.equal(
+    core.canonical_edition.prior_dec10_canonical_pdf_path,
     '/assets/aistudio/teoria-completa-tcaau_405ca50f.pdf'
   );
   assert.equal(
@@ -27,6 +31,12 @@ test('tcaauCore extracts complete canonical formal core (A1–A8, D10–D13, Cor
   );
   assert.equal(
     fs.existsSync(path.join(process.cwd(), core.canonical_edition.updated_canonical_pdf_workspace_path!)),
+    true
+  );
+  assert.equal(
+    fs.existsSync(
+      path.join(process.cwd(), core.canonical_edition.prior_dec10_canonical_pdf_workspace_path!)
+    ),
     true
   );
   assert.equal(
@@ -459,7 +469,8 @@ test('verifyTcaauCore confirms live agreement with iomEngine 78/390/39(26+13) an
   assert.equal(v.resonancesAndBordersVerified.fixedPointHashMatchesEngine, true);
   assert.equal(v.resonancesAndBordersVerified.fixedPointC1MatchesEngine, true);
   assert.equal(v.resonancesAndBordersVerified.updatedCanonicalPdfExists, true);
-  assert.equal(v.resonancesAndBordersVerified.sourceDocumentsCount, 28);
+  assert.equal(v.resonancesAndBordersVerified.priorDec10CanonicalPdfExists, true);
+  assert.equal(v.resonancesAndBordersVerified.sourceDocumentsCount, 33);
   assert.equal(v.resonancesAndBordersVerified.technicalSpecPdfExists, true);
   assert.equal(v.resonancesAndBordersVerified.positionPaperPdfExists, true);
   assert.equal(v.resonancesAndBordersVerified.ontologicalDictamenPdfExists, true);
@@ -468,9 +479,11 @@ test('verifyTcaauCore confirms live agreement with iomEngine 78/390/39(26+13) an
   assert.equal(v.resonancesAndBordersVerified.clausuraAuditReportPdfExists, true);
   assert.equal(v.resonancesAndBordersVerified.v1104AuditReportPdfExists, true);
   assert.equal(v.resonancesAndBordersVerified.v110AuditReportPdfExists, true);
+  assert.equal(v.resonancesAndBordersVerified.v110ExclusiveAuditReportPdfExists, true);
   assert.equal(v.resonancesAndBordersVerified.pythonAuditSuiteExists, true);
   assert.equal(v.resonancesAndBordersVerified.horizontalPythonSuiteExists, true);
   assert.equal(v.resonancesAndBordersVerified.v110PythonSuiteExists, true);
+  assert.equal(v.resonancesAndBordersVerified.v110ExclusivePythonSuiteExists, true);
   assert.equal(v.resonancesAndBordersVerified.tableEditionPdfExists, true);
   assert.equal(v.resonancesAndBordersVerified.priorTableEditionPdfExists, true);
   assert.equal(v.resonancesAndBordersVerified.companionHtmlSiteExists, true);
@@ -481,9 +494,22 @@ test('verifyTcaauCore confirms live agreement with iomEngine 78/390/39(26+13) an
   assert.equal(v.resonancesAndBordersVerified.clausuraInvarianceReportVerified, true);
   assert.equal(v.resonancesAndBordersVerified.horizontalValidationReportVerified, true);
   assert.equal(v.resonancesAndBordersVerified.v110AuditReportVerified, true);
+  assert.equal(v.resonancesAndBordersVerified.v110ExclusiveAuditReportVerified, true);
   assert.equal(v.resonancesAndBordersVerified.pythonAuditSuiteVerified, true);
   assert.equal(v.resonancesAndBordersVerified.pythonAuditSuiteC1MatchesLiveEngine, true);
   assert.equal(v.resonancesAndBordersVerified.verified, true);
+  assert.equal(v.exclusive16CardsV110Verified.assetPathsMatch, true);
+  assert.equal(v.exclusive16CardsV110Verified.cardsCount, 16);
+  assert.equal(v.exclusive16CardsV110Verified.r8InversePairsCount, 8);
+  assert.equal(v.exclusive16CardsV110Verified.dualPairsK17Count, 8);
+  assert.equal(v.exclusive16CardsV110Verified.crossFamilySidesCount, 16);
+  assert.equal(v.exclusive16CardsV110Verified.t4aDomainClosureExact, true);
+  assert.equal(v.exclusive16CardsV110Verified.t4bGeometricConsistencyExact, true);
+  assert.equal(v.exclusive16CardsV110Verified.t4cR8SymmetryExact, true);
+  assert.equal(v.exclusive16CardsV110Verified.dualSheetK17Exact, true);
+  assert.equal(v.exclusive16CardsV110Verified.discrepanciesCount, 0);
+  assert.equal(v.exclusive16CardsV110Verified.exitCode, 0);
+  assert.equal(v.exclusive16CardsV110Verified.verified, true);
   assert.equal(v.chiralCrossFamilyV110Verified.assetPathsMatch, true);
   assert.equal(v.chiralCrossFamilyV110Verified.cardsCount, 16);
   assert.equal(v.chiralCrossFamilyV110Verified.r8InversePairsCount, 8);
@@ -497,6 +523,14 @@ test('verifyTcaauCore confirms live agreement with iomEngine 78/390/39(26+13) an
   assert.equal(v.chiralCrossFamilyV110Verified.t4b2TotalLoopSides, 16);
   assert.deepEqual(v.chiralCrossFamilyV110Verified.t4b2FlaggedCards, [10, 11]);
   assert.equal(v.chiralCrossFamilyV110Verified.verified, true);
+  const chiralJson = snapshot.core.tesseract_and_projections.chiral_cross_family_v1_1_0;
+  assert.equal(
+    chiralJson?.canonical_pdf_path,
+    '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_v1.1.0__11_de_diciembre_de_2026_16e7caed.pdf'
+  );
+  assert.equal(chiralJson?.open_analytical_items?.length, 7);
+  assert.ok(chiralJson?.scaling_summary?.includes('8 configuraciones'));
+  assert.ok(chiralJson?.section_7_6_5_audit_note?.includes('§7.6.5'));
   assert.equal(v.protocolT0T4.allPassed, true);
   assert.deepEqual(snapshot.core.combinatorial_inventory.tesseract_group.coordinates_z2_3, [
     { cell: 'T1', coordinates: [0, 0, 0] },
@@ -508,7 +542,17 @@ test('verifyTcaauCore confirms live agreement with iomEngine 78/390/39(26+13) an
     { cell: 'T7', coordinates: [1, 1, 1] },
     { cell: 'T8', coordinates: [0, 1, 0] },
   ]);
-  assert.equal(snapshot.core.external_resonances_and_borders.source_documents.length, 28);
+  assert.equal(snapshot.core.external_resonances_and_borders.source_documents.length, 33);
+  const v110ExclReport = snapshot.core.external_resonances_and_borders.v1_1_0_exclusive_audit_report;
+  assert.ok(v110ExclReport);
+  assert.equal(v110ExclReport.pages, 7);
+  assert.equal(v110ExclReport.cutoff_date, '2026-12-12');
+  assert.equal(v110ExclReport.discrepancies_count, 0);
+  assert.equal(v110ExclReport.exit_code, 0);
+  assert.equal(v110ExclReport.rules_t4a.length, 4);
+  assert.equal(v110ExclReport.geometry_t4b.length, 2);
+  assert.equal(v110ExclReport.inverse_pairs_t4c.length, 8);
+  assert.equal(v110ExclReport.card_matrix.length, 16);
   const v110Report = snapshot.core.external_resonances_and_borders.v1_1_0_audit_report;
   assert.ok(v110Report);
   assert.equal(v110Report.pages, 7);

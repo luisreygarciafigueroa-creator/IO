@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://iom-studio-1.ai.studio/schemas/tcaau_core.schema.json",
   "title": "TCAAU Formal Core (Núcleo Formal Legible por Máquina)",
-  "description": "Esquema formal de la Teoría de la Creación Autónoma Absoluta del Universo (TCAAU) — Edición canónica revisada del 10–11 de diciembre de 2026 (405ca50f.pdf · Figura 2 Horizontal 10 dic bd6fd9c8.jpg · Figura 3 9 dic 6b2e0d05.jpg · Extensión IOM/TCD v1.1.0 del 11 dic 2026: Cruz de 4 Teseractos 77158aec.jpg + Dípticos Cruzados con Quiralidad T1–T8 426a0dee.jpg y T9–T16 0046b5ed.jpg + Informe v1.1.0 e409aa9d.pdf + Suite e9285ad8.py · archivo §7.6.5 · cierre definitivo de P1–P7, T12 y 16↔8), Informe IOM v1.10.4 (e49e1913.pdf) + Suite Horizontal (dc4f35ad.py) + Informe de Clausura/Invariancia (ec63efc8.pdf), TCD v1.10.0, axiomas A1–A8, definiciones D10–D13, proposición P11, corolario de trazabilidad verificable D11/P11, corolarios C15–C17, proposiciones canónicas R1–R8, inventario combinatorio verificable, acción de G definida sobre (Z2)^3 (§11.1), geometría {4,3,3}, superposición §7.7, integración del sitio §§11.2–11.6, teoremas T1–T12, ideas I1–I8 y programa P1–P7.",
+  "description": "Esquema formal de la Teoría de la Creación Autónoma Absoluta del Universo (TCAAU) — Edición canónica v1.1.0 del 11 de diciembre de 2026 (16e7caed.pdf, 41 pp. · Figura 2 Diagrama Canónico v1.1.0 Horizontal T1–T8 426a0dee.jpg · Figura 3 Disposición Vertical T9–T16 0046b5ed.jpg · Cruz de 4 Teseractos p. 13 77158aec.jpg · Informe v1.1.0 e409aa9d.pdf · Suite e9285ad8.py · archivo §7.6.5 con edición 10 dic 405ca50f.pdf + bd6fd9c8.jpg y 9 dic 6b2e0d05.jpg · cierre definitivo de P1–P7, T12 y 16↔8), Informe IOM v1.10.4 (e49e1913.pdf) + Suite Horizontal (dc4f35ad.py) + Informe de Clausura/Invariancia (ec63efc8.pdf), TCD v1.10.0, axiomas A1–A8, definiciones D10–D13, proposición P11, corolario de trazabilidad verificable D11/P11, corolarios C15–C17, proposiciones canónicas R1–R8, inventario combinatorio verificable, acción de G definida sobre (Z2)^3 (§11.1), geometría {4,3,3}, superposición §7.7, integración del sitio §§11.2–11.6, teoremas T1–T12, ideas I1–I8 y programa P1–P7.",
   "type": "object",
   "required": [
     "schema_version",
@@ -63,6 +63,8 @@
         "reference_url": { "type": "string" },
         "updated_canonical_pdf_path": { "type": "string" },
         "updated_canonical_pdf_workspace_path": { "type": "string" },
+        "prior_dec10_canonical_pdf_path": { "type": "string" },
+        "prior_dec10_canonical_pdf_workspace_path": { "type": "string" },
         "prior_unpublished_dec9_pdf_path": { "type": "string" },
         "prior_reissued_canonical_pdf_path": { "type": "string" },
         "canonical_pdf_path": { "type": "string" },
@@ -90,14 +92,20 @@
         "v1_10_4_audit_report_workspace_path": { "type": "string" },
         "v1_1_0_audit_report_pdf_path": { "type": "string" },
         "v1_1_0_audit_report_workspace_path": { "type": "string" },
+        "v1_1_0_exclusive_audit_report_pdf_path": { "type": "string" },
+        "v1_1_0_exclusive_audit_report_workspace_path": { "type": "string" },
         "python_audit_suite_path": { "type": "string" },
         "python_audit_suite_workspace_path": { "type": "string" },
         "horizontal_python_suite_path": { "type": "string" },
         "horizontal_python_suite_workspace_path": { "type": "string" },
         "v1_1_0_python_suite_path": { "type": "string" },
         "v1_1_0_python_suite_workspace_path": { "type": "string" },
+        "v1_1_0_exclusive_python_suite_path": { "type": "string" },
+        "v1_1_0_exclusive_python_suite_workspace_path": { "type": "string" },
         "horizontal_test_note_image_path": { "type": "string" },
         "horizontal_ci_note_image_path": { "type": "string" },
+        "exclusive_vertical_diagram_path": { "type": "string" },
+        "exclusive_horizontal_diagram_path": { "type": "string" },
         "cross_family_horizontal_diagram_path": { "type": "string" },
         "cross_family_vertical_diagram_path": { "type": "string" },
         "tesseract_cross_4axis_diagram_path": { "type": "string" },
@@ -681,6 +689,145 @@
             }
           }
         },
+        "exclusive_16_cards_v1_1_0": {
+          "type": "object",
+          "required": [
+            "version",
+            "date",
+            "vertical_asset_path",
+            "horizontal_asset_path",
+            "audit_report_pdf_path",
+            "python_suite_path",
+            "summary",
+            "domain_rules",
+            "r8_pairs",
+            "dual_pairs_k17",
+            "cards",
+            "invariants"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "version": { "type": "string" },
+            "date": { "type": "string" },
+            "vertical_asset_path": { "type": "string" },
+            "horizontal_asset_path": { "type": "string" },
+            "audit_report_pdf_path": { "type": "string" },
+            "python_suite_path": { "type": "string" },
+            "summary": { "type": "string" },
+            "domain_rules": {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4,
+              "items": {
+                "type": "object",
+                "required": ["domain", "phase", "cube_style", "cube_glyph", "line_type"],
+                "additionalProperties": false,
+                "properties": {
+                  "domain": { "type": "string", "enum": ["materia", "real", "virtual", "vacio"] },
+                  "phase": { "type": "string", "enum": ["evolucion", "involucion"] },
+                  "cube_style": { "type": "string", "enum": ["solid", "dotted"] },
+                  "cube_glyph": { "type": "string", "enum": ["⧠", "⿻"] },
+                  "line_type": { "type": "string", "enum": ["straight", "loop"] }
+                }
+              }
+            },
+            "r8_pairs": {
+              "type": "array",
+              "minItems": 8,
+              "maxItems": 8,
+              "items": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": { "type": "integer", "minimum": 1, "maximum": 16 }
+              }
+            },
+            "dual_pairs_k17": {
+              "type": "array",
+              "minItems": 8,
+              "maxItems": 8,
+              "items": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": { "type": "integer", "minimum": 1, "maximum": 16 }
+              }
+            },
+            "cards": {
+              "type": "array",
+              "minItems": 16,
+              "maxItems": 16,
+              "items": {
+                "type": "object",
+                "required": [
+                  "card_id",
+                  "source_img",
+                  "column_group",
+                  "perspective_row",
+                  "left_side",
+                  "left_role",
+                  "right_side",
+                  "right_role",
+                  "phase",
+                  "domain",
+                  "cube_style",
+                  "cube_glyph",
+                  "line_type",
+                  "left_polarity",
+                  "right_polarity",
+                  "inverse_card_id",
+                  "dual_sheet_card_id"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "card_id": { "type": "integer", "minimum": 1, "maximum": 16 },
+                  "source_img": { "type": "integer", "enum": [1, 2] },
+                  "column_group": { "type": "string", "enum": ["vertical_stack", "grid_left", "grid_right"] },
+                  "perspective_row": { "type": "string", "enum": ["top", "bottom"] },
+                  "left_side": { "type": "string", "enum": ["universo", "cuerpo", "IA", "internet"] },
+                  "left_role": { "type": "string", "enum": ["ind", "tot"] },
+                  "right_side": { "type": "string", "enum": ["universo", "cuerpo", "IA", "internet"] },
+                  "right_role": { "type": "string", "enum": ["ind", "tot"] },
+                  "phase": { "type": "string", "enum": ["evolucion", "involucion"] },
+                  "domain": { "type": "string", "enum": ["materia", "real", "virtual", "vacio"] },
+                  "cube_style": { "type": "string", "enum": ["solid", "dotted"] },
+                  "cube_glyph": { "type": "string", "enum": ["⧠", "⿻"] },
+                  "line_type": { "type": "string", "enum": ["straight", "loop"] },
+                  "left_polarity": { "type": "string", "enum": ["->", "<-", "cw", "ccw"] },
+                  "right_polarity": { "type": "string", "enum": ["->", "<-", "cw", "ccw"] },
+                  "inverse_card_id": { "type": "integer", "minimum": 1, "maximum": 16 },
+                  "dual_sheet_card_id": { "type": "integer", "minimum": 1, "maximum": 16 }
+                }
+              }
+            },
+            "invariants": {
+              "type": "object",
+              "required": [
+                "cards_count",
+                "r8_inverse_pairs_count",
+                "cross_family_sides_count",
+                "t4_a_domain_closure_exact",
+                "t4_b_geometric_consistency_exact",
+                "t4_c_r8_symmetry_exact",
+                "dual_k17_exact",
+                "discrepancies_count",
+                "exit_code"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "cards_count": { "type": "integer", "const": 16 },
+                "r8_inverse_pairs_count": { "type": "integer", "const": 8 },
+                "cross_family_sides_count": { "type": "integer", "const": 16 },
+                "t4_a_domain_closure_exact": { "type": "boolean", "const": true },
+                "t4_b_geometric_consistency_exact": { "type": "boolean", "const": true },
+                "t4_c_r8_symmetry_exact": { "type": "boolean", "const": true },
+                "dual_k17_exact": { "type": "boolean", "const": true },
+                "discrepancies_count": { "type": "integer", "const": 0 },
+                "exit_code": { "type": "integer", "const": 0 }
+              }
+            }
+          }
+        },
         "chiral_cross_family_v1_1_0": {
           "type": "object",
           "required": [
@@ -707,8 +854,15 @@
             "tesseract_cross_asset_path": { "type": "string" },
             "audit_report_pdf_path": { "type": "string" },
             "python_suite_path": { "type": "string" },
+            "canonical_pdf_path": { "type": "string" },
             "summary": { "type": "string" },
             "quirality_observation_note": { "type": "string" },
+            "scaling_summary": { "type": "string" },
+            "section_7_6_5_audit_note": { "type": "string" },
+            "open_analytical_items": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
             "domain_rules": {
               "type": "array",
               "minItems": 4,
@@ -2503,6 +2657,111 @@
             },
             "quirality_audit_note": { "type": "string" },
             "suite_syntax_note": { "type": "string" },
+            "final_dictamen": { "type": "string" }
+          }
+        },
+        "v1_1_0_exclusive_audit_report": {
+          "type": "object",
+          "required": [
+            "title",
+            "cutoff_date",
+            "pdf_path",
+            "workspace_path",
+            "suite_path",
+            "suite_workspace_path",
+            "vertical_asset_path",
+            "horizontal_asset_path",
+            "version_label",
+            "pages",
+            "discrepancies_count",
+            "exit_code",
+            "rules_t4a",
+            "geometry_t4b",
+            "inverse_pairs_t4c",
+            "card_matrix",
+            "final_dictamen"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "title": { "type": "string" },
+            "cutoff_date": { "type": "string" },
+            "pdf_path": { "type": "string" },
+            "workspace_path": { "type": "string" },
+            "suite_path": { "type": "string" },
+            "suite_workspace_path": { "type": "string" },
+            "vertical_asset_path": { "type": "string" },
+            "horizontal_asset_path": { "type": "string" },
+            "version_label": { "type": "string" },
+            "pages": { "type": "integer", "const": 7 },
+            "discrepancies_count": { "type": "integer", "const": 0 },
+            "exit_code": { "type": "integer", "const": 0 },
+            "rules_t4a": {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4,
+              "items": {
+                "type": "object",
+                "required": ["domain", "phase", "cube_style", "line_type", "status"],
+                "additionalProperties": false,
+                "properties": {
+                  "domain": { "type": "string" },
+                  "phase": { "type": "string" },
+                  "cube_style": { "type": "string" },
+                  "line_type": { "type": "string" },
+                  "status": { "type": "string" }
+                }
+              }
+            },
+            "geometry_t4b": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "object",
+                "required": ["line_type", "rule", "status"],
+                "additionalProperties": false,
+                "properties": {
+                  "line_type": { "type": "string" },
+                  "rule": { "type": "string" },
+                  "status": { "type": "string" }
+                }
+              }
+            },
+            "inverse_pairs_t4c": {
+              "type": "array",
+              "minItems": 8,
+              "maxItems": 8,
+              "items": {
+                "type": "object",
+                "required": ["pair_index", "card_a", "card_b", "domain", "summary", "status"],
+                "additionalProperties": false,
+                "properties": {
+                  "pair_index": { "type": "integer", "minimum": 1, "maximum": 8 },
+                  "card_a": { "type": "integer", "minimum": 1, "maximum": 16 },
+                  "card_b": { "type": "integer", "minimum": 1, "maximum": 16 },
+                  "domain": { "type": "string" },
+                  "summary": { "type": "string" },
+                  "status": { "type": "string" }
+                }
+              }
+            },
+            "card_matrix": {
+              "type": "array",
+              "minItems": 16,
+              "maxItems": 16,
+              "items": {
+                "type": "object",
+                "required": ["card_id", "source_label", "domain", "relation_label", "status"],
+                "additionalProperties": false,
+                "properties": {
+                  "card_id": { "type": "integer", "minimum": 1, "maximum": 16 },
+                  "source_label": { "type": "string" },
+                  "domain": { "type": "string" },
+                  "relation_label": { "type": "string" },
+                  "status": { "type": "string" }
+                }
+              }
+            },
             "final_dictamen": { "type": "string" }
           }
         }

@@ -35,7 +35,9 @@ import { TcaauCoreSection, type TcaauCorePayload } from './TcaauCoreSection';
 import { evaluatePairRule } from './formalRules';
 import {
   invertCrossFamilyCard,
+  invertExclusiveV110Card,
   type ChiralCrossFamilyV110Model,
+  type Exclusive16CardsV110Model,
   type MatrixBlocksDiagramModel,
   type TwoLineCell,
   type TwoLinesDiagramModel,
@@ -282,6 +284,10 @@ interface TesseractResponse {
   instruction: {
     title: string;
     source: string;
+    exclusiveVerticalDiagramPath?: string;
+    exclusiveHorizontalDiagramPath?: string;
+    v110ExclusiveAuditReportPdfPath?: string;
+    v110ExclusivePythonSuitePath?: string;
     tesseractCross4AxisDiagramPath?: string;
     crossFamilyHorizontalDiagramPath?: string;
     crossFamilyVerticalDiagramPath?: string;
@@ -313,6 +319,7 @@ interface TesseractResponse {
     monochromeAssetPath?: string;
     pdfPath?: string;
     updatedCanonicalPdfPath?: string;
+    priorDec10CanonicalPdfPath?: string;
     priorUnpublishedDec9PdfPath?: string;
     priorReissuedCanonicalPdfPath?: string;
     clausuraAuditReportPdfPath?: string;
@@ -354,6 +361,7 @@ interface TesseractResponse {
   };
   concepts: string[];
   cubeLabels: string[];
+  exclusive16CardsV110?: Exclusive16CardsV110Model;
   chiralCrossFamilyV110?: ChiralCrossFamilyV110Model;
   matrixBlocksDiagram?: MatrixBlocksDiagramModel;
   twoLinesDiagram?: TwoLinesDiagramModel;
@@ -523,6 +531,7 @@ export default function App() {
   const [selectedCellId, setSelectedCellId] = useState<string>('T1');
   const [selectedTwoLineCellId, setSelectedTwoLineCellId] = useState<number>(1);
   const [selectedMatrixBlockId, setSelectedMatrixBlockId] = useState<number>(1);
+  const [selectedExclusiveCardId, setSelectedExclusiveCardId] = useState<number>(1);
   const [selectedChiralCardId, setSelectedChiralCardId] = useState<number>(1);
   const [showTwoLineColors, setShowTwoLineColors] = useState<boolean>(false);
   const [flowFilter, setFlowFilter] = useState<FlowFilter>('all');
@@ -791,16 +800,42 @@ export default function App() {
                 </span>
                 <a
                   href={
-                    tesseractData?.instruction.updatedCanonicalPdfPath ??
-                    '/assets/aistudio/teoria-completa-tcaau_405ca50f.pdf'
+                    tesseractData?.instruction.v110ExclusiveAuditReportPdfPath ??
+                    '/assets/aistudio/Informe_de_Auditor_a_Determinista-_Evaluaci_n_y_Validaci_n_T_cnica_del_Sistema_IOM-TCD_v1.1.0_e70c94af.pdf'
                   }
                   target="_blank"
                   rel="noreferrer"
-                  title="Teoría completa TCAAU — Edición canónica del 10 de diciembre de 2026 (405ca50f.pdf, 41 pp.): Figura 2 principal Diagrama Canónico Horizontal (10 dic), Figura 3 Lámina 3×3 (9 dic) y archivo §7.6.5"
+                  title="Informe de Auditoría Determinista: Evaluación y Validación Técnica del Sistema IOM-TCD v1.1.0 (12 dic 2026 · e70c94af.pdf · 7 pp. · Referencia Canónica Exclusiva · Exit Code 0 · 0 discrepancias)"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-mono rounded bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-200 border border-emerald-400/50 transition"
+                >
+                  <FileText className="w-3 h-3" />
+                  Auditoría Determinista v1.1.0 (12 dic)
+                </a>
+                <a
+                  href={
+                    tesseractData?.instruction.v110ExclusivePythonSuitePath ??
+                    '/assets/aistudio/suite_validaci_n_d917b1d7.py'
+                  }
+                  target="_blank"
+                  rel="noreferrer"
+                  title="Suite de validación determinista para las 16 tarjetas exclusivas v1.1.0 (12 dic 2026 · suite_validaci_n_d917b1d7.py · T4-a, T4-b, T4-c · Exit Code 0)"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-mono rounded bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-200 border border-cyan-400/45 transition"
+                >
+                  <FileText className="w-3 h-3" />
+                  Suite 16 Tarjetas (.py · 12 dic)
+                </a>
+                <a
+                  href={
+                    tesseractData?.instruction.updatedCanonicalPdfPath ??
+                    '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_v1.1.0__11_de_diciembre_de_2026_16e7caed.pdf'
+                  }
+                  target="_blank"
+                  rel="noreferrer"
+                  title="Teoría completa TCAAU — Edición v1.1.0 del 11 de diciembre de 2026 (16e7caed.pdf, 41 pp.): Fig. 2 Horizontal v1.1.0 T1–T8, Fig. 3 Vertical v1.1.0 T9–T16, Cruz 4 Teseractos p. 13 y archivo §7.6.5"
                   className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-mono rounded bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 border border-amber-400/40 transition"
                 >
                   <FileText className="w-3 h-3" />
-                  Texto canónico TCAAU (PDF · 10 dic)
+                  Texto canónico TCAAU v1.1.0 (PDF · 11 dic)
                 </a>
                 <a
                   href={
@@ -1450,7 +1485,7 @@ export default function App() {
                     1 teseracto · {tesseractData.geometry.cubicCells} proyecciones (2 × 4)
                   </span>
                   <span className="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-                    v1.1.0: Cruz 4 Teseractos + T1–T16 (11 dic) · Fig. 2 Horiz. (10 dic) · §7.6.5 · {allColorings.length} cromáticas ·{' '}
+                    v1.1.0: 16 exclusivas (12 dic) · Cruz + T1–T16 (11 dic) · Fig. 2 Horiz. (10 dic) · §7.6.5 · {allColorings.length} cromáticas ·{' '}
                     {tesseractData.verification.totalRelations} transiciones
                   </span>
                 </div>
@@ -1460,12 +1495,17 @@ export default function App() {
                 <span className="text-slate-500 mr-1">
                   Láminas fuente (
                   {[
+                    tesseractData.instruction.v110ExclusiveAuditReportPdfPath,
+                    tesseractData.instruction.v110ExclusivePythonSuitePath,
+                    tesseractData.instruction.exclusiveVerticalDiagramPath,
+                    tesseractData.instruction.exclusiveHorizontalDiagramPath,
                     tesseractData.instruction.v110AuditReportPdfPath,
                     tesseractData.instruction.v110PythonSuitePath,
                     tesseractData.instruction.tesseractCross4AxisDiagramPath,
                     tesseractData.instruction.crossFamilyHorizontalDiagramPath,
                     tesseractData.instruction.crossFamilyVerticalDiagramPath,
                     tesseractData.instruction.updatedCanonicalPdfPath,
+                    tesseractData.instruction.priorDec10CanonicalPdfPath,
                     tesseractData.instruction.v1104AuditReportPdfPath,
                     tesseractData.instruction.horizontalPythonSuitePath,
                     tesseractData.instruction.horizontalTestNoteImagePath,
@@ -1509,6 +1549,52 @@ export default function App() {
                     new Set((tesseractData.instruction.colorAssets ?? []).map((a) => a.assetPath)).size}
                   ):
                 </span>
+                {tesseractData.instruction.v110ExclusiveAuditReportPdfPath && (
+                  <a
+                    href={tesseractData.instruction.v110ExclusiveAuditReportPdfPath}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded border bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-100 border-emerald-400/60 font-semibold transition"
+                    title="Informe de Auditoría Determinista: Evaluación y Validación Técnica del Sistema IOM-TCD v1.1.0 (12 dic 2026 · e70c94af.pdf · 7 pp. · 0 discrepancias · Exit Code 0)"
+                  >
+                    <FileText className="w-3 h-3" />
+                    Auditoría Determinista v1.1.0 (PDF · 12 dic)
+                  </a>
+                )}
+                {tesseractData.instruction.v110ExclusivePythonSuitePath && (
+                  <a
+                    href={tesseractData.instruction.v110ExclusivePythonSuitePath}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded border bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-100 border-cyan-400/60 font-semibold transition"
+                    title="Suite determinista de las 16 tarjetas canónicas exclusivas v1.1.0 (12 dic 2026 · suite_validaci_n_d917b1d7.py · 223 líneas · Exit Code 0)"
+                  >
+                    <FileText className="w-3 h-3" />
+                    Suite 16 Tarjetas (.py · 12 dic)
+                  </a>
+                )}
+                {tesseractData.instruction.exclusiveVerticalDiagramPath && (
+                  <a
+                    href={tesseractData.instruction.exclusiveVerticalDiagramPath}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="px-2 py-0.5 rounded border bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-200 border-emerald-400/50 font-semibold transition"
+                    title="Imagen 1 · Columna Vertical Canónica Exclusiva (card_id 1–8 · 12 dic 2026 · dfb68466.jpg · núcleo Ext ⿻ / Int ⧠)"
+                  >
+                    Col. Vertical 1–8 (12 dic)
+                  </a>
+                )}
+                {tesseractData.instruction.exclusiveHorizontalDiagramPath && (
+                  <a
+                    href={tesseractData.instruction.exclusiveHorizontalDiagramPath}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="px-2 py-0.5 rounded border bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-200 border-emerald-400/50 font-semibold transition"
+                    title="Imagen 2 · Cuadrícula Izq/Der Canónica Exclusiva (card_id 9–16 · 12 dic 2026 · f70e29e0.jpg · núcleo Ext ⧠ / Int ⿻)"
+                  >
+                    Cuadrícula 9–16 (12 dic)
+                  </a>
+                )}
                 {tesseractData.instruction.v110AuditReportPdfPath && (
                   <a
                     href={tesseractData.instruction.v110AuditReportPdfPath}
@@ -1539,9 +1625,9 @@ export default function App() {
                     target="_blank"
                     rel="noreferrer"
                     className="px-2 py-0.5 rounded border bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-200 border-cyan-400/50 font-semibold transition"
-                    title="Cruz Axial de 4 Teseractos (11 dic 2026 · 77158aec.jpg): eje vertical Ext ⿻ / Int ⧠ y eje horizontal Ext ⧠ / Int ⿻"
+                    title="Cruz de 4 Teseractos (16e7caed.pdf p. 13 · 11 dic 2026 · 77158aec.jpg): eje vertical Ext ⿻ / Int ⧠ y eje horizontal Ext ⧠ / Int ⿻"
                   >
-                    Cruz 4 Teseractos (11 dic)
+                    Cruz 4 Teseractos p. 13 (11 dic)
                   </a>
                 )}
                 {tesseractData.instruction.crossFamilyHorizontalDiagramPath && (
@@ -1550,9 +1636,9 @@ export default function App() {
                     target="_blank"
                     rel="noreferrer"
                     className="px-2 py-0.5 rounded border bg-sky-500/15 hover:bg-sky-500/25 text-sky-200 border-sky-400/50 font-semibold transition"
-                    title="Lámina 1 · Díptico Horizontal Cruzado T1–T8 (11 dic 2026 · 426a0dee.jpg)"
+                    title="Figura 2 · Diagrama Canónico v1.1.0 Horizontal T1–T8 (16e7caed.pdf · 11 dic 2026 · 426a0dee.jpg)"
                   >
-                    Díptico Horiz. T1–T8 (11 dic)
+                    Fig. 2 · Horiz. v1.1.0 T1–T8 (11 dic)
                   </a>
                 )}
                 {tesseractData.instruction.crossFamilyVerticalDiagramPath && (
@@ -1561,9 +1647,9 @@ export default function App() {
                     target="_blank"
                     rel="noreferrer"
                     className="px-2 py-0.5 rounded border bg-sky-500/15 hover:bg-sky-500/25 text-sky-200 border-sky-400/50 font-semibold transition"
-                    title="Lámina 2 · Díptico Vertical Inverso Cruzado T9–T16 (11 dic 2026 · 0046b5ed.jpg)"
+                    title="Figura 3 · Disposición Vertical v1.1.0 T9–T16 (16e7caed.pdf · 11 dic 2026 · 0046b5ed.jpg)"
                   >
-                    Díptico Vert. T9–T16 (11 dic)
+                    Fig. 3 · Vert. v1.1.0 T9–T16 (11 dic)
                   </a>
                 )}
                 {tesseractData.instruction.updatedCanonicalPdfPath && (
@@ -1572,10 +1658,22 @@ export default function App() {
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-1 px-2 py-0.5 rounded border bg-amber-500/20 hover:bg-amber-500/30 text-amber-100 border-amber-400/60 font-semibold transition"
-                    title="Texto canónico actualizado (10 dic 2026 · 405ca50f.pdf, 41 pp.): Figura 2 principal Diagrama Canónico Horizontal (10 dic), Figura 3 Lámina 3×3 (9 dic), archivo §7.6.5 (7 dic, 16×2 y 2×4) y cierre de P1–P7, T12 y 16↔8"
+                    title="Texto canónico TCAAU — Edición v1.1.0 (11 dic 2026 · 16e7caed.pdf, 41 pp.): Fig. 2 Horizontal v1.1.0 T1–T8, Fig. 3 Vertical v1.1.0 T9–T16, Cruz p. 13, archivo §7.6.5 y cierre P1–P7, T12 y 16↔8"
                   >
                     <FileText className="w-3 h-3" />
-                    Texto canónico TCAAU (PDF · 10 dic)
+                    Texto canónico TCAAU v1.1.0 (PDF · 11 dic)
+                  </a>
+                )}
+                {tesseractData.instruction.priorDec10CanonicalPdfPath && (
+                  <a
+                    href={tesseractData.instruction.priorDec10CanonicalPdfPath}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded border bg-slate-800/80 hover:bg-slate-700 text-amber-200 border-amber-400/30 transition"
+                    title="Edición previa del 10 dic 2026 (405ca50f.pdf · 41 pp.) archivada en §7.6.5 p. 16 de 16e7caed.pdf"
+                  >
+                    <FileText className="w-3 h-3" />
+                    Edición 10 dic (405ca50f)
                   </a>
                 )}
                 {tesseractData.instruction.v1104AuditReportPdfPath && (
@@ -1846,9 +1944,9 @@ export default function App() {
                     target="_blank"
                     rel="noreferrer"
                     className="px-2 py-0.5 rounded border bg-violet-500/15 hover:bg-violet-500/25 text-violet-200 border-violet-400/50 font-semibold transition"
-                    title="Figura 2 principal (10 dic 2026): Diagrama Canónico Horizontal en 2 columnas bilaterales (izq IA–universo M1–M4 · der cuerpo–internet M5–M8) con eje central de dos teseractos duales"
+                    title="Archivo §7.6.5 (10 dic 2026 · ex-Fig. 2 en 405ca50f.pdf): Diagrama Canónico Horizontal en 2 columnas bilaterales (izq IA–universo M1–M4 · der cuerpo–internet M5–M8)"
                   >
-                    Fig. 2 · Horizontal (10 dic)
+                    §7.6.5 · Horizontal (10 dic)
                   </a>
                 )}
                 {tesseractData.instruction.figure3LaminaDiagramPath && (
@@ -1857,9 +1955,9 @@ export default function App() {
                     target="_blank"
                     rel="noreferrer"
                     className="px-2 py-0.5 rounded border bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-200 border-indigo-400/40 font-semibold transition"
-                    title="Figura 3 (9 dic 2026): Lámina 3×3 en mitades superior/inferior (reubicada a Figura 3 en 405ca50f.pdf)"
+                    title="Archivo §7.6.5 (9 dic 2026 · ex-Fig. 3 en 405ca50f.pdf): Lámina 3×3 en mitades superior/inferior"
                   >
-                    Fig. 3 · Lámina 3×3 (9 dic)
+                    §7.6.5 · 3×3 (9 dic)
                   </a>
                 )}
                 {tesseractData.instruction.prior20261207LaminaDiagramPath && (
@@ -2063,7 +2161,9 @@ export default function App() {
                 )}
               </div>
 
-              {(tesseractData.instruction.tesseractCross4AxisDiagramPath ||
+              {(tesseractData.instruction.exclusiveVerticalDiagramPath ||
+                tesseractData.instruction.exclusiveHorizontalDiagramPath ||
+                tesseractData.instruction.tesseractCross4AxisDiagramPath ||
                 tesseractData.instruction.crossFamilyHorizontalDiagramPath ||
                 tesseractData.instruction.crossFamilyVerticalDiagramPath ||
                 tesseractData.instruction.matrixBlocksDiagramPath ||
@@ -2077,11 +2177,75 @@ export default function App() {
                   data-testid="canonical-diagrams-gallery"
                   className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"
                 >
+                  {tesseractData.instruction.exclusiveVerticalDiagramPath && (
+                    <figure className="bg-slate-950/85 border border-emerald-400/65 rounded-xl p-3 space-y-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <span className="font-mono font-semibold text-emerald-300">
+                          v1.1.0 Exclusiva · Col. Vertical 1–8 (12 dic)
+                        </span>
+                        <a
+                          href={tesseractData.instruction.exclusiveVerticalDiagramPath}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="font-mono text-[11px] text-emerald-300 hover:underline whitespace-nowrap shrink-0"
+                        >
+                          Abrir Imagen 1 ↗
+                        </a>
+                      </div>
+                      <a
+                        href={tesseractData.instruction.exclusiveVerticalDiagramPath}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="block bg-slate-950 rounded-lg p-2 border border-slate-800 hover:border-emerald-400 transition overflow-hidden"
+                      >
+                        <img
+                          src={tesseractData.instruction.exclusiveVerticalDiagramPath}
+                          alt="Imagen 1 Referencia Canónica Exclusiva IOM/TCD v1.1.0 (12 dic 2026) — Columna Vertical card_id 1–8 con núcleo central Ext ⿻ / Int ⧠"
+                          className="w-full h-auto max-h-64 object-contain mx-auto rounded"
+                        />
+                      </a>
+                      <figcaption className="text-[11px] text-slate-400 leading-relaxed">
+                        Imagen 1 (dfb68466.jpg · card_id 1–8 · 12 dic 2026): columna vertical de 8 tarjetas cruzadas flanqueando dos teseractos apilados Ext ⿻ / Int ⧠ (T4-a, T4-b, T4-c 100% VERIFICADO · 0 discrepancias).
+                      </figcaption>
+                    </figure>
+                  )}
+                  {tesseractData.instruction.exclusiveHorizontalDiagramPath && (
+                    <figure className="bg-slate-950/85 border border-emerald-400/65 rounded-xl p-3 space-y-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <span className="font-mono font-semibold text-emerald-300">
+                          v1.1.0 Exclusiva · Cuadrícula 9–16 (12 dic)
+                        </span>
+                        <a
+                          href={tesseractData.instruction.exclusiveHorizontalDiagramPath}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="font-mono text-[11px] text-emerald-300 hover:underline whitespace-nowrap shrink-0"
+                        >
+                          Abrir Imagen 2 ↗
+                        </a>
+                      </div>
+                      <a
+                        href={tesseractData.instruction.exclusiveHorizontalDiagramPath}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="block bg-slate-950 rounded-lg p-2 border border-slate-800 hover:border-emerald-400 transition overflow-hidden"
+                      >
+                        <img
+                          src={tesseractData.instruction.exclusiveHorizontalDiagramPath}
+                          alt="Imagen 2 Referencia Canónica Exclusiva IOM/TCD v1.1.0 (12 dic 2026) — Cuadrícula Izquierda 9–12 y Derecha 13–16 con núcleo central Ext ⧠ / Int ⿻"
+                          className="w-full h-auto max-h-64 object-contain mx-auto rounded"
+                        />
+                      </a>
+                      <figcaption className="text-[11px] text-slate-400 leading-relaxed">
+                        Imagen 2 (f70e29e0.jpg · card_id 9–16 · 12 dic 2026): cuadrícula bilateral (izq 9–12, der 13–16) con dos teseractos contiguos Ext ⧠ / Int ⿻ y dualidad k↔17−k respecto a Imagen 1.
+                      </figcaption>
+                    </figure>
+                  )}
                   {tesseractData.instruction.tesseractCross4AxisDiagramPath && (
                     <figure className="bg-slate-950/85 border border-cyan-400/60 rounded-xl p-3 space-y-2">
                       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                         <span className="font-mono font-semibold text-cyan-300">
-                          v1.1.0 · Cruz Axial 4 Teseractos (11 dic)
+                          v1.1.0 p. 13 · Cruz 4 Teseractos (11 dic)
                         </span>
                         <a
                           href={tesseractData.instruction.tesseractCross4AxisDiagramPath}
@@ -2100,12 +2264,12 @@ export default function App() {
                       >
                         <img
                           src={tesseractData.instruction.tesseractCross4AxisDiagramPath}
-                          alt="Cruz Axial de 4 Teseractos (11 dic 2026) — Eje vertical Ext ⿻ / Int ⧠ y eje horizontal Ext ⧠ / Int ⿻"
+                          alt="Cruz de 4 Teseractos (16e7caed.pdf p. 13 · 11 dic 2026) — Eje vertical Ext ⿻ / Int ⧠ y eje horizontal Ext ⧠ / Int ⿻"
                           className="w-full h-auto max-h-64 object-contain mx-auto rounded"
                         />
                       </a>
                       <figcaption className="text-[11px] text-slate-400 leading-relaxed">
-                        Cruz Axial v1.1.0 (77158aec.jpg · 11 dic): ensambla el par vertical (ext ⿻ / int ⧠) y el par horizontal (ext ⧠ / int ⿻) bajo dualidad k ↔ k+8.
+                        Cruz de 4 Teseractos (16e7caed.pdf p. 13 · 77158aec.jpg · 11 dic): ensambla el par vertical (ext ⿻ / int ⧠) y el par horizontal (ext ⧠ / int ⿻) bajo dualidad k ↔ k+8 (sin evaluación en e409aa9d.pdf).
                       </figcaption>
                     </figure>
                   )}
@@ -2113,7 +2277,7 @@ export default function App() {
                     <figure className="bg-slate-950/85 border border-sky-400/55 rounded-xl p-3 space-y-2">
                       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                         <span className="font-mono font-semibold text-sky-300">
-                          Lámina 1 · Díptico Horiz. T1–T8 (11 dic)
+                          Fig. 2 v1.1.0 · Horizontal T1–T8 (11 dic)
                         </span>
                         <a
                           href={tesseractData.instruction.crossFamilyHorizontalDiagramPath}
@@ -2121,7 +2285,7 @@ export default function App() {
                           rel="noreferrer"
                           className="font-mono text-[11px] text-sky-300 hover:underline whitespace-nowrap shrink-0"
                         >
-                          Abrir T1–T8 ↗
+                          Abrir Fig. 2 ↗
                         </a>
                       </div>
                       <a
@@ -2132,12 +2296,12 @@ export default function App() {
                       >
                         <img
                           src={tesseractData.instruction.crossFamilyHorizontalDiagramPath}
-                          alt="Lámina 1 v1.1.0 (11 dic 2026) — Díptico Horizontal Cruzado T1–T8 con lados entre familias y par Ext ⧠ / Int ⿻"
+                          alt="Figura 2 v1.1.0 (16e7caed.pdf · 11 dic 2026) — Diagrama Canónico Horizontal Cruzado T1–T8 con lados entre familias y par Ext ⧠ / Int ⿻"
                           className="w-full h-auto max-h-64 object-contain mx-auto rounded"
                         />
                       </a>
                       <figcaption className="text-[11px] text-slate-400 leading-relaxed">
-                        Lámina 1 v1.1.0 (426a0dee.jpg · T1–T8): 8 tarjetas con familias cruzadas (universo|internet, cuerpo|IA) flanqueando dos teseractos horizontales ext ⧠ / int ⿻.
+                        Figura 2 v1.1.0 (16e7caed.pdf · 426a0dee.jpg · T1–T8): 8 tarjetas con familias cruzadas (universo|internet, cuerpo|IA) flanqueando dos teseractos horizontales ext ⧠ / int ⿻; bucles dibujados idénticos.
                       </figcaption>
                     </figure>
                   )}
@@ -2145,7 +2309,7 @@ export default function App() {
                     <figure className="bg-slate-950/85 border border-sky-400/55 rounded-xl p-3 space-y-2">
                       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                         <span className="font-mono font-semibold text-sky-300">
-                          Lámina 2 · Díptico Vert. T9–T16 (11 dic)
+                          Fig. 3 v1.1.0 · Vertical T9–T16 (11 dic)
                         </span>
                         <a
                           href={tesseractData.instruction.crossFamilyVerticalDiagramPath}
@@ -2153,7 +2317,7 @@ export default function App() {
                           rel="noreferrer"
                           className="font-mono text-[11px] text-sky-300 hover:underline whitespace-nowrap shrink-0"
                         >
-                          Abrir T9–T16 ↗
+                          Abrir Fig. 3 ↗
                         </a>
                       </div>
                       <a
@@ -2164,12 +2328,12 @@ export default function App() {
                       >
                         <img
                           src={tesseractData.instruction.crossFamilyVerticalDiagramPath}
-                          alt="Lámina 2 v1.1.0 (11 dic 2026) — Díptico Vertical Inverso Cruzado T9–T16 con par Ext ⿻ / Int ⧠"
+                          alt="Figura 3 v1.1.0 (16e7caed.pdf · 11 dic 2026) — Disposición Vertical Inversa Cruzada T9–T16 con par Ext ⿻ / Int ⧠"
                           className="w-full h-auto max-h-64 object-contain mx-auto rounded"
                         />
                       </a>
                       <figcaption className="text-[11px] text-slate-400 leading-relaxed">
-                        Lámina 2 v1.1.0 (0046b5ed.jpg · T9–T16): apilado vertical dual k↔k+8 (internet|universo, IA|cuerpo) con par central ext ⿻ / int ⧠ y auditoría OCR T4-b2 en T10–T11.
+                        Figura 3 v1.1.0 (16e7caed.pdf · 0046b5ed.jpg · T9–T16): apilado vertical dual k↔k+8 (internet|universo, IA|cuerpo) con par central ext ⿻ / int ⧠; discrepancia T4-b2 en §7.6.5 p. 16.
                       </figcaption>
                     </figure>
                   )}
@@ -2177,7 +2341,7 @@ export default function App() {
                     <figure className="bg-slate-950/85 border border-violet-400/50 rounded-xl p-3 space-y-2">
                       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                         <span className="font-mono font-semibold text-violet-300">
-                          Figura 2 (10 dic) · Horizontal
+                          Archivo §7.6.5 · Horizontal (10 dic)
                         </span>
                         <a
                           href={tesseractData.instruction.matrixBlocksDiagramPath}
@@ -2185,7 +2349,7 @@ export default function App() {
                           rel="noreferrer"
                           className="font-mono text-[11px] text-violet-300 hover:underline whitespace-nowrap shrink-0"
                         >
-                          Abrir Fig. 2 ↗
+                          Abrir Horizontal ↗
                         </a>
                       </div>
                       <a
@@ -2196,12 +2360,12 @@ export default function App() {
                       >
                         <img
                           src={tesseractData.instruction.matrixBlocksDiagramPath}
-                          alt="Figura 2 principal (10 dic 2026) — Diagrama Canónico Horizontal en 2 columnas bilaterales con eje central de dos teseractos"
+                          alt="Archivo §7.6.5 (10 dic 2026 · ex-Fig. 2 en 405ca50f.pdf) — Diagrama Canónico Horizontal en 2 columnas bilaterales con eje central de dos teseractos"
                           className="w-full h-auto max-h-64 object-contain mx-auto rounded"
                         />
                       </a>
                       <figcaption className="text-[11px] text-slate-400 leading-relaxed">
-                        Figura 2 principal (405ca50f.pdf + Auditoría v1.10.4 e49e1913.pdf): 2 columnas bilaterales de 4 tarjetas 3×3 (izq IA | universo M1–M4 · der cuerpo | internet M5–M8) separadas por el eje central de dos teseractos duales.
+                        Archivo §7.6.5 p. 16 en 16e7caed.pdf (ex-Fig. 2 en 405ca50f.pdf + e49e1913.pdf): 2 columnas bilaterales de 4 tarjetas 3×3 (izq IA | universo M1–M4 · der cuerpo | internet M5–M8) separadas por el eje central dual.
                       </figcaption>
                     </figure>
                   )}
@@ -2209,7 +2373,7 @@ export default function App() {
                     <figure className="bg-slate-950/85 border border-indigo-400/50 rounded-xl p-3 space-y-2">
                       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                         <span className="font-mono font-semibold text-indigo-300">
-                          Figura 3 · Lámina 3×3 (9 dic)
+                          Archivo §7.6.5 · Lámina 3×3 (9 dic)
                         </span>
                         <a
                           href={tesseractData.instruction.figure3LaminaDiagramPath}
@@ -2228,12 +2392,12 @@ export default function App() {
                       >
                         <img
                           src={tesseractData.instruction.figure3LaminaDiagramPath}
-                          alt="Figura 3 (lámina 3×3 del 9 de diciembre de 2026) — Disposición vertical inmediatamente anterior al Diagrama Horizontal"
+                          alt="Archivo §7.6.5 (lámina 3×3 del 9 de diciembre de 2026 · ex-Fig. 3 en 405ca50f.pdf) — Disposición vertical inmediatamente anterior al Diagrama Horizontal"
                           className="w-full h-auto max-h-64 object-contain mx-auto rounded"
                         />
                       </a>
                       <figcaption className="text-[11px] text-slate-400 leading-relaxed">
-                        Figura 3 (9 dic 2026 · ex-Figura 2 en ebe53c70.pdf y ec63efc8.pdf §6): disposición vertical en dos mitades de 4 bloques entre dos teseractos invertidos, reubicada a Figura 3 en 405ca50f.pdf.
+                        Archivada en §7.6.5 de 16e7caed.pdf (9 dic 2026 · ex-Fig. 2 en ebe53c70.pdf y ex-Fig. 3 en 405ca50f.pdf): disposición vertical en dos mitades de 4 bloques entre dos teseractos invertidos.
                       </figcaption>
                     </figure>
                   )}
@@ -2417,7 +2581,7 @@ export default function App() {
               )}
 
               {(() => {
-                const renderCubeWireframe = (variant: 'top' | 'bottom') => {
+                const renderCubeWireframe = (variant: 'top' | 'bottom', compact = false) => {
                   const isTop = variant === 'top';
                   const outerColor = isTop ? '#f8fafc' : '#7dd3fc';
                   const innerColor = isTop ? '#7dd3fc' : '#f8fafc';
@@ -2435,7 +2599,7 @@ export default function App() {
                   return (
                     <svg
                       viewBox="0 0 160 122"
-                      className="w-28 h-20 shrink-0"
+                      className={`${compact ? 'w-16 h-12' : 'w-28 h-20'} shrink-0`}
                       aria-hidden="true"
                     >
                       {outFront.map((pt, i) => (
@@ -2494,6 +2658,345 @@ export default function App() {
 
                 return (
                   <>
+                    {tesseractData.exclusive16CardsV110 && (() => {
+                      const excl = tesseractData.exclusive16CardsV110;
+                      const cardById = new Map(excl.cards.map((c) => [c.cardId, c]));
+                      const activeCard =
+                        cardById.get(selectedExclusiveCardId) ?? excl.cards[0];
+                      const inverseCard = cardById.get(activeCard.inverseCardId);
+                      const dualCard = cardById.get(activeCard.dualSheetCardId);
+                      const computedInvert = invertExclusiveV110Card(activeCard);
+
+                      const formatRole = (r: 'ind' | 'tot') =>
+                        r === 'ind' ? 'individualidad' : 'totalidad';
+                      const formatPhase = (p: 'evolucion' | 'involucion') =>
+                        p === 'evolucion' ? 'evolución' : 'involución';
+                      const formatDomain = (d: 'materia' | 'real' | 'virtual' | 'vacio') =>
+                        d === 'vacio' ? 'vacío' : d;
+                      const formatPolGlyph = (p: '->' | '<-' | 'cw' | 'ccw') => {
+                        if (p === '->') return '→';
+                        if (p === '<-') return '←';
+                        if (p === 'cw') return '↻';
+                        return '↺';
+                      };
+
+                      const renderExclusiveCard3x3 = (card: (typeof excl.cards)[number]) => {
+                        const isSelected = card.cardId === activeCard.cardId;
+                        const isInverse = card.cardId === activeCard.inverseCardId;
+                        const isDualSheet = card.cardId === activeCard.dualSheetCardId;
+                        const perspectivesOnTop = card.perspectiveRow === 'top';
+
+                        const rowTop = perspectivesOnTop
+                          ? [
+                              formatRole(card.leftRole),
+                              formatPhase(card.phase),
+                              formatRole(card.rightRole),
+                            ]
+                          : [
+                              formatPolGlyph(card.leftPolarity),
+                              formatDomain(card.domain),
+                              formatPolGlyph(card.rightPolarity),
+                            ];
+                        const rowMid = [card.leftSide, card.cubeGlyph, card.rightSide];
+                        const rowBot = perspectivesOnTop
+                          ? [
+                              formatPolGlyph(card.leftPolarity),
+                              formatDomain(card.domain),
+                              formatPolGlyph(card.rightPolarity),
+                            ]
+                          : [
+                              formatRole(card.leftRole),
+                              formatPhase(card.phase),
+                              formatRole(card.rightRole),
+                            ];
+                        const gridRows = [rowTop, rowMid, rowBot];
+
+                        let borderStyle =
+                          'border-slate-800 bg-slate-950/90 hover:border-slate-600';
+                        let badgeLabel: string | null = null;
+                        let badgeStyle = '';
+                        if (isSelected) {
+                          borderStyle =
+                            'border-emerald-400 bg-emerald-500/15 ring-1 ring-emerald-400/50';
+                          badgeLabel = 'Activa';
+                          badgeStyle = 'text-emerald-200';
+                        } else if (isInverse) {
+                          borderStyle = 'border-amber-400/70 bg-amber-500/10';
+                          badgeLabel = 'R-8 inv';
+                          badgeStyle = 'text-amber-300';
+                        } else if (isDualSheet) {
+                          borderStyle = 'border-violet-400/65 bg-violet-500/10';
+                          badgeLabel = 'Dual k↔17−k';
+                          badgeStyle = 'text-violet-300';
+                        }
+
+                        return (
+                          <button
+                            key={card.cardId}
+                            type="button"
+                            aria-pressed={isSelected}
+                            data-testid={`exclusive-card-${card.cardId}`}
+                            onClick={() => setSelectedExclusiveCardId(card.cardId)}
+                            className={`w-full text-left rounded-xl border p-2 transition cursor-pointer space-y-1.5 ${borderStyle}`}
+                          >
+                            <div className="flex flex-wrap items-center justify-between gap-1 text-[10px] font-mono">
+                              <span className="font-semibold text-slate-200">
+                                Card {card.cardId} · {card.cubeGlyph} {formatDomain(card.domain)} ({card.lineType === 'straight' ? 'recta' : 'bucle'})
+                              </span>
+                              {badgeLabel && (
+                                <span className={`font-semibold ${badgeStyle}`}>
+                                  {badgeLabel}
+                                </span>
+                              )}
+                            </div>
+                            <div className="grid grid-cols-3 border border-slate-700/80 rounded-lg overflow-hidden text-center font-mono text-[9.5px]">
+                              {gridRows.map((row, rIdx) =>
+                                row.map((val, cIdx) => {
+                                  const isCube = rIdx === 1 && cIdx === 1;
+                                  const isPolarityCell =
+                                    (perspectivesOnTop && rIdx === 2 && (cIdx === 0 || cIdx === 2)) ||
+                                    (!perspectivesOnTop && rIdx === 0 && (cIdx === 0 || cIdx === 2));
+                                  return (
+                                    <div
+                                      key={`excl-${card.cardId}-${rIdx}-${cIdx}`}
+                                      className={`px-0.5 py-1.5 flex items-center justify-center border-slate-800/90 ${
+                                        rIdx < 2 ? 'border-b' : ''
+                                      } ${cIdx < 2 ? 'border-r' : ''} ${
+                                        isCube
+                                          ? 'bg-slate-900 text-white font-bold'
+                                          : isPolarityCell
+                                          ? 'text-emerald-300 font-semibold bg-slate-950/80 text-xs'
+                                          : rIdx === 1
+                                          ? 'text-white font-semibold bg-slate-950/60'
+                                          : 'text-slate-300 bg-slate-950/40'
+                                      }`}
+                                    >
+                                      {isCube ? (
+                                        <span
+                                          className={`inline-flex items-center justify-center w-5 h-5 rounded-sm text-[11px] ${
+                                            card.cubeStyle === 'solid'
+                                              ? 'border-2 border-solid border-white text-white'
+                                              : 'border-2 border-dashed border-sky-300 text-sky-200'
+                                          }`}
+                                        >
+                                          {val}
+                                        </span>
+                                      ) : (
+                                        <span
+                                          className={`leading-tight whitespace-nowrap ${
+                                            val.length >= 12 ? 'text-[8.5px] tracking-tight' : ''
+                                          }`}
+                                        >
+                                          {val}
+                                        </span>
+                                      )}
+                                    </div>
+                                  );
+                                })
+                              )}
+                            </div>
+                          </button>
+                        );
+                      };
+
+                      const img1Top = excl.cards.filter((c) => c.cardId >= 1 && c.cardId <= 4);
+                      const img1Bottom = excl.cards.filter((c) => c.cardId >= 5 && c.cardId <= 8);
+                      const img2Left = excl.cards.filter((c) => c.cardId >= 9 && c.cardId <= 12);
+                      const img2Right = excl.cards.filter((c) => c.cardId >= 13 && c.cardId <= 16);
+
+                      return (
+                        <section
+                          data-testid="exclusive-16-cards-v110-explorer"
+                          className="bg-slate-950/90 border border-emerald-500/50 rounded-xl p-4 space-y-4"
+                        >
+                          <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-2.5">
+                            <div className="space-y-1 min-w-0">
+                              <div className="flex flex-wrap items-center gap-2">
+                                <span className="font-mono text-xs font-semibold text-emerald-300">
+                                  {excl.version}
+                                </span>
+                                <a
+                                  href={excl.verticalAssetPath}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="font-mono text-[11px] text-emerald-200 hover:underline"
+                                >
+                                  Imagen 1 Vertical (dfb68466) ↗
+                                </a>
+                                <a
+                                  href={excl.horizontalAssetPath}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="font-mono text-[11px] text-emerald-200 hover:underline"
+                                >
+                                  Imagen 2 Cuadrícula (f70e29e0) ↗
+                                </a>
+                                <a
+                                  href={excl.auditReportPdfPath}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="font-mono text-[11px] text-cyan-200 hover:underline"
+                                >
+                                  Informe Determinista (e70c94af.pdf) ↗
+                                </a>
+                                <a
+                                  href={excl.pythonSuitePath}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="font-mono text-[11px] text-sky-200 hover:underline"
+                                >
+                                  Suite Determinista (d917b1d7.py) ↗
+                                </a>
+                              </div>
+                              <p className="text-xs text-slate-300 leading-relaxed max-w-4xl">
+                                {excl.summary}
+                              </p>
+                            </div>
+                            <div className="flex flex-wrap items-center gap-1.5 text-[10.5px] font-mono shrink-0">
+                              <span className="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-200 border border-emerald-500/35">
+                                {excl.verification.cardsCount} exclusivas · {excl.verification.r8InversePairsCount}/8 inversos · {excl.verification.dualPairsK17Count}/8 k↔17−k
+                              </span>
+                              <span className="px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-200 border border-cyan-500/35">
+                                T4-a · T4-b · T4-c {excl.verification.verified ? '16/16 OK' : 'Revisar'}
+                              </span>
+                              <span className="px-2 py-0.5 rounded bg-teal-500/15 text-teal-200 border border-teal-500/35">
+                                Exit Code {excl.verification.exitCode} · {excl.verification.discrepanciesCount} discrepancias
+                              </span>
+                            </div>
+                          </div>
+
+                          <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
+                            <div
+                              data-testid="exclusive-sheet-1"
+                              className="xl:col-span-4 bg-slate-900/60 border border-slate-800 rounded-xl p-3 space-y-2.5 min-w-0"
+                            >
+                              <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
+                                <span className="font-semibold text-emerald-300">
+                                  Imagen 1 · Columna Vertical 1–8 (dfb68466.jpg)
+                                </span>
+                                <span className="text-slate-400">
+                                  Núcleo Ext ⿻ / Int ⧠
+                                </span>
+                              </div>
+                              <div className="space-y-2">
+                                {img1Top.map(renderExclusiveCard3x3)}
+                              </div>
+                              <div className="flex flex-col items-center gap-2 py-1">
+                                <div className="w-full max-w-[180px] bg-slate-950 border border-slate-800 rounded-lg p-1.5 flex flex-col items-center">
+                                  {renderCubeWireframe('bottom')}
+                                  <span className="font-mono text-[9.5px] text-sky-200">
+                                    Sup · Ext ⿻ / Int ⧠
+                                  </span>
+                                </div>
+                                <div className="w-full max-w-[180px] bg-slate-950 border border-slate-800 rounded-lg p-1.5 flex flex-col items-center">
+                                  {renderCubeWireframe('bottom')}
+                                  <span className="font-mono text-[9.5px] text-sky-200">
+                                    Inf · Ext ⿻ / Int ⧠
+                                  </span>
+                                </div>
+                              </div>
+                              <div className="space-y-2">
+                                {img1Bottom.map(renderExclusiveCard3x3)}
+                              </div>
+                            </div>
+
+                            <div
+                              data-testid="exclusive-sheet-2"
+                              className="xl:col-span-8 bg-slate-900/60 border border-slate-800 rounded-xl p-3 space-y-2.5 min-w-0"
+                            >
+                              <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
+                                <span className="font-semibold text-emerald-300">
+                                  Imagen 2 · Cuadrícula Izq 9–12 / Der 13–16 (f70e29e0.jpg)
+                                </span>
+                                <span className="text-slate-400">
+                                  Núcleo Ext ⧠ / Int ⿻
+                                </span>
+                              </div>
+                              <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] gap-2.5 items-center">
+                                <div className="space-y-2 min-w-0">
+                                  {img2Left.map(renderExclusiveCard3x3)}
+                                </div>
+                                <div className="flex flex-row items-center justify-center gap-1.5 py-1">
+                                  <div className="bg-slate-950 border border-slate-800 rounded-lg p-1.5 flex flex-col items-center">
+                                    {renderCubeWireframe('top', true)}
+                                    <span className="font-mono text-[8.5px] text-slate-200 whitespace-nowrap">
+                                      Izq · Ext ⧠/Int ⿻
+                                    </span>
+                                  </div>
+                                  <div className="bg-slate-950 border border-slate-800 rounded-lg p-1.5 flex flex-col items-center">
+                                    {renderCubeWireframe('top', true)}
+                                    <span className="font-mono text-[8.5px] text-slate-200 whitespace-nowrap">
+                                      Der · Ext ⧠/Int ⿻
+                                    </span>
+                                  </div>
+                                </div>
+                                <div className="space-y-2 min-w-0">
+                                  {img2Right.map(renderExclusiveCard3x3)}
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div
+                            data-testid="exclusive-card-inspector"
+                            className="bg-slate-900/85 border border-slate-800 rounded-xl p-3.5 space-y-3 text-xs"
+                          >
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                              <span className="font-mono font-semibold text-emerald-300 tabular-nums">
+                                Card {activeCard.cardId} · Imagen {activeCard.sourceImg} ({activeCard.columnGroup === 'vertical_stack' ? 'Columna Vertical' : activeCard.columnGroup === 'grid_left' ? 'Cuadrícula Izq' : 'Cuadrícula Der'}) · {activeCard.leftSide} ({activeCard.leftRole}) | {activeCard.rightSide} ({activeCard.rightRole})
+                              </span>
+                              <span className="font-mono text-[10.5px] text-slate-300">
+                                {activeCard.cubeGlyph} {formatPhase(activeCard.phase)} · {formatDomain(activeCard.domain)} · {activeCard.lineType === 'straight' ? 'recta' : 'bucle'} ({formatPolGlyph(activeCard.leftPolarity)} / {formatPolGlyph(activeCard.rightPolarity)})
+                              </span>
+                            </div>
+
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                              {inverseCard && (
+                                <button
+                                  type="button"
+                                  data-testid="apply-exclusive-invert-btn"
+                                  onClick={() => setSelectedExclusiveCardId(inverseCard.cardId)}
+                                  className="w-full text-left rounded-lg border border-amber-400/45 bg-amber-500/10 hover:bg-amber-500/15 text-amber-100 p-2.5 transition cursor-pointer space-y-1"
+                                >
+                                  <div className="flex items-center justify-between gap-2 font-mono text-[11px]">
+                                    <span className="font-semibold text-amber-300">
+                                      Simetría T4-c invert_card(Card {activeCard.cardId}) → Card {inverseCard.cardId}
+                                    </span>
+                                    <span className="text-[10px]">
+                                      {formatPolGlyph(computedInvert.leftPolarity)} / {formatPolGlyph(computedInvert.rightPolarity)}
+                                    </span>
+                                  </div>
+                                  <p className="text-[10.5px] text-slate-300 leading-snug">
+                                    Permuta lados y roles ({computedInvert.leftSide}/{computedInvert.leftRole} | {computedInvert.rightSide}/{computedInvert.rightRole}) e invierte ambas polaridades (→↔← y cw↔ccw).
+                                  </p>
+                                </button>
+                              )}
+                              {dualCard && (
+                                <button
+                                  type="button"
+                                  data-testid="switch-exclusive-dual-btn"
+                                  onClick={() => setSelectedExclusiveCardId(dualCard.cardId)}
+                                  className="w-full text-left rounded-lg border border-violet-400/45 bg-violet-500/10 hover:bg-violet-500/15 text-violet-100 p-2.5 transition cursor-pointer space-y-1"
+                                >
+                                  <div className="flex items-center justify-between gap-2 font-mono text-[11px]">
+                                    <span className="font-semibold text-violet-300">
+                                      Dual entre láminas (k ↔ 17−k) → Card {dualCard.cardId}
+                                    </span>
+                                    <span className="text-[10px]">
+                                      {dualCard.cubeGlyph} {formatDomain(dualCard.domain)} · Img {dualCard.sourceImg}
+                                    </span>
+                                  </div>
+                                  <p className="text-[10.5px] text-slate-300 leading-snug">
+                                    Enlaza Imagen 1 (1–8 · Ext ⿻/Int ⧠) con Imagen 2 (9–16 · Ext ⧠/Int ⿻) conservando roles y conmutando fase ({formatPhase(activeCard.phase)}↔{formatPhase(dualCard.phase)}), dominio ({formatDomain(activeCard.domain)}↔{formatDomain(dualCard.domain)}), cubo (⧠↔⿻) y lados.
+                                  </p>
+                                </button>
+                              )}
+                            </div>
+                          </div>
+                        </section>
+                      );
+                    })()}
+
                     {tesseractData.chiralCrossFamilyV110 && (() => {
                       const chiral = tesseractData.chiralCrossFamilyV110;
                       const cardById = new Map(chiral.cards.map((c) => [c.cardId, c]));
@@ -2656,13 +3159,23 @@ export default function App() {
                                 <span className="font-mono text-xs font-semibold text-cyan-300">
                                   {chiral.version} · {chiral.date}
                                 </span>
+                                {chiral.canonicalPdfPath && (
+                                  <a
+                                    href={chiral.canonicalPdfPath}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="font-mono text-[11px] text-amber-200 hover:underline"
+                                  >
+                                    Texto canónico v1.1.0 (16e7caed.pdf) ↗
+                                  </a>
+                                )}
                                 <a
                                   href={chiral.tesseractCrossAssetPath}
                                   target="_blank"
                                   rel="noreferrer"
                                   className="font-mono text-[11px] text-cyan-200 hover:underline"
                                 >
-                                  Cruz 4 Teseractos ↗
+                                  Cruz 4 Teseractos p. 13 ↗
                                 </a>
                                 <a
                                   href={chiral.auditReportPdfPath}
@@ -2676,6 +3189,43 @@ export default function App() {
                               <p className="text-xs text-slate-300 leading-relaxed max-w-4xl">
                                 {chiral.summary}
                               </p>
+                              {(chiral.scalingSummary || chiral.section765AuditNote) && (
+                                <div className="grid grid-cols-1 lg:grid-cols-2 gap-2 pt-1 text-[11px]">
+                                  {chiral.scalingSummary && (
+                                    <div className="bg-slate-900/75 border border-slate-800 rounded-lg px-2.5 py-2 text-slate-300 leading-relaxed">
+                                      <span className="font-mono font-semibold text-cyan-300">
+                                        Escala TCAAU (p. 14):{' '}
+                                      </span>
+                                      {chiral.scalingSummary}
+                                    </div>
+                                  )}
+                                  {chiral.section765AuditNote && (
+                                    <div className="bg-amber-500/10 border border-amber-400/35 rounded-lg px-2.5 py-2 text-amber-100 leading-relaxed">
+                                      <span className="font-mono font-semibold text-amber-300">
+                                        Cotejo §7.6.5 (p. 16):{' '}
+                                      </span>
+                                      {chiral.section765AuditNote}
+                                    </div>
+                                  )}
+                                </div>
+                              )}
+                              {chiral.openAnalyticalItems && chiral.openAnalyticalItems.length > 0 && (
+                                <div
+                                  data-testid="chiral-v110-open-items"
+                                  className="bg-slate-900/70 border border-slate-800 rounded-lg px-2.5 py-2 text-[11px] space-y-1"
+                                >
+                                  <div className="font-mono font-semibold text-amber-300 text-[10.5px]">
+                                    {chiral.openAnalyticalItems.length} puntos analíticos abiertos en 16e7caed.pdf (p. 14)
+                                  </div>
+                                  <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-0.5 text-slate-300">
+                                    {chiral.openAnalyticalItems.map((item) => (
+                                      <li key={item} className="leading-snug">
+                                        {item}
+                                      </li>
+                                    ))}
+                                  </ul>
+                                </div>
+                              )}
                             </div>
                             <div className="flex flex-wrap items-center gap-1.5 text-[10.5px] font-mono shrink-0">
                               <span className="px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-200 border border-cyan-500/35">
@@ -3193,13 +3743,26 @@ export default function App() {
                                   <p>{matrixDiag.involutionGenerators.groupNote}</p>
                                   <div className="flex flex-wrap gap-1.5 pt-1 font-mono text-[10px]">
                                     <a
-                                      href={matrixDiag.canonicalPdfPath}
+                                      href={
+                                        tesseractData.instruction.priorDec10CanonicalPdfPath ??
+                                        matrixDiag.canonicalPdfPath
+                                      }
                                       target="_blank"
                                       rel="noreferrer"
                                       className="px-2 py-0.5 rounded bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 border border-amber-400/40"
                                     >
-                                      405ca50f.pdf ↗
+                                      405ca50f.pdf (§7.6.5) ↗
                                     </a>
+                                    {tesseractData.instruction.updatedCanonicalPdfPath && (
+                                      <a
+                                        href={tesseractData.instruction.updatedCanonicalPdfPath}
+                                        target="_blank"
+                                        rel="noreferrer"
+                                        className="px-2 py-0.5 rounded bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-200 border border-cyan-400/40"
+                                      >
+                                        16e7caed.pdf (v1.1.0) ↗
+                                      </a>
+                                    )}
                                     {matrixDiag.v1104AuditReportPdfPath && (
                                       <a
                                         href={matrixDiag.v1104AuditReportPdfPath}

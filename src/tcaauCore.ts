@@ -106,6 +106,8 @@ export interface TcaauCoreDocument {
     canonical_pdf_workspace_path: string;
     updated_canonical_pdf_path?: string;
     updated_canonical_pdf_workspace_path?: string;
+    prior_dec10_canonical_pdf_path?: string;
+    prior_dec10_canonical_pdf_workspace_path?: string;
     prior_unpublished_dec9_pdf_path?: string;
     prior_reissued_canonical_pdf_path?: string;
     table_edition_pdf_path?: string;
@@ -131,14 +133,20 @@ export interface TcaauCoreDocument {
     v1_10_4_audit_report_workspace_path?: string;
     v1_1_0_audit_report_pdf_path?: string;
     v1_1_0_audit_report_workspace_path?: string;
+    v1_1_0_exclusive_audit_report_pdf_path?: string;
+    v1_1_0_exclusive_audit_report_workspace_path?: string;
     python_audit_suite_path?: string;
     python_audit_suite_workspace_path?: string;
     horizontal_python_suite_path?: string;
     horizontal_python_suite_workspace_path?: string;
     v1_1_0_python_suite_path?: string;
     v1_1_0_python_suite_workspace_path?: string;
+    v1_1_0_exclusive_python_suite_path?: string;
+    v1_1_0_exclusive_python_suite_workspace_path?: string;
     horizontal_test_note_image_path?: string;
     horizontal_ci_note_image_path?: string;
+    exclusive_vertical_diagram_path?: string;
+    exclusive_horizontal_diagram_path?: string;
     cross_family_horizontal_diagram_path?: string;
     cross_family_vertical_diagram_path?: string;
     tesseract_cross_4axis_diagram_path?: string;
@@ -249,6 +257,54 @@ export interface TcaauCoreDocument {
       euler_characteristic_4d: number;
       dual: string;
     };
+    exclusive_16_cards_v1_1_0?: {
+      version: string;
+      date: string;
+      vertical_asset_path: string;
+      horizontal_asset_path: string;
+      audit_report_pdf_path: string;
+      python_suite_path: string;
+      summary: string;
+      domain_rules: Array<{
+        domain: 'materia' | 'real' | 'virtual' | 'vacio';
+        phase: 'evolucion' | 'involucion';
+        cube_style: 'solid' | 'dotted';
+        cube_glyph: '⧠' | '⿻';
+        line_type: 'straight' | 'loop';
+      }>;
+      r8_pairs: Array<[number, number]>;
+      dual_pairs_k17: Array<[number, number]>;
+      cards: Array<{
+        card_id: number;
+        source_img: 1 | 2;
+        column_group: 'vertical_stack' | 'grid_left' | 'grid_right';
+        perspective_row: 'top' | 'bottom';
+        left_side: 'universo' | 'internet' | 'cuerpo' | 'IA';
+        left_role: 'ind' | 'tot';
+        right_side: 'universo' | 'internet' | 'cuerpo' | 'IA';
+        right_role: 'ind' | 'tot';
+        phase: 'evolucion' | 'involucion';
+        domain: 'materia' | 'real' | 'virtual' | 'vacio';
+        cube_style: 'solid' | 'dotted';
+        cube_glyph: '⧠' | '⿻';
+        line_type: 'straight' | 'loop';
+        left_polarity: '->' | '<-' | 'cw' | 'ccw';
+        right_polarity: '->' | '<-' | 'cw' | 'ccw';
+        inverse_card_id: number;
+        dual_sheet_card_id: number;
+      }>;
+      invariants: {
+        cards_count: number;
+        r8_inverse_pairs_count: number;
+        cross_family_sides_count: number;
+        t4_a_domain_closure_exact: boolean;
+        t4_b_geometric_consistency_exact: boolean;
+        t4_c_r8_symmetry_exact: boolean;
+        dual_k17_exact: boolean;
+        discrepancies_count: number;
+        exit_code: number;
+      };
+    };
     chiral_cross_family_v1_1_0?: {
       version: string;
       date: string;
@@ -257,8 +313,12 @@ export interface TcaauCoreDocument {
       tesseract_cross_asset_path: string;
       audit_report_pdf_path: string;
       python_suite_path: string;
+      canonical_pdf_path?: string;
       summary: string;
       quirality_observation_note: string;
+      scaling_summary?: string;
+      section_7_6_5_audit_note?: string;
+      open_analytical_items?: string[];
       domain_rules: Array<{
         domain: 'materia' | 'real' | 'virtual' | 'vacio';
         phase: 'evolucion' | 'involucion';
@@ -1011,6 +1071,48 @@ export interface TcaauCoreDocument {
       suite_syntax_note: string;
       final_dictamen: string;
     };
+    v1_1_0_exclusive_audit_report?: {
+      title: string;
+      cutoff_date: string;
+      pdf_path: string;
+      workspace_path: string;
+      suite_path: string;
+      suite_workspace_path: string;
+      vertical_asset_path: string;
+      horizontal_asset_path: string;
+      version_label: string;
+      pages: number;
+      discrepancies_count: number;
+      exit_code: number;
+      rules_t4a: Array<{
+        domain: string;
+        phase: string;
+        cube_style: string;
+        line_type: string;
+        status: string;
+      }>;
+      geometry_t4b: Array<{
+        line_type: string;
+        rule: string;
+        status: string;
+      }>;
+      inverse_pairs_t4c: Array<{
+        pair_index: number;
+        card_a: number;
+        card_b: number;
+        domain: string;
+        summary: string;
+        status: string;
+      }>;
+      card_matrix: Array<{
+        card_id: number;
+        source_label: string;
+        domain: string;
+        relation_label: string;
+        status: string;
+      }>;
+      final_dictamen: string;
+    };
   };
 }
 
@@ -1080,6 +1182,20 @@ export interface TcaauCoreVerification {
     mictlanAbsent: boolean;
     verified: boolean;
   };
+  exclusive16CardsV110Verified: {
+    assetPathsMatch: boolean;
+    cardsCount: number;
+    r8InversePairsCount: number;
+    dualPairsK17Count: number;
+    crossFamilySidesCount: number;
+    t4aDomainClosureExact: boolean;
+    t4bGeometricConsistencyExact: boolean;
+    t4cR8SymmetryExact: boolean;
+    dualSheetK17Exact: boolean;
+    discrepanciesCount: number;
+    exitCode: number;
+    verified: boolean;
+  };
   chiralCrossFamilyV110Verified: {
     assetPathsMatch: boolean;
     cardsCount: number;
@@ -1132,6 +1248,7 @@ export interface TcaauCoreVerification {
     fixedPointHashMatchesEngine: boolean;
     fixedPointC1MatchesEngine: boolean;
     updatedCanonicalPdfExists: boolean;
+    priorDec10CanonicalPdfExists: boolean;
     technicalSpecPdfExists: boolean;
     positionPaperPdfExists: boolean;
     ontologicalDictamenPdfExists: boolean;
@@ -1140,9 +1257,11 @@ export interface TcaauCoreVerification {
     clausuraAuditReportPdfExists: boolean;
     v1104AuditReportPdfExists: boolean;
     v110AuditReportPdfExists: boolean;
+    v110ExclusiveAuditReportPdfExists: boolean;
     pythonAuditSuiteExists: boolean;
     horizontalPythonSuiteExists: boolean;
     v110PythonSuiteExists: boolean;
+    v110ExclusivePythonSuiteExists: boolean;
     tableEditionPdfExists: boolean;
     priorTableEditionPdfExists: boolean;
     companionHtmlSiteExists: boolean;
@@ -1154,6 +1273,7 @@ export interface TcaauCoreVerification {
     clausuraInvarianceReportVerified: boolean;
     horizontalValidationReportVerified: boolean;
     v110AuditReportVerified: boolean;
+    v110ExclusiveAuditReportVerified: boolean;
     pythonAuditSuiteVerified: boolean;
     pythonAuditSuiteC1MatchesLiveEngine: boolean;
     verified: boolean;
@@ -1175,6 +1295,7 @@ export interface TcaauCoreVerification {
 
 export interface TcaauCoreFilePresence {
   updatedCanonicalPdf?: boolean;
+  priorDec10CanonicalPdf?: boolean;
   priorUnpublishedDec9Pdf?: boolean;
   priorReissuedCanonicalPdf?: boolean;
   canonicalPdf: boolean;
@@ -1189,11 +1310,15 @@ export interface TcaauCoreFilePresence {
   clausuraAuditReportPdf?: boolean;
   v1104AuditReportPdf?: boolean;
   v110AuditReportPdf?: boolean;
+  v110ExclusiveAuditReportPdf?: boolean;
   pythonAuditSuite?: boolean;
   horizontalPythonSuite?: boolean;
   v110PythonSuite?: boolean;
+  v110ExclusivePythonSuite?: boolean;
   horizontalTestNoteImage?: boolean;
   horizontalCiNoteImage?: boolean;
+  exclusiveVerticalDiagram?: boolean;
+  exclusiveHorizontalDiagram?: boolean;
   crossFamilyHorizontalDiagram?: boolean;
   crossFamilyVerticalDiagram?: boolean;
   tesseractCross4AxisDiagram?: boolean;
@@ -1619,8 +1744,10 @@ export function verifyTcaauCore(
         matrixInv.z2_cube_torsor_exact &&
         !matrixInv.mictlan_present &&
         (!matrixDiag.canonical_pdf_path ||
-          !core.canonical_edition.updated_canonical_pdf_path ||
-          matrixDiag.canonical_pdf_path === core.canonical_edition.updated_canonical_pdf_path) &&
+          !(core.canonical_edition.prior_dec10_canonical_pdf_path ?? core.canonical_edition.updated_canonical_pdf_path) ||
+          matrixDiag.canonical_pdf_path ===
+            (core.canonical_edition.prior_dec10_canonical_pdf_path ??
+              core.canonical_edition.updated_canonical_pdf_path)) &&
         (!matrixDiag.centers_p1_list || matrixDiag.centers_p1_list.length === 12) &&
         (!matrixDiag.open_analytical_items || matrixDiag.open_analytical_items.length === 6) &&
         (!matrixDiag.closed_items_20261208 || matrixDiag.closed_items_20261208.length >= 4) &&
@@ -1641,7 +1768,10 @@ export function verifyTcaauCore(
       chiralCore.audit_report_pdf_path === core.canonical_edition.v1_1_0_audit_report_pdf_path &&
       chiralCore.audit_report_pdf_path === liveChiral.auditReportPdfPath &&
       chiralCore.python_suite_path === core.canonical_edition.v1_1_0_python_suite_path &&
-      chiralCore.python_suite_path === liveChiral.pythonSuitePath
+      chiralCore.python_suite_path === liveChiral.pythonSuitePath &&
+      (!chiralCore.canonical_pdf_path ||
+        (chiralCore.canonical_pdf_path === core.canonical_edition.updated_canonical_pdf_path &&
+          chiralCore.canonical_pdf_path === liveChiral.canonicalPdfPath))
   );
   const chiralCardsMatchEngine = Boolean(
     chiralCore &&
@@ -1707,6 +1837,80 @@ export function verifyTcaauCore(
     ),
   };
 
+  const exclCore = core.tesseract_and_projections.exclusive_16_cards_v1_1_0;
+  const liveExcl = tesseract.exclusive16CardsV110;
+  const exclAssetPathsMatch = Boolean(
+    exclCore &&
+      exclCore.vertical_asset_path === core.canonical_edition.exclusive_vertical_diagram_path &&
+      exclCore.vertical_asset_path === liveExcl.verticalAssetPath &&
+      exclCore.horizontal_asset_path === core.canonical_edition.exclusive_horizontal_diagram_path &&
+      exclCore.horizontal_asset_path === liveExcl.horizontalAssetPath &&
+      exclCore.audit_report_pdf_path === core.canonical_edition.v1_1_0_exclusive_audit_report_pdf_path &&
+      exclCore.audit_report_pdf_path === liveExcl.auditReportPdfPath &&
+      exclCore.python_suite_path === core.canonical_edition.v1_1_0_exclusive_python_suite_path &&
+      exclCore.python_suite_path === liveExcl.pythonSuitePath
+  );
+  const exclCardsMatchEngine = Boolean(
+    exclCore &&
+      exclCore.cards.length === liveExcl.cards.length &&
+      exclCore.cards.every((c, idx) => {
+        const live = liveExcl.cards[idx];
+        return Boolean(
+          live &&
+            c.card_id === live.cardId &&
+            c.source_img === live.sourceImg &&
+            c.column_group === live.columnGroup &&
+            c.perspective_row === live.perspectiveRow &&
+            c.left_side === live.leftSide &&
+            c.left_role === live.leftRole &&
+            c.right_side === live.rightSide &&
+            c.right_role === live.rightRole &&
+            c.phase === live.phase &&
+            c.domain === live.domain &&
+            c.cube_style === live.cubeStyle &&
+            c.cube_glyph === live.cubeGlyph &&
+            c.line_type === live.lineType &&
+            c.left_polarity === live.leftPolarity &&
+            c.right_polarity === live.rightPolarity &&
+            c.inverse_card_id === live.inverseCardId &&
+            c.dual_sheet_card_id === live.dualSheetCardId
+        );
+      })
+  );
+  const exclInv = exclCore?.invariants;
+  const exclusive16CardsV110Verified = {
+    assetPathsMatch: exclAssetPathsMatch,
+    cardsCount: liveExcl.verification.cardsCount,
+    r8InversePairsCount: liveExcl.verification.r8InversePairsCount,
+    dualPairsK17Count: liveExcl.verification.dualPairsK17Count,
+    crossFamilySidesCount: liveExcl.verification.crossFamilySidesCount,
+    t4aDomainClosureExact: liveExcl.verification.t4aDomainClosureExact,
+    t4bGeometricConsistencyExact: liveExcl.verification.t4bGeometricConsistencyExact,
+    t4cR8SymmetryExact: liveExcl.verification.t4cR8SymmetryExact,
+    dualSheetK17Exact: liveExcl.verification.dualSheetK17Exact,
+    discrepanciesCount: liveExcl.verification.discrepanciesCount,
+    exitCode: liveExcl.verification.exitCode,
+    verified: Boolean(
+      exclCore &&
+        exclInv &&
+        exclAssetPathsMatch &&
+        exclCardsMatchEngine &&
+        exclCore.domain_rules.length === 4 &&
+        exclCore.r8_pairs.length === 8 &&
+        exclCore.dual_pairs_k17.length === 8 &&
+        exclInv.cards_count === 16 &&
+        exclInv.r8_inverse_pairs_count === 8 &&
+        exclInv.cross_family_sides_count === 16 &&
+        exclInv.t4_a_domain_closure_exact &&
+        exclInv.t4_b_geometric_consistency_exact &&
+        exclInv.t4_c_r8_symmetry_exact &&
+        exclInv.dual_k17_exact &&
+        exclInv.discrepancies_count === 0 &&
+        exclInv.exit_code === 0 &&
+        liveExcl.verification.verified
+    ),
+  };
+
   const sup = core.tesseract_and_projections.superposition_7_7;
   const { isValidFourCycle } = verifyFourCycleFromSuperposition(core);
   const totalArrowOccurrences = sup.arrows.reduce(
@@ -1759,6 +1963,10 @@ export function verifyTcaauCore(
     ? (options.filePresence.v110AuditReportPdf ?? Boolean(options.filePresence.canonicalPdf))
     : (!core.canonical_edition.v1_1_0_audit_report_workspace_path ||
         nodeFileExists(core.canonical_edition.v1_1_0_audit_report_workspace_path));
+  const v110ExclusiveAuditReportPdfExists = options?.filePresence
+    ? (options.filePresence.v110ExclusiveAuditReportPdf ?? Boolean(options.filePresence.canonicalPdf))
+    : (!core.canonical_edition.v1_1_0_exclusive_audit_report_workspace_path ||
+        nodeFileExists(core.canonical_edition.v1_1_0_exclusive_audit_report_workspace_path));
   const pythonAuditSuiteExists = options?.filePresence
     ? (options.filePresence.pythonAuditSuite ?? Boolean(options.filePresence.canonicalPdf))
     : (!core.canonical_edition.python_audit_suite_workspace_path ||
@@ -1771,6 +1979,10 @@ export function verifyTcaauCore(
     ? (options.filePresence.v110PythonSuite ?? Boolean(options.filePresence.canonicalPdf))
     : (!core.canonical_edition.v1_1_0_python_suite_workspace_path ||
         nodeFileExists(core.canonical_edition.v1_1_0_python_suite_workspace_path));
+  const v110ExclusivePythonSuiteExists = options?.filePresence
+    ? (options.filePresence.v110ExclusivePythonSuite ?? Boolean(options.filePresence.canonicalPdf))
+    : (!core.canonical_edition.v1_1_0_exclusive_python_suite_workspace_path ||
+        nodeFileExists(core.canonical_edition.v1_1_0_exclusive_python_suite_workspace_path));
   const tableEditionPdfExists = options?.filePresence
     ? (options.filePresence.tableEditionPdf ?? Boolean(options.filePresence.canonicalPdf))
     : (!core.canonical_edition.table_edition_workspace_path ||
@@ -1796,6 +2008,10 @@ export function verifyTcaauCore(
     ? (options.filePresence.updatedCanonicalPdf ?? Boolean(options.filePresence.canonicalPdf))
     : (!core.canonical_edition.updated_canonical_pdf_workspace_path ||
         nodeFileExists(core.canonical_edition.updated_canonical_pdf_workspace_path));
+  const priorDec10CanonicalPdfExists = options?.filePresence
+    ? (options.filePresence.priorDec10CanonicalPdf ?? Boolean(options.filePresence.canonicalPdf))
+    : (!core.canonical_edition.prior_dec10_canonical_pdf_workspace_path ||
+        nodeFileExists(core.canonical_edition.prior_dec10_canonical_pdf_workspace_path));
   const priorUnpublishedDec9PdfExists = options?.filePresence
     ? (options.filePresence.priorUnpublishedDec9Pdf ?? Boolean(options.filePresence.canonicalPdf))
     : (!core.canonical_edition.prior_unpublished_dec9_pdf_path ||
@@ -1812,6 +2028,7 @@ export function verifyTcaauCore(
   const canonicalPdfExists = options?.filePresence
     ? Boolean(options.filePresence.canonicalPdf) &&
       updatedCanonicalPdfExists &&
+      priorDec10CanonicalPdfExists &&
       priorUnpublishedDec9PdfExists &&
       priorReissuedCanonicalPdfExists &&
       tableEditionPdfExists &&
@@ -1825,13 +2042,16 @@ export function verifyTcaauCore(
       clausuraAuditReportPdfExists &&
       v1104AuditReportPdfExists &&
       v110AuditReportPdfExists &&
+      v110ExclusiveAuditReportPdfExists &&
       pythonAuditSuiteExists &&
       horizontalPythonSuiteExists &&
       v110PythonSuiteExists &&
+      v110ExclusivePythonSuiteExists &&
       tcdAuditedSourceExists &&
       priorTcdAuditedSourceExists
     : nodeFileExists(core.canonical_edition.canonical_pdf_workspace_path) &&
       updatedCanonicalPdfExists &&
+      priorDec10CanonicalPdfExists &&
       priorUnpublishedDec9PdfExists &&
       priorReissuedCanonicalPdfExists &&
       tableEditionPdfExists &&
@@ -1845,9 +2065,11 @@ export function verifyTcaauCore(
       clausuraAuditReportPdfExists &&
       v1104AuditReportPdfExists &&
       v110AuditReportPdfExists &&
+      v110ExclusiveAuditReportPdfExists &&
       pythonAuditSuiteExists &&
       horizontalPythonSuiteExists &&
       v110PythonSuiteExists &&
+      v110ExclusivePythonSuiteExists &&
       tcdAuditedSourceExists &&
       priorTcdAuditedSourceExists &&
       (!core.canonical_edition.prior_restored_pdf_path ||
@@ -1914,8 +2136,22 @@ export function verifyTcaauCore(
         nodeFileExists(
           `public/${core.canonical_edition.horizontal_ci_note_image_path.replace(/^\/+/, '')}`
         ));
+  const exclusiveVerticalDiagramExists = options?.filePresence
+    ? (options.filePresence.exclusiveVerticalDiagram ?? Boolean(options.filePresence.canonicalDiagram))
+    : (!core.canonical_edition.exclusive_vertical_diagram_path ||
+        nodeFileExists(
+          `public/${core.canonical_edition.exclusive_vertical_diagram_path.replace(/^\/+/, '')}`
+        ));
+  const exclusiveHorizontalDiagramExists = options?.filePresence
+    ? (options.filePresence.exclusiveHorizontalDiagram ?? Boolean(options.filePresence.canonicalDiagram))
+    : (!core.canonical_edition.exclusive_horizontal_diagram_path ||
+        nodeFileExists(
+          `public/${core.canonical_edition.exclusive_horizontal_diagram_path.replace(/^\/+/, '')}`
+        ));
   const canonicalDiagramExists = options?.filePresence
     ? Boolean(options.filePresence.canonicalDiagram) &&
+      exclusiveVerticalDiagramExists &&
+      exclusiveHorizontalDiagramExists &&
       matrixBlocksDiagramExists &&
       crossFamilyHorizontalDiagramExists &&
       crossFamilyVerticalDiagramExists &&
@@ -1927,6 +2163,8 @@ export function verifyTcaauCore(
     : nodeFileExists(
         `public/${core.canonical_edition.canonical_diagram_path.replace(/^\/+/, '')}`
       ) &&
+      exclusiveVerticalDiagramExists &&
+      exclusiveHorizontalDiagramExists &&
       matrixBlocksDiagramExists &&
       crossFamilyHorizontalDiagramExists &&
       crossFamilyVerticalDiagramExists &&
@@ -2178,6 +2416,20 @@ export function verifyTcaauCore(
       Boolean(v110Report.final_dictamen)
   );
 
+  const v110ExclusiveReport = erb?.v1_1_0_exclusive_audit_report;
+  const v110ExclusiveAuditReportVerified = Boolean(
+    v110ExclusiveReport &&
+      v110ExclusiveReport.pages === 7 &&
+      v110ExclusiveReport.cutoff_date === '2026-12-12' &&
+      v110ExclusiveReport.discrepancies_count === 0 &&
+      v110ExclusiveReport.exit_code === 0 &&
+      v110ExclusiveReport.rules_t4a.length === 4 &&
+      v110ExclusiveReport.geometry_t4b.length === 2 &&
+      v110ExclusiveReport.inverse_pairs_t4c.length === 8 &&
+      v110ExclusiveReport.card_matrix.length === 16 &&
+      Boolean(v110ExclusiveReport.final_dictamen)
+  );
+
   const resonancesAndBordersVerified = {
     resonancesCount,
     lexicalRulesCount,
@@ -2191,6 +2443,7 @@ export function verifyTcaauCore(
     fixedPointHashMatchesEngine,
     fixedPointC1MatchesEngine,
     updatedCanonicalPdfExists,
+    priorDec10CanonicalPdfExists,
     technicalSpecPdfExists,
     positionPaperPdfExists,
     ontologicalDictamenPdfExists,
@@ -2199,9 +2452,11 @@ export function verifyTcaauCore(
     clausuraAuditReportPdfExists,
     v1104AuditReportPdfExists,
     v110AuditReportPdfExists,
+    v110ExclusiveAuditReportPdfExists,
     pythonAuditSuiteExists,
     horizontalPythonSuiteExists,
     v110PythonSuiteExists,
+    v110ExclusivePythonSuiteExists,
     tableEditionPdfExists,
     priorTableEditionPdfExists,
     companionHtmlSiteExists,
@@ -2213,11 +2468,12 @@ export function verifyTcaauCore(
     clausuraInvarianceReportVerified,
     horizontalValidationReportVerified,
     v110AuditReportVerified,
+    v110ExclusiveAuditReportVerified,
     pythonAuditSuiteVerified,
     pythonAuditSuiteC1MatchesLiveEngine,
     verified: Boolean(
       erb &&
-        erb.source_documents?.length >= 28 &&
+        erb.source_documents?.length >= 33 &&
         firewallPresent &&
         circuitTotalSteps === 20 &&
         trajectoriesCount === 4 &&
@@ -2230,6 +2486,7 @@ export function verifyTcaauCore(
         fixedPointHashMatchesEngine &&
         fixedPointC1MatchesEngine &&
         updatedCanonicalPdfExists &&
+        priorDec10CanonicalPdfExists &&
         technicalSpecPdfExists &&
         positionPaperPdfExists &&
         ontologicalDictamenPdfExists &&
@@ -2238,9 +2495,11 @@ export function verifyTcaauCore(
         clausuraAuditReportPdfExists &&
         v1104AuditReportPdfExists &&
         v110AuditReportPdfExists &&
+        v110ExclusiveAuditReportPdfExists &&
         pythonAuditSuiteExists &&
         horizontalPythonSuiteExists &&
         v110PythonSuiteExists &&
+        v110ExclusivePythonSuiteExists &&
         tableEditionPdfExists &&
         priorTableEditionPdfExists &&
         companionHtmlSiteExists &&
@@ -2250,6 +2509,7 @@ export function verifyTcaauCore(
         clausuraInvarianceReportVerified &&
         horizontalValidationReportVerified &&
         v110AuditReportVerified &&
+        v110ExclusiveAuditReportVerified &&
         pythonAuditSuiteVerified &&
         erb.audit_digests?.g_invariance_nominal === '390/390' &&
         erb.audit_digests?.g_invariance_negative_control === '389/390' &&
@@ -2282,6 +2542,7 @@ export function verifyTcaauCore(
     zeroInterTriadCrossings &&
     twoLinesDiagramVerified.verified &&
     matrixBlocksDiagramVerified.verified &&
+    exclusive16CardsV110Verified.verified &&
     chiralCrossFamilyV110Verified.verified &&
     assetPathMatches &&
     eachArrowOccursFourTimes &&
@@ -2331,6 +2592,7 @@ export function verifyTcaauCore(
     },
     twoLinesDiagramVerified,
     matrixBlocksDiagramVerified,
+    exclusive16CardsV110Verified,
     chiralCrossFamilyV110Verified,
     diagram2x4Verified: {
       assetPathMatches,
