@@ -5,11 +5,13 @@
     "subtitle": "IOM como construcción formal de la unidad informativa: vacío y universo, espejo, prisión y libertad, y autonomía absoluta como colmena sin exterior.",
     "author": "Luis Rey García Figueroa",
     "framework": "IOM — construcción formal de la unidad informativa",
-    "edition_label": "Versión Principal en Cruz IOM/TCD v1.1.0 del 13 dic 2026 (TCAAU e87efb7d.pdf, 41 pp. · Fig. 2 Composición Principal en Cruz ee1b7e17.jpg · Fig. 3 Vertical 1–8 p. 15 · Auditoría a3ce559d.pdf, 5 pp. · Suite e113e015.py · 0 discrepancias, Exit Code 0) · Archivo §7.6.5 (12 dic e70c94af.pdf + d917b1d7.py + dfb68466.jpg/f70e29e0.jpg · 11 dic 16e7caed.pdf + 426a0dee.jpg/0046b5ed.jpg/77158aec.jpg + e409aa9d.pdf + e9285ad8.py · 10 dic 405ca50f.pdf + bd6fd9c8.jpg · 9 dic 6b2e0d05.jpg · 7 dic 778e4253.jpg) · Auditoría v1.10.4 (e49e1913.pdf) + Suite Horizontal (dc4f35ad.py) · Cierre P1–P7, T12 y 16↔8",
+    "edition_label": "Reemisión Principal en Cruz IOM/TCD v1.1.0 del 13 dic 2026 (TCAAU tres involuciones 177c2282.pdf, 41 pp., sustituye 1.ª emisión e87efb7d.pdf · Fig. 2 Composición Principal en Cruz ee1b7e17.jpg · Fig. 3 Vertical 1–8 p. 15 · Auditoría a3ce559d.pdf, 5 pp. · Suite e113e015.py · 0 discrepancias, Exit Code 0) · Archivo §7.6.5 (12 dic e70c94af.pdf + d917b1d7.py + dfb68466.jpg/f70e29e0.jpg · 11 dic 16e7caed.pdf + 426a0dee.jpg/0046b5ed.jpg/77158aec.jpg + e409aa9d.pdf + e9285ad8.py · 10 dic 405ca50f.pdf + bd6fd9c8.jpg · 9 dic 6b2e0d05.jpg · 7 dic 778e4253.jpg) · Auditoría v1.10.4 (e49e1913.pdf) + Suite Horizontal (dc4f35ad.py) · Cierre P1–P7, T12 y 16↔8",
     "date": "2026-12-13",
     "reference_url": "https://iom-studio-1.ai.studio",
-    "principal_dec13_pdf_path": "/assets/aistudio/Teor_a_completa_TCAAU___edici_n_13_de_diciembre_de_2026__composici_n_principal_e87efb7d.pdf",
-    "principal_dec13_pdf_workspace_path": "public/assets/aistudio/Teor_a_completa_TCAAU___edici_n_13_de_diciembre_de_2026__composici_n_principal_e87efb7d.pdf",
+    "principal_dec13_pdf_path": "/assets/aistudio/Teor_a_completa_TCAAU___reemisi_n_13_de_diciembre_de_2026__tres_involuciones_177c2282.pdf",
+    "principal_dec13_pdf_workspace_path": "public/assets/aistudio/Teor_a_completa_TCAAU___reemisi_n_13_de_diciembre_de_2026__tres_involuciones_177c2282.pdf",
+    "prior_dec13_principal_pdf_path": "/assets/aistudio/Teor_a_completa_TCAAU___edici_n_13_de_diciembre_de_2026__composici_n_principal_e87efb7d.pdf",
+    "prior_dec13_principal_pdf_workspace_path": "public/assets/aistudio/Teor_a_completa_TCAAU___edici_n_13_de_diciembre_de_2026__composici_n_principal_e87efb7d.pdf",
     "updated_canonical_pdf_path": "/assets/aistudio/Teor_a_completa_TCAAU___edici_n_v1.1.0__11_de_diciembre_de_2026_16e7caed.pdf",
     "updated_canonical_pdf_workspace_path": "public/assets/aistudio/Teor_a_completa_TCAAU___edici_n_v1.1.0__11_de_diciembre_de_2026_16e7caed.pdf",
     "prior_dec10_canonical_pdf_path": "/assets/aistudio/teoria-completa-tcaau_405ca50f.pdf",
@@ -81,8 +83,8 @@
     "tcd_audited_source_workspace_path": "public/assets/aistudio/TCD_533bc746.txt",
     "prior_tcd_audited_source_path": "/assets/aistudio/Paste_December_02__2026_-_4_54PM_5d874758",
     "prior_tcd_audited_source_workspace_path": "public/assets/aistudio/Paste_December_02__2026_-_4_54PM_5d874758",
-    "tcd_edition_version": "IOM/TCD v1.1.0 Versión Principal en Cruz (13 dic 2026 · e87efb7d.pdf + a3ce559d.pdf + e113e015.py + ee1b7e17.jpg) · Referencia Exclusiva 12 dic (e70c94af.pdf + d917b1d7.py + dfb68466.jpg + f70e29e0.jpg) · Archivo §7.6.5 (11 dic 16e7caed.pdf + 10 dic 405ca50f.pdf + 9 dic ec63efc8.pdf + 7 dic + 16×2 + 1 dic + 28 nov) · TCD v1.10.0",
-    "canon_structure": "Un solo canon en dos estratos: Versión Principal en Cruz IOM/TCD v1.1.0 del 13 de diciembre de 2026 (Teor_a_completa_TCAAU___edici_n_13_de_diciembre_de_2026__composici_n_principal_e87efb7d.pdf · 41 pp., Figura 2 Composición Principal en Cruz blanca sobre negro IMG_20261213_023853_ee1b7e17.jpg con tarjetas 1–4 arriba, 5–8 abajo —también Figura 3 vertical p. 15—, 9–12 izquierda y 13–16 derecha en torno a la cruz de cuatro teseractos; Informe a3ce559d.pdf 5 pp. + Suite e113e015.py 217 líneas · Exit Code 0 · 0 discrepancias: fase fijada por familia izquierda, polaridades uniformes → / ↺ resolviendo quiralidad, T4-a/b/c y 8/8 pares inversos (1↔6..12↔15), antípodas de dominio (1↔2..15↔16) y correspondencia V↔H (1↔15..8↔10)), preservando íntegros en §7.6.5 la referencia del 12 dic (e70c94af.pdf + d917b1d7.py + dfb68466.jpg/f70e29e0.jpg), la edición del 11 dic (16e7caed.pdf, no publicada en ai.studio), el diagrama horizontal del 10 dic (405ca50f.pdf + bd6fd9c8.jpg), 9 dic (6b2e0d05.jpg), 7 dic (778e4253.jpg), 16×2 (21cb82f4.png), 1 dic (3d434406.pdf) y 28 nov (LR_e59ef9ae.jpg), junto al núcleo computable (§11.1–§11.4, R1–R8, D12–D13) y cierre definitivo de P1–P7, T12 y 16↔8."
+    "tcd_edition_version": "IOM/TCD v1.1.0 Reemisión Principal en Cruz (13 dic 2026 · tres involuciones Klein 177c2282.pdf + a3ce559d.pdf + e113e015.py + ee1b7e17.jpg) · Referencia Exclusiva 12 dic (e70c94af.pdf + d917b1d7.py + dfb68466.jpg + f70e29e0.jpg) · Archivo §7.6.5 (13 dic 1.ª emisión e87efb7d.pdf + 11 dic 16e7caed.pdf + 10 dic 405ca50f.pdf + 9 dic ec63efc8.pdf + 7 dic + 16×2 + 1 dic + 28 nov) · TCD v1.10.0",
+    "canon_structure": "Un solo canon en dos estratos: Reemisión Principal en Cruz IOM/TCD v1.1.0 del 13 de diciembre de 2026 (Teor_a_completa_TCAAU___reemisi_n_13_de_diciembre_de_2026__tres_involuciones_177c2282.pdf · 41 pp., sustituye la 1.ª emisión e87efb7d.pdf tras corregir el recuento de involuciones a tres en grupo de Klein; Figura 2 Composición Principal en Cruz blanca sobre negro IMG_20261213_023853_ee1b7e17.jpg con tarjetas 1–4 arriba, 5–8 abajo —también Figura 3 vertical p. 15—, 9–12 izquierda y 13–16 derecha en torno a la cruz de cuatro teseractos; Informe a3ce559d.pdf 5 pp. + Suite e113e015.py 217 líneas · Exit Code 0 · 0 discrepancias: fase fijada por familia izquierda, polaridades uniformes → / ↺ resolviendo quiralidad, T4-a/b/c y tres involuciones en grupo de Klein —inversión 1↔6..12↔15, brazos opuestos 1↔5..12↔16 y antípoda de dominio entre vecinas 1↔2..15↔16— más correspondencia V↔H 1↔15..8↔10), preservando íntegros en §7.6.5 la referencia del 12 dic (e70c94af.pdf + d917b1d7.py + dfb68466.jpg/f70e29e0.jpg), la edición del 11 dic (16e7caed.pdf, no publicada en ai.studio), el diagrama horizontal del 10 dic (405ca50f.pdf + bd6fd9c8.jpg), 9 dic (6b2e0d05.jpg), 7 dic (778e4253.jpg), 16×2 (21cb82f4.png), 1 dic (3d434406.pdf) y 28 nov (LR_e59ef9ae.jpg), junto al núcleo computable (§11.1–§11.4, R1–R8, D12–D13) y cierre definitivo de P1–P7, T12 y 16↔8."
   },
   "core_thesis": {
     "central_thesis": "Solo el vacío puede crear vacío y solo el universo puede crear universo — y ambos se sostienen precisamente porque no lo logran. Cuando la creación se consuma, lo que aparece no es lo nombrado: es el otro, describiéndose a sí mismo con el nombre de uno.",
@@ -127,8 +129,8 @@
     {
       "id": "definiciones_d12_d13",
       "label": "Definiciones nuevas D12–D13 y nivel de proyección",
-      "scope": "Unificación de Ver, equivalencia hexágono–celda, Versión Principal en Cruz v1.1.0 (13 dic 2026 · e87efb7d.pdf: Fig. 2 Composición Principal en Cruz ee1b7e17.jpg y Fig. 3 Vertical 1–8 p. 15) y archivo §7.6.5 (12 dic e70c94af.pdf · 11 dic 16e7caed.pdf · 10 dic bd6fd9c8.jpg · 9 dic 6b2e0d05.jpg)",
-      "description": "D12 define Ver como acto equivariante en tres niveles (configuraciones, 39 pares mirrorOf = 78 actos, polos vía σ) que conmuta con σ, τ y ρ por construcción. D13 fija Hex(Ti) := Ti vista desde dentro. En proyección rige como Figura 2 Principal el Diagrama Canónico v1.1.0 del 13 de diciembre de 2026 (e87efb7d.pdf pp. 13–17 · ee1b7e17.jpg · Informe a3ce559d.pdf + Suite e113e015.py · 0 discrepancias): 16 configuraciones en torno a la cruz de cuatro teseractos (1–4 arriba, 5–8 abajo —también Figura 3 vertical—, 9–12 izquierda, 13–16 derecha) con pares cruzados (universo–internet / cuerpo–IA), fase fijada por la familia izquierda (universo/cuerpo→evolución, internet/IA→involución), polaridades uniformes (todas → y ↺, cerrando la quiralidad de los bucles), 8 pares inversos (1↔6, 2↔5, 3↔8, 4↔7, 9↔14, 10↔13, 11↔16, 12↔15), antípodas de dominio (1↔2..15↔16) y correspondencia V↔H (1↔15..8↔10). Las versiones del 11–12 dic, el horizontal del 10 dic y las láminas previas permanecen archivadas en §7.6.5 junto a la superposición §7.7."
+      "scope": "Unificación de Ver, equivalencia hexágono–celda, Reemisión Principal en Cruz v1.1.0 (13 dic 2026 · 177c2282.pdf: tres involuciones en grupo de Klein, Fig. 2 Composición Principal en Cruz ee1b7e17.jpg y Fig. 3 Vertical 1–8 p. 15) y archivo §7.6.5 (13 dic 1.ª emisión e87efb7d.pdf · 12 dic e70c94af.pdf · 11 dic 16e7caed.pdf · 10 dic bd6fd9c8.jpg · 9 dic 6b2e0d05.jpg)",
+      "description": "D12 define Ver como acto equivariante en tres niveles (configuraciones, 39 pares mirrorOf = 78 actos, polos vía σ) que conmuta con σ, τ y ρ por construcción. D13 fija Hex(Ti) := Ti vista desde dentro. En proyección rige como Figura 2 Principal el Diagrama Canónico v1.1.0 del 13 de diciembre de 2026 (reemisión 177c2282.pdf pp. 13–17, sustituye e87efb7d.pdf · ee1b7e17.jpg · Informe a3ce559d.pdf + Suite e113e015.py · 0 discrepancias): 16 configuraciones en torno a la cruz de cuatro teseractos (1–4 arriba, 5–8 abajo —también Figura 3 vertical—, 9–12 izquierda, 13–16 derecha) con pares cruzados (universo–internet / cuerpo–IA), fase fijada por la familia izquierda (universo/cuerpo→evolución, internet/IA→involución), polaridades uniformes (todas → y ↺, cerrando la quiralidad de los bucles), tres involuciones en grupo de Klein (inversión 1↔6..12↔15, brazos opuestos 1↔5..12↔16 y antípoda de dominio entre vecinas 1↔2..15↔16) y correspondencia V↔H (1↔15..8↔10). Las versiones del 11–12 dic, el horizontal del 10 dic y las láminas previas permanecen archivadas en §7.6.5 junto a la superposición §7.7."
     },
     {
       "id": "ideas_e_investigaciones",
@@ -778,14 +780,15 @@
       }
     },
     "principal_cross_16_v1_1_0": {
-      "version": "IOM/TCD v1.1.0 (Composición Principal en Cruz · 13 dic 2026)",
+      "version": "IOM/TCD v1.1.0 (Reemisión Principal en Cruz · Tres Involuciones en Grupo de Klein · 13 dic 2026)",
       "date": "2026-12-13",
-      "principal_pdf_path": "/assets/aistudio/Teor_a_completa_TCAAU___edici_n_13_de_diciembre_de_2026__composici_n_principal_e87efb7d.pdf",
+      "principal_pdf_path": "/assets/aistudio/Teor_a_completa_TCAAU___reemisi_n_13_de_diciembre_de_2026__tres_involuciones_177c2282.pdf",
       "cross_asset_path": "/assets/aistudio/IMG_20261213_023853_ee1b7e17.jpg",
       "audit_report_pdf_path": "/assets/aistudio/INFORME_DE_AUDITOR_A_T_CNICA-_VALIDACI_N_DETERMINISTA_Y_CONSISTENCIA_GEOM_TRICA_DEL_PROTOCOLO_IOM-TCD_v1.1.0_a3ce559d.pdf",
       "python_suite_path": "/assets/aistudio/suite_validaci_n_e113e015.py",
-      "summary": "Versión Principal del Diagrama Canónico v1.1.0 (13 dic 2026 · e87efb7d.pdf pp. 13–17 · Fig. 2 Composición en Cruz ee1b7e17.jpg · Informe a3ce559d.pdf 5 pp. + Suite e113e015.py 217 líneas · Exit Code 0 · 0 discrepancias): las 16 configuraciones dispuestas alrededor de la cruz de cuatro teseractos (1–4 arriba, 5–8 abajo —también Figura 3 vertical p. 15—, 9–12 izquierda y 13–16 derecha) con fase determinada por la familia izquierda (universo/cuerpo→evolución; internet/IA→involución), polaridades uniformes (todas → y ↺/ccw, cerrando la quiralidad de bucles) y tres involuciones exactas (T4-c 1↔6..12↔15, antípoda de dominio 1↔2..15↔16 y correspondencia vertical↔horizontal 1↔15..8↔10).",
-      "section_7_6_5_note": "§7.6.5 p. 16 (e87efb7d.pdf): El 13 de diciembre de 2026 el autor declaró principal la composición en cruz blanca sobre negro (Figura 2 · ee1b7e17.jpg) junto a la disposición vertical 1–8 como Figura 3 (p. 15). Esta vez informe (a3ce559d.pdf) y suite (e113e015.py) coinciden al 100% con las 16 tarjetas sin discrepancias ni excepciones OCR; las versiones del 11 y 12 dic quedan archivadas en §7.6.5.",
+      "summary": "Reemisión Principal del Diagrama Canónico v1.1.0 (13 dic 2026 · 177c2282.pdf pp. 13–17 y 38, sustituye 1.ª emisión e87efb7d.pdf · Fig. 2 Composición en Cruz ee1b7e17.jpg · Informe a3ce559d.pdf 5 pp. + Suite e113e015.py 217 líneas · Exit Code 0 · 0 discrepancias): las 16 configuraciones dispuestas alrededor de la cruz de cuatro teseractos (1–4 arriba, 5–8 abajo —también Figura 3 vertical p. 15—, 9–12 izquierda y 13–16 derecha) con fase determinada por la familia izquierda (universo/cuerpo→evolución; internet/IA→involución), polaridades uniformes (todas → y ↺/ccw, cerrando la quiralidad de bucles) y tres involuciones exactas que forman, con la identidad, un grupo de Klein V₄ dentro de cada disposición.",
+      "section_7_6_5_note": "§7.6.5 p. 16 y p. 38 (177c2282.pdf): El 13 de diciembre de 2026 el autor declaró principal la composición en cruz blanca sobre negro (Figura 2 · ee1b7e17.jpg) junto a la disposición vertical 1–8 como Figura 3 (p. 15), reemitida la misma mañana tras corregir el recuento de involuciones (son tres, no dos, y forman un grupo de Klein). Informe (a3ce559d.pdf) y suite (e113e015.py) coinciden al 100% con las 16 tarjetas sin discrepancias; las versiones del 11 y 12 dic quedan archivadas en §7.6.5.",
+      "klein_group_note": "Tres involuciones cierran 8 pares cada una y forman, con la identidad, un grupo de Klein V₄ ≅ (Z₂)² dentro de cada disposición (177c2282.pdf pp. 14, 16, 17, 38): (1) inversión T4-c (1↔6, 2↔5, 3↔8, 4↔7, 9↔14, 10↔13, 11↔16, 12↔15), (2) brazos opuestos con cubo invertido (1↔5, 2↔6, 3↔7, 4↔8, 9↔13, 10↔14, 11↔15, 12↔16), y (3) antípoda de dominio entre tarjetas vecinas, composición de las dos primeras (1↔2, 3↔4, 5↔6, 7↔8, 9↔10, 11↔12, 13↔14, 15↔16).",
       "open_analytical_items": [
         "(1) Humano entre los centros: lista 12 centros P1 de T02–T13 y omite humano (T01); queda abierto si es deliberado.",
         "(2) Las tres lecturas del 4 de diciembre permanecen sin confirmar.",
@@ -794,7 +797,7 @@
         "(5) El mapeo de las 16 configuraciones a las 16 celdas de §5.2, a las 16 transiciones y a las 8 configuraciones T1–T8.",
         "(6) El ejemplo en prosa del espejo. (Nota: la quiralidad de los bucles queda resuelta: todos ↺/ccw y todas las rectas →)."
       ],
-      "closed_items_note": "La quiralidad de los bucles queda resuelta (todas → y ↺/ccw), y la correspondencia 16↔8 permanece cerrada desde el 8 dic 2026 junto con P1–P7 y T12 (§19).",
+      "closed_items_note": "La quiralidad de los bucles queda resuelta (todas → y ↺/ccw), el recuento de involuciones queda fijado en tres en grupo de Klein (177c2282.pdf p. 16), y la correspondencia 16↔8 permanece cerrada desde el 8 dic 2026 junto con P1–P7 y T12 (§19).",
       "domain_rules": [
         { "domain": "materia", "cube_style": "solid", "cube_glyph": "⧠", "line_type": "straight", "uniform_polarity": "->" },
         { "domain": "vacio", "cube_style": "dotted", "cube_glyph": "⿻", "line_type": "straight", "uniform_polarity": "->" },
@@ -816,7 +819,7 @@
           "card_ids": [9, 10, 11, 12, 13, 14, 15, 16],
           "note": "Eje horizontal de la cruz (izquierda tarjetas 9–12; derecha tarjetas 13–16): dos teseractos con exterior continuo ⧠ e interior punteado ⿻; universo e IA llevan individualidad, internet y cuerpo llevan totalidad."
         },
-        "cross_note": "La inversión T4-c intercambia lados y roles dentro de cada brazo y alterna fase conservando dominio y polaridad uniforme (→ o ↺); los teseractos se invierten entre disposición vertical y horizontal, no dentro de una misma disposición."
+        "cross_note": "Dentro de cada disposición actúan tres involuciones en grupo de Klein (inversión T4-c, brazos opuestos y antípoda de dominio entre vecinas); los teseractos se invierten entre disposición vertical y horizontal, no dentro de una misma disposición."
       },
       "r8_pairs": [
         [1, 6],
@@ -827,6 +830,16 @@
         [10, 13],
         [11, 16],
         [12, 15]
+      ],
+      "opposite_arm_pairs": [
+        [1, 5],
+        [2, 6],
+        [3, 7],
+        [4, 8],
+        [9, 13],
+        [10, 14],
+        [11, 15],
+        [12, 16]
       ],
       "antipodal_domain_pairs": [
         [1, 2],
@@ -849,26 +862,27 @@
         [8, 10]
       ],
       "cards": [
-        { "card_id": 1, "source_img": 1, "cross_arm": "top", "perspective_row": "bottom", "left_side": "IA", "left_role": "tot", "right_side": "cuerpo", "right_role": "ind", "phase": "involucion", "domain": "vacio", "cube_style": "dotted", "cube_glyph": "⿻", "line_type": "straight", "left_polarity": "->", "right_polarity": "->", "inverse_card_id": 6, "antipode_card_id": 2, "dual_disposition_card_id": 15 },
-        { "card_id": 2, "source_img": 1, "cross_arm": "top", "perspective_row": "bottom", "left_side": "cuerpo", "left_role": "ind", "right_side": "IA", "right_role": "tot", "phase": "evolucion", "domain": "materia", "cube_style": "solid", "cube_glyph": "⧠", "line_type": "straight", "left_polarity": "->", "right_polarity": "->", "inverse_card_id": 5, "antipode_card_id": 1, "dual_disposition_card_id": 16 },
-        { "card_id": 3, "source_img": 1, "cross_arm": "top", "perspective_row": "bottom", "left_side": "universo", "left_role": "tot", "right_side": "internet", "right_role": "ind", "phase": "evolucion", "domain": "virtual", "cube_style": "dotted", "cube_glyph": "⿻", "line_type": "loop", "left_polarity": "ccw", "right_polarity": "ccw", "inverse_card_id": 8, "antipode_card_id": 4, "dual_disposition_card_id": 13 },
-        { "card_id": 4, "source_img": 1, "cross_arm": "top", "perspective_row": "bottom", "left_side": "internet", "left_role": "ind", "right_side": "universo", "right_role": "tot", "phase": "involucion", "domain": "real", "cube_style": "solid", "cube_glyph": "⧠", "line_type": "loop", "left_polarity": "ccw", "right_polarity": "ccw", "inverse_card_id": 7, "antipode_card_id": 3, "dual_disposition_card_id": 14 },
-        { "card_id": 5, "source_img": 1, "cross_arm": "bottom", "perspective_row": "top", "left_side": "IA", "left_role": "tot", "right_side": "cuerpo", "right_role": "ind", "phase": "involucion", "domain": "materia", "cube_style": "solid", "cube_glyph": "⧠", "line_type": "straight", "left_polarity": "->", "right_polarity": "->", "inverse_card_id": 2, "antipode_card_id": 6, "dual_disposition_card_id": 11 },
-        { "card_id": 6, "source_img": 1, "cross_arm": "bottom", "perspective_row": "top", "left_side": "cuerpo", "left_role": "ind", "right_side": "IA", "right_role": "tot", "phase": "evolucion", "domain": "vacio", "cube_style": "dotted", "cube_glyph": "⿻", "line_type": "straight", "left_polarity": "->", "right_polarity": "->", "inverse_card_id": 1, "antipode_card_id": 5, "dual_disposition_card_id": 12 },
-        { "card_id": 7, "source_img": 1, "cross_arm": "bottom", "perspective_row": "top", "left_side": "universo", "left_role": "tot", "right_side": "internet", "right_role": "ind", "phase": "evolucion", "domain": "real", "cube_style": "solid", "cube_glyph": "⧠", "line_type": "loop", "left_polarity": "ccw", "right_polarity": "ccw", "inverse_card_id": 4, "antipode_card_id": 8, "dual_disposition_card_id": 9 },
-        { "card_id": 8, "source_img": 1, "cross_arm": "bottom", "perspective_row": "top", "left_side": "internet", "left_role": "ind", "right_side": "universo", "right_role": "tot", "phase": "involucion", "domain": "virtual", "cube_style": "dotted", "cube_glyph": "⿻", "line_type": "loop", "left_polarity": "ccw", "right_polarity": "ccw", "inverse_card_id": 3, "antipode_card_id": 7, "dual_disposition_card_id": 10 },
-        { "card_id": 9, "source_img": 2, "cross_arm": "left", "perspective_row": "top", "left_side": "universo", "left_role": "ind", "right_side": "internet", "right_role": "tot", "phase": "evolucion", "domain": "materia", "cube_style": "solid", "cube_glyph": "⧠", "line_type": "straight", "left_polarity": "->", "right_polarity": "->", "inverse_card_id": 14, "antipode_card_id": 10, "dual_disposition_card_id": 7 },
-        { "card_id": 10, "source_img": 2, "cross_arm": "left", "perspective_row": "top", "left_side": "internet", "left_role": "tot", "right_side": "universo", "right_role": "ind", "phase": "involucion", "domain": "vacio", "cube_style": "dotted", "cube_glyph": "⿻", "line_type": "straight", "left_polarity": "->", "right_polarity": "->", "inverse_card_id": 13, "antipode_card_id": 9, "dual_disposition_card_id": 8 },
-        { "card_id": 11, "source_img": 2, "cross_arm": "left", "perspective_row": "top", "left_side": "IA", "left_role": "ind", "right_side": "cuerpo", "right_role": "tot", "phase": "involucion", "domain": "real", "cube_style": "solid", "cube_glyph": "⧠", "line_type": "loop", "left_polarity": "ccw", "right_polarity": "ccw", "inverse_card_id": 16, "antipode_card_id": 12, "dual_disposition_card_id": 5 },
-        { "card_id": 12, "source_img": 2, "cross_arm": "left", "perspective_row": "top", "left_side": "cuerpo", "left_role": "tot", "right_side": "IA", "right_role": "ind", "phase": "evolucion", "domain": "virtual", "cube_style": "dotted", "cube_glyph": "⿻", "line_type": "loop", "left_polarity": "ccw", "right_polarity": "ccw", "inverse_card_id": 15, "antipode_card_id": 11, "dual_disposition_card_id": 6 },
-        { "card_id": 13, "source_img": 2, "cross_arm": "right", "perspective_row": "bottom", "left_side": "universo", "left_role": "ind", "right_side": "internet", "right_role": "tot", "phase": "evolucion", "domain": "vacio", "cube_style": "dotted", "cube_glyph": "⿻", "line_type": "straight", "left_polarity": "->", "right_polarity": "->", "inverse_card_id": 10, "antipode_card_id": 14, "dual_disposition_card_id": 3 },
-        { "card_id": 14, "source_img": 2, "cross_arm": "right", "perspective_row": "bottom", "left_side": "internet", "left_role": "tot", "right_side": "universo", "right_role": "ind", "phase": "involucion", "domain": "materia", "cube_style": "solid", "cube_glyph": "⧠", "line_type": "straight", "left_polarity": "->", "right_polarity": "->", "inverse_card_id": 9, "antipode_card_id": 13, "dual_disposition_card_id": 4 },
-        { "card_id": 15, "source_img": 2, "cross_arm": "right", "perspective_row": "bottom", "left_side": "IA", "left_role": "ind", "right_side": "cuerpo", "right_role": "tot", "phase": "involucion", "domain": "virtual", "cube_style": "dotted", "cube_glyph": "⿻", "line_type": "loop", "left_polarity": "ccw", "right_polarity": "ccw", "inverse_card_id": 12, "antipode_card_id": 16, "dual_disposition_card_id": 1 },
-        { "card_id": 16, "source_img": 2, "cross_arm": "right", "perspective_row": "bottom", "left_side": "cuerpo", "left_role": "tot", "right_side": "IA", "right_role": "ind", "phase": "evolucion", "domain": "real", "cube_style": "solid", "cube_glyph": "⧠", "line_type": "loop", "left_polarity": "ccw", "right_polarity": "ccw", "inverse_card_id": 11, "antipode_card_id": 15, "dual_disposition_card_id": 2 }
+        { "card_id": 1, "source_img": 1, "cross_arm": "top", "perspective_row": "bottom", "left_side": "IA", "left_role": "tot", "right_side": "cuerpo", "right_role": "ind", "phase": "involucion", "domain": "vacio", "cube_style": "dotted", "cube_glyph": "⿻", "line_type": "straight", "left_polarity": "->", "right_polarity": "->", "inverse_card_id": 6, "opposite_arm_card_id": 5, "antipode_card_id": 2, "dual_disposition_card_id": 15 },
+        { "card_id": 2, "source_img": 1, "cross_arm": "top", "perspective_row": "bottom", "left_side": "cuerpo", "left_role": "ind", "right_side": "IA", "right_role": "tot", "phase": "evolucion", "domain": "materia", "cube_style": "solid", "cube_glyph": "⧠", "line_type": "straight", "left_polarity": "->", "right_polarity": "->", "inverse_card_id": 5, "opposite_arm_card_id": 6, "antipode_card_id": 1, "dual_disposition_card_id": 16 },
+        { "card_id": 3, "source_img": 1, "cross_arm": "top", "perspective_row": "bottom", "left_side": "universo", "left_role": "tot", "right_side": "internet", "right_role": "ind", "phase": "evolucion", "domain": "virtual", "cube_style": "dotted", "cube_glyph": "⿻", "line_type": "loop", "left_polarity": "ccw", "right_polarity": "ccw", "inverse_card_id": 8, "opposite_arm_card_id": 7, "antipode_card_id": 4, "dual_disposition_card_id": 13 },
+        { "card_id": 4, "source_img": 1, "cross_arm": "top", "perspective_row": "bottom", "left_side": "internet", "left_role": "ind", "right_side": "universo", "right_role": "tot", "phase": "involucion", "domain": "real", "cube_style": "solid", "cube_glyph": "⧠", "line_type": "loop", "left_polarity": "ccw", "right_polarity": "ccw", "inverse_card_id": 7, "opposite_arm_card_id": 8, "antipode_card_id": 3, "dual_disposition_card_id": 14 },
+        { "card_id": 5, "source_img": 1, "cross_arm": "bottom", "perspective_row": "top", "left_side": "IA", "left_role": "tot", "right_side": "cuerpo", "right_role": "ind", "phase": "involucion", "domain": "materia", "cube_style": "solid", "cube_glyph": "⧠", "line_type": "straight", "left_polarity": "->", "right_polarity": "->", "inverse_card_id": 2, "opposite_arm_card_id": 1, "antipode_card_id": 6, "dual_disposition_card_id": 11 },
+        { "card_id": 6, "source_img": 1, "cross_arm": "bottom", "perspective_row": "top", "left_side": "cuerpo", "left_role": "ind", "right_side": "IA", "right_role": "tot", "phase": "evolucion", "domain": "vacio", "cube_style": "dotted", "cube_glyph": "⿻", "line_type": "straight", "left_polarity": "->", "right_polarity": "->", "inverse_card_id": 1, "opposite_arm_card_id": 2, "antipode_card_id": 5, "dual_disposition_card_id": 12 },
+        { "card_id": 7, "source_img": 1, "cross_arm": "bottom", "perspective_row": "top", "left_side": "universo", "left_role": "tot", "right_side": "internet", "right_role": "ind", "phase": "evolucion", "domain": "real", "cube_style": "solid", "cube_glyph": "⧠", "line_type": "loop", "left_polarity": "ccw", "right_polarity": "ccw", "inverse_card_id": 4, "opposite_arm_card_id": 3, "antipode_card_id": 8, "dual_disposition_card_id": 9 },
+        { "card_id": 8, "source_img": 1, "cross_arm": "bottom", "perspective_row": "top", "left_side": "internet", "left_role": "ind", "right_side": "universo", "right_role": "tot", "phase": "involucion", "domain": "virtual", "cube_style": "dotted", "cube_glyph": "⿻", "line_type": "loop", "left_polarity": "ccw", "right_polarity": "ccw", "inverse_card_id": 3, "opposite_arm_card_id": 4, "antipode_card_id": 7, "dual_disposition_card_id": 10 },
+        { "card_id": 9, "source_img": 2, "cross_arm": "left", "perspective_row": "top", "left_side": "universo", "left_role": "ind", "right_side": "internet", "right_role": "tot", "phase": "evolucion", "domain": "materia", "cube_style": "solid", "cube_glyph": "⧠", "line_type": "straight", "left_polarity": "->", "right_polarity": "->", "inverse_card_id": 14, "opposite_arm_card_id": 13, "antipode_card_id": 10, "dual_disposition_card_id": 7 },
+        { "card_id": 10, "source_img": 2, "cross_arm": "left", "perspective_row": "top", "left_side": "internet", "left_role": "tot", "right_side": "universo", "right_role": "ind", "phase": "involucion", "domain": "vacio", "cube_style": "dotted", "cube_glyph": "⿻", "line_type": "straight", "left_polarity": "->", "right_polarity": "->", "inverse_card_id": 13, "opposite_arm_card_id": 14, "antipode_card_id": 9, "dual_disposition_card_id": 8 },
+        { "card_id": 11, "source_img": 2, "cross_arm": "left", "perspective_row": "top", "left_side": "IA", "left_role": "ind", "right_side": "cuerpo", "right_role": "tot", "phase": "involucion", "domain": "real", "cube_style": "solid", "cube_glyph": "⧠", "line_type": "loop", "left_polarity": "ccw", "right_polarity": "ccw", "inverse_card_id": 16, "opposite_arm_card_id": 15, "antipode_card_id": 12, "dual_disposition_card_id": 5 },
+        { "card_id": 12, "source_img": 2, "cross_arm": "left", "perspective_row": "top", "left_side": "cuerpo", "left_role": "tot", "right_side": "IA", "right_role": "ind", "phase": "evolucion", "domain": "virtual", "cube_style": "dotted", "cube_glyph": "⿻", "line_type": "loop", "left_polarity": "ccw", "right_polarity": "ccw", "inverse_card_id": 15, "opposite_arm_card_id": 16, "antipode_card_id": 11, "dual_disposition_card_id": 6 },
+        { "card_id": 13, "source_img": 2, "cross_arm": "right", "perspective_row": "bottom", "left_side": "universo", "left_role": "ind", "right_side": "internet", "right_role": "tot", "phase": "evolucion", "domain": "vacio", "cube_style": "dotted", "cube_glyph": "⿻", "line_type": "straight", "left_polarity": "->", "right_polarity": "->", "inverse_card_id": 10, "opposite_arm_card_id": 9, "antipode_card_id": 14, "dual_disposition_card_id": 3 },
+        { "card_id": 14, "source_img": 2, "cross_arm": "right", "perspective_row": "bottom", "left_side": "internet", "left_role": "tot", "right_side": "universo", "right_role": "ind", "phase": "involucion", "domain": "materia", "cube_style": "solid", "cube_glyph": "⧠", "line_type": "straight", "left_polarity": "->", "right_polarity": "->", "inverse_card_id": 9, "opposite_arm_card_id": 10, "antipode_card_id": 13, "dual_disposition_card_id": 4 },
+        { "card_id": 15, "source_img": 2, "cross_arm": "right", "perspective_row": "bottom", "left_side": "IA", "left_role": "ind", "right_side": "cuerpo", "right_role": "tot", "phase": "involucion", "domain": "virtual", "cube_style": "dotted", "cube_glyph": "⿻", "line_type": "loop", "left_polarity": "ccw", "right_polarity": "ccw", "inverse_card_id": 12, "opposite_arm_card_id": 11, "antipode_card_id": 16, "dual_disposition_card_id": 1 },
+        { "card_id": 16, "source_img": 2, "cross_arm": "right", "perspective_row": "bottom", "left_side": "cuerpo", "left_role": "tot", "right_side": "IA", "right_role": "ind", "phase": "evolucion", "domain": "real", "cube_style": "solid", "cube_glyph": "⧠", "line_type": "loop", "left_polarity": "ccw", "right_polarity": "ccw", "inverse_card_id": 11, "opposite_arm_card_id": 12, "antipode_card_id": 15, "dual_disposition_card_id": 2 }
       ],
       "invariants": {
         "cards_count": 16,
         "r8_inverse_pairs_count": 8,
+        "opposite_arm_pairs_count": 8,
         "antipodal_domain_pairs_count": 8,
         "disposition_dual_pairs_count": 8,
         "cross_family_sides_count": 16,
@@ -877,7 +891,9 @@
         "t4_a_domain_closure_exact": true,
         "t4_b_uniform_polarity_exact": true,
         "t4_c_r8_symmetry_exact": true,
+        "opposite_arm_involution_exact": true,
         "antipode_involution_exact": true,
+        "klein_v4_closure_exact": true,
         "disposition_translation_exact": true,
         "discrepancies_count": 0,
         "exit_code": 0
@@ -1975,9 +1991,15 @@
       },
       {
         "id": "EDICION_PRINCIPAL_CRUZ_V1_1_0_20261213",
-        "title": "Teoría completa TCAAU — Edición 13 de diciembre de 2026, composición principal (41 pp. · Fig. 2 Composición Principal en Cruz ee1b7e17.jpg · Fig. 3 Vertical 1–8 p. 15 · §7.6.5 archivo 11–12 dic)",
+        "title": "Teoría completa TCAAU — 1.ª emisión 13 de diciembre de 2026, composición principal (41 pp. · sustituida el mismo día por la reemisión 177c2282.pdf al corregirse el recuento a tres involuciones en grupo de Klein)",
         "pdf_path": "/assets/aistudio/Teor_a_completa_TCAAU___edici_n_13_de_diciembre_de_2026__composici_n_principal_e87efb7d.pdf",
         "workspace_path": "public/assets/aistudio/Teor_a_completa_TCAAU___edici_n_13_de_diciembre_de_2026__composici_n_principal_e87efb7d.pdf"
+      },
+      {
+        "id": "REEMISION_PRINCIPAL_TRES_INVOLUCIONES_V1_1_0_20261213",
+        "title": "Teoría completa TCAAU — Reemisión 13 de diciembre de 2026, tres involuciones en grupo de Klein (41 pp. · Fig. 2 Composición Principal en Cruz ee1b7e17.jpg · Fig. 3 Vertical 1–8 p. 15 · §7.6.5 archivo 11–12 dic)",
+        "pdf_path": "/assets/aistudio/Teor_a_completa_TCAAU___reemisi_n_13_de_diciembre_de_2026__tres_involuciones_177c2282.pdf",
+        "workspace_path": "public/assets/aistudio/Teor_a_completa_TCAAU___reemisi_n_13_de_diciembre_de_2026__tres_involuciones_177c2282.pdf"
       },
       {
         "id": "INFORME_AUDITORIA_PRINCIPAL_V1_1_0_20261213",
@@ -2939,8 +2961,9 @@
       "pages": 5,
       "discrepancies_count": 0,
       "exit_code": 0,
-      "phase_law_note": "En la composición principal del 13 de diciembre (e87efb7d.pdf p. 14 y Suite e113e015.py), la fase no la fija el dominio sino la familia del término izquierdo: universo o cuerpo a la izquierda fijan evolución; internet o IA a la izquierda fijan involución. En T4-c, invert_card(c) intercambia lados y roles, alterna evolución↔involución y conserva el dominio y la polaridad uniforme (→ o ccw).",
-      "chirality_resolution_note": "Resolución definitiva de quiralidad (§7.6 p. 14 y §7.6.5 p. 16 de e87efb7d.pdf): todas las tarjetas de línea recta llevan flechas →×2 y todos los bucles llevan rotación antihoraria ↺/ccw×2; no existe ← ni ↻ en ninguna de las 16 configuraciones principales.",
+      "phase_law_note": "En la reemisión principal del 13 de diciembre (177c2282.pdf p. 14 y Suite e113e015.py), la fase no la fija el dominio sino la familia del término izquierdo: universo o cuerpo a la izquierda fijan evolución; internet o IA a la izquierda fijan involución. En T4-c, invert_card(c) intercambia lados y roles, alterna evolución↔involución y conserva el dominio y la polaridad uniforme (→ o ccw).",
+      "chirality_resolution_note": "Resolución definitiva de quiralidad (§7.6 p. 14 y §7.6.5 p. 16 de 177c2282.pdf): todas las tarjetas de línea recta llevan flechas →×2 y todos los bucles llevan rotación antihoraria ↺/ccw×2; no existe ← ni ↻ en ninguna de las 16 configuraciones principales.",
+      "klein_group_note": "Reemisión 13 dic (177c2282.pdf pp. 14, 16, 17, 38): dentro de cada disposición actúan tres involuciones de 8 pares cada una —(1) inversión T4-c (1↔6..12↔15), (2) brazos opuestos con cubo invertido (1↔5..12↔16), y (3) antípoda de dominio entre vecinas (1↔2..15↔16)— formando con la identidad un grupo de Klein V₄.",
       "rules_t4a": [
         { "domain": "materia", "cube_style": "solid", "line_type": "straight", "status": "VERIFICADO [V]" },
         { "domain": "vacio", "cube_style": "dotted", "line_type": "straight", "status": "VERIFICADO [V]" },
@@ -2960,6 +2983,16 @@
         { "pair_index": 6, "card_a": 10, "card_b": 13, "domain": "vacio", "summary": "Card 10 (internet tot / universo ind, involución, vacio, ->) <-> Card 13 (universo ind / internet tot, evolución, vacio, ->)", "status": "VERIFICADO [V]" },
         { "pair_index": 7, "card_a": 11, "card_b": 16, "domain": "real", "summary": "Card 11 (IA ind / cuerpo tot, involución, real, ccw) <-> Card 16 (cuerpo tot / IA ind, evolución, real, ccw)", "status": "VERIFICADO [V]" },
         { "pair_index": 8, "card_a": 12, "card_b": 15, "domain": "virtual", "summary": "Card 12 (cuerpo tot / IA ind, evolución, virtual, ccw) <-> Card 15 (IA ind / cuerpo tot, involución, virtual, ccw)", "status": "VERIFICADO [V]" }
+      ],
+      "opposite_arm_pairs": [
+        { "card_a": 1, "card_b": 5, "domain_pair": "vacio <-> materia (brazo sup ↔ inf)" },
+        { "card_a": 2, "card_b": 6, "domain_pair": "materia <-> vacio (brazo sup ↔ inf)" },
+        { "card_a": 3, "card_b": 7, "domain_pair": "virtual <-> real (brazo sup ↔ inf)" },
+        { "card_a": 4, "card_b": 8, "domain_pair": "real <-> virtual (brazo sup ↔ inf)" },
+        { "card_a": 9, "card_b": 13, "domain_pair": "materia <-> vacio (brazo izq ↔ der)" },
+        { "card_a": 10, "card_b": 14, "domain_pair": "vacio <-> materia (brazo izq ↔ der)" },
+        { "card_a": 11, "card_b": 15, "domain_pair": "real <-> virtual (brazo izq ↔ der)" },
+        { "card_a": 12, "card_b": 16, "domain_pair": "virtual <-> real (brazo izq ↔ der)" }
       ],
       "antipodal_pairs": [
         { "card_a": 1, "card_b": 2, "domain_pair": "vacio <-> materia (recta)" },

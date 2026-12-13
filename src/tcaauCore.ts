@@ -106,6 +106,8 @@ export interface TcaauCoreDocument {
     canonical_pdf_workspace_path: string;
     principal_dec13_pdf_path?: string;
     principal_dec13_pdf_workspace_path?: string;
+    prior_dec13_principal_pdf_path?: string;
+    prior_dec13_principal_pdf_workspace_path?: string;
     updated_canonical_pdf_path?: string;
     updated_canonical_pdf_workspace_path?: string;
     prior_dec10_canonical_pdf_path?: string;
@@ -273,6 +275,7 @@ export interface TcaauCoreDocument {
       python_suite_path: string;
       summary: string;
       section_7_6_5_note: string;
+      klein_group_note?: string;
       open_analytical_items: string[];
       closed_items_note: string;
       domain_rules: Array<{
@@ -300,6 +303,7 @@ export interface TcaauCoreDocument {
         cross_note: string;
       };
       r8_pairs: Array<[number, number]>;
+      opposite_arm_pairs?: Array<[number, number]>;
       antipodal_domain_pairs: Array<[number, number]>;
       disposition_dual_pairs: Array<[number, number]>;
       cards: Array<{
@@ -319,12 +323,14 @@ export interface TcaauCoreDocument {
         left_polarity: '->' | '<-' | 'cw' | 'ccw';
         right_polarity: '->' | '<-' | 'cw' | 'ccw';
         inverse_card_id: number;
+        opposite_arm_card_id?: number;
         antipode_card_id: number;
         dual_disposition_card_id: number;
       }>;
       invariants: {
         cards_count: number;
         r8_inverse_pairs_count: number;
+        opposite_arm_pairs_count?: number;
         antipodal_domain_pairs_count: number;
         disposition_dual_pairs_count: number;
         cross_family_sides_count: number;
@@ -333,7 +339,9 @@ export interface TcaauCoreDocument {
         t4_a_domain_closure_exact: boolean;
         t4_b_uniform_polarity_exact: boolean;
         t4_c_r8_symmetry_exact: boolean;
+        opposite_arm_involution_exact?: boolean;
         antipode_involution_exact: boolean;
+        klein_v4_closure_exact?: boolean;
         disposition_translation_exact: boolean;
         discrepancies_count: number;
         exit_code: number;
@@ -1209,6 +1217,7 @@ export interface TcaauCoreDocument {
       exit_code: number;
       phase_law_note: string;
       chirality_resolution_note: string;
+      klein_group_note?: string;
       rules_t4a: Array<{
         domain: string;
         cube_style: string;
@@ -1227,6 +1236,11 @@ export interface TcaauCoreDocument {
         domain: string;
         summary: string;
         status: string;
+      }>;
+      opposite_arm_pairs?: Array<{
+        card_a: number;
+        card_b: number;
+        domain_pair: string;
       }>;
       antipodal_pairs: Array<{
         card_a: number;
@@ -1322,6 +1336,7 @@ export interface TcaauCoreVerification {
     assetPathsMatch: boolean;
     cardsCount: number;
     r8InversePairsCount: number;
+    oppositeArmPairsCount: number;
     antipodalDomainPairsCount: number;
     dispositionDualPairsCount: number;
     crossFamilySidesCount: number;
@@ -1330,7 +1345,9 @@ export interface TcaauCoreVerification {
     t4aDomainClosureExact: boolean;
     t4bUniformPolarityExact: boolean;
     t4cR8SymmetryExact: boolean;
+    oppositeArmInvolutionExact: boolean;
     antipodeInvolutionExact: boolean;
+    kleinV4ClosureExact: boolean;
     dispositionTranslationExact: boolean;
     discrepanciesCount: number;
     exitCode: number;
@@ -1402,6 +1419,7 @@ export interface TcaauCoreVerification {
     fixedPointHashMatchesEngine: boolean;
     fixedPointC1MatchesEngine: boolean;
     principalDec13PdfExists: boolean;
+    priorDec13PrincipalPdfExists: boolean;
     updatedCanonicalPdfExists: boolean;
     priorDec10CanonicalPdfExists: boolean;
     technicalSpecPdfExists: boolean;
@@ -1453,6 +1471,7 @@ export interface TcaauCoreVerification {
 
 export interface TcaauCoreFilePresence {
   principalDec13Pdf?: boolean;
+  priorDec13PrincipalPdf?: boolean;
   updatedCanonicalPdf?: boolean;
   priorDec10CanonicalPdf?: boolean;
   priorUnpublishedDec9Pdf?: boolean;
@@ -2035,6 +2054,7 @@ export function verifyTcaauCore(
             c.left_polarity === live.leftPolarity &&
             c.right_polarity === live.rightPolarity &&
             c.inverse_card_id === live.inverseCardId &&
+            c.opposite_arm_card_id === live.oppositeArmCardId &&
             c.antipode_card_id === live.antipodeCardId &&
             c.dual_disposition_card_id === live.dualDispositionCardId
         );
@@ -2045,6 +2065,7 @@ export function verifyTcaauCore(
     assetPathsMatch: principalAssetPathsMatch,
     cardsCount: livePrincipal.verification.cardsCount,
     r8InversePairsCount: livePrincipal.verification.r8InversePairsCount,
+    oppositeArmPairsCount: livePrincipal.verification.oppositeArmPairsCount,
     antipodalDomainPairsCount: livePrincipal.verification.antipodalDomainPairsCount,
     dispositionDualPairsCount: livePrincipal.verification.dispositionDualPairsCount,
     crossFamilySidesCount: livePrincipal.verification.crossFamilySidesCount,
@@ -2053,7 +2074,9 @@ export function verifyTcaauCore(
     t4aDomainClosureExact: livePrincipal.verification.t4aDomainClosureExact,
     t4bUniformPolarityExact: livePrincipal.verification.t4bUniformPolarityExact,
     t4cR8SymmetryExact: livePrincipal.verification.t4cR8SymmetryExact,
+    oppositeArmInvolutionExact: livePrincipal.verification.oppositeArmInvolutionExact,
     antipodeInvolutionExact: livePrincipal.verification.antipodeInvolutionExact,
+    kleinV4ClosureExact: livePrincipal.verification.kleinV4ClosureExact,
     dispositionTranslationExact: livePrincipal.verification.dispositionTranslationExact,
     discrepanciesCount: livePrincipal.verification.discrepanciesCount,
     exitCode: livePrincipal.verification.exitCode,
@@ -2062,13 +2085,16 @@ export function verifyTcaauCore(
         principalInv &&
         principalAssetPathsMatch &&
         principalCardsMatchEngine &&
+        Boolean(principalCore.klein_group_note) &&
         principalCore.domain_rules.length === 4 &&
         principalCore.r8_pairs.length === 8 &&
+        principalCore.opposite_arm_pairs?.length === 8 &&
         principalCore.antipodal_domain_pairs.length === 8 &&
         principalCore.disposition_dual_pairs.length === 8 &&
         principalCore.open_analytical_items.length === 6 &&
         principalInv.cards_count === 16 &&
         principalInv.r8_inverse_pairs_count === 8 &&
+        principalInv.opposite_arm_pairs_count === 8 &&
         principalInv.antipodal_domain_pairs_count === 8 &&
         principalInv.disposition_dual_pairs_count === 8 &&
         principalInv.cross_family_sides_count === 16 &&
@@ -2077,7 +2103,9 @@ export function verifyTcaauCore(
         principalInv.t4_a_domain_closure_exact &&
         principalInv.t4_b_uniform_polarity_exact &&
         principalInv.t4_c_r8_symmetry_exact &&
+        principalInv.opposite_arm_involution_exact &&
         principalInv.antipode_involution_exact &&
+        principalInv.klein_v4_closure_exact &&
         principalInv.disposition_translation_exact &&
         principalInv.discrepancies_count === 0 &&
         principalInv.exit_code === 0 &&
@@ -2264,6 +2292,10 @@ export function verifyTcaauCore(
     ? (options.filePresence.principalDec13Pdf ?? Boolean(options.filePresence.canonicalPdf))
     : (!core.canonical_edition.principal_dec13_pdf_workspace_path ||
         nodeFileExists(core.canonical_edition.principal_dec13_pdf_workspace_path));
+  const priorDec13PrincipalPdfExists = options?.filePresence
+    ? (options.filePresence.priorDec13PrincipalPdf ?? Boolean(options.filePresence.canonicalPdf))
+    : (!core.canonical_edition.prior_dec13_principal_pdf_workspace_path ||
+        nodeFileExists(core.canonical_edition.prior_dec13_principal_pdf_workspace_path));
   const updatedCanonicalPdfExists = options?.filePresence
     ? (options.filePresence.updatedCanonicalPdf ?? Boolean(options.filePresence.canonicalPdf))
     : (!core.canonical_edition.updated_canonical_pdf_workspace_path ||
@@ -2288,6 +2320,7 @@ export function verifyTcaauCore(
   const canonicalPdfExists = options?.filePresence
     ? Boolean(options.filePresence.canonicalPdf) &&
       principalDec13PdfExists &&
+      priorDec13PrincipalPdfExists &&
       updatedCanonicalPdfExists &&
       priorDec10CanonicalPdfExists &&
       priorUnpublishedDec9PdfExists &&
@@ -2314,6 +2347,7 @@ export function verifyTcaauCore(
       priorTcdAuditedSourceExists
     : nodeFileExists(core.canonical_edition.canonical_pdf_workspace_path) &&
       principalDec13PdfExists &&
+      priorDec13PrincipalPdfExists &&
       updatedCanonicalPdfExists &&
       priorDec10CanonicalPdfExists &&
       priorUnpublishedDec9PdfExists &&
@@ -2714,11 +2748,13 @@ export function verifyTcaauCore(
       v110PrincipalReport.rules_t4a.length === 4 &&
       v110PrincipalReport.geometry_t4b.length === 2 &&
       v110PrincipalReport.inverse_pairs_t4c.length === 8 &&
+      v110PrincipalReport.opposite_arm_pairs?.length === 8 &&
       v110PrincipalReport.antipodal_pairs.length === 8 &&
       v110PrincipalReport.disposition_pairs.length === 8 &&
       v110PrincipalReport.cards_summary.length === 16 &&
       Boolean(v110PrincipalReport.phase_law_note) &&
       Boolean(v110PrincipalReport.chirality_resolution_note) &&
+      Boolean(v110PrincipalReport.klein_group_note) &&
       Boolean(v110PrincipalReport.final_dictamen)
   );
 
@@ -2735,6 +2771,7 @@ export function verifyTcaauCore(
     fixedPointHashMatchesEngine,
     fixedPointC1MatchesEngine,
     principalDec13PdfExists,
+    priorDec13PrincipalPdfExists,
     updatedCanonicalPdfExists,
     priorDec10CanonicalPdfExists,
     technicalSpecPdfExists,
@@ -2769,7 +2806,7 @@ export function verifyTcaauCore(
     pythonAuditSuiteC1MatchesLiveEngine,
     verified: Boolean(
       erb &&
-        erb.source_documents?.length >= 37 &&
+        erb.source_documents?.length >= 38 &&
         firewallPresent &&
         circuitTotalSteps === 20 &&
         trajectoriesCount === 4 &&
@@ -2782,6 +2819,7 @@ export function verifyTcaauCore(
         fixedPointHashMatchesEngine &&
         fixedPointC1MatchesEngine &&
         principalDec13PdfExists &&
+        priorDec13PrincipalPdfExists &&
         updatedCanonicalPdfExists &&
         priorDec10CanonicalPdfExists &&
         technicalSpecPdfExists &&

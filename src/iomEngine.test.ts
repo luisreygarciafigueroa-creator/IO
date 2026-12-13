@@ -923,9 +923,13 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
     }
   }
 
-  // Verify Dec 13, 2026 Principal Cross Composition (e87efb7d.pdf + a3ce559d.pdf + e113e015.py + ee1b7e17.jpg)
+  // Verify Dec 13, 2026 Reissued Principal Cross Composition (177c2282.pdf, replacing e87efb7d.pdf + a3ce559d.pdf + e113e015.py + ee1b7e17.jpg)
   assert.equal(
     model.instruction.principalDec13PdfPath,
+    '/assets/aistudio/Teor_a_completa_TCAAU___reemisi_n_13_de_diciembre_de_2026__tres_involuciones_177c2282.pdf'
+  );
+  assert.equal(
+    model.instruction.priorDec13PrincipalPdfPath,
     '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_13_de_diciembre_de_2026__composici_n_principal_e87efb7d.pdf'
   );
   assert.equal(
@@ -947,10 +951,12 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
   assert.equal(prin.date, '2026-12-13');
   assert.equal(prin.cards.length, 16);
   assert.equal(prin.r8Pairs.length, 8);
+  assert.equal(prin.oppositeArmPairs.length, 8);
   assert.equal(prin.antipodalDomainPairs.length, 8);
   assert.equal(prin.dispositionDualPairs.length, 8);
   assert.equal(prin.verification.cardsCount, 16);
   assert.equal(prin.verification.r8InversePairsCount, 8);
+  assert.equal(prin.verification.oppositeArmPairsCount, 8);
   assert.equal(prin.verification.antipodalDomainPairsCount, 8);
   assert.equal(prin.verification.dispositionDualPairsCount, 8);
   assert.equal(prin.verification.crossFamilySidesCount, 16);
@@ -959,7 +965,9 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
   assert.equal(prin.verification.t4aDomainClosureExact, true);
   assert.equal(prin.verification.t4bUniformPolarityExact, true);
   assert.equal(prin.verification.t4cR8SymmetryExact, true);
+  assert.equal(prin.verification.oppositeArmInvolutionExact, true);
   assert.equal(prin.verification.antipodeInvolutionExact, true);
+  assert.equal(prin.verification.kleinV4ClosureExact, true);
   assert.equal(prin.verification.dispositionTranslationExact, true);
   assert.equal(prin.verification.discrepanciesCount, 0);
   assert.equal(prin.verification.exitCode, 0);
@@ -987,11 +995,24 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
     assert.equal(inv.leftPolarity, card.leftPolarity);
     assert.equal(inv.rightPolarity, card.rightPolarity);
 
+    const oppArm = prinById.get(card.oppositeArmCardId);
+    assert.ok(oppArm, `Missing opposite-arm partner for Principal Card ${card.cardId}`);
+    assert.equal(oppArm.oppositeArmCardId, card.cardId);
+    assert.notEqual(oppArm.crossArm, card.crossArm);
+    assert.equal(oppArm.sourceImg, card.sourceImg);
+    assert.equal(oppArm.leftSide, card.leftSide);
+    assert.equal(oppArm.rightSide, card.rightSide);
+    assert.equal(oppArm.phase, card.phase);
+    assert.notEqual(oppArm.cubeStyle, card.cubeStyle);
+    assert.equal(oppArm.lineType, card.lineType);
+
     const antipode = prinById.get(card.antipodeCardId);
     assert.ok(antipode);
     assert.equal(antipode.antipodeCardId, card.cardId);
     assert.notEqual(antipode.cubeStyle, card.cubeStyle);
     assert.equal(antipode.lineType, card.lineType);
+    assert.equal(oppArm.inverseCardId, card.antipodeCardId);
+    assert.equal(partner.oppositeArmCardId, card.antipodeCardId);
 
     const dualDisp = prinById.get(card.dualDispositionCardId);
     assert.ok(dualDisp);
@@ -1000,6 +1021,16 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
     assert.equal(dualDisp.leftSide, card.leftSide);
     assert.equal(dualDisp.rightSide, card.rightSide);
     assert.equal(dualDisp.phase, card.phase);
+    assert.equal(
+      new Set([
+        card.cardId,
+        partner.cardId,
+        oppArm.cardId,
+        antipode.cardId,
+        dualDisp.cardId,
+      ]).size,
+      5
+    );
   }
 });
 

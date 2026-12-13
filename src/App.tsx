@@ -37,6 +37,7 @@ import {
   invertCrossFamilyCard,
   invertExclusiveV110Card,
   invertPrincipalCrossV110Card,
+  oppositeArmPrincipalCrossV110Card,
   type ChiralCrossFamilyV110Model,
   type Exclusive16CardsV110Model,
   type MatrixBlocksDiagramModel,
@@ -321,6 +322,7 @@ interface TesseractResponse {
     monochromeAssetPath?: string;
     pdfPath?: string;
     principalDec13PdfPath?: string;
+    priorDec13PrincipalPdfPath?: string;
     v110PrincipalAuditReportPdfPath?: string;
     v110PrincipalPythonSuitePath?: string;
     principalCrossDiagramPath?: string;
@@ -809,15 +811,15 @@ export default function App() {
                 <a
                   href={
                     tesseractData?.instruction.principalDec13PdfPath ??
-                    '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_13_de_diciembre_de_2026__composici_n_principal_e87efb7d.pdf'
+                    '/assets/aistudio/Teor_a_completa_TCAAU___reemisi_n_13_de_diciembre_de_2026__tres_involuciones_177c2282.pdf'
                   }
                   target="_blank"
                   rel="noreferrer"
-                  title="Teoría completa TCAAU — Edición 13 de diciembre de 2026, composición principal (e87efb7d.pdf · 41 pp. · Fig. 2 Composición en Cruz · Fig. 3 Vertical 1–8 · Archivo §7.6.5)"
+                  title="Teoría completa TCAAU — Reemisión 13 de diciembre de 2026, tres involuciones en grupo de Klein (177c2282.pdf · 41 pp. · sustituye e87efb7d.pdf · Fig. 2 Composición en Cruz · Fig. 3 Vertical 1–8)"
                   className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-mono rounded bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-100 border border-emerald-400/60 font-semibold transition"
                 >
                   <FileText className="w-3 h-3" />
-                  Composición Principal Cruz (13 dic · PDF)
+                  Reemisión Cruz · 3 Involuciones (13 dic · PDF)
                 </a>
                 <a
                   href={
@@ -1614,10 +1616,10 @@ export default function App() {
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-1 px-2 py-0.5 rounded border bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-100 border-emerald-400/65 font-semibold transition"
-                    title="Teoría completa TCAAU — Edición 13 de diciembre de 2026, composición principal (e87efb7d.pdf · 41 pp.)"
+                    title="Teoría completa TCAAU — Reemisión 13 de diciembre de 2026, tres involuciones en grupo de Klein (177c2282.pdf · 41 pp.)"
                   >
                     <FileText className="w-3 h-3" />
-                    Texto Principal TCAAU (PDF · 13 dic)
+                    Reemisión Principal TCAAU · V₄ (PDF · 13 dic)
                   </a>
                 )}
                 {tesseractData.instruction.v110PrincipalAuditReportPdfPath && (
@@ -2312,7 +2314,7 @@ export default function App() {
                         />
                       </a>
                       <figcaption className="text-[11px] text-slate-300 leading-relaxed">
-                        Composición principal blanca sobre negro (`e87efb7d.pdf` p. 13 · `a3ce559d.pdf` + `e113e015.py` · 0 discrepancias): 1–4 arriba, 5–8 abajo (Fig. 3 p. 15), 9–12 izquierda y 13–16 derecha alrededor de la cruz de 4 teseractos.
+                        Composición principal blanca sobre negro (`177c2282.pdf` pp. 13–17 y 38, reemisión con 3 involuciones en grupo de Klein · `a3ce559d.pdf` + `e113e015.py` · 0 discrepancias): 1–4 arriba, 5–8 abajo (Fig. 3 p. 15), 9–12 izquierda y 13–16 derecha alrededor de la cruz de 4 teseractos.
                       </figcaption>
                     </figure>
                   )}
@@ -2803,9 +2805,11 @@ export default function App() {
                       const activeCard =
                         cardById.get(selectedPrincipalCardId) ?? prin.cards[0];
                       const inverseCard = cardById.get(activeCard.inverseCardId);
+                      const oppositeArmCard = cardById.get(activeCard.oppositeArmCardId);
                       const antipodeCard = cardById.get(activeCard.antipodeCardId);
                       const dualDispCard = cardById.get(activeCard.dualDispositionCardId);
                       const computedInvert = invertPrincipalCrossV110Card(activeCard);
+                      const computedOppArm = oppositeArmPrincipalCrossV110Card(activeCard);
 
                       const formatRole = (r: 'ind' | 'tot') =>
                         r === 'ind' ? 'individualidad' : 'totalidad';
@@ -2823,6 +2827,7 @@ export default function App() {
                       const renderPrincipalCard3x3 = (card: (typeof prin.cards)[number]) => {
                         const isSelected = card.cardId === activeCard.cardId;
                         const isInverse = card.cardId === activeCard.inverseCardId;
+                        const isOppositeArm = card.cardId === activeCard.oppositeArmCardId;
                         const isAntipode = card.cardId === activeCard.antipodeCardId;
                         const isDualDisp = card.cardId === activeCard.dualDispositionCardId;
                         const perspectivesOnTop = card.perspectiveRow === 'top';
@@ -2865,6 +2870,10 @@ export default function App() {
                           borderStyle = 'border-amber-400/75 bg-amber-500/15';
                           badgeLabel = 'T4-c inv';
                           badgeStyle = 'text-amber-300';
+                        } else if (isOppositeArm) {
+                          borderStyle = 'border-teal-400/75 bg-teal-500/15';
+                          badgeLabel = 'Brazos op.';
+                          badgeStyle = 'text-teal-300';
                         } else if (isAntipode) {
                           borderStyle = 'border-violet-400/75 bg-violet-500/15';
                           badgeLabel = 'Antípoda dom.';
@@ -2966,7 +2975,7 @@ export default function App() {
                                   rel="noreferrer"
                                   className="font-mono text-[11px] text-emerald-300 hover:underline"
                                 >
-                                  Texto Principal (e87efb7d.pdf) ↗
+                                  Reemisión Principal (177c2282.pdf) ↗
                                 </a>
                                 <a
                                   href={prin.crossAssetPath}
@@ -2999,10 +3008,10 @@ export default function App() {
                             </div>
                             <div className="flex flex-wrap items-center gap-1.5 text-[10.5px] font-mono shrink-0">
                               <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-100 border border-emerald-400/45">
-                                {prin.verification.cardsCount} cruz · {prin.verification.r8InversePairsCount}/8 T4-c · {prin.verification.antipodalDomainPairsCount}/8 antípodas · {prin.verification.dispositionDualPairsCount}/8 V↔H
+                                {prin.verification.cardsCount} cruz · {prin.verification.r8InversePairsCount}/8 T4-c · {prin.verification.oppositeArmPairsCount}/8 brazos op. · {prin.verification.antipodalDomainPairsCount}/8 antíp. · {prin.verification.dispositionDualPairsCount}/8 V↔H
                               </span>
                               <span className="px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-200 border border-cyan-500/35">
-                                T4-a · T4-b (→ / ↺) · T4-c {prin.verification.verified ? '16/16 OK' : 'Revisar'}
+                                Klein V₄ · T4-a/b/c {prin.verification.verified ? '16/16 OK' : 'Revisar'}
                               </span>
                               <span className="px-2 py-0.5 rounded bg-amber-500/15 text-amber-200 border border-amber-500/35">
                                 Exit Code {prin.verification.exitCode} · {prin.verification.discrepanciesCount} discrepancias
@@ -3110,7 +3119,7 @@ export default function App() {
                               </span>
                             </div>
 
-                            <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2.5">
                               {inverseCard && (
                                 <button
                                   type="button"
@@ -3120,7 +3129,7 @@ export default function App() {
                                 >
                                   <div className="flex items-center justify-between gap-2 font-mono text-[11px]">
                                     <span className="font-semibold text-amber-300">
-                                      T4-c invert_card(Card {activeCard.cardId}) → Card {inverseCard.cardId}
+                                      1 · T4-c invert_card → Card {inverseCard.cardId}
                                     </span>
                                     <span className="text-[10px]">
                                       {formatPolGlyph(computedInvert.leftPolarity)} / {formatPolGlyph(computedInvert.rightPolarity)}
@@ -3128,6 +3137,26 @@ export default function App() {
                                   </div>
                                   <p className="text-[10.5px] text-slate-300 leading-snug">
                                     Permuta lados y roles ({computedInvert.leftSide}/{computedInvert.leftRole} | {computedInvert.rightSide}/{computedInvert.rightRole}), alterna fase a {formatPhase(computedInvert.phase)} y conserva {formatDomain(computedInvert.domain)} y polaridad uniforme.
+                                  </p>
+                                </button>
+                              )}
+                              {oppositeArmCard && (
+                                <button
+                                  type="button"
+                                  data-testid="apply-principal-opposite-arm-btn"
+                                  onClick={() => setSelectedPrincipalCardId(oppositeArmCard.cardId)}
+                                  className="w-full text-left rounded-lg border border-teal-400/50 bg-teal-500/10 hover:bg-teal-500/15 text-teal-100 p-2.5 transition cursor-pointer space-y-1"
+                                >
+                                  <div className="flex items-center justify-between gap-2 font-mono text-[11px]">
+                                    <span className="font-semibold text-teal-300">
+                                      2 · Brazos opuestos → Card {oppositeArmCard.cardId}
+                                    </span>
+                                    <span className="text-[10px]">
+                                      {oppositeArmCard.cubeGlyph} {formatDomain(computedOppArm.domain)}
+                                    </span>
+                                  </div>
+                                  <p className="text-[10.5px] text-slate-300 leading-snug">
+                                    Conserva lados, roles, fase ({formatPhase(computedOppArm.phase)}) y polaridad; salta al brazo opuesto invirtiendo cubo (⧠↔⿻) y dominio ({formatDomain(activeCard.domain)}↔{formatDomain(computedOppArm.domain)}).
                                   </p>
                                 </button>
                               )}
@@ -3140,14 +3169,14 @@ export default function App() {
                                 >
                                   <div className="flex items-center justify-between gap-2 font-mono text-[11px]">
                                     <span className="font-semibold text-violet-300">
-                                      Antípoda de dominio → Card {antipodeCard.cardId}
+                                      3 · Antípoda (comp.) → Card {antipodeCard.cardId}
                                     </span>
                                     <span className="text-[10px]">
                                       {antipodeCard.cubeGlyph} {formatDomain(antipodeCard.domain)}
                                     </span>
                                   </div>
                                   <p className="text-[10.5px] text-slate-300 leading-snug">
-                                    Conmuta vacío↔materia o virtual↔real, cubo (⧠↔⿻), lados/roles y fase dentro del mismo brazo.
+                                    Composición exacta de (1) y (2) en V₄: conmuta vacío↔materia o virtual↔real, cubo (⧠↔⿻), lados/roles y fase entre tarjetas vecinas.
                                   </p>
                                 </button>
                               )}
@@ -3160,7 +3189,7 @@ export default function App() {
                                 >
                                   <div className="flex items-center justify-between gap-2 font-mono text-[11px]">
                                     <span className="font-semibold text-sky-300">
-                                      Traslación Vertical↔Horizontal → Card {dualDispCard.cardId}
+                                      Traslación V↔H → Card {dualDispCard.cardId}
                                     </span>
                                     <span className="text-[10px]">
                                       {dualDispCard.cubeGlyph} {formatDomain(dualDispCard.domain)} · Img {dualDispCard.sourceImg}
@@ -3173,10 +3202,10 @@ export default function App() {
                               )}
                             </div>
 
-                            <div className="grid grid-cols-1 lg:grid-cols-3 gap-2 text-[10.5px]">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2 text-[10.5px]">
                               <div className="bg-slate-950/80 border border-slate-800 rounded-lg p-2 space-y-1">
                                 <div className="font-mono text-amber-300 font-semibold">
-                                  Pares R-8 / T4-c (click para seleccionar)
+                                  1 · Pares R-8 / T4-c (click)
                                 </div>
                                 <div className="flex flex-wrap gap-1 font-mono">
                                   {prin.r8Pairs.map(([a, b]) => (
@@ -3196,8 +3225,29 @@ export default function App() {
                                 </div>
                               </div>
                               <div className="bg-slate-950/80 border border-slate-800 rounded-lg p-2 space-y-1">
+                                <div className="font-mono text-teal-300 font-semibold">
+                                  2 · Brazos opuestos (V₄ · ⧠↔⿻)
+                                </div>
+                                <div className="flex flex-wrap gap-1 font-mono">
+                                  {prin.oppositeArmPairs.map(([a, b]) => (
+                                    <button
+                                      key={`opp-${a}-${b}`}
+                                      type="button"
+                                      onClick={() => setSelectedPrincipalCardId(a)}
+                                      className={`px-1.5 py-0.5 rounded border text-[10px] cursor-pointer transition ${
+                                        activeCard.cardId === a || activeCard.cardId === b
+                                          ? 'bg-teal-500/25 border-teal-400 text-teal-100'
+                                          : 'bg-slate-900 border-slate-700 text-slate-300 hover:border-slate-500'
+                                      }`}
+                                    >
+                                      {a}↔{b}
+                                    </button>
+                                  ))}
+                                </div>
+                              </div>
+                              <div className="bg-slate-950/80 border border-slate-800 rounded-lg p-2 space-y-1">
                                 <div className="font-mono text-violet-300 font-semibold">
-                                  Antípodas de dominio (⧠↔⿻)
+                                  3 · Antípodas de dominio (comp.)
                                 </div>
                                 <div className="flex flex-wrap gap-1 font-mono">
                                   {prin.antipodalDomainPairs.map(([a, b]) => (
@@ -3241,7 +3291,11 @@ export default function App() {
 
                             <div className="bg-slate-950/75 border border-slate-800 rounded-lg p-2.5 text-[10.5px] text-slate-300 leading-relaxed space-y-1">
                               <div>
-                                <span className="font-mono text-emerald-300 font-semibold">§7.6.5 p. 16:</span>{' '}
+                                <span className="font-mono text-teal-300 font-semibold">Grupo de Klein V₄ (p. 14, 16, 17, 38):</span>{' '}
+                                {prin.kleinGroupNote}
+                              </div>
+                              <div>
+                                <span className="font-mono text-emerald-300 font-semibold">§7.6.5 p. 16 y p. 38:</span>{' '}
                                 {prin.section765Note}
                               </div>
                               <div>

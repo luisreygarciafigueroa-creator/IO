@@ -51,6 +51,7 @@ async function assetExists(urlPath: string): Promise<boolean> {
 export async function resolveFilePresence(): Promise<TcaauCoreFilePresence> {
   const [
     principalDec13Pdf,
+    priorDec13PrincipalPdf,
     updatedCanonicalPdf,
     priorDec10CanonicalPdf,
     priorUnpublishedDec9Pdf,
@@ -92,6 +93,9 @@ export async function resolveFilePresence(): Promise<TcaauCoreFilePresence> {
     priorMixedDiagram,
     figure3Diagram,
   ] = await Promise.all([
+    assetExists(
+      '/assets/aistudio/Teor_a_completa_TCAAU___reemisi_n_13_de_diciembre_de_2026__tres_involuciones_177c2282.pdf'
+    ),
     assetExists(
       '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_13_de_diciembre_de_2026__composici_n_principal_e87efb7d.pdf'
     ),
@@ -168,6 +172,7 @@ export async function resolveFilePresence(): Promise<TcaauCoreFilePresence> {
   ]);
   return {
     principalDec13Pdf,
+    priorDec13PrincipalPdf,
     updatedCanonicalPdf,
     priorDec10CanonicalPdf,
     priorUnpublishedDec9Pdf,

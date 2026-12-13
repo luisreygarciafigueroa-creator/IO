@@ -63,11 +63,11 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
               href={core.canonical_edition.principal_dec13_pdf_path}
               target="_blank"
               rel="noreferrer"
-              title="Texto Principal TCAAU — Edición 13 de diciembre de 2026, composición principal (e87efb7d.pdf · 41 pp. · Fig. 2 Composición Principal en Cruz · Fig. 3 Vertical 1–8 · Archivo §7.6.5)"
+              title="Texto Principal TCAAU — Reemisión 13 de diciembre de 2026, tres involuciones en grupo de Klein (177c2282.pdf · 41 pp. · sustituye e87efb7d.pdf · Fig. 2 Composición Principal en Cruz · Fig. 3 Vertical 1–8 · Archivo §7.6.5)"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/65 text-emerald-100 text-xs font-semibold transition"
             >
               <FileText className="w-3.5 h-3.5" />
-              Texto Principal TCAAU · Cruz v1.1.0 (PDF · 13 dic)
+              Reemisión Principal TCAAU · Cruz V₄ (PDF · 13 dic)
             </a>
           )}
           {core.canonical_edition.v1_1_0_principal_audit_report_pdf_path && (
@@ -538,7 +538,7 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
             verification.matrixBlocksDiagramVerified.verified &&
             verification.resonancesAndBordersVerified.v110ExclusiveAuditReportVerified &&
             verification.resonancesAndBordersVerified.v110AuditReportVerified
-              ? `Exit ${verification.principalCross16V110Verified.exitCode} · R-8 (8/8) · ${verification.resonancesAndBordersVerified.sourceDocumentsCount} fuentes`
+              ? `Exit ${verification.principalCross16V110Verified.exitCode} · Klein V₄ (3×8) · ${verification.resonancesAndBordersVerified.sourceDocumentsCount} fuentes`
               : 'revisar'}
           </div>
         </div>
@@ -1546,7 +1546,7 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                   <div className="md:col-span-2 grid grid-cols-1 gap-2">
                     <div className="bg-slate-950/85 border border-slate-800 rounded p-2.5 text-[10.5px] text-slate-200 leading-relaxed [overflow-wrap:anywhere]">
                       <span className="font-mono font-semibold text-amber-300 block mb-0.5">
-                        Ley de fase por término izquierdo (13 dic · e87efb7d.pdf p. 14):
+                        Ley de fase por término izquierdo (13 dic · 177c2282.pdf p. 14):
                       </span>
                       {pr.phase_law_note}
                     </div>
@@ -1556,6 +1556,14 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                       </span>
                       {pr.chirality_resolution_note}
                     </div>
+                    {pr.klein_group_note && (
+                      <div className="bg-slate-950/85 border border-teal-500/35 rounded p-2.5 text-[10.5px] text-slate-200 leading-relaxed [overflow-wrap:anywhere]">
+                        <span className="font-mono font-semibold text-teal-300 block mb-0.5">
+                          Tres involuciones en grupo de Klein V₄ (pp. 14, 16, 17, 38):
+                        </span>
+                        {pr.klein_group_note}
+                      </div>
+                    )}
                   </div>
                 </div>
 
@@ -1598,7 +1606,7 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
 
                   <div className="bg-slate-950/80 border border-slate-800 rounded p-2.5 space-y-1.5">
                     <div className="font-mono text-[10.5px] font-semibold text-teal-300">
-                      T4-c Simetría R-8 ({pr.inverse_pairs_t4c.length}/8), Antípodas ({pr.antipodal_pairs.length}/8) y Dual V↔H ({pr.disposition_pairs.length}/8)
+                      Klein V₄: T4-c ({pr.inverse_pairs_t4c.length}/8), Brazos opuestos ({pr.opposite_arm_pairs?.length ?? 0}/8), Antípodas ({pr.antipodal_pairs.length}/8) y Dual V↔H ({pr.disposition_pairs.length}/8)
                     </div>
                     <div className="grid grid-cols-1 gap-1 max-h-44 overflow-y-auto pr-1">
                       {pr.inverse_pairs_t4c.map((pair) => (
@@ -1615,7 +1623,15 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                         </div>
                       ))}
                     </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-1 text-[9.5px] font-mono">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5 pt-1 text-[9.5px] font-mono">
+                      {pr.opposite_arm_pairs && (
+                        <div className="bg-slate-900/70 border border-teal-500/35 rounded p-1.5 space-y-0.5">
+                          <div className="text-teal-300 font-semibold">Brazos opuestos (8/8)</div>
+                          <div className="text-slate-300 leading-relaxed">
+                            {pr.opposite_arm_pairs.map((p) => `${p.card_a}↔${p.card_b} (${p.domain_pair})`).join(' · ')}
+                          </div>
+                        </div>
+                      )}
                       <div className="bg-slate-900/70 border border-slate-800 rounded p-1.5 space-y-0.5">
                         <div className="text-violet-300 font-semibold">Antípodas de dominio (8/8)</div>
                         <div className="text-slate-300 leading-relaxed">
