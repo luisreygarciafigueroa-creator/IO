@@ -58,16 +58,64 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          {core.canonical_edition.principal_dec13_pdf_path && (
+            <a
+              href={core.canonical_edition.principal_dec13_pdf_path}
+              target="_blank"
+              rel="noreferrer"
+              title="Texto Principal TCAAU — Edición 13 de diciembre de 2026, composición principal (e87efb7d.pdf · 41 pp. · Fig. 2 Composición Principal en Cruz · Fig. 3 Vertical 1–8 · Archivo §7.6.5)"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/65 text-emerald-100 text-xs font-semibold transition"
+            >
+              <FileText className="w-3.5 h-3.5" />
+              Texto Principal TCAAU · Cruz v1.1.0 (PDF · 13 dic)
+            </a>
+          )}
+          {core.canonical_edition.v1_1_0_principal_audit_report_pdf_path && (
+            <a
+              href={core.canonical_edition.v1_1_0_principal_audit_report_pdf_path}
+              target="_blank"
+              rel="noreferrer"
+              title="Informe de Auditoría Técnica: Validación Determinista y Consistencia Geométrica del Protocolo IOM/TCD v1.1.0 (13 dic 2026 · a3ce559d.pdf · 5 pp. · 0 discrepancias · Exit Code 0)"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/65 text-amber-100 text-xs font-semibold transition"
+            >
+              <FileText className="w-3.5 h-3.5" />
+              Auditoría Principal Cruz v1.1.0 (PDF · 13 dic)
+            </a>
+          )}
+          {core.canonical_edition.v1_1_0_principal_python_suite_path && (
+            <a
+              href={core.canonical_edition.v1_1_0_principal_python_suite_path}
+              target="_blank"
+              rel="noreferrer"
+              title="Suite de Validación Determinista Cruz 16 Tarjetas v1.1.0 (13 dic 2026 · suite_validaci_n_e113e015.py · 217 líneas · Exit Code 0 · 0 discrepancias)"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/55 text-cyan-100 text-xs font-medium transition"
+            >
+              <Download className="w-3.5 h-3.5" />
+              Suite Cruz 16 Tarjetas (.py · 13 dic)
+            </a>
+          )}
+          {core.canonical_edition.principal_cross_diagram_path && (
+            <a
+              href={core.canonical_edition.principal_cross_diagram_path}
+              target="_blank"
+              rel="noreferrer"
+              title="Figura 2 · Composición Principal en Cruz Blanca sobre Negro (13 dic 2026 · ee1b7e17.jpg · 16 tarjetas alrededor de 4 teseractos)"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-teal-500/20 hover:bg-teal-500/30 border border-teal-400/55 text-teal-100 text-xs font-medium transition"
+            >
+              <Layers className="w-3.5 h-3.5" />
+              Fig. 2 Cruz Principal (13 dic)
+            </a>
+          )}
           {core.canonical_edition.v1_1_0_exclusive_audit_report_pdf_path && (
             <a
               href={core.canonical_edition.v1_1_0_exclusive_audit_report_pdf_path}
               target="_blank"
               rel="noreferrer"
-              title="Informe de Auditoría Determinista v1.1.0 (12 dic 2026 · e70c94af.pdf · 7 pp. · Referencia Canónica Exclusiva 16 Tarjetas · Exit Code 0 · 0 discrepancias)"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/60 text-emerald-100 text-xs font-semibold transition"
+              title="Archivo §7.6.5 · Informe de Auditoría Determinista v1.1.0 (12 dic 2026 · e70c94af.pdf · 7 pp. · Referencia Canónica Exclusiva 16 Tarjetas · Exit Code 0 · 0 discrepancias)"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-800/85 hover:bg-slate-700 border border-emerald-400/35 text-emerald-200 text-xs font-medium transition"
             >
               <FileText className="w-3.5 h-3.5" />
-              Auditoría Determinista v1.1.0 (PDF · 12 dic)
+              §7.6.5 Auditoría Exclusiva v1.1.0 (PDF · 12 dic)
             </a>
           )}
           {core.canonical_edition.v1_1_0_exclusive_python_suite_path && (
@@ -473,21 +521,24 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
           </div>
         </div>
         <div className="bg-slate-950/70 border border-slate-800 rounded-lg p-2.5">
-          <div className="text-[11px] text-slate-400">Edición v1.1.0 (12 dic) · Exclusiva &amp; §7.6.5</div>
+          <div className="text-[11px] text-slate-400">Edición Principal (13 dic) · Cruz v1.1.0 &amp; §7.6.5</div>
           <div className="font-mono text-amber-300 font-semibold mt-0.5">
-            {verification.exclusive16CardsV110Verified.cardsCount} exclusivas ·{' '}
+            {verification.principalCross16V110Verified.cardsCount} cruz ·{' '}
+            {verification.exclusive16CardsV110Verified.cardsCount} excl. ·{' '}
             {verification.matrixBlocksDiagramVerified.blocksCount} horiz. ·{' '}
             {verification.twoLinesDiagramVerified.cellsCount} filas
           </div>
           <div className="text-[10.5px] text-slate-500">
             {verification.valid &&
             verification.protocolT0T4.allPassed &&
+            verification.principalCross16V110Verified.verified &&
+            verification.resonancesAndBordersVerified.v110PrincipalAuditReportVerified &&
             verification.exclusive16CardsV110Verified.verified &&
             verification.chiralCrossFamilyV110Verified.verified &&
             verification.matrixBlocksDiagramVerified.verified &&
             verification.resonancesAndBordersVerified.v110ExclusiveAuditReportVerified &&
             verification.resonancesAndBordersVerified.v110AuditReportVerified
-              ? `Exit ${verification.exclusive16CardsV110Verified.exitCode} · R-8 (8/8) · ${verification.resonancesAndBordersVerified.sourceDocumentsCount} fuentes`
+              ? `Exit ${verification.principalCross16V110Verified.exitCode} · R-8 (8/8) · ${verification.resonancesAndBordersVerified.sourceDocumentsCount} fuentes`
               : 'revisar'}
           </div>
         </div>
@@ -1421,6 +1472,172 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
               {erb.ontological_dictamen.triad_identity_rule}
             </p>
           </div>
+
+          {erb.v1_1_0_principal_audit_report && (() => {
+            const pr = erb.v1_1_0_principal_audit_report!;
+            return (
+              <div
+                data-testid="v110-principal-audit-report-card"
+                className="bg-emerald-500/15 border border-emerald-400/65 rounded-lg p-3.5 space-y-3"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="space-y-0.5 min-w-0">
+                    <span className="font-mono font-semibold text-emerald-100 flex items-center gap-1.5 [overflow-wrap:anywhere]">
+                      <Shield className="w-3.5 h-3.5 shrink-0 text-emerald-300" />
+                      {pr.title}
+                    </span>
+                    <div className="text-[10.5px] font-mono text-slate-300">
+                      {pr.version_label} · {pr.cutoff_date} · {pr.pages} pp. · {pr.discrepancies_count} discrepancias · Exit Code {pr.exit_code} ·{' '}
+                      {verification.resonancesAndBordersVerified.sourceDocumentsCount} fuentes ·{' '}
+                      {verification.resonancesAndBordersVerified.v110PrincipalAuditReportVerified
+                        ? 'T4-a, T4-b (→/ccw) y T4-c (8/8 R-8) verificados'
+                        : 'revisar'}
+                    </div>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2 shrink-0">
+                    <a
+                      href={pr.pdf_path}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-emerald-500/25 hover:bg-emerald-500/35 border border-emerald-400/55 font-mono text-[10.5px] text-emerald-100 transition"
+                    >
+                      <FileText className="w-3 h-3" />
+                      PDF Principal ({pr.pages} pp. · 13 dic)
+                    </a>
+                    <a
+                      href={pr.suite_path}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/50 font-mono text-[10.5px] text-cyan-100 transition"
+                    >
+                      <Download className="w-3 h-3" />
+                      Suite Cruz (.py · 13 dic)
+                    </a>
+                    <a
+                      href={pr.cross_diagram_asset_path}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 font-mono text-[10.5px] text-amber-100 transition"
+                    >
+                      <Layers className="w-3 h-3" />
+                      Fig. 2 Cruz Principal ↗
+                    </a>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 items-start">
+                  <a
+                    href={pr.cross_diagram_asset_path}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="block bg-slate-950/90 border border-slate-800 hover:border-emerald-400/55 rounded-lg p-2 space-y-1.5 transition"
+                  >
+                    <div className="bg-black rounded p-1 h-40 flex items-center justify-center overflow-hidden">
+                      <img
+                        src={pr.cross_diagram_asset_path}
+                        alt="Figura 2 Principal · Composición en Cruz 16 Tarjetas (13 dic 2026)"
+                        className="w-full h-full object-contain mx-auto"
+                      />
+                    </div>
+                    <div className="font-mono text-[10px] text-emerald-300 leading-snug">
+                      Fig. 2 Principal · Cruz blanca/negro (ee1b7e17.jpg · 13 dic) ↗
+                    </div>
+                  </a>
+                  <div className="md:col-span-2 grid grid-cols-1 gap-2">
+                    <div className="bg-slate-950/85 border border-slate-800 rounded p-2.5 text-[10.5px] text-slate-200 leading-relaxed [overflow-wrap:anywhere]">
+                      <span className="font-mono font-semibold text-amber-300 block mb-0.5">
+                        Ley de fase por término izquierdo (13 dic · e87efb7d.pdf p. 14):
+                      </span>
+                      {pr.phase_law_note}
+                    </div>
+                    <div className="bg-slate-950/85 border border-slate-800 rounded p-2.5 text-[10.5px] text-slate-200 leading-relaxed [overflow-wrap:anywhere]">
+                      <span className="font-mono font-semibold text-cyan-300 block mb-0.5">
+                        Resolución de quiralidad (§7.6 p. 14):
+                      </span>
+                      {pr.chirality_resolution_note}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-2.5">
+                  <div className="bg-slate-950/80 border border-slate-800 rounded p-2.5 space-y-2">
+                    <div className="font-mono text-[10.5px] font-semibold text-emerald-300">
+                      T4-a Clausura Dominio→Cubo/Línea ({pr.rules_t4a.length} reglas) y T4-b Polaridad Uniforme ({pr.geometry_t4b.length})
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                      {pr.rules_t4a.map((rule) => (
+                        <div
+                          key={rule.domain}
+                          className="bg-slate-900/75 border border-slate-800 rounded p-1.5 text-[10px] font-mono space-y-0.5"
+                        >
+                          <div className="flex items-center justify-between gap-1">
+                            <span className="font-semibold text-emerald-200">{rule.domain}</span>
+                            <span className="text-emerald-300">{rule.status}</span>
+                          </div>
+                          <div className="text-slate-300">
+                            {rule.cube_style} · {rule.line_type}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                    <div className="space-y-1">
+                      {pr.geometry_t4b.map((geo) => (
+                        <div
+                          key={geo.line_type}
+                          className="bg-slate-900/75 border border-slate-800 rounded p-1.5 text-[10px] space-y-0.5"
+                        >
+                          <div className="flex items-center justify-between gap-1 font-mono">
+                            <span className="font-semibold text-teal-200">{geo.line_type}</span>
+                            <span className="text-emerald-300">{geo.status}</span>
+                          </div>
+                          <div className="text-slate-300 [overflow-wrap:anywhere]">{geo.rule}</div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="bg-slate-950/80 border border-slate-800 rounded p-2.5 space-y-1.5">
+                    <div className="font-mono text-[10.5px] font-semibold text-teal-300">
+                      T4-c Simetría R-8 ({pr.inverse_pairs_t4c.length}/8), Antípodas ({pr.antipodal_pairs.length}/8) y Dual V↔H ({pr.disposition_pairs.length}/8)
+                    </div>
+                    <div className="grid grid-cols-1 gap-1 max-h-44 overflow-y-auto pr-1">
+                      {pr.inverse_pairs_t4c.map((pair) => (
+                        <div
+                          key={pair.pair_index}
+                          className="bg-slate-900/75 border border-slate-800 rounded px-2 py-1 text-[10px] flex flex-wrap items-center justify-between gap-1"
+                        >
+                          <span className="text-slate-200 font-mono [overflow-wrap:anywhere]">
+                            Par {pair.pair_index}: {pair.summary}
+                          </span>
+                          <span className="font-mono text-emerald-300 whitespace-nowrap">
+                            {pair.status}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-1 text-[9.5px] font-mono">
+                      <div className="bg-slate-900/70 border border-slate-800 rounded p-1.5 space-y-0.5">
+                        <div className="text-violet-300 font-semibold">Antípodas de dominio (8/8)</div>
+                        <div className="text-slate-300 leading-relaxed">
+                          {pr.antipodal_pairs.map((p) => `${p.card_a}↔${p.card_b} (${p.domain_pair})`).join(' · ')}
+                        </div>
+                      </div>
+                      <div className="bg-slate-900/70 border border-slate-800 rounded p-1.5 space-y-0.5">
+                        <div className="text-sky-300 font-semibold">Traslación V↔H (8/8)</div>
+                        <div className="text-slate-300 leading-relaxed">
+                          {pr.disposition_pairs.map((p) => `${p.vertical_card_id}↔${p.horizontal_card_id}`).join(' · ')}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <p className="text-[11px] font-mono text-emerald-100 bg-emerald-500/15 border border-emerald-400/45 rounded px-3 py-2 [overflow-wrap:anywhere]">
+                  {pr.final_dictamen}
+                </p>
+              </div>
+            );
+          })()}
 
           {erb.v1_1_0_exclusive_audit_report && (() => {
             const ex = erb.v1_1_0_exclusive_audit_report!;

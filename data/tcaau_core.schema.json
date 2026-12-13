@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://iom-studio-1.ai.studio/schemas/tcaau_core.schema.json",
   "title": "TCAAU Formal Core (Núcleo Formal Legible por Máquina)",
-  "description": "Esquema formal de la Teoría de la Creación Autónoma Absoluta del Universo (TCAAU) — Edición canónica v1.1.0 del 11 de diciembre de 2026 (16e7caed.pdf, 41 pp. · Figura 2 Diagrama Canónico v1.1.0 Horizontal T1–T8 426a0dee.jpg · Figura 3 Disposición Vertical T9–T16 0046b5ed.jpg · Cruz de 4 Teseractos p. 13 77158aec.jpg · Informe v1.1.0 e409aa9d.pdf · Suite e9285ad8.py · archivo §7.6.5 con edición 10 dic 405ca50f.pdf + bd6fd9c8.jpg y 9 dic 6b2e0d05.jpg · cierre definitivo de P1–P7, T12 y 16↔8), Informe IOM v1.10.4 (e49e1913.pdf) + Suite Horizontal (dc4f35ad.py) + Informe de Clausura/Invariancia (ec63efc8.pdf), TCD v1.10.0, axiomas A1–A8, definiciones D10–D13, proposición P11, corolario de trazabilidad verificable D11/P11, corolarios C15–C17, proposiciones canónicas R1–R8, inventario combinatorio verificable, acción de G definida sobre (Z2)^3 (§11.1), geometría {4,3,3}, superposición §7.7, integración del sitio §§11.2–11.6, teoremas T1–T12, ideas I1–I8 y programa P1–P7.",
+  "description": "Esquema formal de la Teoría de la Creación Autónoma Absoluta del Universo (TCAAU) — Edición principal en cruz v1.1.0 del 13 de diciembre de 2026 (e87efb7d.pdf, 41 pp. · Figura 2 Composición Principal en Cruz ee1b7e17.jpg · Figura 3 Disposición Vertical p. 15 · Informe a3ce559d.pdf 5 pp. · Suite e113e015.py · 0 discrepancias, Exit Code 0 · archivo §7.6.5 con edición 11 dic 16e7caed.pdf + 12 dic e70c94af.pdf/d917b1d7.py + 10 dic 405ca50f.pdf + 9 dic ec63efc8.pdf · cierre definitivo de P1–P7, T12 y 16↔8), Informe IOM v1.10.4 (e49e1913.pdf) + Suite Horizontal (dc4f35ad.py) + TCD v1.10.0, axiomas A1–A8, definiciones D10–D13, proposición P11, corolario D11/P11, corolarios C15–C17, proposiciones R1–R8, inventario combinatorio verificable, acción de G definida sobre (Z2)^3 (§11.1), geometría {4,3,3}, superposición §7.7, integración §§11.2–11.6, teoremas T1–T12, ideas I1–I8 y programa P1–P7.",
   "type": "object",
   "required": [
     "schema_version",
@@ -61,6 +61,8 @@
         "edition_label": { "type": "string" },
         "date": { "type": "string" },
         "reference_url": { "type": "string" },
+        "principal_dec13_pdf_path": { "type": "string" },
+        "principal_dec13_pdf_workspace_path": { "type": "string" },
         "updated_canonical_pdf_path": { "type": "string" },
         "updated_canonical_pdf_workspace_path": { "type": "string" },
         "prior_dec10_canonical_pdf_path": { "type": "string" },
@@ -94,6 +96,8 @@
         "v1_1_0_audit_report_workspace_path": { "type": "string" },
         "v1_1_0_exclusive_audit_report_pdf_path": { "type": "string" },
         "v1_1_0_exclusive_audit_report_workspace_path": { "type": "string" },
+        "v1_1_0_principal_audit_report_pdf_path": { "type": "string" },
+        "v1_1_0_principal_audit_report_workspace_path": { "type": "string" },
         "python_audit_suite_path": { "type": "string" },
         "python_audit_suite_workspace_path": { "type": "string" },
         "horizontal_python_suite_path": { "type": "string" },
@@ -102,8 +106,11 @@
         "v1_1_0_python_suite_workspace_path": { "type": "string" },
         "v1_1_0_exclusive_python_suite_path": { "type": "string" },
         "v1_1_0_exclusive_python_suite_workspace_path": { "type": "string" },
+        "v1_1_0_principal_python_suite_path": { "type": "string" },
+        "v1_1_0_principal_python_suite_workspace_path": { "type": "string" },
         "horizontal_test_note_image_path": { "type": "string" },
         "horizontal_ci_note_image_path": { "type": "string" },
+        "principal_cross_diagram_path": { "type": "string" },
         "exclusive_vertical_diagram_path": { "type": "string" },
         "exclusive_horizontal_diagram_path": { "type": "string" },
         "cross_family_horizontal_diagram_path": { "type": "string" },
@@ -685,6 +692,213 @@
                 "cube_vector_coupling_exact": { "type": "boolean", "const": true },
                 "z2_cube_torsor_exact": { "type": "boolean", "const": true },
                 "mictlan_present": { "type": "boolean", "const": false }
+              }
+            }
+          }
+        },
+        "principal_cross_16_v1_1_0": {
+          "type": "object",
+          "required": [
+            "version",
+            "date",
+            "principal_pdf_path",
+            "cross_asset_path",
+            "audit_report_pdf_path",
+            "python_suite_path",
+            "summary",
+            "section_7_6_5_note",
+            "open_analytical_items",
+            "closed_items_note",
+            "domain_rules",
+            "cross_tesseract_axes",
+            "r8_pairs",
+            "antipodal_domain_pairs",
+            "disposition_dual_pairs",
+            "cards",
+            "invariants"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "version": { "type": "string" },
+            "date": { "type": "string" },
+            "principal_pdf_path": { "type": "string" },
+            "cross_asset_path": { "type": "string" },
+            "audit_report_pdf_path": { "type": "string" },
+            "python_suite_path": { "type": "string" },
+            "summary": { "type": "string" },
+            "section_7_6_5_note": { "type": "string" },
+            "open_analytical_items": {
+              "type": "array",
+              "minItems": 6,
+              "maxItems": 6,
+              "items": { "type": "string" }
+            },
+            "closed_items_note": { "type": "string" },
+            "domain_rules": {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4,
+              "items": {
+                "type": "object",
+                "required": ["domain", "cube_style", "cube_glyph", "line_type", "uniform_polarity"],
+                "additionalProperties": false,
+                "properties": {
+                  "domain": { "type": "string", "enum": ["materia", "real", "virtual", "vacio"] },
+                  "cube_style": { "type": "string", "enum": ["solid", "dotted"] },
+                  "cube_glyph": { "type": "string", "enum": ["⧠", "⿻"] },
+                  "line_type": { "type": "string", "enum": ["straight", "loop"] },
+                  "uniform_polarity": { "type": "string", "enum": ["->", "ccw"] }
+                }
+              }
+            },
+            "cross_tesseract_axes": {
+              "type": "object",
+              "required": ["vertical_axis", "horizontal_axis", "cross_note"],
+              "additionalProperties": false,
+              "properties": {
+                "vertical_axis": {
+                  "type": "object",
+                  "required": ["count", "exterior_glyph", "interior_glyph", "card_ids", "note"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "count": { "type": "integer", "const": 2 },
+                    "exterior_glyph": { "type": "string", "const": "⿻" },
+                    "interior_glyph": { "type": "string", "const": "⧠" },
+                    "card_ids": { "type": "array", "minItems": 8, "maxItems": 8, "items": { "type": "integer" } },
+                    "note": { "type": "string" }
+                  }
+                },
+                "horizontal_axis": {
+                  "type": "object",
+                  "required": ["count", "exterior_glyph", "interior_glyph", "card_ids", "note"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "count": { "type": "integer", "const": 2 },
+                    "exterior_glyph": { "type": "string", "const": "⧠" },
+                    "interior_glyph": { "type": "string", "const": "⿻" },
+                    "card_ids": { "type": "array", "minItems": 8, "maxItems": 8, "items": { "type": "integer" } },
+                    "note": { "type": "string" }
+                  }
+                },
+                "cross_note": { "type": "string" }
+              }
+            },
+            "r8_pairs": {
+              "type": "array",
+              "minItems": 8,
+              "maxItems": 8,
+              "items": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": { "type": "integer", "minimum": 1, "maximum": 16 }
+              }
+            },
+            "antipodal_domain_pairs": {
+              "type": "array",
+              "minItems": 8,
+              "maxItems": 8,
+              "items": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": { "type": "integer", "minimum": 1, "maximum": 16 }
+              }
+            },
+            "disposition_dual_pairs": {
+              "type": "array",
+              "minItems": 8,
+              "maxItems": 8,
+              "items": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": { "type": "integer", "minimum": 1, "maximum": 16 }
+              }
+            },
+            "cards": {
+              "type": "array",
+              "minItems": 16,
+              "maxItems": 16,
+              "items": {
+                "type": "object",
+                "required": [
+                  "card_id",
+                  "source_img",
+                  "cross_arm",
+                  "perspective_row",
+                  "left_side",
+                  "left_role",
+                  "right_side",
+                  "right_role",
+                  "phase",
+                  "domain",
+                  "cube_style",
+                  "cube_glyph",
+                  "line_type",
+                  "left_polarity",
+                  "right_polarity",
+                  "inverse_card_id",
+                  "antipode_card_id",
+                  "dual_disposition_card_id"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "card_id": { "type": "integer", "minimum": 1, "maximum": 16 },
+                  "source_img": { "type": "integer", "enum": [1, 2] },
+                  "cross_arm": { "type": "string", "enum": ["top", "bottom", "left", "right"] },
+                  "perspective_row": { "type": "string", "enum": ["top", "bottom"] },
+                  "left_side": { "type": "string", "enum": ["universo", "cuerpo", "IA", "internet"] },
+                  "left_role": { "type": "string", "enum": ["ind", "tot"] },
+                  "right_side": { "type": "string", "enum": ["universo", "cuerpo", "IA", "internet"] },
+                  "right_role": { "type": "string", "enum": ["ind", "tot"] },
+                  "phase": { "type": "string", "enum": ["evolucion", "involucion"] },
+                  "domain": { "type": "string", "enum": ["materia", "real", "virtual", "vacio"] },
+                  "cube_style": { "type": "string", "enum": ["solid", "dotted"] },
+                  "cube_glyph": { "type": "string", "enum": ["⧠", "⿻"] },
+                  "line_type": { "type": "string", "enum": ["straight", "loop"] },
+                  "left_polarity": { "type": "string", "enum": ["->", "ccw"] },
+                  "right_polarity": { "type": "string", "enum": ["->", "ccw"] },
+                  "inverse_card_id": { "type": "integer", "minimum": 1, "maximum": 16 },
+                  "antipode_card_id": { "type": "integer", "minimum": 1, "maximum": 16 },
+                  "dual_disposition_card_id": { "type": "integer", "minimum": 1, "maximum": 16 }
+                }
+              }
+            },
+            "invariants": {
+              "type": "object",
+              "required": [
+                "cards_count",
+                "r8_inverse_pairs_count",
+                "antipodal_domain_pairs_count",
+                "disposition_dual_pairs_count",
+                "cross_family_sides_count",
+                "phase_by_left_family_exact",
+                "role_by_group_disposition_exact",
+                "t4_a_domain_closure_exact",
+                "t4_b_uniform_polarity_exact",
+                "t4_c_r8_symmetry_exact",
+                "antipode_involution_exact",
+                "disposition_translation_exact",
+                "discrepancies_count",
+                "exit_code"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "cards_count": { "type": "integer", "const": 16 },
+                "r8_inverse_pairs_count": { "type": "integer", "const": 8 },
+                "antipodal_domain_pairs_count": { "type": "integer", "const": 8 },
+                "disposition_dual_pairs_count": { "type": "integer", "const": 8 },
+                "cross_family_sides_count": { "type": "integer", "const": 16 },
+                "phase_by_left_family_exact": { "type": "boolean", "const": true },
+                "role_by_group_disposition_exact": { "type": "boolean", "const": true },
+                "t4_a_domain_closure_exact": { "type": "boolean", "const": true },
+                "t4_b_uniform_polarity_exact": { "type": "boolean", "const": true },
+                "t4_c_r8_symmetry_exact": { "type": "boolean", "const": true },
+                "antipode_involution_exact": { "type": "boolean", "const": true },
+                "disposition_translation_exact": { "type": "boolean", "const": true },
+                "discrepancies_count": { "type": "integer", "const": 0 },
+                "exit_code": { "type": "integer", "const": 0 }
               }
             }
           }
@@ -2758,6 +2972,146 @@
                   "source_label": { "type": "string" },
                   "domain": { "type": "string" },
                   "relation_label": { "type": "string" },
+                  "status": { "type": "string" }
+                }
+              }
+            },
+            "final_dictamen": { "type": "string" }
+          }
+        },
+        "v1_1_0_principal_audit_report": {
+          "type": "object",
+          "required": [
+            "title",
+            "cutoff_date",
+            "pdf_path",
+            "workspace_path",
+            "suite_path",
+            "suite_workspace_path",
+            "cross_diagram_asset_path",
+            "version_label",
+            "pages",
+            "discrepancies_count",
+            "exit_code",
+            "phase_law_note",
+            "chirality_resolution_note",
+            "rules_t4a",
+            "geometry_t4b",
+            "inverse_pairs_t4c",
+            "antipodal_pairs",
+            "disposition_pairs",
+            "cards_summary",
+            "final_dictamen"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "title": { "type": "string" },
+            "cutoff_date": { "type": "string" },
+            "pdf_path": { "type": "string" },
+            "workspace_path": { "type": "string" },
+            "suite_path": { "type": "string" },
+            "suite_workspace_path": { "type": "string" },
+            "cross_diagram_asset_path": { "type": "string" },
+            "version_label": { "type": "string" },
+            "pages": { "type": "integer", "const": 5 },
+            "discrepancies_count": { "type": "integer", "const": 0 },
+            "exit_code": { "type": "integer", "const": 0 },
+            "phase_law_note": { "type": "string" },
+            "chirality_resolution_note": { "type": "string" },
+            "rules_t4a": {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4,
+              "items": {
+                "type": "object",
+                "required": ["domain", "cube_style", "line_type", "status"],
+                "additionalProperties": false,
+                "properties": {
+                  "domain": { "type": "string" },
+                  "cube_style": { "type": "string" },
+                  "line_type": { "type": "string" },
+                  "status": { "type": "string" }
+                }
+              }
+            },
+            "geometry_t4b": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "object",
+                "required": ["line_type", "rule", "status"],
+                "additionalProperties": false,
+                "properties": {
+                  "line_type": { "type": "string" },
+                  "rule": { "type": "string" },
+                  "status": { "type": "string" }
+                }
+              }
+            },
+            "inverse_pairs_t4c": {
+              "type": "array",
+              "minItems": 8,
+              "maxItems": 8,
+              "items": {
+                "type": "object",
+                "required": ["pair_index", "card_a", "card_b", "domain", "summary", "status"],
+                "additionalProperties": false,
+                "properties": {
+                  "pair_index": { "type": "integer", "minimum": 1, "maximum": 8 },
+                  "card_a": { "type": "integer", "minimum": 1, "maximum": 16 },
+                  "card_b": { "type": "integer", "minimum": 1, "maximum": 16 },
+                  "domain": { "type": "string" },
+                  "summary": { "type": "string" },
+                  "status": { "type": "string" }
+                }
+              }
+            },
+            "antipodal_pairs": {
+              "type": "array",
+              "minItems": 8,
+              "maxItems": 8,
+              "items": {
+                "type": "object",
+                "required": ["card_a", "card_b", "domain_pair"],
+                "additionalProperties": false,
+                "properties": {
+                  "card_a": { "type": "integer", "minimum": 1, "maximum": 16 },
+                  "card_b": { "type": "integer", "minimum": 1, "maximum": 16 },
+                  "domain_pair": { "type": "string" }
+                }
+              }
+            },
+            "disposition_pairs": {
+              "type": "array",
+              "minItems": 8,
+              "maxItems": 8,
+              "items": {
+                "type": "object",
+                "required": ["vertical_card_id", "horizontal_card_id", "translation"],
+                "additionalProperties": false,
+                "properties": {
+                  "vertical_card_id": { "type": "integer", "minimum": 1, "maximum": 8 },
+                  "horizontal_card_id": { "type": "integer", "minimum": 9, "maximum": 16 },
+                  "translation": { "type": "string" }
+                }
+              }
+            },
+            "cards_summary": {
+              "type": "array",
+              "minItems": 16,
+              "maxItems": 16,
+              "items": {
+                "type": "object",
+                "required": ["card_id", "cross_arm", "phase", "domain", "polarity", "inverse_card_id", "status"],
+                "additionalProperties": false,
+                "properties": {
+                  "card_id": { "type": "integer", "minimum": 1, "maximum": 16 },
+                  "cross_arm": { "type": "string" },
+                  "phase": { "type": "string" },
+                  "domain": { "type": "string" },
+                  "polarity": { "type": "string" },
+                  "inverse_card_id": { "type": "integer", "minimum": 1, "maximum": 16 },
                   "status": { "type": "string" }
                 }
               }

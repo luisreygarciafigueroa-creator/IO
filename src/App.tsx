@@ -36,9 +36,11 @@ import { evaluatePairRule } from './formalRules';
 import {
   invertCrossFamilyCard,
   invertExclusiveV110Card,
+  invertPrincipalCrossV110Card,
   type ChiralCrossFamilyV110Model,
   type Exclusive16CardsV110Model,
   type MatrixBlocksDiagramModel,
+  type PrincipalCross16V110Model,
   type TwoLineCell,
   type TwoLinesDiagramModel,
 } from './iomEngine';
@@ -318,6 +320,10 @@ interface TesseractResponse {
     analysisAssetPath?: string;
     monochromeAssetPath?: string;
     pdfPath?: string;
+    principalDec13PdfPath?: string;
+    v110PrincipalAuditReportPdfPath?: string;
+    v110PrincipalPythonSuitePath?: string;
+    principalCrossDiagramPath?: string;
     updatedCanonicalPdfPath?: string;
     priorDec10CanonicalPdfPath?: string;
     priorUnpublishedDec9PdfPath?: string;
@@ -361,6 +367,7 @@ interface TesseractResponse {
   };
   concepts: string[];
   cubeLabels: string[];
+  principalCross16V110?: PrincipalCross16V110Model;
   exclusive16CardsV110?: Exclusive16CardsV110Model;
   chiralCrossFamilyV110?: ChiralCrossFamilyV110Model;
   matrixBlocksDiagram?: MatrixBlocksDiagramModel;
@@ -531,6 +538,7 @@ export default function App() {
   const [selectedCellId, setSelectedCellId] = useState<string>('T1');
   const [selectedTwoLineCellId, setSelectedTwoLineCellId] = useState<number>(1);
   const [selectedMatrixBlockId, setSelectedMatrixBlockId] = useState<number>(1);
+  const [selectedPrincipalCardId, setSelectedPrincipalCardId] = useState<number>(1);
   const [selectedExclusiveCardId, setSelectedExclusiveCardId] = useState<number>(1);
   const [selectedChiralCardId, setSelectedChiralCardId] = useState<number>(1);
   const [showTwoLineColors, setShowTwoLineColors] = useState<boolean>(false);
@@ -800,16 +808,67 @@ export default function App() {
                 </span>
                 <a
                   href={
+                    tesseractData?.instruction.principalDec13PdfPath ??
+                    '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_13_de_diciembre_de_2026__composici_n_principal_e87efb7d.pdf'
+                  }
+                  target="_blank"
+                  rel="noreferrer"
+                  title="Teoría completa TCAAU — Edición 13 de diciembre de 2026, composición principal (e87efb7d.pdf · 41 pp. · Fig. 2 Composición en Cruz · Fig. 3 Vertical 1–8 · Archivo §7.6.5)"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-mono rounded bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-100 border border-emerald-400/60 font-semibold transition"
+                >
+                  <FileText className="w-3 h-3" />
+                  Composición Principal Cruz (13 dic · PDF)
+                </a>
+                <a
+                  href={
+                    tesseractData?.instruction.v110PrincipalAuditReportPdfPath ??
+                    '/assets/aistudio/INFORME_DE_AUDITOR_A_T_CNICA-_VALIDACI_N_DETERMINISTA_Y_CONSISTENCIA_GEOM_TRICA_DEL_PROTOCOLO_IOM-TCD_v1.1.0_a3ce559d.pdf'
+                  }
+                  target="_blank"
+                  rel="noreferrer"
+                  title="Informe de Auditoría Técnica: Validación Determinista y Consistencia Geométrica del Protocolo IOM-TCD v1.1.0 (13 dic 2026 · a3ce559d.pdf · 5 pp. · Exit Code 0 · 0 discrepancias)"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-mono rounded bg-amber-500/20 hover:bg-amber-500/30 text-amber-100 border border-amber-400/55 font-semibold transition"
+                >
+                  <FileText className="w-3 h-3" />
+                  Auditoría Principal (13 dic · 5 pp.)
+                </a>
+                <a
+                  href={
+                    tesseractData?.instruction.v110PrincipalPythonSuitePath ??
+                    '/assets/aistudio/suite_validaci_n_e113e015.py'
+                  }
+                  target="_blank"
+                  rel="noreferrer"
+                  title="Suite de validación determinista para la composición principal en cruz v1.1.0 (13 dic 2026 · suite_validaci_n_e113e015.py · 217 líneas · Exit Code 0)"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-mono rounded bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-100 border border-cyan-400/50 transition"
+                >
+                  <FileText className="w-3 h-3" />
+                  Suite Principal (.py · 13 dic)
+                </a>
+                <a
+                  href={
+                    tesseractData?.instruction.principalCrossDiagramPath ??
+                    '/assets/aistudio/IMG_20261213_023853_ee1b7e17.jpg'
+                  }
+                  target="_blank"
+                  rel="noreferrer"
+                  title="Figura 2 · Composición Principal en Cruz blanca sobre negro (13 dic 2026 · ee1b7e17.jpg · 16 tarjetas alrededor de 4 teseractos)"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-mono rounded bg-teal-500/15 hover:bg-teal-500/25 text-teal-200 border border-teal-400/45 transition"
+                >
+                  Fig. 2 Cruz Principal
+                </a>
+                <a
+                  href={
                     tesseractData?.instruction.v110ExclusiveAuditReportPdfPath ??
                     '/assets/aistudio/Informe_de_Auditor_a_Determinista-_Evaluaci_n_y_Validaci_n_T_cnica_del_Sistema_IOM-TCD_v1.1.0_e70c94af.pdf'
                   }
                   target="_blank"
                   rel="noreferrer"
-                  title="Informe de Auditoría Determinista: Evaluación y Validación Técnica del Sistema IOM-TCD v1.1.0 (12 dic 2026 · e70c94af.pdf · 7 pp. · Referencia Canónica Exclusiva · Exit Code 0 · 0 discrepancias)"
-                  className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-mono rounded bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-200 border border-emerald-400/50 transition"
+                  title="Archivo §7.6.5 · Informe de Auditoría Determinista: Evaluación y Validación Técnica del Sistema IOM-TCD v1.1.0 (12 dic 2026 · e70c94af.pdf · 7 pp. · Referencia Canónica Exclusiva · Exit Code 0 · 0 discrepancias)"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-mono rounded bg-slate-800/80 hover:bg-slate-700 text-emerald-200 border border-emerald-400/35 transition"
                 >
                   <FileText className="w-3 h-3" />
-                  Auditoría Determinista v1.1.0 (12 dic)
+                  §7.6.5 Auditoría Exclusiva (12 dic)
                 </a>
                 <a
                   href={
@@ -1549,6 +1608,53 @@ export default function App() {
                     new Set((tesseractData.instruction.colorAssets ?? []).map((a) => a.assetPath)).size}
                   ):
                 </span>
+                {tesseractData.instruction.principalDec13PdfPath && (
+                  <a
+                    href={tesseractData.instruction.principalDec13PdfPath}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded border bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-100 border-emerald-400/65 font-semibold transition"
+                    title="Teoría completa TCAAU — Edición 13 de diciembre de 2026, composición principal (e87efb7d.pdf · 41 pp.)"
+                  >
+                    <FileText className="w-3 h-3" />
+                    Texto Principal TCAAU (PDF · 13 dic)
+                  </a>
+                )}
+                {tesseractData.instruction.v110PrincipalAuditReportPdfPath && (
+                  <a
+                    href={tesseractData.instruction.v110PrincipalAuditReportPdfPath}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded border bg-amber-500/20 hover:bg-amber-500/30 text-amber-100 border-amber-400/60 font-semibold transition"
+                    title="Informe de Auditoría Técnica: Validación Determinista y Consistencia Geométrica del Protocolo IOM-TCD v1.1.0 (13 dic 2026 · a3ce559d.pdf · 5 pp. · Exit Code 0 · 0 discrepancias)"
+                  >
+                    <FileText className="w-3 h-3" />
+                    Auditoría Principal v1.1.0 (PDF · 13 dic)
+                  </a>
+                )}
+                {tesseractData.instruction.v110PrincipalPythonSuitePath && (
+                  <a
+                    href={tesseractData.instruction.v110PrincipalPythonSuitePath}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded border bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-100 border-cyan-400/60 font-semibold transition"
+                    title="Suite determinista Composición Principal en Cruz 16 Tarjetas v1.1.0 (13 dic 2026 · suite_validaci_n_e113e015.py · 217 líneas · Exit Code 0)"
+                  >
+                    <FileText className="w-3 h-3" />
+                    Suite Cruz 16 Tarjetas (.py · 13 dic)
+                  </a>
+                )}
+                {tesseractData.instruction.principalCrossDiagramPath && (
+                  <a
+                    href={tesseractData.instruction.principalCrossDiagramPath}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="px-2 py-0.5 rounded border bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-100 border-emerald-400/60 font-semibold transition"
+                    title="Figura 2 · Composición Principal en Cruz blanca sobre negro (13 dic 2026 · ee1b7e17.jpg · 16 tarjetas alrededor de 4 teseractos)"
+                  >
+                    Fig. 2 Cruz Principal (13 dic)
+                  </a>
+                )}
                 {tesseractData.instruction.v110ExclusiveAuditReportPdfPath && (
                   <a
                     href={tesseractData.instruction.v110ExclusiveAuditReportPdfPath}
@@ -2161,7 +2267,8 @@ export default function App() {
                 )}
               </div>
 
-              {(tesseractData.instruction.exclusiveVerticalDiagramPath ||
+              {(tesseractData.instruction.principalCrossDiagramPath ||
+                tesseractData.instruction.exclusiveVerticalDiagramPath ||
                 tesseractData.instruction.exclusiveHorizontalDiagramPath ||
                 tesseractData.instruction.tesseractCross4AxisDiagramPath ||
                 tesseractData.instruction.crossFamilyHorizontalDiagramPath ||
@@ -2177,11 +2284,43 @@ export default function App() {
                   data-testid="canonical-diagrams-gallery"
                   className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"
                 >
+                  {tesseractData.instruction.principalCrossDiagramPath && (
+                    <figure className="bg-slate-950/95 border border-emerald-400/75 rounded-xl p-3 space-y-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <span className="font-mono font-semibold text-emerald-200">
+                          Fig. 2 Principal · Cruz 16 Tarjetas (13 dic)
+                        </span>
+                        <a
+                          href={tesseractData.instruction.principalCrossDiagramPath}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="font-mono text-[11px] text-amber-300 hover:underline whitespace-nowrap shrink-0"
+                        >
+                          Abrir lámina ↗
+                        </a>
+                      </div>
+                      <a
+                        href={tesseractData.instruction.principalCrossDiagramPath}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="block bg-black rounded-lg p-2 border border-emerald-500/45 hover:border-emerald-300 transition overflow-hidden"
+                      >
+                        <img
+                          src={tesseractData.instruction.principalCrossDiagramPath}
+                          alt="Figura 2 Principal · Composición en Cruz 16 Tarjetas IOM/TCD v1.1.0 (13 dic 2026)"
+                          className="w-full h-auto max-h-64 object-contain mx-auto rounded"
+                        />
+                      </a>
+                      <figcaption className="text-[11px] text-slate-300 leading-relaxed">
+                        Composición principal blanca sobre negro (`e87efb7d.pdf` p. 13 · `a3ce559d.pdf` + `e113e015.py` · 0 discrepancias): 1–4 arriba, 5–8 abajo (Fig. 3 p. 15), 9–12 izquierda y 13–16 derecha alrededor de la cruz de 4 teseractos.
+                      </figcaption>
+                    </figure>
+                  )}
                   {tesseractData.instruction.exclusiveVerticalDiagramPath && (
                     <figure className="bg-slate-950/85 border border-emerald-400/65 rounded-xl p-3 space-y-2">
                       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                         <span className="font-mono font-semibold text-emerald-300">
-                          v1.1.0 Exclusiva · Col. Vertical 1–8 (12 dic)
+                          §7.6.5 Exclusiva · Col. Vertical 1–8 (12 dic)
                         </span>
                         <a
                           href={tesseractData.instruction.exclusiveVerticalDiagramPath}
@@ -2658,6 +2797,463 @@ export default function App() {
 
                 return (
                   <>
+                    {tesseractData.principalCross16V110 && (() => {
+                      const prin = tesseractData.principalCross16V110;
+                      const cardById = new Map(prin.cards.map((c) => [c.cardId, c]));
+                      const activeCard =
+                        cardById.get(selectedPrincipalCardId) ?? prin.cards[0];
+                      const inverseCard = cardById.get(activeCard.inverseCardId);
+                      const antipodeCard = cardById.get(activeCard.antipodeCardId);
+                      const dualDispCard = cardById.get(activeCard.dualDispositionCardId);
+                      const computedInvert = invertPrincipalCrossV110Card(activeCard);
+
+                      const formatRole = (r: 'ind' | 'tot') =>
+                        r === 'ind' ? 'individualidad' : 'totalidad';
+                      const formatPhase = (p: 'evolucion' | 'involucion') =>
+                        p === 'evolucion' ? 'evolución' : 'involución';
+                      const formatDomain = (d: 'materia' | 'real' | 'virtual' | 'vacio') =>
+                        d === 'vacio' ? 'vacío' : d;
+                      const formatPolGlyph = (p: '->' | '<-' | 'cw' | 'ccw') => {
+                        if (p === '->') return '→';
+                        if (p === '<-') return '←';
+                        if (p === 'cw') return '↻';
+                        return '↺';
+                      };
+
+                      const renderPrincipalCard3x3 = (card: (typeof prin.cards)[number]) => {
+                        const isSelected = card.cardId === activeCard.cardId;
+                        const isInverse = card.cardId === activeCard.inverseCardId;
+                        const isAntipode = card.cardId === activeCard.antipodeCardId;
+                        const isDualDisp = card.cardId === activeCard.dualDispositionCardId;
+                        const perspectivesOnTop = card.perspectiveRow === 'top';
+
+                        const rowTop = perspectivesOnTop
+                          ? [
+                              formatRole(card.leftRole),
+                              formatPhase(card.phase),
+                              formatRole(card.rightRole),
+                            ]
+                          : [
+                              formatPolGlyph(card.leftPolarity),
+                              formatDomain(card.domain),
+                              formatPolGlyph(card.rightPolarity),
+                            ];
+                        const rowMid = [card.leftSide, card.cubeGlyph, card.rightSide];
+                        const rowBot = perspectivesOnTop
+                          ? [
+                              formatPolGlyph(card.leftPolarity),
+                              formatDomain(card.domain),
+                              formatPolGlyph(card.rightPolarity),
+                            ]
+                          : [
+                              formatRole(card.leftRole),
+                              formatPhase(card.phase),
+                              formatRole(card.rightRole),
+                            ];
+                        const gridRows = [rowTop, rowMid, rowBot];
+
+                        let borderStyle =
+                          'border-slate-800 bg-black/80 hover:border-slate-500';
+                        let badgeLabel: string | null = null;
+                        let badgeStyle = '';
+                        if (isSelected) {
+                          borderStyle =
+                            'border-emerald-400 bg-emerald-500/20 ring-1 ring-emerald-400/60';
+                          badgeLabel = 'Activa';
+                          badgeStyle = 'text-emerald-200';
+                        } else if (isInverse) {
+                          borderStyle = 'border-amber-400/75 bg-amber-500/15';
+                          badgeLabel = 'T4-c inv';
+                          badgeStyle = 'text-amber-300';
+                        } else if (isAntipode) {
+                          borderStyle = 'border-violet-400/75 bg-violet-500/15';
+                          badgeLabel = 'Antípoda dom.';
+                          badgeStyle = 'text-violet-300';
+                        } else if (isDualDisp) {
+                          borderStyle = 'border-sky-400/75 bg-sky-500/15';
+                          badgeLabel = 'Dual V↔H';
+                          badgeStyle = 'text-sky-300';
+                        }
+
+                        return (
+                          <button
+                            key={card.cardId}
+                            type="button"
+                            aria-pressed={isSelected}
+                            data-testid={`principal-card-${card.cardId}`}
+                            onClick={() => setSelectedPrincipalCardId(card.cardId)}
+                            className={`w-full text-left rounded-xl border p-2 transition cursor-pointer space-y-1.5 ${borderStyle}`}
+                          >
+                            <div className="flex flex-wrap items-center justify-between gap-1 text-[10px] font-mono">
+                              <span className="font-semibold text-slate-200 tabular-nums">
+                                Card {card.cardId} · {card.cubeGlyph} {formatDomain(card.domain)} ({card.lineType === 'straight' ? '→' : '↺'})
+                              </span>
+                              {badgeLabel && (
+                                <span className={`font-semibold ${badgeStyle}`}>
+                                  {badgeLabel}
+                                </span>
+                              )}
+                            </div>
+                            <div className="grid grid-cols-3 border border-slate-700/80 rounded-lg overflow-hidden text-center font-mono text-[9.5px]">
+                              {gridRows.map((row, rIdx) =>
+                                row.map((val, cIdx) => {
+                                  const isCube = rIdx === 1 && cIdx === 1;
+                                  const isPolarityCell =
+                                    (perspectivesOnTop && rIdx === 2 && (cIdx === 0 || cIdx === 2)) ||
+                                    (!perspectivesOnTop && rIdx === 0 && (cIdx === 0 || cIdx === 2));
+                                  return (
+                                    <div
+                                      key={`prin-${card.cardId}-${rIdx}-${cIdx}`}
+                                      className={`px-0.5 py-1.5 flex items-center justify-center border-slate-800/90 ${
+                                        rIdx < 2 ? 'border-b' : ''
+                                      } ${cIdx < 2 ? 'border-r' : ''} ${
+                                        isCube
+                                          ? 'bg-slate-900 text-white font-bold'
+                                          : isPolarityCell
+                                          ? 'text-emerald-300 font-semibold bg-black/90 text-xs'
+                                          : rIdx === 1
+                                          ? 'text-white font-semibold bg-black/70'
+                                          : 'text-slate-300 bg-black/50'
+                                      }`}
+                                    >
+                                      {isCube ? (
+                                        <span
+                                          className={`inline-flex items-center justify-center w-5 h-5 rounded-sm text-[11px] ${
+                                            card.cubeStyle === 'solid'
+                                              ? 'border-2 border-solid border-white text-white'
+                                              : 'border-2 border-dashed border-sky-300 text-sky-200'
+                                          }`}
+                                        >
+                                          {val}
+                                        </span>
+                                      ) : (
+                                        <span
+                                          className={`leading-tight whitespace-nowrap ${
+                                            val.length >= 12 ? 'text-[8.5px] tracking-tight' : ''
+                                          }`}
+                                        >
+                                          {val}
+                                        </span>
+                                      )}
+                                    </div>
+                                  );
+                                })
+                              )}
+                            </div>
+                          </button>
+                        );
+                      };
+
+                      const topArm = prin.cards.filter((c) => c.crossArm === 'top');
+                      const leftArm = prin.cards.filter((c) => c.crossArm === 'left');
+                      const rightArm = prin.cards.filter((c) => c.crossArm === 'right');
+                      const bottomArm = prin.cards.filter((c) => c.crossArm === 'bottom');
+
+                      return (
+                        <section
+                          data-testid="principal-cross-16-v110-explorer"
+                          className="bg-slate-950/95 border border-emerald-400/65 rounded-xl p-4 space-y-4"
+                        >
+                          <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-2.5">
+                            <div className="space-y-1 min-w-0">
+                              <div className="flex flex-wrap items-center gap-2">
+                                <span className="font-mono text-xs font-semibold text-emerald-200">
+                                  {prin.version}
+                                </span>
+                                <a
+                                  href={prin.principalPdfPath}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="font-mono text-[11px] text-emerald-300 hover:underline"
+                                >
+                                  Texto Principal (e87efb7d.pdf) ↗
+                                </a>
+                                <a
+                                  href={prin.crossAssetPath}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="font-mono text-[11px] text-teal-200 hover:underline"
+                                >
+                                  Fig. 2 Cruz Principal (ee1b7e17.jpg) ↗
+                                </a>
+                                <a
+                                  href={prin.auditReportPdfPath}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="font-mono text-[11px] text-amber-200 hover:underline"
+                                >
+                                  Informe Determinista (a3ce559d.pdf · 5 pp.) ↗
+                                </a>
+                                <a
+                                  href={prin.pythonSuitePath}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="font-mono text-[11px] text-cyan-200 hover:underline"
+                                >
+                                  Suite Cruz (e113e015.py) ↗
+                                </a>
+                              </div>
+                              <p className="text-xs text-slate-300 leading-relaxed max-w-4xl">
+                                {prin.summary}
+                              </p>
+                            </div>
+                            <div className="flex flex-wrap items-center gap-1.5 text-[10.5px] font-mono shrink-0">
+                              <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-100 border border-emerald-400/45">
+                                {prin.verification.cardsCount} cruz · {prin.verification.r8InversePairsCount}/8 T4-c · {prin.verification.antipodalDomainPairsCount}/8 antípodas · {prin.verification.dispositionDualPairsCount}/8 V↔H
+                              </span>
+                              <span className="px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-200 border border-cyan-500/35">
+                                T4-a · T4-b (→ / ↺) · T4-c {prin.verification.verified ? '16/16 OK' : 'Revisar'}
+                              </span>
+                              <span className="px-2 py-0.5 rounded bg-amber-500/15 text-amber-200 border border-amber-500/35">
+                                Exit Code {prin.verification.exitCode} · {prin.verification.discrepanciesCount} discrepancias
+                              </span>
+                            </div>
+                          </div>
+
+                          <div className="bg-black/75 border border-slate-800 rounded-xl p-3 sm:p-4 space-y-3">
+                            <div
+                              data-testid="principal-arm-top"
+                              className="max-w-sm mx-auto space-y-2"
+                            >
+                              <div className="text-center font-mono text-[10.5px] text-emerald-300">
+                                Brazo Superior · Vertical 1–4 (flechas arriba · universo/IA = tot, internet/cuerpo = ind)
+                              </div>
+                              {topArm.map(renderPrincipalCard3x3)}
+                            </div>
+
+                            <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] gap-3 items-center">
+                              <div
+                                data-testid="principal-arm-left"
+                                className="space-y-2 min-w-0 max-w-sm mx-auto w-full xl:max-w-none"
+                              >
+                                <div className="text-center font-mono text-[10.5px] text-cyan-300">
+                                  Brazo Izquierdo · Horizontal 9–12 (fases arriba · universo/IA = ind)
+                                </div>
+                                {leftArm.map(renderPrincipalCard3x3)}
+                              </div>
+
+                              <div
+                                data-testid="principal-cross-center-diagram"
+                                className="bg-black border border-slate-700/80 rounded-xl p-2.5 flex flex-col items-center gap-1.5 mx-auto"
+                              >
+                                <span className="font-mono text-[10px] text-slate-300">
+                                  Cruz de 4 Teseractos (Fig. 2 · p. 13)
+                                </span>
+                                <div className="grid grid-cols-3 gap-1.5 items-center justify-items-center">
+                                  <div aria-hidden="true" />
+                                  <div className="bg-slate-950 border border-slate-700/70 rounded-lg p-1 flex flex-col items-center">
+                                    {renderCubeWireframe('bottom', true)}
+                                    <span className="font-mono text-[8.5px] text-sky-200 whitespace-nowrap">
+                                      V sup · Ext ⿻/Int ⧠
+                                    </span>
+                                  </div>
+                                  <div aria-hidden="true" />
+                                  <div className="bg-slate-950 border border-slate-700/70 rounded-lg p-1 flex flex-col items-center">
+                                    {renderCubeWireframe('top', true)}
+                                    <span className="font-mono text-[8.5px] text-slate-200 whitespace-nowrap">
+                                      H izq · Ext ⧠/Int ⿻
+                                    </span>
+                                  </div>
+                                  <div className="w-10 h-10 rounded-lg border border-emerald-500/40 bg-emerald-500/10 flex flex-col items-center justify-center font-mono text-[9px] text-emerald-200 text-center leading-tight">
+                                    <span>Cruz</span>
+                                    <span>4×</span>
+                                  </div>
+                                  <div className="bg-slate-950 border border-slate-700/70 rounded-lg p-1 flex flex-col items-center">
+                                    {renderCubeWireframe('top', true)}
+                                    <span className="font-mono text-[8.5px] text-slate-200 whitespace-nowrap">
+                                      H der · Ext ⧠/Int ⿻
+                                    </span>
+                                  </div>
+                                  <div aria-hidden="true" />
+                                  <div className="bg-slate-950 border border-slate-700/70 rounded-lg p-1 flex flex-col items-center">
+                                    {renderCubeWireframe('bottom', true)}
+                                    <span className="font-mono text-[8.5px] text-sky-200 whitespace-nowrap">
+                                      V inf · Ext ⿻/Int ⧠
+                                    </span>
+                                  </div>
+                                  <div aria-hidden="true" />
+                                </div>
+                              </div>
+
+                              <div
+                                data-testid="principal-arm-right"
+                                className="space-y-2 min-w-0 max-w-sm mx-auto w-full xl:max-w-none"
+                              >
+                                <div className="text-center font-mono text-[10.5px] text-cyan-300">
+                                  Brazo Derecho · Horizontal 13–16 (flechas arriba · internet/cuerpo = tot)
+                                </div>
+                                {rightArm.map(renderPrincipalCard3x3)}
+                              </div>
+                            </div>
+
+                            <div
+                              data-testid="principal-arm-bottom"
+                              className="max-w-sm mx-auto space-y-2"
+                            >
+                              <div className="text-center font-mono text-[10.5px] text-emerald-300">
+                                Brazo Inferior · Vertical 5–8 (fases arriba · Fig. 3 vertical p. 15)
+                              </div>
+                              {bottomArm.map(renderPrincipalCard3x3)}
+                            </div>
+                          </div>
+
+                          <div
+                            data-testid="principal-cross-inspector"
+                            className="bg-slate-900/90 border border-slate-800 rounded-xl p-3.5 space-y-3 text-xs"
+                          >
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                              <span className="font-mono font-semibold text-emerald-300 tabular-nums">
+                                Card {activeCard.cardId} · Brazo {activeCard.crossArm} (Imagen {activeCard.sourceImg}) · {activeCard.leftSide} ({activeCard.leftRole}) | {activeCard.rightSide} ({activeCard.rightRole})
+                              </span>
+                              <span className="font-mono text-[10.5px] text-slate-300">
+                                {activeCard.cubeGlyph} {formatPhase(activeCard.phase)} · {formatDomain(activeCard.domain)} · {activeCard.lineType === 'straight' ? 'recta' : 'bucle'} ({formatPolGlyph(activeCard.leftPolarity)} / {formatPolGlyph(activeCard.rightPolarity)})
+                              </span>
+                            </div>
+
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+                              {inverseCard && (
+                                <button
+                                  type="button"
+                                  data-testid="apply-principal-invert-btn"
+                                  onClick={() => setSelectedPrincipalCardId(inverseCard.cardId)}
+                                  className="w-full text-left rounded-lg border border-amber-400/50 bg-amber-500/10 hover:bg-amber-500/15 text-amber-100 p-2.5 transition cursor-pointer space-y-1"
+                                >
+                                  <div className="flex items-center justify-between gap-2 font-mono text-[11px]">
+                                    <span className="font-semibold text-amber-300">
+                                      T4-c invert_card(Card {activeCard.cardId}) → Card {inverseCard.cardId}
+                                    </span>
+                                    <span className="text-[10px]">
+                                      {formatPolGlyph(computedInvert.leftPolarity)} / {formatPolGlyph(computedInvert.rightPolarity)}
+                                    </span>
+                                  </div>
+                                  <p className="text-[10.5px] text-slate-300 leading-snug">
+                                    Permuta lados y roles ({computedInvert.leftSide}/{computedInvert.leftRole} | {computedInvert.rightSide}/{computedInvert.rightRole}), alterna fase a {formatPhase(computedInvert.phase)} y conserva {formatDomain(computedInvert.domain)} y polaridad uniforme.
+                                  </p>
+                                </button>
+                              )}
+                              {antipodeCard && (
+                                <button
+                                  type="button"
+                                  data-testid="switch-principal-antipode-btn"
+                                  onClick={() => setSelectedPrincipalCardId(antipodeCard.cardId)}
+                                  className="w-full text-left rounded-lg border border-violet-400/50 bg-violet-500/10 hover:bg-violet-500/15 text-violet-100 p-2.5 transition cursor-pointer space-y-1"
+                                >
+                                  <div className="flex items-center justify-between gap-2 font-mono text-[11px]">
+                                    <span className="font-semibold text-violet-300">
+                                      Antípoda de dominio → Card {antipodeCard.cardId}
+                                    </span>
+                                    <span className="text-[10px]">
+                                      {antipodeCard.cubeGlyph} {formatDomain(antipodeCard.domain)}
+                                    </span>
+                                  </div>
+                                  <p className="text-[10.5px] text-slate-300 leading-snug">
+                                    Conmuta vacío↔materia o virtual↔real, cubo (⧠↔⿻), lados/roles y fase dentro del mismo brazo.
+                                  </p>
+                                </button>
+                              )}
+                              {dualDispCard && (
+                                <button
+                                  type="button"
+                                  data-testid="switch-principal-dual-btn"
+                                  onClick={() => setSelectedPrincipalCardId(dualDispCard.cardId)}
+                                  className="w-full text-left rounded-lg border border-sky-400/50 bg-sky-500/10 hover:bg-sky-500/15 text-sky-100 p-2.5 transition cursor-pointer space-y-1"
+                                >
+                                  <div className="flex items-center justify-between gap-2 font-mono text-[11px]">
+                                    <span className="font-semibold text-sky-300">
+                                      Traslación Vertical↔Horizontal → Card {dualDispCard.cardId}
+                                    </span>
+                                    <span className="text-[10px]">
+                                      {dualDispCard.cubeGlyph} {formatDomain(dualDispCard.domain)} · Img {dualDispCard.sourceImg}
+                                    </span>
+                                  </div>
+                                  <p className="text-[10.5px] text-slate-300 leading-snug">
+                                    Conserva lados, fase y cubo; invierte roles (tot↔ind) y conmuta dominio recta↔bucle ({formatDomain(activeCard.domain)}↔{formatDomain(dualDispCard.domain)}).
+                                  </p>
+                                </button>
+                              )}
+                            </div>
+
+                            <div className="grid grid-cols-1 lg:grid-cols-3 gap-2 text-[10.5px]">
+                              <div className="bg-slate-950/80 border border-slate-800 rounded-lg p-2 space-y-1">
+                                <div className="font-mono text-amber-300 font-semibold">
+                                  Pares R-8 / T4-c (click para seleccionar)
+                                </div>
+                                <div className="flex flex-wrap gap-1 font-mono">
+                                  {prin.r8Pairs.map(([a, b]) => (
+                                    <button
+                                      key={`r8-${a}-${b}`}
+                                      type="button"
+                                      onClick={() => setSelectedPrincipalCardId(a)}
+                                      className={`px-1.5 py-0.5 rounded border text-[10px] cursor-pointer transition ${
+                                        activeCard.cardId === a || activeCard.cardId === b
+                                          ? 'bg-amber-500/25 border-amber-400 text-amber-100'
+                                          : 'bg-slate-900 border-slate-700 text-slate-300 hover:border-slate-500'
+                                      }`}
+                                    >
+                                      {a}↔{b}
+                                    </button>
+                                  ))}
+                                </div>
+                              </div>
+                              <div className="bg-slate-950/80 border border-slate-800 rounded-lg p-2 space-y-1">
+                                <div className="font-mono text-violet-300 font-semibold">
+                                  Antípodas de dominio (⧠↔⿻)
+                                </div>
+                                <div className="flex flex-wrap gap-1 font-mono">
+                                  {prin.antipodalDomainPairs.map(([a, b]) => (
+                                    <button
+                                      key={`anti-${a}-${b}`}
+                                      type="button"
+                                      onClick={() => setSelectedPrincipalCardId(a)}
+                                      className={`px-1.5 py-0.5 rounded border text-[10px] cursor-pointer transition ${
+                                        activeCard.cardId === a || activeCard.cardId === b
+                                          ? 'bg-violet-500/25 border-violet-400 text-violet-100'
+                                          : 'bg-slate-900 border-slate-700 text-slate-300 hover:border-slate-500'
+                                      }`}
+                                    >
+                                      {a}↔{b}
+                                    </button>
+                                  ))}
+                                </div>
+                              </div>
+                              <div className="bg-slate-950/80 border border-slate-800 rounded-lg p-2 space-y-1">
+                                <div className="font-mono text-sky-300 font-semibold">
+                                  Dualidad Vertical↔Horizontal
+                                </div>
+                                <div className="flex flex-wrap gap-1 font-mono">
+                                  {prin.dispositionDualPairs.map(([v, h]) => (
+                                    <button
+                                      key={`disp-${v}-${h}`}
+                                      type="button"
+                                      onClick={() => setSelectedPrincipalCardId(v)}
+                                      className={`px-1.5 py-0.5 rounded border text-[10px] cursor-pointer transition ${
+                                        activeCard.cardId === v || activeCard.cardId === h
+                                          ? 'bg-sky-500/25 border-sky-400 text-sky-100'
+                                          : 'bg-slate-900 border-slate-700 text-slate-300 hover:border-slate-500'
+                                      }`}
+                                    >
+                                      {v}↔{h}
+                                    </button>
+                                  ))}
+                                </div>
+                              </div>
+                            </div>
+
+                            <div className="bg-slate-950/75 border border-slate-800 rounded-lg p-2.5 text-[10.5px] text-slate-300 leading-relaxed space-y-1">
+                              <div>
+                                <span className="font-mono text-emerald-300 font-semibold">§7.6.5 p. 16:</span>{' '}
+                                {prin.section765Note}
+                              </div>
+                              <div>
+                                <span className="font-mono text-cyan-300 font-semibold">Cierre de quiralidad y puntos abiertos:</span>{' '}
+                                {prin.closedItemsNote}
+                              </div>
+                            </div>
+                          </div>
+                        </section>
+                      );
+                    })()}
+
                     {tesseractData.exclusive16CardsV110 && (() => {
                       const excl = tesseractData.exclusive16CardsV110;
                       const cardById = new Map(excl.cards.map((c) => [c.cardId, c]));

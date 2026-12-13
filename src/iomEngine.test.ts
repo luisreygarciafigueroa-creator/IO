@@ -5,6 +5,7 @@ import {
   evaluatePairRule,
   invertCrossFamilyCard,
   invertExclusiveV110Card,
+  invertPrincipalCrossV110Card,
 } from './iomEngine';
 
 test('buildTesseractModel enforces canonical 8-tesseract specification and invariants', () => {
@@ -920,6 +921,85 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
     if (card.lineType === 'loop') {
       assert.notEqual(inv.leftPolarity, card.leftPolarity);
     }
+  }
+
+  // Verify Dec 13, 2026 Principal Cross Composition (e87efb7d.pdf + a3ce559d.pdf + e113e015.py + ee1b7e17.jpg)
+  assert.equal(
+    model.instruction.principalDec13PdfPath,
+    '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_13_de_diciembre_de_2026__composici_n_principal_e87efb7d.pdf'
+  );
+  assert.equal(
+    model.instruction.v110PrincipalAuditReportPdfPath,
+    '/assets/aistudio/INFORME_DE_AUDITOR_A_T_CNICA-_VALIDACI_N_DETERMINISTA_Y_CONSISTENCIA_GEOM_TRICA_DEL_PROTOCOLO_IOM-TCD_v1.1.0_a3ce559d.pdf'
+  );
+  assert.equal(
+    model.instruction.v110PrincipalPythonSuitePath,
+    '/assets/aistudio/suite_validaci_n_e113e015.py'
+  );
+  assert.equal(
+    model.instruction.principalCrossDiagramPath,
+    '/assets/aistudio/IMG_20261213_023853_ee1b7e17.jpg'
+  );
+  assert.equal(model.verification.principalCross16V110Count, 16);
+  assert.equal(model.verification.principalCross16V110Verified, true);
+
+  const prin = model.principalCross16V110;
+  assert.equal(prin.date, '2026-12-13');
+  assert.equal(prin.cards.length, 16);
+  assert.equal(prin.r8Pairs.length, 8);
+  assert.equal(prin.antipodalDomainPairs.length, 8);
+  assert.equal(prin.dispositionDualPairs.length, 8);
+  assert.equal(prin.verification.cardsCount, 16);
+  assert.equal(prin.verification.r8InversePairsCount, 8);
+  assert.equal(prin.verification.antipodalDomainPairsCount, 8);
+  assert.equal(prin.verification.dispositionDualPairsCount, 8);
+  assert.equal(prin.verification.crossFamilySidesCount, 16);
+  assert.equal(prin.verification.phaseByLeftFamilyExact, true);
+  assert.equal(prin.verification.roleByGroupDispositionExact, true);
+  assert.equal(prin.verification.t4aDomainClosureExact, true);
+  assert.equal(prin.verification.t4bUniformPolarityExact, true);
+  assert.equal(prin.verification.t4cR8SymmetryExact, true);
+  assert.equal(prin.verification.antipodeInvolutionExact, true);
+  assert.equal(prin.verification.dispositionTranslationExact, true);
+  assert.equal(prin.verification.discrepanciesCount, 0);
+  assert.equal(prin.verification.exitCode, 0);
+  assert.equal(prin.verification.verified, true);
+
+  const prinById = new Map(prin.cards.map((c) => [c.cardId, c]));
+  for (const card of prin.cards) {
+    assert.equal(card.leftPolarity, card.rightPolarity);
+    assert.ok(card.leftPolarity === '->' || card.leftPolarity === 'ccw');
+    const expPhase =
+      card.leftSide === 'universo' || card.leftSide === 'cuerpo' ? 'evolucion' : 'involucion';
+    assert.equal(card.phase, expPhase);
+
+    const inv = invertPrincipalCrossV110Card(card);
+    const partner = prinById.get(card.inverseCardId);
+    assert.ok(partner, `Missing R-8 inverse partner for Principal Card ${card.cardId}`);
+    assert.equal(inv.leftSide, partner.leftSide);
+    assert.equal(inv.leftRole, partner.leftRole);
+    assert.equal(inv.rightSide, partner.rightSide);
+    assert.equal(inv.rightRole, partner.rightRole);
+    assert.equal(inv.phase, partner.phase);
+    assert.equal(inv.domain, partner.domain);
+    assert.equal(inv.cubeStyle, partner.cubeStyle);
+    assert.equal(inv.lineType, partner.lineType);
+    assert.equal(inv.leftPolarity, card.leftPolarity);
+    assert.equal(inv.rightPolarity, card.rightPolarity);
+
+    const antipode = prinById.get(card.antipodeCardId);
+    assert.ok(antipode);
+    assert.equal(antipode.antipodeCardId, card.cardId);
+    assert.notEqual(antipode.cubeStyle, card.cubeStyle);
+    assert.equal(antipode.lineType, card.lineType);
+
+    const dualDisp = prinById.get(card.dualDispositionCardId);
+    assert.ok(dualDisp);
+    assert.equal(dualDisp.dualDispositionCardId, card.cardId);
+    assert.notEqual(dualDisp.sourceImg, card.sourceImg);
+    assert.equal(dualDisp.leftSide, card.leftSide);
+    assert.equal(dualDisp.rightSide, card.rightSide);
+    assert.equal(dualDisp.phase, card.phase);
   }
 });
 
