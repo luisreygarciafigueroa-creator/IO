@@ -946,6 +946,10 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
   );
   assert.equal(
     model.instruction.v110PrincipalPythonSuitePath,
+    '/assets/aistudio/Suite_de_validaci_n___composici_n_principal_de_la_tarde__13-dic-2026_72b98a64.py'
+  );
+  assert.equal(
+    model.instruction.morningDec13PythonSuitePath,
     '/assets/aistudio/suite_validaci_n_e113e015.py'
   );
   assert.equal(
@@ -961,6 +965,10 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
 
   const prin = model.principalCross16V110;
   assert.equal(prin.date, '2026-12-13');
+  assert.equal(
+    prin.pythonSuitePath,
+    '/assets/aistudio/Suite_de_validaci_n___composici_n_principal_de_la_tarde__13-dic-2026_72b98a64.py'
+  );
   assert.equal(prin.cards.length, 16);
   assert.equal(prin.r8Pairs.length, 8);
   assert.equal(prin.oppositeArmPairs.length, 8);

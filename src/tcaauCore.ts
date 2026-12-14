@@ -155,6 +155,8 @@ export interface TcaauCoreDocument {
     v1_1_0_exclusive_python_suite_workspace_path?: string;
     v1_1_0_principal_python_suite_path?: string;
     v1_1_0_principal_python_suite_workspace_path?: string;
+    morning_dec13_python_suite_path?: string;
+    morning_dec13_python_suite_workspace_path?: string;
     horizontal_test_note_image_path?: string;
     horizontal_ci_note_image_path?: string;
     principal_cross_diagram_path?: string;
@@ -1444,6 +1446,7 @@ export interface TcaauCoreVerification {
     v110PythonSuiteExists: boolean;
     v110ExclusivePythonSuiteExists: boolean;
     v110PrincipalPythonSuiteExists: boolean;
+    morningDec13PythonSuiteExists: boolean;
     tableEditionPdfExists: boolean;
     priorTableEditionPdfExists: boolean;
     companionHtmlSiteExists: boolean;
@@ -1504,6 +1507,7 @@ export interface TcaauCoreFilePresence {
   v110PythonSuite?: boolean;
   v110ExclusivePythonSuite?: boolean;
   v110PrincipalPythonSuite?: boolean;
+  morningDec13PythonSuite?: boolean;
   horizontalTestNoteImage?: boolean;
   horizontalCiNoteImage?: boolean;
   principalCrossDiagram?: boolean;
@@ -2281,6 +2285,10 @@ export function verifyTcaauCore(
     ? (options.filePresence.v110PrincipalPythonSuite ?? Boolean(options.filePresence.canonicalPdf))
     : (!core.canonical_edition.v1_1_0_principal_python_suite_workspace_path ||
         nodeFileExists(core.canonical_edition.v1_1_0_principal_python_suite_workspace_path));
+  const morningDec13PythonSuiteExists = options?.filePresence
+    ? (options.filePresence.morningDec13PythonSuite ?? Boolean(options.filePresence.canonicalPdf))
+    : (!core.canonical_edition.morning_dec13_python_suite_workspace_path ||
+        nodeFileExists(core.canonical_edition.morning_dec13_python_suite_workspace_path));
   const tableEditionPdfExists = options?.filePresence
     ? (options.filePresence.tableEditionPdf ?? Boolean(options.filePresence.canonicalPdf))
     : (!core.canonical_edition.table_edition_workspace_path ||
@@ -2363,6 +2371,7 @@ export function verifyTcaauCore(
       v110PythonSuiteExists &&
       v110ExclusivePythonSuiteExists &&
       v110PrincipalPythonSuiteExists &&
+      morningDec13PythonSuiteExists &&
       tcdAuditedSourceExists &&
       priorTcdAuditedSourceExists
     : nodeFileExists(core.canonical_edition.canonical_pdf_workspace_path) &&
@@ -2392,6 +2401,7 @@ export function verifyTcaauCore(
       v110PythonSuiteExists &&
       v110ExclusivePythonSuiteExists &&
       v110PrincipalPythonSuiteExists &&
+      morningDec13PythonSuiteExists &&
       tcdAuditedSourceExists &&
       priorTcdAuditedSourceExists &&
       (!core.canonical_edition.prior_restored_pdf_path ||
@@ -2821,6 +2831,7 @@ export function verifyTcaauCore(
     v110PythonSuiteExists,
     v110ExclusivePythonSuiteExists,
     v110PrincipalPythonSuiteExists,
+    morningDec13PythonSuiteExists,
     tableEditionPdfExists,
     priorTableEditionPdfExists,
     companionHtmlSiteExists,
@@ -2838,7 +2849,7 @@ export function verifyTcaauCore(
     pythonAuditSuiteC1MatchesLiveEngine,
     verified: Boolean(
       erb &&
-        erb.source_documents?.length >= 41 &&
+        erb.source_documents?.length >= 42 &&
         firewallPresent &&
         circuitTotalSteps === 20 &&
         trajectoriesCount === 4 &&
@@ -2871,6 +2882,7 @@ export function verifyTcaauCore(
         v110PythonSuiteExists &&
         v110ExclusivePythonSuiteExists &&
         v110PrincipalPythonSuiteExists &&
+        morningDec13PythonSuiteExists &&
         tableEditionPdfExists &&
         priorTableEditionPdfExists &&
         companionHtmlSiteExists &&

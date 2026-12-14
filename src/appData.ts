@@ -77,6 +77,7 @@ export async function resolveFilePresence(): Promise<TcaauCoreFilePresence> {
     v110PythonSuite,
     v110ExclusivePythonSuite,
     v110PrincipalPythonSuite,
+    morningDec13PythonSuite,
     horizontalTestNoteImage,
     horizontalCiNoteImage,
     principalCrossDiagram,
@@ -160,6 +161,9 @@ export async function resolveFilePresence(): Promise<TcaauCoreFilePresence> {
       '/assets/aistudio/Suite-de-Validaci_n-y-Auditor_a-Determinista-IOM-v1.10.0-TCD-corregida_e9285ad8.py'
     ),
     assetExists('/assets/aistudio/suite_validaci_n_d917b1d7.py'),
+    assetExists(
+      '/assets/aistudio/Suite_de_validaci_n___composici_n_principal_de_la_tarde__13-dic-2026_72b98a64.py'
+    ),
     assetExists('/assets/aistudio/suite_validaci_n_e113e015.py'),
     assetExists('/assets/aistudio/note_1210_024826362_ea5a938f.png'),
     assetExists('/assets/aistudio/note_1210_024443934_56e4a3db.png'),
@@ -208,6 +212,7 @@ export async function resolveFilePresence(): Promise<TcaauCoreFilePresence> {
     v110PythonSuite,
     v110ExclusivePythonSuite,
     v110PrincipalPythonSuite,
+    morningDec13PythonSuite,
     horizontalTestNoteImage,
     horizontalCiNoteImage,
     principalCrossDiagram,

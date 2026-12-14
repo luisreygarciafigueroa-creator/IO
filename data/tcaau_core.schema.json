@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://iom-studio-1.ai.studio/schemas/tcaau_core.schema.json",
   "title": "TCAAU Formal Core (Núcleo Formal Legible por Máquina)",
-  "description": "Esquema formal de la Teoría de la Creación Autónoma Absoluta del Universo (TCAAU) — Edición principal de la tarde v1.1.0 del 13 de diciembre de 2026 (Composición Principal en Cruz: 024da2a7.pdf, 41 pp. · Figura 2 Composición Principal en Cruz de la Tarde c4d56b84.jpg · Figura 3 Disposición Vertical p. 15 · fase fijada por dominio y polaridades fijadas por brazo · Informe 262914af.pdf 6 pp. · archivo de mañana 177c2282.pdf / ee1b7e17.jpg / a3ce559d.pdf / e87efb7d.pdf · Suite e113e015.py · 0 discrepancias, Exit Code 0 · archivo §7.6.5 con edición 11 dic 16e7caed.pdf + 12 dic e70c94af.pdf/d917b1d7.py + 10 dic 405ca50f.pdf + 9 dic ec63efc8.pdf · cierre definitivo de P1–P7, T12 y 16↔8), Informe IOM v1.10.4 (e49e1913.pdf) + Suite Horizontal (dc4f35ad.py) + TCD v1.10.0, axiomas A1–A8, definiciones D10–D13, proposición P11, corolario D11/P11, corolarios C15–C17, proposiciones R1–R8, inventario combinatorio verificable, acción de G definida sobre (Z2)^3 (§11.1), geometría {4,3,3}, superposición §7.7, integración §§11.2–11.6, teoremas T1–T12, ideas I1–I8 y programa P1–P7.",
+  "description": "Esquema formal de la Teoría de la Creación Autónoma Absoluta del Universo (TCAAU) — Edición principal de la tarde v1.1.0 del 13 de diciembre de 2026 (Composición Principal en Cruz: 024da2a7.pdf, 41 pp. · Figura 2 Composición Principal en Cruz de la Tarde c4d56b84.jpg · Figura 3 Disposición Vertical p. 15 · fase fijada por dominio y polaridades fijadas por brazo · Informe 262914af.pdf 6 pp. · Suite 72b98a64.py 210 líneas T4-a..T4-f · archivo de mañana 177c2282.pdf / ee1b7e17.jpg / a3ce559d.pdf / e113e015.py / e87efb7d.pdf · 0 discrepancias, Exit Code 0 · archivo §7.6.5 con edición 11 dic 16e7caed.pdf + 12 dic e70c94af.pdf/d917b1d7.py + 10 dic 405ca50f.pdf + 9 dic ec63efc8.pdf · cierre definitivo de P1–P7, T12 y 16↔8), Informe IOM v1.10.4 (e49e1913.pdf) + Suite Horizontal (dc4f35ad.py) + TCD v1.10.0, axiomas A1–A8, definiciones D10–D13, proposición P11, corolario D11/P11, corolarios C15–C17, proposiciones R1–R8, inventario combinatorio verificable, acción de G definida sobre (Z2)^3 (§11.1), geometría {4,3,3}, superposición §7.7, integración §§11.2–11.6, teoremas T1–T12, ideas I1–I8 y programa P1–P7.",
   "type": "object",
   "required": [
     "schema_version",
@@ -114,6 +114,8 @@
         "v1_1_0_exclusive_python_suite_workspace_path": { "type": "string" },
         "v1_1_0_principal_python_suite_path": { "type": "string" },
         "v1_1_0_principal_python_suite_workspace_path": { "type": "string" },
+        "morning_dec13_python_suite_path": { "type": "string" },
+        "morning_dec13_python_suite_workspace_path": { "type": "string" },
         "horizontal_test_note_image_path": { "type": "string" },
         "horizontal_ci_note_image_path": { "type": "string" },
         "principal_cross_diagram_path": { "type": "string" },

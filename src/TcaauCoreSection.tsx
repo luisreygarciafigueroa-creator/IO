@@ -87,11 +87,11 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
               href={core.canonical_edition.v1_1_0_principal_python_suite_path}
               target="_blank"
               rel="noreferrer"
-              title="Suite de Validación Determinista Cruz 16 Tarjetas v1.1.0 (13 dic 2026 · suite_validaci_n_e113e015.py · 217 líneas · Exit Code 0 · 0 discrepancias)"
+              title="Suite de Validación Determinista Cruz Tarde 16 Tarjetas v1.1.0 (13 dic 2026 · 72b98a64.py · 210 líneas · T4-a..T4-f · Exit Code 0 · 0 discrepancias)"
               className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/55 text-cyan-100 text-xs font-medium transition"
             >
               <Download className="w-3.5 h-3.5" />
-              Suite Cruz 16 Tarjetas (.py · 13 dic)
+              Suite Cruz Tarde (.py · 13 dic)
             </a>
           )}
           {core.canonical_edition.principal_cross_diagram_path && (
@@ -104,6 +104,18 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
             >
               <Layers className="w-3.5 h-3.5" />
               Fig. 2 Cruz Tarde (13 dic)
+            </a>
+          )}
+          {core.canonical_edition.morning_dec13_python_suite_path && (
+            <a
+              href={core.canonical_edition.morning_dec13_python_suite_path}
+              target="_blank"
+              rel="noreferrer"
+              title="Archivo §7.6.5 · Suite Determinista Matutina del 13 de diciembre de 2026 (suite_validaci_n_e113e015.py · 217 líneas · Exit Code 0)"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-800/85 hover:bg-slate-700 border border-slate-600/60 text-slate-300 text-xs font-medium transition"
+            >
+              <Download className="w-3.5 h-3.5" />
+              §7.6.5 Suite mañana (.py)
             </a>
           )}
           {core.canonical_edition.v1_1_0_exclusive_audit_report_pdf_path && (
@@ -1511,7 +1523,7 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                       className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/50 font-mono text-[10.5px] text-cyan-100 transition"
                     >
                       <Download className="w-3 h-3" />
-                      Suite Cruz (.py · 13 dic)
+                      Suite Tarde (.py · 13 dic)
                     </a>
                     <a
                       href={pr.cross_diagram_asset_path}

@@ -327,6 +327,7 @@ interface TesseractResponse {
     v110PrincipalAuditReportPdfPath?: string;
     morningDec13AuditReportPdfPath?: string;
     v110PrincipalPythonSuitePath?: string;
+    morningDec13PythonSuitePath?: string;
     principalCrossDiagramPath?: string;
     morningDec13CrossDiagramPath?: string;
     updatedCanonicalPdfPath?: string;
@@ -840,15 +841,15 @@ export default function App() {
                 <a
                   href={
                     tesseractData?.instruction.v110PrincipalPythonSuitePath ??
-                    '/assets/aistudio/suite_validaci_n_e113e015.py'
+                    '/assets/aistudio/Suite_de_validaci_n___composici_n_principal_de_la_tarde__13-dic-2026_72b98a64.py'
                   }
                   target="_blank"
                   rel="noreferrer"
-                  title="Suite de validación determinista para la composición principal en cruz v1.1.0 (13 dic 2026 · suite_validaci_n_e113e015.py · 217 líneas · Exit Code 0)"
+                  title="Suite de validación determinista para la composición principal en cruz de la tarde v1.1.0 (13 dic 2026 · 72b98a64.py · 210 líneas · T4-a..T4-f · Exit Code 0 · 0 discrepancias)"
                   className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-mono rounded bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-100 border border-cyan-400/50 transition"
                 >
                   <FileText className="w-3 h-3" />
-                  Suite Principal (.py · 13 dic)
+                  Suite Cruz Tarde (.py · 13 dic)
                 </a>
                 <a
                   href={
@@ -1565,6 +1566,7 @@ export default function App() {
                     tesseractData.instruction.principalCrossDiagramPath,
                     tesseractData.instruction.morningDec13PrincipalPdfPath,
                     tesseractData.instruction.morningDec13AuditReportPdfPath,
+                    tesseractData.instruction.morningDec13PythonSuitePath,
                     tesseractData.instruction.morningDec13CrossDiagramPath,
                     tesseractData.instruction.priorDec13PrincipalPdfPath,
                     tesseractData.instruction.v110ExclusiveAuditReportPdfPath,
@@ -1651,10 +1653,10 @@ export default function App() {
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-1 px-2 py-0.5 rounded border bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-100 border-cyan-400/60 font-semibold transition"
-                    title="Suite determinista Composición Principal en Cruz 16 Tarjetas v1.1.0 (13 dic 2026 · suite_validaci_n_e113e015.py · 217 líneas · Exit Code 0)"
+                    title="Suite determinista Composición Principal en Cruz de la Tarde 16 Tarjetas v1.1.0 (13 dic 2026 · 72b98a64.py · 210 líneas · T4-a..T4-f · Exit Code 0)"
                   >
                     <FileText className="w-3 h-3" />
-                    Suite Cruz 16 Tarjetas (.py · 13 dic)
+                    Suite Cruz Tarde (.py · 13 dic)
                   </a>
                 )}
                 {tesseractData.instruction.principalCrossDiagramPath && (
@@ -1688,6 +1690,17 @@ export default function App() {
                     title="Archivo §7.6.5 · Informe determinista matutino del 13 de diciembre de 2026 (a3ce559d.pdf · 5 pp.)"
                   >
                     Auditoría mañana (a3ce559d.pdf · 5 pp.)
+                  </a>
+                )}
+                {tesseractData.instruction.morningDec13PythonSuitePath && (
+                  <a
+                    href={tesseractData.instruction.morningDec13PythonSuitePath}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="px-2 py-0.5 rounded border bg-slate-800/80 hover:bg-slate-700 text-slate-300 border-slate-700 transition"
+                    title="Archivo §7.6.5 · Suite determinista matutina del 13 de diciembre de 2026 (suite_validaci_n_e113e015.py · 217 líneas · Exit Code 0)"
+                  >
+                    Suite mañana (e113e015.py)
                   </a>
                 )}
                 {tesseractData.instruction.morningDec13CrossDiagramPath && (
@@ -2358,7 +2371,7 @@ export default function App() {
                         />
                       </a>
                       <figcaption className="text-[11px] text-slate-300 leading-relaxed">
-                        Composición principal de la tarde blanca sobre negro (024da2a7.pdf pp. 13–17 y 38 · Klein V₄ · 262914af.pdf 6 pp. + e113e015.py · 0 discrepancias): 1–4 arriba (→/↺), 5–8 abajo (←/↻, Fig. 3 p. 15), 9–12 izq (→/↺) y 13–16 der (←/↻), fase fijada por dominio.
+                        Composición principal de la tarde blanca sobre negro (024da2a7.pdf pp. 13–17 y 38 · Klein V₄ · 262914af.pdf 6 pp. + Suite Tarde 72b98a64.py · 210 líneas · 0 discrepancias): 1–4 arriba (→/↺), 5–8 abajo (←/↻, Fig. 3 p. 15), 9–12 izq (→/↺) y 13–16 der (←/↻), fase fijada por dominio.
                       </figcaption>
                     </figure>
                   )}
@@ -3043,7 +3056,7 @@ export default function App() {
                                   rel="noreferrer"
                                   className="font-mono text-[11px] text-cyan-200 hover:underline"
                                 >
-                                  Suite Cruz (e113e015.py) ↗
+                                  Suite Tarde (72b98a64.py) ↗
                                 </a>
                               </div>
                               <p className="text-xs text-slate-300 leading-relaxed max-w-4xl">

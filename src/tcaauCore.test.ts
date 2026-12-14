@@ -36,6 +36,10 @@ test('tcaauCore extracts complete canonical formal core (A1–A8, D10–D13, Cor
   );
   assert.equal(
     core.canonical_edition.v1_1_0_principal_python_suite_path,
+    '/assets/aistudio/Suite_de_validaci_n___composici_n_principal_de_la_tarde__13-dic-2026_72b98a64.py'
+  );
+  assert.equal(
+    core.canonical_edition.morning_dec13_python_suite_path,
     '/assets/aistudio/suite_validaci_n_e113e015.py'
   );
   assert.equal(
@@ -77,6 +81,12 @@ test('tcaauCore extracts complete canonical formal core (A1–A8, D10–D13, Cor
   assert.equal(
     fs.existsSync(
       path.join(process.cwd(), core.canonical_edition.v1_1_0_principal_python_suite_workspace_path!)
+    ),
+    true
+  );
+  assert.equal(
+    fs.existsSync(
+      path.join(process.cwd(), core.canonical_edition.morning_dec13_python_suite_workspace_path!)
     ),
     true
   );
@@ -557,9 +567,10 @@ test('verifyTcaauCore confirms live agreement with iomEngine 78/390/39(26+13) an
   assert.equal(v.resonancesAndBordersVerified.v110PrincipalAuditReportPdfExists, true);
   assert.equal(v.resonancesAndBordersVerified.morningDec13AuditReportPdfExists, true);
   assert.equal(v.resonancesAndBordersVerified.v110PrincipalPythonSuiteExists, true);
+  assert.equal(v.resonancesAndBordersVerified.morningDec13PythonSuiteExists, true);
   assert.equal(v.resonancesAndBordersVerified.updatedCanonicalPdfExists, true);
   assert.equal(v.resonancesAndBordersVerified.priorDec10CanonicalPdfExists, true);
-  assert.equal(v.resonancesAndBordersVerified.sourceDocumentsCount, 41);
+  assert.equal(v.resonancesAndBordersVerified.sourceDocumentsCount, 42);
   assert.equal(v.resonancesAndBordersVerified.technicalSpecPdfExists, true);
   assert.equal(v.resonancesAndBordersVerified.positionPaperPdfExists, true);
   assert.equal(v.resonancesAndBordersVerified.ontologicalDictamenPdfExists, true);
@@ -651,9 +662,13 @@ test('verifyTcaauCore confirms live agreement with iomEngine 78/390/39(26+13) an
     { cell: 'T7', coordinates: [1, 1, 1] },
     { cell: 'T8', coordinates: [0, 1, 0] },
   ]);
-  assert.equal(snapshot.core.external_resonances_and_borders.source_documents.length, 41);
+  assert.equal(snapshot.core.external_resonances_and_borders.source_documents.length, 42);
   const v110PrinReport = snapshot.core.external_resonances_and_borders.v1_1_0_principal_audit_report;
   assert.ok(v110PrinReport);
+  assert.equal(
+    v110PrinReport.suite_path,
+    '/assets/aistudio/Suite_de_validaci_n___composici_n_principal_de_la_tarde__13-dic-2026_72b98a64.py'
+  );
   assert.equal(v110PrinReport.pages, 6);
   assert.equal(v110PrinReport.cutoff_date, '2026-12-13');
   assert.equal(v110PrinReport.discrepancies_count, 0);

@@ -5,7 +5,7 @@
     "subtitle": "IOM como construcción formal de la unidad informativa: vacío y universo, espejo, prisión y libertad, y autonomía absoluta como colmena sin exterior.",
     "author": "Luis Rey García Figueroa",
     "framework": "IOM — construcción formal de la unidad informativa",
-    "edition_label": "Edición Principal en Cruz de la Tarde IOM/TCD v1.1.0 del 13 dic 2026 (024da2a7.pdf, 41 pp. · Fig. 2 Composición Principal en Cruz de la Tarde c4d56b84.jpg · Fig. 3 Vertical 1–8 p. 15 · fase por dominio y polaridad por brazo →/←/↺/↻ · Informe Klein V4 262914af.pdf, 6 pp. · 0 discrepancias, Exit Code 0 · archivo de mañana 177c2282.pdf / ee1b7e17.jpg / a3ce559d.pdf / e87efb7d.pdf + Suite e113e015.py) · Archivo §7.6.5 (12 dic e70c94af.pdf + d917b1d7.py + dfb68466.jpg/f70e29e0.jpg · 11 dic 16e7caed.pdf + 426a0dee.jpg/0046b5ed.jpg/77158aec.jpg + e409aa9d.pdf + e9285ad8.py · 10 dic 405ca50f.pdf + bd6fd9c8.jpg · 9 dic 6b2e0d05.jpg · 7 dic 778e4253.jpg) · Auditoría v1.10.4 (e49e1913.pdf) + Suite Horizontal (dc4f35ad.py) · Cierre P1–P7, T12 y 16↔8",
+    "edition_label": "Edición Principal en Cruz de la Tarde IOM/TCD v1.1.0 del 13 dic 2026 (024da2a7.pdf, 41 pp. · Fig. 2 Composición Principal en Cruz de la Tarde c4d56b84.jpg · Fig. 3 Vertical 1–8 p. 15 · fase por dominio y polaridad por brazo →/←/↺/↻ · Informe Klein V4 262914af.pdf, 6 pp. · Suite Tarde 72b98a64.py, 210 líneas, T4-a..T4-f · 0 discrepancias, Exit Code 0 · archivo de mañana 177c2282.pdf / ee1b7e17.jpg / a3ce559d.pdf / e113e015.py / e87efb7d.pdf) · Archivo §7.6.5 (12 dic e70c94af.pdf + d917b1d7.py + dfb68466.jpg/f70e29e0.jpg · 11 dic 16e7caed.pdf + 426a0dee.jpg/0046b5ed.jpg/77158aec.jpg + e409aa9d.pdf + e9285ad8.py · 10 dic 405ca50f.pdf + bd6fd9c8.jpg · 9 dic 6b2e0d05.jpg · 7 dic 778e4253.jpg) · Auditoría v1.10.4 (e49e1913.pdf) + Suite Horizontal (dc4f35ad.py) · Cierre P1–P7, T12 y 16↔8",
     "date": "2026-12-13",
     "reference_url": "https://iom-studio-1.ai.studio",
     "principal_dec13_pdf_path": "/assets/aistudio/Teor_a_completa_TCAAU___edici_n_13_de_diciembre_de_2026__composici_n_principal_de_la_tarde_024da2a7.pdf",
@@ -59,8 +59,10 @@
     "v1_1_0_python_suite_workspace_path": "public/assets/aistudio/Suite-de-Validaci_n-y-Auditor_a-Determinista-IOM-v1.10.0-TCD-corregida_e9285ad8.py",
     "v1_1_0_exclusive_python_suite_path": "/assets/aistudio/suite_validaci_n_d917b1d7.py",
     "v1_1_0_exclusive_python_suite_workspace_path": "public/assets/aistudio/suite_validaci_n_d917b1d7.py",
-    "v1_1_0_principal_python_suite_path": "/assets/aistudio/suite_validaci_n_e113e015.py",
-    "v1_1_0_principal_python_suite_workspace_path": "public/assets/aistudio/suite_validaci_n_e113e015.py",
+    "v1_1_0_principal_python_suite_path": "/assets/aistudio/Suite_de_validaci_n___composici_n_principal_de_la_tarde__13-dic-2026_72b98a64.py",
+    "v1_1_0_principal_python_suite_workspace_path": "public/assets/aistudio/Suite_de_validaci_n___composici_n_principal_de_la_tarde__13-dic-2026_72b98a64.py",
+    "morning_dec13_python_suite_path": "/assets/aistudio/suite_validaci_n_e113e015.py",
+    "morning_dec13_python_suite_workspace_path": "public/assets/aistudio/suite_validaci_n_e113e015.py",
     "horizontal_test_note_image_path": "/assets/aistudio/note_1210_024826362_ea5a938f.png",
     "horizontal_ci_note_image_path": "/assets/aistudio/note_1210_024443934_56e4a3db.png",
     "principal_cross_diagram_path": "/assets/aistudio/1797201317531_c4d56b84.jpg",
@@ -88,8 +90,8 @@
     "tcd_audited_source_workspace_path": "public/assets/aistudio/TCD_533bc746.txt",
     "prior_tcd_audited_source_path": "/assets/aistudio/Paste_December_02__2026_-_4_54PM_5d874758",
     "prior_tcd_audited_source_workspace_path": "public/assets/aistudio/Paste_December_02__2026_-_4_54PM_5d874758",
-    "tcd_edition_version": "IOM/TCD v1.1.0 Edición Principal de la Tarde (13 dic 2026 · 024da2a7.pdf + Fig. 2 tarde c4d56b84.jpg + Informe Klein V4 262914af.pdf 6 pp. · archivo de mañana 177c2282.pdf + a3ce559d.pdf + ee1b7e17.jpg + e113e015.py) · Referencia Exclusiva 12 dic (e70c94af.pdf + d917b1d7.py + dfb68466.jpg + f70e29e0.jpg) · Archivo §7.6.5 (13 dic 1.ª emisión e87efb7d.pdf + 11 dic 16e7caed.pdf + 10 dic 405ca50f.pdf + 9 dic ec63efc8.pdf + 7 dic + 16×2 + 1 dic + 28 nov) · TCD v1.10.0",
-    "canon_structure": "Un solo canon en dos estratos: Edición Principal en Cruz de la Tarde IOM/TCD v1.1.0 del 13 de diciembre de 2026 (Teor_a_completa_TCAAU___edici_n_13_de_diciembre_de_2026__composici_n_principal_de_la_tarde_024da2a7.pdf · 41 pp. · Figura 2 Composición Principal en Cruz de la Tarde 1797201317531_c4d56b84.jpg con tarjetas 1–4 arriba, 5–8 abajo —también Figura 3 vertical p. 15—, 9–12 izquierda y 13–16 derecha en torno a la cruz de cuatro teseractos; fase fijada por dominio —materia/real→evolución, vacío/virtual→involución—, polaridades por brazo —arriba/izquierda → y ↺, abajo/derecha ← y ↻— y grupo de Klein V₄ = {e, M, D, I}: inversión espejo M 1↔6..12↔15, brazos opuestos I 1↔5..12↔16 y antípoda D = M∘I 1↔2..15↔16 más traslación V↔H 1↔15..8↔10; Informe Klein V4 262914af.pdf 6 pp. + Exit Code 0 · 0 discrepancias, preservando en §7.6.5 la reemisión de mañana 177c2282.pdf, Figura 2 ee1b7e17.jpg, Informe a3ce559d.pdf, Suite e113e015.py, 1.ª emisión e87efb7d.pdf, referencia del 12 dic e70c94af.pdf, edición 11 dic 16e7caed.pdf, 10 dic 405ca50f.pdf, 9 dic 6b2e0d05.jpg, 7 dic 778e4253.jpg, 16×2 21cb82f4.png, 1 dic 3d434406.pdf y 28 nov LR_e59ef9ae.jpg), junto al núcleo computable (§11.1–§11.4, R1–R8, D12–D13) y cierre definitivo de P1–P7, T12 y 16↔8."
+    "tcd_edition_version": "IOM/TCD v1.1.0 Edición Principal de la Tarde (13 dic 2026 · 024da2a7.pdf + Fig. 2 tarde c4d56b84.jpg + Informe Klein V4 262914af.pdf 6 pp. + Suite Tarde 72b98a64.py 210 líneas · archivo de mañana 177c2282.pdf + a3ce559d.pdf + ee1b7e17.jpg + e113e015.py) · Referencia Exclusiva 12 dic (e70c94af.pdf + d917b1d7.py + dfb68466.jpg + f70e29e0.jpg) · Archivo §7.6.5 (13 dic 1.ª emisión e87efb7d.pdf + 11 dic 16e7caed.pdf + 10 dic 405ca50f.pdf + 9 dic ec63efc8.pdf + 7 dic + 16×2 + 1 dic + 28 nov) · TCD v1.10.0",
+    "canon_structure": "Un solo canon en dos estratos: Edición Principal en Cruz de la Tarde IOM/TCD v1.1.0 del 13 de diciembre de 2026 (Teor_a_completa_TCAAU___edici_n_13_de_diciembre_de_2026__composici_n_principal_de_la_tarde_024da2a7.pdf · 41 pp. · Figura 2 Composición Principal en Cruz de la Tarde 1797201317531_c4d56b84.jpg con tarjetas 1–4 arriba, 5–8 abajo —también Figura 3 vertical p. 15—, 9–12 izquierda y 13–16 derecha en torno a la cruz de cuatro teseractos; fase fijada por dominio —materia/real→evolución, vacío/virtual→involución—, polaridades por brazo —arriba/izquierda → y ↺, abajo/derecha ← y ↻— y grupo de Klein V₄ = {e, M, D, I}: inversión espejo M 1↔6..12↔15, brazos opuestos I 1↔5..12↔16 y antípoda D = M∘I 1↔2..15↔16 más traslación V↔H 1↔15..8↔10; Informe Klein V4 262914af.pdf 6 pp. + Suite Tarde 72b98a64.py 210 líneas T4-a..T4-f + Exit Code 0 · 0 discrepancias, preservando en §7.6.5 la reemisión de mañana 177c2282.pdf, Figura 2 ee1b7e17.jpg, Informe a3ce559d.pdf, Suite mañana e113e015.py, 1.ª emisión e87efb7d.pdf, referencia del 12 dic e70c94af.pdf, edición 11 dic 16e7caed.pdf, 10 dic 405ca50f.pdf, 9 dic 6b2e0d05.jpg, 7 dic 778e4253.jpg, 16×2 21cb82f4.png, 1 dic 3d434406.pdf y 28 nov LR_e59ef9ae.jpg), junto al núcleo computable (§11.1–§11.4, R1–R8, D12–D13) y cierre definitivo de P1–P7, T12 y 16↔8."
   },
   "core_thesis": {
     "central_thesis": "Solo el vacío puede crear vacío y solo el universo puede crear universo — y ambos se sostienen precisamente porque no lo logran. Cuando la creación se consuma, lo que aparece no es lo nombrado: es el otro, describiéndose a sí mismo con el nombre de uno.",
@@ -790,9 +792,9 @@
       "principal_pdf_path": "/assets/aistudio/Teor_a_completa_TCAAU___edici_n_13_de_diciembre_de_2026__composici_n_principal_de_la_tarde_024da2a7.pdf",
       "cross_asset_path": "/assets/aistudio/1797201317531_c4d56b84.jpg",
       "audit_report_pdf_path": "/assets/aistudio/Informe_de_Auditor_a_T_cnica-_Evaluaci_n_de_Invariantes__Simetr_as_Algebraicas_y_Verificaci_n_Determinista_del_Protocolo_IOM-TCD_v1.1.0_262914af.pdf",
-      "python_suite_path": "/assets/aistudio/suite_validaci_n_e113e015.py",
-      "summary": "Edición Principal en Cruz de la Tarde del Diagrama Canónico v1.1.0 (13 dic 2026 · 024da2a7.pdf pp. 13–17 y 38 · Fig. 2 Composición Principal en Cruz de la Tarde c4d56b84.jpg · Informe Klein V₄ 262914af.pdf 6 pp. · 0 discrepancias, Exit Code 0): 16 configuraciones en torno a la cruz de cuatro teseractos (1–4 arriba, 5–8 abajo —también Figura 3 vertical p. 15—, 9–12 izquierda y 13–16 derecha) con fase determinada por el dominio (materia/real→evolución; vacío/virtual→involución), polaridades fijadas por brazo (arriba e izquierda →/↺; abajo y derecha ←/↻ · 4 tarjetas de cada signo) y tres involuciones exactas que forman el grupo de Klein V₄.",
-      "section_7_6_5_note": "§7.6.5 p. 16 y p. 38 (024da2a7.pdf): Composición Principal en Cruz de la Tarde del 13 de diciembre de 2026 (Figura 2 · c4d56b84.jpg) con Figura 3 vertical (1–8, p. 15), que unifica la fase por dominio (intercambiando los dominios de 3↔4 y 11↔12 respecto a la reemisión matutina 177c2282.pdf) y asigna las polaridades por brazo (brazos positivos 1–4 y 9–12 con →/↺; brazos negativos 5–8 y 13–16 con ←/↻). Las emisiones de la mañana (177c2282.pdf, e87efb7d.pdf, ee1b7e17.jpg, a3ce559d.pdf) y las de 11–12 dic quedan archivadas en §7.6.5.",
+      "python_suite_path": "/assets/aistudio/Suite_de_validaci_n___composici_n_principal_de_la_tarde__13-dic-2026_72b98a64.py",
+      "summary": "Edición Principal en Cruz de la Tarde del Diagrama Canónico v1.1.0 (13 dic 2026 · 024da2a7.pdf pp. 13–17 y 38 · Fig. 2 Composición Principal en Cruz de la Tarde c4d56b84.jpg · Informe Klein V₄ 262914af.pdf 6 pp. · Suite Tarde 72b98a64.py 210 líneas T4-a..T4-f · 0 discrepancias, Exit Code 0): 16 configuraciones en torno a la cruz de cuatro teseractos (1–4 arriba, 5–8 abajo —también Figura 3 vertical p. 15—, 9–12 izquierda y 13–16 derecha) con fase determinada por el dominio (materia/real→evolución; vacío/virtual→involución), polaridades fijadas por brazo (arriba e izquierda →/↺; abajo y derecha ←/↻ · 4 tarjetas de cada signo) y tres involuciones exactas que forman el grupo de Klein V₄.",
+      "section_7_6_5_note": "§7.6.5 p. 16 y p. 38 (024da2a7.pdf): Composición Principal en Cruz de la Tarde del 13 de diciembre de 2026 (Figura 2 · c4d56b84.jpg · Suite 72b98a64.py) con Figura 3 vertical (1–8, p. 15), que unifica la fase por dominio (intercambiando los dominios de 3↔4 y 11↔12 respecto a la reemisión matutina 177c2282.pdf) y asigna las polaridades por brazo (brazos positivos 1–4 y 9–12 con →/↺; brazos negativos 5–8 y 13–16 con ←/↻). Las emisiones de la mañana (177c2282.pdf, e87efb7d.pdf, ee1b7e17.jpg, a3ce559d.pdf, e113e015.py) y las de 11–12 dic quedan archivadas en §7.6.5.",
       "klein_group_note": "Tres involuciones exactas cierran 8 pares cada una y forman, con la identidad, el grupo de Klein V₄ = {e, M, D, I} ≅ (Z₂)² (024da2a7.pdf pp. 14, 16, 17 y 262914af.pdf): (1) inversión espejo M / T4-c (1↔6..12↔15: conserva entidades y roles, invierte fase, dominio y polaridad), (2) brazos opuestos I (1↔5..12↔16: intercambia entidades y roles, conserva fase y dominio, invierte polaridad) y (3) antípoda de dominio D = M∘I (1↔2..15↔16: intercambia entidades y roles, invierte fase y dominio, conserva polaridad).",
       "open_analytical_items": [
         "(1) Humano entre los centros: lista 12 centros P1 de T02–T13 y omite humano (T01); queda abierto si es deliberado.",
@@ -2014,7 +2016,7 @@
       },
       {
         "id": "SUITE_VALIDACION_PRINCIPAL_V1_1_0_20261213",
-        "title": "Suite de Validación y Auditoría Determinista IOM/TCD v1.1.0 — Composición Principal (Python · 217 líneas · e113e015.py · T4-a/b/c · Exit Code 0)",
+        "title": "Suite de Validación y Auditoría Determinista IOM/TCD v1.1.0 — Composición Principal (mañana 13 dic · Python · 217 líneas · e113e015.py · archivada en §7.6.5)",
         "pdf_path": "/assets/aistudio/suite_validaci_n_e113e015.py",
         "workspace_path": "public/assets/aistudio/suite_validaci_n_e113e015.py"
       },
@@ -2041,6 +2043,12 @@
         "title": "Figura 2 Principal de la Tarde · Composición en Cruz de 16 Tarjetas en torno a 4 Teseractos (13 dic 2026 · 1797201317531_c4d56b84.jpg · fase por dominio · polaridad por brazo)",
         "pdf_path": "/assets/aistudio/1797201317531_c4d56b84.jpg",
         "workspace_path": "public/assets/aistudio/1797201317531_c4d56b84.jpg"
+      },
+      {
+        "id": "SUITE_VALIDACION_TARDE_PRINCIPAL_V1_1_0_20261213",
+        "title": "Suite de Validación y Auditoría Determinista IOM/TCD v1.1.0 — Composición Principal de la Tarde (Python · 210 líneas · 72b98a64.py · T4-a..T4-f + Klein V₄ · Exit Code 0)",
+        "pdf_path": "/assets/aistudio/Suite_de_validaci_n___composici_n_principal_de_la_tarde__13-dic-2026_72b98a64.py",
+        "workspace_path": "public/assets/aistudio/Suite_de_validaci_n___composici_n_principal_de_la_tarde__13-dic-2026_72b98a64.py"
       }
     ],
     "epistemic_firewall_rule": {
@@ -2977,8 +2985,8 @@
       "cutoff_date": "2026-12-13",
       "pdf_path": "/assets/aistudio/Informe_de_Auditor_a_T_cnica-_Evaluaci_n_de_Invariantes__Simetr_as_Algebraicas_y_Verificaci_n_Determinista_del_Protocolo_IOM-TCD_v1.1.0_262914af.pdf",
       "workspace_path": "public/assets/aistudio/Informe_de_Auditor_a_T_cnica-_Evaluaci_n_de_Invariantes__Simetr_as_Algebraicas_y_Verificaci_n_Determinista_del_Protocolo_IOM-TCD_v1.1.0_262914af.pdf",
-      "suite_path": "/assets/aistudio/suite_validaci_n_e113e015.py",
-      "suite_workspace_path": "public/assets/aistudio/suite_validaci_n_e113e015.py",
+      "suite_path": "/assets/aistudio/Suite_de_validaci_n___composici_n_principal_de_la_tarde__13-dic-2026_72b98a64.py",
+      "suite_workspace_path": "public/assets/aistudio/Suite_de_validaci_n___composici_n_principal_de_la_tarde__13-dic-2026_72b98a64.py",
       "cross_diagram_asset_path": "/assets/aistudio/1797201317531_c4d56b84.jpg",
       "version_label": "IOM/TCD v1.1.0 · Composición Principal de la Tarde (13 dic 2026)",
       "pages": 6,

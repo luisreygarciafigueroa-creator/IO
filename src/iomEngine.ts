@@ -5611,11 +5611,12 @@ export function buildTesseractModel() {
     crossAssetPath: '/assets/aistudio/1797201317531_c4d56b84.jpg',
     auditReportPdfPath:
       '/assets/aistudio/Informe_de_Auditor_a_T_cnica-_Evaluaci_n_de_Invariantes__Simetr_as_Algebraicas_y_Verificaci_n_Determinista_del_Protocolo_IOM-TCD_v1.1.0_262914af.pdf',
-    pythonSuitePath: '/assets/aistudio/suite_validaci_n_e113e015.py',
+    pythonSuitePath:
+      '/assets/aistudio/Suite_de_validaci_n___composici_n_principal_de_la_tarde__13-dic-2026_72b98a64.py',
     summary:
-      'Edición Principal en Cruz de la Tarde del Diagrama Canónico v1.1.0 (13 dic 2026 · 024da2a7.pdf pp. 13–17 y 38 · Fig. 2 Composición Principal en Cruz de la Tarde c4d56b84.jpg · Informe Klein V₄ 262914af.pdf 6 pp. · 0 discrepancias, Exit Code 0): 16 configuraciones en torno a la cruz de cuatro teseractos (1–4 arriba, 5–8 abajo —también Figura 3 vertical p. 15—, 9–12 izquierda y 13–16 derecha) con fase determinada por el dominio (materia/real→evolución; vacío/virtual→involución), polaridades fijadas por brazo (arriba e izquierda →/↺; abajo y derecha ←/↻) y grupo de Klein V₄ = {e, M, D, I}.',
+      'Edición Principal en Cruz de la Tarde del Diagrama Canónico v1.1.0 (13 dic 2026 · 024da2a7.pdf pp. 13–17 y 38 · Fig. 2 Composición Principal en Cruz de la Tarde c4d56b84.jpg · Informe Klein V₄ 262914af.pdf 6 pp. · Suite Tarde 72b98a64.py 210 líneas T4-a..T4-f · 0 discrepancias, Exit Code 0): 16 configuraciones en torno a la cruz de cuatro teseractos (1–4 arriba, 5–8 abajo —también Figura 3 vertical p. 15—, 9–12 izquierda y 13–16 derecha) con fase determinada por el dominio (materia/real→evolución; vacío/virtual→involución), polaridades fijadas por brazo (arriba e izquierda →/↺; abajo y derecha ←/↻) y grupo de Klein V₄ = {e, M, D, I}.',
     section765Note:
-      '§7.6.5 p. 16 y p. 38 (024da2a7.pdf): Composición Principal en Cruz de la Tarde del 13 de diciembre de 2026 (Figura 2 · c4d56b84.jpg) junto a Figura 3 vertical (1–8, p. 15), fijando fase por dominio (intercambiando los dominios de 3↔4 y 11↔12 respecto a 177c2282.pdf) y polaridades por brazo (→/↺ en 1–4, 9–12 y ←/↻ en 5–8, 13–16). Las emisiones matutinas (177c2282.pdf, e87efb7d.pdf, ee1b7e17.jpg, a3ce559d.pdf) quedan archivadas en §7.6.5.',
+      '§7.6.5 p. 16 y p. 38 (024da2a7.pdf): Composición Principal en Cruz de la Tarde del 13 de diciembre de 2026 (Figura 2 · c4d56b84.jpg · Suite 72b98a64.py) junto a Figura 3 vertical (1–8, p. 15), fijando fase por dominio (intercambiando los dominios de 3↔4 y 11↔12 respecto a 177c2282.pdf) y polaridades por brazo (→/↺ en 1–4, 9–12 y ←/↻ en 5–8, 13–16). Las emisiones matutinas (177c2282.pdf, e87efb7d.pdf, ee1b7e17.jpg, a3ce559d.pdf, e113e015.py) quedan archivadas en §7.6.5.',
     kleinGroupNote:
       'Tres involuciones exactas de 8 pares forman el grupo de Klein V₄ = {e, M, D, I} ≅ (Z₂)² (024da2a7.pdf pp. 14–17 y 262914af.pdf): (1) inversión espejo M / T4-c (1↔6..12↔15: conserva entidades y roles, invierte fase, dominio y polaridad), (2) brazos opuestos I (1↔5..12↔16: intercambia entidades y roles, conserva fase y dominio, invierte polaridad) y (3) antípoda D = M∘I (1↔2..15↔16: intercambia entidades y roles, invierte fase y dominio, conserva polaridad).',
     closedItemsNote:
@@ -5693,7 +5694,7 @@ export function buildTesseractModel() {
       title:
         'Un único teseracto ({4,3,3}) — Edición Principal en Cruz de la Tarde v1.1.0 (13 dic · 024da2a7.pdf + 262914af.pdf + c4d56b84.jpg · Klein V₄) · Archivo §7.6.5',
       source:
-        'Edición Principal en Cruz de la Tarde IOM/TCD v1.1.0 del 13 dic 2026 (Teor_a_completa_TCAAU___edici_n_13_de_diciembre_de_2026__composici_n_principal_de_la_tarde_024da2a7.pdf · 41 pp. + Informe Klein V4 262914af.pdf · 6 pp. · Exit Code 0 · 0 discrepancias + Fig. 2 Cruz Principal de la Tarde 1797201317531_c4d56b84.jpg) + Archivo §7.6.5: Reemisión de la mañana 13 dic (177c2282.pdf + a3ce559d.pdf + e113e015.py + ee1b7e17.jpg + 1.ª emisión e87efb7d.pdf) + Referencia Exclusiva 12 dic (e70c94af.pdf + d917b1d7.py + dfb68466.jpg + f70e29e0.jpg) + Edición 11 dic (16e7caed.pdf + e409aa9d.pdf + e9285ad8.py + 426a0dee.jpg + 0046b5ed.jpg + 77158aec.jpg) + Edición 10 dic (405ca50f.pdf · bd6fd9c8.jpg · e49e1913.pdf · dc4f35ad.py) + 9 dic (ec63efc8.pdf · 6b2e0d05.jpg) + 7 dic (2a47a3f1.pdf · 25a919bc.py · 778e4253.jpg) + TCD v1.10.0 · docs/TCAAU.md',
+        'Edición Principal en Cruz de la Tarde IOM/TCD v1.1.0 del 13 dic 2026 (Teor_a_completa_TCAAU___edici_n_13_de_diciembre_de_2026__composici_n_principal_de_la_tarde_024da2a7.pdf · 41 pp. + Informe Klein V4 262914af.pdf · 6 pp. + Suite Tarde 72b98a64.py · 210 líneas T4-a..T4-f · Exit Code 0 · 0 discrepancias + Fig. 2 Cruz Principal de la Tarde 1797201317531_c4d56b84.jpg) + Archivo §7.6.5: Reemisión de la mañana 13 dic (177c2282.pdf + a3ce559d.pdf + e113e015.py + ee1b7e17.jpg + 1.ª emisión e87efb7d.pdf) + Referencia Exclusiva 12 dic (e70c94af.pdf + d917b1d7.py + dfb68466.jpg + f70e29e0.jpg) + Edición 11 dic (16e7caed.pdf + e409aa9d.pdf + e9285ad8.py + 426a0dee.jpg + 0046b5ed.jpg + 77158aec.jpg) + Edición 10 dic (405ca50f.pdf · bd6fd9c8.jpg · e49e1913.pdf · dc4f35ad.py) + 9 dic (ec63efc8.pdf · 6b2e0d05.jpg) + 7 dic (2a47a3f1.pdf · 25a919bc.py · 778e4253.jpg) + TCD v1.10.0 · docs/TCAAU.md',
       principalDec13PdfPath:
         '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_13_de_diciembre_de_2026__composici_n_principal_de_la_tarde_024da2a7.pdf',
       morningDec13PrincipalPdfPath:
@@ -5704,7 +5705,9 @@ export function buildTesseractModel() {
         '/assets/aistudio/Informe_de_Auditor_a_T_cnica-_Evaluaci_n_de_Invariantes__Simetr_as_Algebraicas_y_Verificaci_n_Determinista_del_Protocolo_IOM-TCD_v1.1.0_262914af.pdf',
       morningDec13AuditReportPdfPath:
         '/assets/aistudio/INFORME_DE_AUDITOR_A_T_CNICA-_VALIDACI_N_DETERMINISTA_Y_CONSISTENCIA_GEOM_TRICA_DEL_PROTOCOLO_IOM-TCD_v1.1.0_a3ce559d.pdf',
-      v110PrincipalPythonSuitePath: '/assets/aistudio/suite_validaci_n_e113e015.py',
+      v110PrincipalPythonSuitePath:
+        '/assets/aistudio/Suite_de_validaci_n___composici_n_principal_de_la_tarde__13-dic-2026_72b98a64.py',
+      morningDec13PythonSuitePath: '/assets/aistudio/suite_validaci_n_e113e015.py',
       principalCrossDiagramPath: '/assets/aistudio/1797201317531_c4d56b84.jpg',
       morningDec13CrossDiagramPath: '/assets/aistudio/IMG_20261213_023853_ee1b7e17.jpg',
       exclusiveVerticalDiagramPath: '/assets/aistudio/IMG_20261212_050121_dfb68466.jpg',
@@ -5789,7 +5792,7 @@ export function buildTesseractModel() {
         assetPath: c.assetPath,
       })),
       rules: [
-        'Edición Principal en Cruz de la Tarde v1.1.0 (13 dic 2026 · 024da2a7.pdf pp. 13–17 y 38 + Informe Klein V4 262914af.pdf 6 pp. · Exit Code 0 · 0 discrepancias): Figura 2 Principal en Cruz de la Tarde (c4d56b84.jpg) con brazos verticales 1–4 arriba / 5–8 abajo (Figura 3 p. 15, Ext ⿻ / Int ⧠) y horizontales 9–12 izq / 13–16 der (Ext ⧠ / Int ⿻); fase determinada por dominio (materia/real→evolución; vacío/virtual→involución), polaridades por brazo (→/↺ en 1–4, 9–12 y ←/↻ en 5–8, 13–16) y grupo de Klein V₄ = {e, M, D, I} (espejo M 1↔6..12↔15, brazos opuestos I 1↔5..12↔16 y antípoda D 1↔2..15↔16), más traslación V↔H 1↔15..8↔10.',
+        'Edición Principal en Cruz de la Tarde v1.1.0 (13 dic 2026 · 024da2a7.pdf pp. 13–17 y 38 + Informe Klein V4 262914af.pdf 6 pp. + Suite Tarde 72b98a64.py 210 líneas T4-a..T4-f · Exit Code 0 · 0 discrepancias): Figura 2 Principal en Cruz de la Tarde (c4d56b84.jpg) con brazos verticales 1–4 arriba / 5–8 abajo (Figura 3 p. 15, Ext ⿻ / Int ⧠) y horizontales 9–12 izq / 13–16 der (Ext ⧠ / Int ⿻); fase determinada por dominio (materia/real→evolución; vacío/virtual→involución), polaridades por brazo (→/↺ en 1–4, 9–12 y ←/↻ en 5–8, 13–16) y grupo de Klein V₄ = {e, M, D, I} (espejo M 1↔6..12↔15, brazos opuestos I 1↔5..12↔16 y antípoda D 1↔2..15↔16), más traslación V↔H 1↔15..8↔10.',
         'Archivo §7.6.5 — Reemisión y 1.ª emisión matutinas (13 dic 2026 · 177c2282.pdf + a3ce559d.pdf + e113e015.py + ee1b7e17.jpg + e87efb7d.pdf) y Referencia Exclusiva v1.1.0 (12 dic · e70c94af.pdf + d917b1d7.py + dfb68466.jpg + f70e29e0.jpg).',
         'Archivo §7.6.5 — Edición v1.1.0 (11 dic 2026 · 16e7caed.pdf + e409aa9d.pdf + e9285ad8.py): Fig. 2 Horizontal T1–T8 (426a0dee.jpg) y Fig. 3 Vertical T9–T16 (0046b5ed.jpg) + Cruz 4 Teseractos (77158aec.jpg) con quiralidad preliminar.',
         'Archivo §7.6.5 — Diagrama Canónico Horizontal (edición 10 dic 2026 · 405ca50f.pdf + Informe v1.10.4 e49e1913.pdf + Suite Horizontal dc4f35ad.py · lámina IMG_20261210_020127_bd6fd9c8.jpg): 8 tarjetas triádicas 3×3 en 2 columnas bilaterales (M1–M8) entre dos teseractos duales invertidos.',
