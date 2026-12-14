@@ -51,6 +51,7 @@ async function assetExists(urlPath: string): Promise<boolean> {
 export async function resolveFilePresence(): Promise<TcaauCoreFilePresence> {
   const [
     principalDec13Pdf,
+    morningDec13PrincipalPdf,
     priorDec13PrincipalPdf,
     updatedCanonicalPdf,
     priorDec10CanonicalPdf,
@@ -70,6 +71,7 @@ export async function resolveFilePresence(): Promise<TcaauCoreFilePresence> {
     v110AuditReportPdf,
     v110ExclusiveAuditReportPdf,
     v110PrincipalAuditReportPdf,
+    morningDec13AuditReportPdf,
     pythonAuditSuite,
     horizontalPythonSuite,
     v110PythonSuite,
@@ -78,6 +80,7 @@ export async function resolveFilePresence(): Promise<TcaauCoreFilePresence> {
     horizontalTestNoteImage,
     horizontalCiNoteImage,
     principalCrossDiagram,
+    morningDec13CrossDiagram,
     exclusiveVerticalDiagram,
     exclusiveHorizontalDiagram,
     crossFamilyHorizontalDiagram,
@@ -93,6 +96,9 @@ export async function resolveFilePresence(): Promise<TcaauCoreFilePresence> {
     priorMixedDiagram,
     figure3Diagram,
   ] = await Promise.all([
+    assetExists(
+      '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_13_de_diciembre_de_2026__composici_n_principal_de_la_tarde_024da2a7.pdf'
+    ),
     assetExists(
       '/assets/aistudio/Teor_a_completa_TCAAU___reemisi_n_13_de_diciembre_de_2026__tres_involuciones_177c2282.pdf'
     ),
@@ -141,6 +147,9 @@ export async function resolveFilePresence(): Promise<TcaauCoreFilePresence> {
       '/assets/aistudio/Informe_de_Auditor_a_Determinista-_Evaluaci_n_y_Validaci_n_T_cnica_del_Sistema_IOM-TCD_v1.1.0_e70c94af.pdf'
     ),
     assetExists(
+      '/assets/aistudio/Informe_de_Auditor_a_T_cnica-_Evaluaci_n_de_Invariantes__Simetr_as_Algebraicas_y_Verificaci_n_Determinista_del_Protocolo_IOM-TCD_v1.1.0_262914af.pdf'
+    ),
+    assetExists(
       '/assets/aistudio/INFORME_DE_AUDITOR_A_T_CNICA-_VALIDACI_N_DETERMINISTA_Y_CONSISTENCIA_GEOM_TRICA_DEL_PROTOCOLO_IOM-TCD_v1.1.0_a3ce559d.pdf'
     ),
     assetExists(
@@ -154,6 +163,7 @@ export async function resolveFilePresence(): Promise<TcaauCoreFilePresence> {
     assetExists('/assets/aistudio/suite_validaci_n_e113e015.py'),
     assetExists('/assets/aistudio/note_1210_024826362_ea5a938f.png'),
     assetExists('/assets/aistudio/note_1210_024443934_56e4a3db.png'),
+    assetExists('/assets/aistudio/1797201317531_c4d56b84.jpg'),
     assetExists('/assets/aistudio/IMG_20261213_023853_ee1b7e17.jpg'),
     assetExists('/assets/aistudio/IMG_20261212_050121_dfb68466.jpg'),
     assetExists('/assets/aistudio/IMG_20261212_004712_f70e29e0.jpg'),
@@ -172,6 +182,7 @@ export async function resolveFilePresence(): Promise<TcaauCoreFilePresence> {
   ]);
   return {
     principalDec13Pdf,
+    morningDec13PrincipalPdf,
     priorDec13PrincipalPdf,
     updatedCanonicalPdf,
     priorDec10CanonicalPdf,
@@ -191,6 +202,7 @@ export async function resolveFilePresence(): Promise<TcaauCoreFilePresence> {
     v110AuditReportPdf,
     v110ExclusiveAuditReportPdf,
     v110PrincipalAuditReportPdf,
+    morningDec13AuditReportPdf,
     pythonAuditSuite,
     horizontalPythonSuite,
     v110PythonSuite,
@@ -199,6 +211,7 @@ export async function resolveFilePresence(): Promise<TcaauCoreFilePresence> {
     horizontalTestNoteImage,
     horizontalCiNoteImage,
     principalCrossDiagram,
+    morningDec13CrossDiagram,
     exclusiveVerticalDiagram,
     exclusiveHorizontalDiagram,
     crossFamilyHorizontalDiagram,
@@ -213,6 +226,7 @@ export async function resolveFilePresence(): Promise<TcaauCoreFilePresence> {
       canonicalDiagramBilateral &&
       matrixBlocksDiagram &&
       principalCrossDiagram &&
+      morningDec13CrossDiagram &&
       exclusiveVerticalDiagram &&
       exclusiveHorizontalDiagram &&
       crossFamilyHorizontalDiagram &&

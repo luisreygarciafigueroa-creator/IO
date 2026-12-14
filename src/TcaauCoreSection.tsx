@@ -63,11 +63,11 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
               href={core.canonical_edition.principal_dec13_pdf_path}
               target="_blank"
               rel="noreferrer"
-              title="Texto Principal TCAAU — Reemisión 13 de diciembre de 2026, tres involuciones en grupo de Klein (177c2282.pdf · 41 pp. · sustituye e87efb7d.pdf · Fig. 2 Composición Principal en Cruz · Fig. 3 Vertical 1–8 · Archivo §7.6.5)"
+              title="Texto Principal TCAAU — Edición 13 de diciembre de 2026, composición principal de la tarde (024da2a7.pdf · 41 pp. · archiva 177c2282.pdf y e87efb7d.pdf en §7.6.5 · Fig. 2 Composición Principal en Cruz c4d56b84.jpg · Fig. 3 Vertical 1–8)"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/65 text-emerald-100 text-xs font-semibold transition"
             >
               <FileText className="w-3.5 h-3.5" />
-              Reemisión Principal TCAAU · Cruz V₄ (PDF · 13 dic)
+              Edición Principal Tarde · Cruz V₄ (PDF · 13 dic)
             </a>
           )}
           {core.canonical_edition.v1_1_0_principal_audit_report_pdf_path && (
@@ -75,11 +75,11 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
               href={core.canonical_edition.v1_1_0_principal_audit_report_pdf_path}
               target="_blank"
               rel="noreferrer"
-              title="Informe de Auditoría Técnica: Validación Determinista y Consistencia Geométrica del Protocolo IOM/TCD v1.1.0 (13 dic 2026 · a3ce559d.pdf · 5 pp. · 0 discrepancias · Exit Code 0)"
+              title="Informe de Auditoría Técnica: Evaluación de Invariantes, Simetrías Algebraicas (Grupo de Klein V₄) y Verificación Determinista del Protocolo IOM-TCD v1.1.0 (13 dic 2026 · 262914af.pdf · 6 pp. · 0 discrepancias · Exit Code 0)"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/65 text-amber-100 text-xs font-semibold transition"
             >
               <FileText className="w-3.5 h-3.5" />
-              Auditoría Principal Cruz v1.1.0 (PDF · 13 dic)
+              Auditoría Klein V₄ v1.1.0 (PDF · 6 pp.)
             </a>
           )}
           {core.canonical_edition.v1_1_0_principal_python_suite_path && (
@@ -99,11 +99,11 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
               href={core.canonical_edition.principal_cross_diagram_path}
               target="_blank"
               rel="noreferrer"
-              title="Figura 2 · Composición Principal en Cruz Blanca sobre Negro (13 dic 2026 · ee1b7e17.jpg · 16 tarjetas alrededor de 4 teseractos)"
+              title="Figura 2 · Composición Principal en Cruz de la Tarde Blanca sobre Negro (13 dic 2026 · c4d56b84.jpg · 16 tarjetas alrededor de 4 teseractos)"
               className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-teal-500/20 hover:bg-teal-500/30 border border-teal-400/55 text-teal-100 text-xs font-medium transition"
             >
               <Layers className="w-3.5 h-3.5" />
-              Fig. 2 Cruz Principal (13 dic)
+              Fig. 2 Cruz Tarde (13 dic)
             </a>
           )}
           {core.canonical_edition.v1_1_0_exclusive_audit_report_pdf_path && (
@@ -521,7 +521,7 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
           </div>
         </div>
         <div className="bg-slate-950/70 border border-slate-800 rounded-lg p-2.5">
-          <div className="text-[11px] text-slate-400">Edición Principal (13 dic) · Cruz v1.1.0 &amp; §7.6.5</div>
+          <div className="text-[11px] text-slate-400">Edición Tarde (13 dic) · Cruz V₄ v1.1.0 &amp; §7.6.5</div>
           <div className="font-mono text-amber-300 font-semibold mt-0.5">
             {verification.principalCross16V110Verified.cardsCount} cruz ·{' '}
             {verification.exclusive16CardsV110Verified.cardsCount} excl. ·{' '}
@@ -1490,7 +1490,7 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                       {pr.version_label} · {pr.cutoff_date} · {pr.pages} pp. · {pr.discrepancies_count} discrepancias · Exit Code {pr.exit_code} ·{' '}
                       {verification.resonancesAndBordersVerified.sourceDocumentsCount} fuentes ·{' '}
                       {verification.resonancesAndBordersVerified.v110PrincipalAuditReportVerified
-                        ? 'T4-a, T4-b (→/ccw) y T4-c (8/8 R-8) verificados'
+                        ? 'T4-a, T4-b (→/←/↺/↻) y T4-c / M (8/8) verificados'
                         : 'revisar'}
                     </div>
                   </div>
@@ -1502,7 +1502,7 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                       className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-emerald-500/25 hover:bg-emerald-500/35 border border-emerald-400/55 font-mono text-[10.5px] text-emerald-100 transition"
                     >
                       <FileText className="w-3 h-3" />
-                      PDF Principal ({pr.pages} pp. · 13 dic)
+                      PDF Klein V₄ ({pr.pages} pp. · 13 dic)
                     </a>
                     <a
                       href={pr.suite_path}
@@ -1520,7 +1520,7 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                       className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 font-mono text-[10.5px] text-amber-100 transition"
                     >
                       <Layers className="w-3 h-3" />
-                      Fig. 2 Cruz Principal ↗
+                      Fig. 2 Cruz Tarde ↗
                     </a>
                   </div>
                 </div>
@@ -1535,31 +1535,31 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                     <div className="bg-black rounded p-1 h-40 flex items-center justify-center overflow-hidden">
                       <img
                         src={pr.cross_diagram_asset_path}
-                        alt="Figura 2 Principal · Composición en Cruz 16 Tarjetas (13 dic 2026)"
+                        alt="Figura 2 Principal de la Tarde · Composición en Cruz 16 Tarjetas (13 dic 2026)"
                         className="w-full h-full object-contain mx-auto"
                       />
                     </div>
                     <div className="font-mono text-[10px] text-emerald-300 leading-snug">
-                      Fig. 2 Principal · Cruz blanca/negro (ee1b7e17.jpg · 13 dic) ↗
+                      Fig. 2 Tarde · Cruz blanca/negro (c4d56b84.jpg · 13 dic) ↗
                     </div>
                   </a>
                   <div className="md:col-span-2 grid grid-cols-1 gap-2">
                     <div className="bg-slate-950/85 border border-slate-800 rounded p-2.5 text-[10.5px] text-slate-200 leading-relaxed [overflow-wrap:anywhere]">
                       <span className="font-mono font-semibold text-amber-300 block mb-0.5">
-                        Ley de fase por término izquierdo (13 dic · 177c2282.pdf p. 14):
+                        Ley de fase por dominio ontológico (13 dic · 024da2a7.pdf pp. 14–15):
                       </span>
                       {pr.phase_law_note}
                     </div>
                     <div className="bg-slate-950/85 border border-slate-800 rounded p-2.5 text-[10.5px] text-slate-200 leading-relaxed [overflow-wrap:anywhere]">
                       <span className="font-mono font-semibold text-cyan-300 block mb-0.5">
-                        Resolución de quiralidad (§7.6 p. 14):
+                        Quiralidad por brazo (Fig. 2 tarde · c4d56b84.jpg):
                       </span>
                       {pr.chirality_resolution_note}
                     </div>
                     {pr.klein_group_note && (
                       <div className="bg-slate-950/85 border border-teal-500/35 rounded p-2.5 text-[10.5px] text-slate-200 leading-relaxed [overflow-wrap:anywhere]">
                         <span className="font-mono font-semibold text-teal-300 block mb-0.5">
-                          Tres involuciones en grupo de Klein V₄ (pp. 14, 16, 17, 38):
+                          Grupo de Klein V₄ = &#123;e, M, D, I&#125; (024da2a7.pdf &amp; 262914af.pdf):
                         </span>
                         {pr.klein_group_note}
                       </div>
@@ -1570,7 +1570,7 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-2.5">
                   <div className="bg-slate-950/80 border border-slate-800 rounded p-2.5 space-y-2">
                     <div className="font-mono text-[10.5px] font-semibold text-emerald-300">
-                      T4-a Clausura Dominio→Cubo/Línea ({pr.rules_t4a.length} reglas) y T4-b Polaridad Uniforme ({pr.geometry_t4b.length})
+                      T4-a Clausura Dominio→Cubo/Línea ({pr.rules_t4a.length} reglas) y T4-b Polaridad por Brazo ({pr.geometry_t4b.length})
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                       {pr.rules_t4a.map((rule) => (

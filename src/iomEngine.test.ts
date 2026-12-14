@@ -923,9 +923,13 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
     }
   }
 
-  // Verify Dec 13, 2026 Reissued Principal Cross Composition (177c2282.pdf, replacing e87efb7d.pdf + a3ce559d.pdf + e113e015.py + ee1b7e17.jpg)
+  // Verify Dec 13, 2026 Afternoon Principal Cross Composition (024da2a7.pdf + 262914af.pdf + c4d56b84.jpg, archiving morning 177c2282.pdf + a3ce559d.pdf + ee1b7e17.jpg + e87efb7d.pdf)
   assert.equal(
     model.instruction.principalDec13PdfPath,
+    '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_13_de_diciembre_de_2026__composici_n_principal_de_la_tarde_024da2a7.pdf'
+  );
+  assert.equal(
+    model.instruction.morningDec13PrincipalPdfPath,
     '/assets/aistudio/Teor_a_completa_TCAAU___reemisi_n_13_de_diciembre_de_2026__tres_involuciones_177c2282.pdf'
   );
   assert.equal(
@@ -934,6 +938,10 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
   );
   assert.equal(
     model.instruction.v110PrincipalAuditReportPdfPath,
+    '/assets/aistudio/Informe_de_Auditor_a_T_cnica-_Evaluaci_n_de_Invariantes__Simetr_as_Algebraicas_y_Verificaci_n_Determinista_del_Protocolo_IOM-TCD_v1.1.0_262914af.pdf'
+  );
+  assert.equal(
+    model.instruction.morningDec13AuditReportPdfPath,
     '/assets/aistudio/INFORME_DE_AUDITOR_A_T_CNICA-_VALIDACI_N_DETERMINISTA_Y_CONSISTENCIA_GEOM_TRICA_DEL_PROTOCOLO_IOM-TCD_v1.1.0_a3ce559d.pdf'
   );
   assert.equal(
@@ -942,6 +950,10 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
   );
   assert.equal(
     model.instruction.principalCrossDiagramPath,
+    '/assets/aistudio/1797201317531_c4d56b84.jpg'
+  );
+  assert.equal(
+    model.instruction.morningDec13CrossDiagramPath,
     '/assets/aistudio/IMG_20261213_023853_ee1b7e17.jpg'
   );
   assert.equal(model.verification.principalCross16V110Count, 16);
@@ -960,10 +972,10 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
   assert.equal(prin.verification.antipodalDomainPairsCount, 8);
   assert.equal(prin.verification.dispositionDualPairsCount, 8);
   assert.equal(prin.verification.crossFamilySidesCount, 16);
-  assert.equal(prin.verification.phaseByLeftFamilyExact, true);
+  assert.equal(prin.verification.phaseByDomainExact, true);
   assert.equal(prin.verification.roleByGroupDispositionExact, true);
   assert.equal(prin.verification.t4aDomainClosureExact, true);
-  assert.equal(prin.verification.t4bUniformPolarityExact, true);
+  assert.equal(prin.verification.t4bArmPolarityExact, true);
   assert.equal(prin.verification.t4cR8SymmetryExact, true);
   assert.equal(prin.verification.oppositeArmInvolutionExact, true);
   assert.equal(prin.verification.antipodeInvolutionExact, true);
@@ -974,43 +986,65 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
   assert.equal(prin.verification.verified, true);
 
   const prinById = new Map(prin.cards.map((c) => [c.cardId, c]));
+  const vhPolMap = { '->': 'cw', cw: '->', ccw: '<-', '<-': 'ccw' } as const;
   for (const card of prin.cards) {
     assert.equal(card.leftPolarity, card.rightPolarity);
-    assert.ok(card.leftPolarity === '->' || card.leftPolarity === 'ccw');
+    const isPositiveArm = card.crossArm === 'top' || card.crossArm === 'left';
+    const expPol =
+      card.lineType === 'straight' ? (isPositiveArm ? '->' : '<-') : isPositiveArm ? 'ccw' : 'cw';
+    assert.equal(card.leftPolarity, expPol);
+
     const expPhase =
-      card.leftSide === 'universo' || card.leftSide === 'cuerpo' ? 'evolucion' : 'involucion';
+      card.domain === 'materia' || card.domain === 'real' ? 'evolucion' : 'involucion';
     assert.equal(card.phase, expPhase);
 
     const inv = invertPrincipalCrossV110Card(card);
     const partner = prinById.get(card.inverseCardId);
-    assert.ok(partner, `Missing R-8 inverse partner for Principal Card ${card.cardId}`);
+    assert.ok(partner, `Missing M / T4-c mirror partner for Principal Card ${card.cardId}`);
     assert.equal(inv.leftSide, partner.leftSide);
     assert.equal(inv.leftRole, partner.leftRole);
     assert.equal(inv.rightSide, partner.rightSide);
     assert.equal(inv.rightRole, partner.rightRole);
     assert.equal(inv.phase, partner.phase);
+    assert.notEqual(partner.phase, card.phase);
     assert.equal(inv.domain, partner.domain);
+    assert.notEqual(partner.domain, card.domain);
     assert.equal(inv.cubeStyle, partner.cubeStyle);
+    assert.notEqual(partner.cubeStyle, card.cubeStyle);
     assert.equal(inv.lineType, partner.lineType);
-    assert.equal(inv.leftPolarity, card.leftPolarity);
-    assert.equal(inv.rightPolarity, card.rightPolarity);
+    assert.equal(partner.lineType, card.lineType);
+    assert.equal(inv.leftPolarity, partner.leftPolarity);
+    assert.equal(inv.rightPolarity, partner.rightPolarity);
+    assert.notEqual(partner.leftPolarity, card.leftPolarity);
 
     const oppArm = prinById.get(card.oppositeArmCardId);
-    assert.ok(oppArm, `Missing opposite-arm partner for Principal Card ${card.cardId}`);
+    assert.ok(oppArm, `Missing opposite-arm I partner for Principal Card ${card.cardId}`);
     assert.equal(oppArm.oppositeArmCardId, card.cardId);
     assert.notEqual(oppArm.crossArm, card.crossArm);
     assert.equal(oppArm.sourceImg, card.sourceImg);
-    assert.equal(oppArm.leftSide, card.leftSide);
-    assert.equal(oppArm.rightSide, card.rightSide);
+    assert.equal(oppArm.leftSide, card.rightSide);
+    assert.equal(oppArm.rightSide, card.leftSide);
+    assert.equal(oppArm.leftRole, card.rightRole);
+    assert.equal(oppArm.rightRole, card.leftRole);
     assert.equal(oppArm.phase, card.phase);
-    assert.notEqual(oppArm.cubeStyle, card.cubeStyle);
+    assert.equal(oppArm.domain, card.domain);
+    assert.equal(oppArm.cubeStyle, card.cubeStyle);
     assert.equal(oppArm.lineType, card.lineType);
+    assert.notEqual(oppArm.leftPolarity, card.leftPolarity);
 
     const antipode = prinById.get(card.antipodeCardId);
     assert.ok(antipode);
     assert.equal(antipode.antipodeCardId, card.cardId);
+    assert.equal(antipode.leftSide, card.rightSide);
+    assert.equal(antipode.rightSide, card.leftSide);
+    assert.equal(antipode.leftRole, card.rightRole);
+    assert.equal(antipode.rightRole, card.leftRole);
+    assert.notEqual(antipode.phase, card.phase);
+    assert.notEqual(antipode.domain, card.domain);
     assert.notEqual(antipode.cubeStyle, card.cubeStyle);
     assert.equal(antipode.lineType, card.lineType);
+    assert.equal(antipode.leftPolarity, card.leftPolarity);
+    assert.equal(antipode.rightPolarity, card.rightPolarity);
     assert.equal(oppArm.inverseCardId, card.antipodeCardId);
     assert.equal(partner.oppositeArmCardId, card.antipodeCardId);
 
@@ -1018,9 +1052,14 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
     assert.ok(dualDisp);
     assert.equal(dualDisp.dualDispositionCardId, card.cardId);
     assert.notEqual(dualDisp.sourceImg, card.sourceImg);
-    assert.equal(dualDisp.leftSide, card.leftSide);
-    assert.equal(dualDisp.rightSide, card.rightSide);
+    assert.equal(dualDisp.leftSide, card.rightSide);
+    assert.equal(dualDisp.rightSide, card.leftSide);
+    assert.equal(dualDisp.leftRole, card.leftRole);
+    assert.equal(dualDisp.rightRole, card.rightRole);
     assert.equal(dualDisp.phase, card.phase);
+    assert.equal(dualDisp.cubeStyle, card.cubeStyle);
+    assert.notEqual(dualDisp.lineType, card.lineType);
+    assert.equal(dualDisp.leftPolarity, vhPolMap[card.leftPolarity]);
     assert.equal(
       new Set([
         card.cardId,

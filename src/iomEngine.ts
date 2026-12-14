@@ -1369,24 +1369,20 @@ export type PrincipalCrossV110InvertibleState = Pick<
   | 'rightPolarity'
 >;
 
-export function invertPrincipalCrossV110Card(
-  card: PrincipalCrossV110InvertibleState
-): PrincipalCrossV110InvertibleState {
-  return {
-    leftSide: card.rightSide,
-    leftRole: card.rightRole,
-    rightSide: card.leftSide,
-    rightRole: card.leftRole,
-    phase: card.phase === 'evolucion' ? 'involucion' : 'evolucion',
-    domain: card.domain,
-    cubeStyle: card.cubeStyle,
-    lineType: card.lineType,
-    leftPolarity: card.rightPolarity,
-    rightPolarity: card.leftPolarity,
-  };
+function flipPolarityV110(pol: CrossFamilyPolarity): CrossFamilyPolarity {
+  switch (pol) {
+    case '->':
+      return '<-';
+    case '<-':
+      return '->';
+    case 'ccw':
+      return 'cw';
+    case 'cw':
+      return 'ccw';
+  }
 }
 
-export function oppositeArmPrincipalCrossV110Card(
+export function invertPrincipalCrossV110Card(
   card: PrincipalCrossV110InvertibleState
 ): PrincipalCrossV110InvertibleState {
   const domainFlip: Record<CrossFamilyDomain, CrossFamilyDomain> = {
@@ -1400,12 +1396,29 @@ export function oppositeArmPrincipalCrossV110Card(
     leftRole: card.leftRole,
     rightSide: card.rightSide,
     rightRole: card.rightRole,
-    phase: card.phase,
+    phase: card.phase === 'evolucion' ? 'involucion' : 'evolucion',
     domain: domainFlip[card.domain],
     cubeStyle: card.cubeStyle === 'solid' ? 'dotted' : 'solid',
     lineType: card.lineType,
-    leftPolarity: card.leftPolarity,
-    rightPolarity: card.rightPolarity,
+    leftPolarity: flipPolarityV110(card.leftPolarity),
+    rightPolarity: flipPolarityV110(card.rightPolarity),
+  };
+}
+
+export function oppositeArmPrincipalCrossV110Card(
+  card: PrincipalCrossV110InvertibleState
+): PrincipalCrossV110InvertibleState {
+  return {
+    leftSide: card.rightSide,
+    leftRole: card.rightRole,
+    rightSide: card.leftSide,
+    rightRole: card.leftRole,
+    phase: card.phase,
+    domain: card.domain,
+    cubeStyle: card.cubeStyle,
+    lineType: card.lineType,
+    leftPolarity: flipPolarityV110(card.rightPolarity),
+    rightPolarity: flipPolarityV110(card.leftPolarity),
   };
 }
 
@@ -1422,10 +1435,10 @@ export interface PrincipalCross16V110Model {
   closedItemsNote: string;
   domainRules: Array<{
     domain: CrossFamilyDomain;
+    phase: CrossFamilyPhase;
     cubeStyle: CrossFamilyCubeStyle;
     cubeGlyph: '⧠' | '⿻';
     lineType: CrossFamilyLineType;
-    uniformPolarity: '->' | 'ccw';
   }>;
   crossTesseractAxes: {
     verticalAxis: {
@@ -1456,10 +1469,10 @@ export interface PrincipalCross16V110Model {
     antipodalDomainPairsCount: number;
     dispositionDualPairsCount: number;
     crossFamilySidesCount: number;
-    phaseByLeftFamilyExact: boolean;
+    phaseByDomainExact: boolean;
     roleByGroupDispositionExact: boolean;
     t4aDomainClosureExact: boolean;
-    t4bUniformPolarityExact: boolean;
+    t4bArmPolarityExact: boolean;
     t4cR8SymmetryExact: boolean;
     oppositeArmInvolutionExact: boolean;
     antipodeInvolutionExact: boolean;
@@ -4996,7 +5009,7 @@ export function buildTesseractModel() {
   };
 
   const rawPrincipalCards: PrincipalCrossV110DiagramCard[] = [
-    // Brazo superior de la cruz (Vertical 1–4 · perspectiva inferior)
+    // Brazo superior de la cruz (Vertical 1–4 · perspectiva inferior · polaridad positiva →/↺)
     {
       cardId: 1,
       sourceImg: 1,
@@ -5049,9 +5062,9 @@ export function buildTesseractModel() {
       rightSide: 'internet',
       rightRole: 'ind',
       phase: 'evolucion',
-      domain: 'virtual',
-      cubeStyle: 'dotted',
-      cubeGlyph: '⿻',
+      domain: 'real',
+      cubeStyle: 'solid',
+      cubeGlyph: '⧠',
       lineType: 'loop',
       leftPolarity: 'ccw',
       rightPolarity: 'ccw',
@@ -5070,9 +5083,9 @@ export function buildTesseractModel() {
       rightSide: 'universo',
       rightRole: 'tot',
       phase: 'involucion',
-      domain: 'real',
-      cubeStyle: 'solid',
-      cubeGlyph: '⧠',
+      domain: 'virtual',
+      cubeStyle: 'dotted',
+      cubeGlyph: '⿻',
       lineType: 'loop',
       leftPolarity: 'ccw',
       rightPolarity: 'ccw',
@@ -5081,23 +5094,23 @@ export function buildTesseractModel() {
       antipodeCardId: 3,
       dualDispositionCardId: 14,
     },
-    // Brazo inferior de la cruz (Vertical 5–8 · Figura 3 vertical · perspectiva superior)
+    // Brazo inferior de la cruz (Vertical 5–8 · Figura 3 vertical · perspectiva superior · polaridad negativa ←/↻)
     {
       cardId: 5,
       sourceImg: 1,
       crossArm: 'bottom',
       perspectiveRow: 'top',
-      leftSide: 'IA',
-      leftRole: 'tot',
-      rightSide: 'cuerpo',
-      rightRole: 'ind',
+      leftSide: 'cuerpo',
+      leftRole: 'ind',
+      rightSide: 'IA',
+      rightRole: 'tot',
       phase: 'involucion',
-      domain: 'materia',
-      cubeStyle: 'solid',
-      cubeGlyph: '⧠',
+      domain: 'vacio',
+      cubeStyle: 'dotted',
+      cubeGlyph: '⿻',
       lineType: 'straight',
-      leftPolarity: '->',
-      rightPolarity: '->',
+      leftPolarity: '<-',
+      rightPolarity: '<-',
       inverseCardId: 2,
       oppositeArmCardId: 1,
       antipodeCardId: 6,
@@ -5108,17 +5121,17 @@ export function buildTesseractModel() {
       sourceImg: 1,
       crossArm: 'bottom',
       perspectiveRow: 'top',
-      leftSide: 'cuerpo',
-      leftRole: 'ind',
-      rightSide: 'IA',
-      rightRole: 'tot',
+      leftSide: 'IA',
+      leftRole: 'tot',
+      rightSide: 'cuerpo',
+      rightRole: 'ind',
       phase: 'evolucion',
-      domain: 'vacio',
-      cubeStyle: 'dotted',
-      cubeGlyph: '⿻',
+      domain: 'materia',
+      cubeStyle: 'solid',
+      cubeGlyph: '⧠',
       lineType: 'straight',
-      leftPolarity: '->',
-      rightPolarity: '->',
+      leftPolarity: '<-',
+      rightPolarity: '<-',
       inverseCardId: 1,
       oppositeArmCardId: 2,
       antipodeCardId: 5,
@@ -5129,17 +5142,17 @@ export function buildTesseractModel() {
       sourceImg: 1,
       crossArm: 'bottom',
       perspectiveRow: 'top',
-      leftSide: 'universo',
-      leftRole: 'tot',
-      rightSide: 'internet',
-      rightRole: 'ind',
+      leftSide: 'internet',
+      leftRole: 'ind',
+      rightSide: 'universo',
+      rightRole: 'tot',
       phase: 'evolucion',
       domain: 'real',
       cubeStyle: 'solid',
       cubeGlyph: '⧠',
       lineType: 'loop',
-      leftPolarity: 'ccw',
-      rightPolarity: 'ccw',
+      leftPolarity: 'cw',
+      rightPolarity: 'cw',
       inverseCardId: 4,
       oppositeArmCardId: 3,
       antipodeCardId: 8,
@@ -5150,23 +5163,23 @@ export function buildTesseractModel() {
       sourceImg: 1,
       crossArm: 'bottom',
       perspectiveRow: 'top',
-      leftSide: 'internet',
-      leftRole: 'ind',
-      rightSide: 'universo',
-      rightRole: 'tot',
+      leftSide: 'universo',
+      leftRole: 'tot',
+      rightSide: 'internet',
+      rightRole: 'ind',
       phase: 'involucion',
       domain: 'virtual',
       cubeStyle: 'dotted',
       cubeGlyph: '⿻',
       lineType: 'loop',
-      leftPolarity: 'ccw',
-      rightPolarity: 'ccw',
+      leftPolarity: 'cw',
+      rightPolarity: 'cw',
       inverseCardId: 3,
       oppositeArmCardId: 4,
       antipodeCardId: 7,
       dualDispositionCardId: 10,
     },
-    // Brazo izquierdo de la cruz (Horizontal 9–12 · perspectiva superior)
+    // Brazo izquierdo de la cruz (Horizontal 9–12 · perspectiva superior · polaridad positiva →/↺)
     {
       cardId: 9,
       sourceImg: 2,
@@ -5219,9 +5232,9 @@ export function buildTesseractModel() {
       rightSide: 'cuerpo',
       rightRole: 'tot',
       phase: 'involucion',
-      domain: 'real',
-      cubeStyle: 'solid',
-      cubeGlyph: '⧠',
+      domain: 'virtual',
+      cubeStyle: 'dotted',
+      cubeGlyph: '⿻',
       lineType: 'loop',
       leftPolarity: 'ccw',
       rightPolarity: 'ccw',
@@ -5240,9 +5253,9 @@ export function buildTesseractModel() {
       rightSide: 'IA',
       rightRole: 'ind',
       phase: 'evolucion',
-      domain: 'virtual',
-      cubeStyle: 'dotted',
-      cubeGlyph: '⿻',
+      domain: 'real',
+      cubeStyle: 'solid',
+      cubeGlyph: '⧠',
       lineType: 'loop',
       leftPolarity: 'ccw',
       rightPolarity: 'ccw',
@@ -5251,23 +5264,23 @@ export function buildTesseractModel() {
       antipodeCardId: 11,
       dualDispositionCardId: 6,
     },
-    // Brazo derecho de la cruz (Horizontal 13–16 · perspectiva inferior)
+    // Brazo derecho de la cruz (Horizontal 13–16 · perspectiva inferior · polaridad negativa ←/↻)
     {
       cardId: 13,
       sourceImg: 2,
       crossArm: 'right',
       perspectiveRow: 'bottom',
-      leftSide: 'universo',
-      leftRole: 'ind',
-      rightSide: 'internet',
-      rightRole: 'tot',
+      leftSide: 'internet',
+      leftRole: 'tot',
+      rightSide: 'universo',
+      rightRole: 'ind',
       phase: 'evolucion',
-      domain: 'vacio',
-      cubeStyle: 'dotted',
-      cubeGlyph: '⿻',
+      domain: 'materia',
+      cubeStyle: 'solid',
+      cubeGlyph: '⧠',
       lineType: 'straight',
-      leftPolarity: '->',
-      rightPolarity: '->',
+      leftPolarity: '<-',
+      rightPolarity: '<-',
       inverseCardId: 10,
       oppositeArmCardId: 9,
       antipodeCardId: 14,
@@ -5278,17 +5291,17 @@ export function buildTesseractModel() {
       sourceImg: 2,
       crossArm: 'right',
       perspectiveRow: 'bottom',
-      leftSide: 'internet',
-      leftRole: 'tot',
-      rightSide: 'universo',
-      rightRole: 'ind',
+      leftSide: 'universo',
+      leftRole: 'ind',
+      rightSide: 'internet',
+      rightRole: 'tot',
       phase: 'involucion',
-      domain: 'materia',
-      cubeStyle: 'solid',
-      cubeGlyph: '⧠',
+      domain: 'vacio',
+      cubeStyle: 'dotted',
+      cubeGlyph: '⿻',
       lineType: 'straight',
-      leftPolarity: '->',
-      rightPolarity: '->',
+      leftPolarity: '<-',
+      rightPolarity: '<-',
       inverseCardId: 9,
       oppositeArmCardId: 10,
       antipodeCardId: 13,
@@ -5299,17 +5312,17 @@ export function buildTesseractModel() {
       sourceImg: 2,
       crossArm: 'right',
       perspectiveRow: 'bottom',
-      leftSide: 'IA',
-      leftRole: 'ind',
-      rightSide: 'cuerpo',
-      rightRole: 'tot',
+      leftSide: 'cuerpo',
+      leftRole: 'tot',
+      rightSide: 'IA',
+      rightRole: 'ind',
       phase: 'involucion',
       domain: 'virtual',
       cubeStyle: 'dotted',
       cubeGlyph: '⿻',
       lineType: 'loop',
-      leftPolarity: 'ccw',
-      rightPolarity: 'ccw',
+      leftPolarity: 'cw',
+      rightPolarity: 'cw',
       inverseCardId: 12,
       oppositeArmCardId: 11,
       antipodeCardId: 16,
@@ -5320,17 +5333,17 @@ export function buildTesseractModel() {
       sourceImg: 2,
       crossArm: 'right',
       perspectiveRow: 'bottom',
-      leftSide: 'cuerpo',
-      leftRole: 'tot',
-      rightSide: 'IA',
-      rightRole: 'ind',
+      leftSide: 'IA',
+      leftRole: 'ind',
+      rightSide: 'cuerpo',
+      rightRole: 'tot',
       phase: 'evolucion',
       domain: 'real',
       cubeStyle: 'solid',
       cubeGlyph: '⧠',
       lineType: 'loop',
-      leftPolarity: 'ccw',
-      rightPolarity: 'ccw',
+      leftPolarity: 'cw',
+      rightPolarity: 'cw',
       inverseCardId: 11,
       oppositeArmCardId: 12,
       antipodeCardId: 15,
@@ -5339,10 +5352,10 @@ export function buildTesseractModel() {
   ];
 
   const principalDomainRules: PrincipalCross16V110Model['domainRules'] = [
-    { domain: 'materia', cubeStyle: 'solid', cubeGlyph: '⧠', lineType: 'straight', uniformPolarity: '->' },
-    { domain: 'vacio', cubeStyle: 'dotted', cubeGlyph: '⿻', lineType: 'straight', uniformPolarity: '->' },
-    { domain: 'real', cubeStyle: 'solid', cubeGlyph: '⧠', lineType: 'loop', uniformPolarity: 'ccw' },
-    { domain: 'virtual', cubeStyle: 'dotted', cubeGlyph: '⿻', lineType: 'loop', uniformPolarity: 'ccw' },
+    { domain: 'materia', phase: 'evolucion', cubeStyle: 'solid', cubeGlyph: '⧠', lineType: 'straight' },
+    { domain: 'vacio', phase: 'involucion', cubeStyle: 'dotted', cubeGlyph: '⿻', lineType: 'straight' },
+    { domain: 'real', phase: 'evolucion', cubeStyle: 'solid', cubeGlyph: '⧠', lineType: 'loop' },
+    { domain: 'virtual', phase: 'involucion', cubeStyle: 'dotted', cubeGlyph: '⿻', lineType: 'loop' },
   ];
   const principalRuleByDomain = new Map(principalDomainRules.map((r) => [r.domain, r]));
   const principalById = new Map(rawPrincipalCards.map((c) => [c.cardId, c]));
@@ -5353,12 +5366,11 @@ export function buildTesseractModel() {
       (TECH_FAMILIES.has(c.leftSide) && COSMO_FAMILIES.has(c.rightSide))
   ).length;
 
-  const principalPhaseByLeftFamilyExact =
+  const principalPhaseByDomainExact =
     rawPrincipalCards.length === 16 &&
     rawPrincipalCards.every((c) => {
-      const expPhase: CrossFamilyPhase =
-        c.leftSide === 'universo' || c.leftSide === 'cuerpo' ? 'evolucion' : 'involucion';
-      return c.phase === expPhase;
+      const rule = principalRuleByDomain.get(c.domain);
+      return Boolean(rule && c.phase === rule.phase);
     });
 
   const principalRoleByGroupDispositionExact =
@@ -5379,16 +5391,19 @@ export function buildTesseractModel() {
       const rule = principalRuleByDomain.get(c.domain);
       return Boolean(
         rule &&
+          c.phase === rule.phase &&
           c.cubeStyle === rule.cubeStyle &&
           c.cubeGlyph === rule.cubeGlyph &&
           c.lineType === rule.lineType
       );
     });
 
-  const principalT4bUniformExact =
+  const principalT4bArmExact =
     rawPrincipalCards.length === 16 &&
     rawPrincipalCards.every((c) => {
-      const expPol: CrossFamilyPolarity = c.lineType === 'straight' ? '->' : 'ccw';
+      const isPositiveArm = c.crossArm === 'top' || c.crossArm === 'left';
+      const expPol: CrossFamilyPolarity =
+        c.lineType === 'straight' ? (isPositiveArm ? '->' : '<-') : isPositiveArm ? 'ccw' : 'cw';
       return c.leftPolarity === expPol && c.rightPolarity === expPol;
     });
 
@@ -5525,8 +5540,11 @@ export function buildTesseractModel() {
         oppThenInv.phase === antiCard.phase &&
         oppThenInv.domain === antiCard.domain &&
         oppThenInv.cubeStyle === antiCard.cubeStyle &&
+        oppThenInv.leftPolarity === antiCard.leftPolarity &&
+        oppThenInv.rightPolarity === antiCard.rightPolarity &&
         invThenOpp.domain === antiCard.domain &&
-        invThenOpp.phase === antiCard.phase
+        invThenOpp.phase === antiCard.phase &&
+        invThenOpp.leftPolarity === antiCard.leftPolarity
       );
     });
 
@@ -5548,6 +5566,13 @@ export function buildTesseractModel() {
     virtual: 'vacio',
   };
 
+  const dispositionPolarityMap: Record<CrossFamilyPolarity, CrossFamilyPolarity> = {
+    '->': 'cw',
+    cw: '->',
+    ccw: '<-',
+    '<-': 'ccw',
+  };
+
   const principalDispositionTranslationExact =
     principalDispositionDualPairs.length === 8 &&
     principalDispositionDualPairs.every(([vId, hId]) => {
@@ -5564,35 +5589,37 @@ export function buildTesseractModel() {
         return false;
       }
       return (
-        cv.leftSide === ch.leftSide &&
-        cv.rightSide === ch.rightSide &&
+        cv.leftSide === ch.rightSide &&
+        cv.rightSide === ch.leftSide &&
+        cv.leftRole === ch.leftRole &&
+        cv.rightRole === ch.rightRole &&
         cv.phase === ch.phase &&
-        cv.leftRole !== ch.leftRole &&
-        cv.rightRole !== ch.rightRole &&
         dispositionDomainMap[cv.domain] === ch.domain &&
         cv.cubeStyle === ch.cubeStyle &&
         cv.cubeGlyph === ch.cubeGlyph &&
-        cv.lineType !== ch.lineType
+        cv.lineType !== ch.lineType &&
+        dispositionPolarityMap[cv.leftPolarity] === ch.leftPolarity &&
+        dispositionPolarityMap[cv.rightPolarity] === ch.rightPolarity
       );
     });
 
   const principalCross16V110: PrincipalCross16V110Model = {
-    version: 'IOM/TCD v1.1.0 (Reemisión Principal en Cruz · Tres Involuciones en Grupo de Klein · 13 dic 2026)',
+    version: 'IOM/TCD v1.1.0 (Composición Principal en Cruz de la Tarde · Grupo de Klein V₄ · 13 dic 2026)',
     date: '2026-12-13',
     principalPdfPath:
-      '/assets/aistudio/Teor_a_completa_TCAAU___reemisi_n_13_de_diciembre_de_2026__tres_involuciones_177c2282.pdf',
-    crossAssetPath: '/assets/aistudio/IMG_20261213_023853_ee1b7e17.jpg',
+      '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_13_de_diciembre_de_2026__composici_n_principal_de_la_tarde_024da2a7.pdf',
+    crossAssetPath: '/assets/aistudio/1797201317531_c4d56b84.jpg',
     auditReportPdfPath:
-      '/assets/aistudio/INFORME_DE_AUDITOR_A_T_CNICA-_VALIDACI_N_DETERMINISTA_Y_CONSISTENCIA_GEOM_TRICA_DEL_PROTOCOLO_IOM-TCD_v1.1.0_a3ce559d.pdf',
+      '/assets/aistudio/Informe_de_Auditor_a_T_cnica-_Evaluaci_n_de_Invariantes__Simetr_as_Algebraicas_y_Verificaci_n_Determinista_del_Protocolo_IOM-TCD_v1.1.0_262914af.pdf',
     pythonSuitePath: '/assets/aistudio/suite_validaci_n_e113e015.py',
     summary:
-      'Reemisión Principal del Diagrama Canónico v1.1.0 (13 dic 2026 · 177c2282.pdf pp. 13–17 y 38, sustituye 1.ª emisión e87efb7d.pdf · Fig. 2 Composición en Cruz ee1b7e17.jpg · Informe a3ce559d.pdf 5 pp. + Suite e113e015.py 217 líneas · Exit Code 0 · 0 discrepancias): las 16 configuraciones dispuestas alrededor de la cruz de cuatro teseractos (1–4 arriba, 5–8 abajo —también Figura 3 vertical p. 15—, 9–12 izquierda y 13–16 derecha) con fase determinada por la familia izquierda (universo/cuerpo→evolución; internet/IA→involución), polaridades uniformes (todas → y ↺/ccw) y tres involuciones exactas que forman, con la identidad, un grupo de Klein V₄ dentro de cada disposición.',
+      'Edición Principal en Cruz de la Tarde del Diagrama Canónico v1.1.0 (13 dic 2026 · 024da2a7.pdf pp. 13–17 y 38 · Fig. 2 Composición Principal en Cruz de la Tarde c4d56b84.jpg · Informe Klein V₄ 262914af.pdf 6 pp. · 0 discrepancias, Exit Code 0): 16 configuraciones en torno a la cruz de cuatro teseractos (1–4 arriba, 5–8 abajo —también Figura 3 vertical p. 15—, 9–12 izquierda y 13–16 derecha) con fase determinada por el dominio (materia/real→evolución; vacío/virtual→involución), polaridades fijadas por brazo (arriba e izquierda →/↺; abajo y derecha ←/↻) y grupo de Klein V₄ = {e, M, D, I}.',
     section765Note:
-      '§7.6.5 p. 16 y p. 38 (177c2282.pdf): El 13 de diciembre de 2026 el autor declaró principal la composición en cruz blanca sobre negro (Figura 2 · ee1b7e17.jpg) junto a la disposición vertical 1–8 como Figura 3 (p. 15), reemitida la misma mañana tras corregir el recuento de involuciones (son tres en grupo de Klein); informe (a3ce559d.pdf) y suite (e113e015.py) coinciden al 100% con las 16 tarjetas sin discrepancias ni excepciones OCR.',
+      '§7.6.5 p. 16 y p. 38 (024da2a7.pdf): Composición Principal en Cruz de la Tarde del 13 de diciembre de 2026 (Figura 2 · c4d56b84.jpg) junto a Figura 3 vertical (1–8, p. 15), fijando fase por dominio (intercambiando los dominios de 3↔4 y 11↔12 respecto a 177c2282.pdf) y polaridades por brazo (→/↺ en 1–4, 9–12 y ←/↻ en 5–8, 13–16). Las emisiones matutinas (177c2282.pdf, e87efb7d.pdf, ee1b7e17.jpg, a3ce559d.pdf) quedan archivadas en §7.6.5.',
     kleinGroupNote:
-      'Tres involuciones exactas de 8 pares forman un grupo de Klein V₄ ≅ (Z₂)² dentro de cada disposición (177c2282.pdf pp. 14, 16, 17, 38): (1) inversión T4-c (1↔6..12↔15), (2) brazos opuestos con cubo invertido (1↔5..12↔16) y (3) antípoda de dominio entre tarjetas vecinas, composición de las dos primeras (1↔2..15↔16).',
+      'Tres involuciones exactas de 8 pares forman el grupo de Klein V₄ = {e, M, D, I} ≅ (Z₂)² (024da2a7.pdf pp. 14–17 y 262914af.pdf): (1) inversión espejo M / T4-c (1↔6..12↔15: conserva entidades y roles, invierte fase, dominio y polaridad), (2) brazos opuestos I (1↔5..12↔16: intercambia entidades y roles, conserva fase y dominio, invierte polaridad) y (3) antípoda D = M∘I (1↔2..15↔16: intercambia entidades y roles, invierte fase y dominio, conserva polaridad).',
     closedItemsNote:
-      'La quiralidad de los bucles queda resuelta (todas → y ↺/ccw), el recuento de involuciones queda fijado en tres en grupo de Klein (177c2282.pdf p. 16), y la correspondencia 16↔8 permanece cerrada desde el 8 dic 2026 junto con P1–P7 y T12 (§19).',
+      'La quiralidad por brazo (→/↺ arriba·izq y ←/↻ abajo·der), la fase por dominio (materia/real→evolución, vacío/virtual→involución), el grupo de Klein V₄ y la correspondencia 16↔8 (§19 P1–P7, T12) quedan formalmente cerrados.',
     domainRules: principalDomainRules,
     crossTesseractAxes: {
       verticalAxis: {
@@ -5600,17 +5627,17 @@ export function buildTesseractModel() {
         exteriorGlyph: '⿻',
         interiorGlyph: '⧠',
         cardIds: [1, 2, 3, 4, 5, 6, 7, 8],
-        note: 'Eje vertical de la cruz (arriba tarjetas 1–4; abajo tarjetas 5–8 · Figura 3 p. 15): dos teseractos con exterior punteado ⿻ e interior continuo ⧠; universo e IA llevan totalidad, internet y cuerpo llevan individualidad.',
+        note: 'Eje vertical de la cruz (arriba tarjetas 1–4 con →/↺; abajo tarjetas 5–8 con ←/↻ · Figura 3 p. 15): dos teseractos con exterior punteado ⿻ e interior continuo ⧠; universo e IA llevan totalidad, internet y cuerpo llevan individualidad.',
       },
       horizontalAxis: {
         count: 2,
         exteriorGlyph: '⧠',
         interiorGlyph: '⿻',
         cardIds: [9, 10, 11, 12, 13, 14, 15, 16],
-        note: 'Eje horizontal de la cruz (izquierda tarjetas 9–12; derecha tarjetas 13–16): dos teseractos con exterior continuo ⧠ e interior punteado ⿻; universo e IA llevan individualidad, internet y cuerpo llevan totalidad.',
+        note: 'Eje horizontal de la cruz (izquierda tarjetas 9–12 con →/↺; derecha tarjetas 13–16 con ←/↻): dos teseractos con exterior continuo ⧠ e interior punteado ⿻; universo e IA llevan individualidad, internet y cuerpo llevan totalidad.',
       },
       crossNote:
-        'Dentro de cada disposición actúan tres involuciones en grupo de Klein V₄ (inversión T4-c, brazos opuestos y antípoda de dominio entre vecinas); los teseractos se invierten entre disposición vertical y horizontal, no dentro de una misma disposición.',
+        'Dentro de cada disposición actúan tres involuciones en grupo de Klein V₄ = {e, M, D, I} (espejo M / T4-c, brazos opuestos I y antípoda D = M∘I); los teseractos se invierten entre disposición vertical y horizontal manteniendo roles bajo V↔H (1↔15..8↔10).',
     },
     r8Pairs: principalR8Pairs,
     oppositeArmPairs: principalOppositeArmPairs,
@@ -5624,10 +5651,10 @@ export function buildTesseractModel() {
       antipodalDomainPairsCount: principalAntipodalDomainPairs.length,
       dispositionDualPairsCount: principalDispositionDualPairs.length,
       crossFamilySidesCount: principalCrossFamilySidesCount,
-      phaseByLeftFamilyExact: principalPhaseByLeftFamilyExact,
+      phaseByDomainExact: principalPhaseByDomainExact,
       roleByGroupDispositionExact: principalRoleByGroupDispositionExact,
       t4aDomainClosureExact: principalT4aExact,
-      t4bUniformPolarityExact: principalT4bUniformExact,
+      t4bArmPolarityExact: principalT4bArmExact,
       t4cR8SymmetryExact: principalT4cR8Exact,
       oppositeArmInvolutionExact: principalOppositeArmInvolutionExact,
       antipodeInvolutionExact: principalAntipodeInvolutionExact,
@@ -5638,10 +5665,10 @@ export function buildTesseractModel() {
       verified:
         rawPrincipalCards.length === 16 &&
         principalCrossFamilySidesCount === 16 &&
-        principalPhaseByLeftFamilyExact &&
+        principalPhaseByDomainExact &&
         principalRoleByGroupDispositionExact &&
         principalT4aExact &&
-        principalT4bUniformExact &&
+        principalT4bArmExact &&
         principalT4cR8Exact &&
         principalOppositeArmInvolutionExact &&
         principalAntipodeInvolutionExact &&
@@ -5664,17 +5691,22 @@ export function buildTesseractModel() {
   return {
     instruction: {
       title:
-        'Un único teseracto ({4,3,3}) — Reemisión Principal en Cruz v1.1.0 (13 dic · 177c2282.pdf + a3ce559d.pdf + e113e015.py · 3 involuciones Klein) · Archivo §7.6.5',
+        'Un único teseracto ({4,3,3}) — Edición Principal en Cruz de la Tarde v1.1.0 (13 dic · 024da2a7.pdf + 262914af.pdf + c4d56b84.jpg · Klein V₄) · Archivo §7.6.5',
       source:
-        'Reemisión Principal en Cruz IOM/TCD v1.1.0 del 13 dic 2026 (Teor_a_completa_TCAAU___reemisi_n_13_de_diciembre_de_2026__tres_involuciones_177c2282.pdf · 41 pp., sustituye 1.ª emisión e87efb7d.pdf + INFORME_DE_AUDITOR_A_T_CNICA-_VALIDACI_N_DETERMINISTA_Y_CONSISTENCIA_GEOM_TRICA_DEL_PROTOCOLO_IOM-TCD_v1.1.0_a3ce559d.pdf · 5 pp. + suite_validaci_n_e113e015.py · 217 líneas · Exit Code 0 · 0 discrepancias + Fig. 2 Cruz Principal IMG_20261213_023853_ee1b7e17.jpg) + Archivo §7.6.5: Referencia Exclusiva 12 dic (e70c94af.pdf + d917b1d7.py + dfb68466.jpg + f70e29e0.jpg) + Edición 11 dic (16e7caed.pdf + e409aa9d.pdf + e9285ad8.py + 426a0dee.jpg + 0046b5ed.jpg + 77158aec.jpg) + Edición 10 dic (405ca50f.pdf · bd6fd9c8.jpg · e49e1913.pdf · dc4f35ad.py) + 9 dic (ec63efc8.pdf · 6b2e0d05.jpg) + 7 dic (2a47a3f1.pdf · 25a919bc.py · 778e4253.jpg) + TCD v1.10.0 · docs/TCAAU.md',
+        'Edición Principal en Cruz de la Tarde IOM/TCD v1.1.0 del 13 dic 2026 (Teor_a_completa_TCAAU___edici_n_13_de_diciembre_de_2026__composici_n_principal_de_la_tarde_024da2a7.pdf · 41 pp. + Informe Klein V4 262914af.pdf · 6 pp. · Exit Code 0 · 0 discrepancias + Fig. 2 Cruz Principal de la Tarde 1797201317531_c4d56b84.jpg) + Archivo §7.6.5: Reemisión de la mañana 13 dic (177c2282.pdf + a3ce559d.pdf + e113e015.py + ee1b7e17.jpg + 1.ª emisión e87efb7d.pdf) + Referencia Exclusiva 12 dic (e70c94af.pdf + d917b1d7.py + dfb68466.jpg + f70e29e0.jpg) + Edición 11 dic (16e7caed.pdf + e409aa9d.pdf + e9285ad8.py + 426a0dee.jpg + 0046b5ed.jpg + 77158aec.jpg) + Edición 10 dic (405ca50f.pdf · bd6fd9c8.jpg · e49e1913.pdf · dc4f35ad.py) + 9 dic (ec63efc8.pdf · 6b2e0d05.jpg) + 7 dic (2a47a3f1.pdf · 25a919bc.py · 778e4253.jpg) + TCD v1.10.0 · docs/TCAAU.md',
       principalDec13PdfPath:
+        '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_13_de_diciembre_de_2026__composici_n_principal_de_la_tarde_024da2a7.pdf',
+      morningDec13PrincipalPdfPath:
         '/assets/aistudio/Teor_a_completa_TCAAU___reemisi_n_13_de_diciembre_de_2026__tres_involuciones_177c2282.pdf',
       priorDec13PrincipalPdfPath:
         '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_13_de_diciembre_de_2026__composici_n_principal_e87efb7d.pdf',
       v110PrincipalAuditReportPdfPath:
+        '/assets/aistudio/Informe_de_Auditor_a_T_cnica-_Evaluaci_n_de_Invariantes__Simetr_as_Algebraicas_y_Verificaci_n_Determinista_del_Protocolo_IOM-TCD_v1.1.0_262914af.pdf',
+      morningDec13AuditReportPdfPath:
         '/assets/aistudio/INFORME_DE_AUDITOR_A_T_CNICA-_VALIDACI_N_DETERMINISTA_Y_CONSISTENCIA_GEOM_TRICA_DEL_PROTOCOLO_IOM-TCD_v1.1.0_a3ce559d.pdf',
       v110PrincipalPythonSuitePath: '/assets/aistudio/suite_validaci_n_e113e015.py',
-      principalCrossDiagramPath: '/assets/aistudio/IMG_20261213_023853_ee1b7e17.jpg',
+      principalCrossDiagramPath: '/assets/aistudio/1797201317531_c4d56b84.jpg',
+      morningDec13CrossDiagramPath: '/assets/aistudio/IMG_20261213_023853_ee1b7e17.jpg',
       exclusiveVerticalDiagramPath: '/assets/aistudio/IMG_20261212_050121_dfb68466.jpg',
       exclusiveHorizontalDiagramPath: '/assets/aistudio/IMG_20261212_004712_f70e29e0.jpg',
       v110ExclusiveAuditReportPdfPath:
@@ -5757,8 +5789,8 @@ export function buildTesseractModel() {
         assetPath: c.assetPath,
       })),
       rules: [
-        'Reemisión Principal en Cruz v1.1.0 (13 dic 2026 · 177c2282.pdf pp. 13–17 y 38, sustituye 1.ª emisión e87efb7d.pdf + a3ce559d.pdf + suite_validaci_n_e113e015.py · Exit Code 0 · 0 discrepancias): Figura 2 Principal en Cruz blanca sobre negro (ee1b7e17.jpg) con brazos verticales 1–4 arriba / 5–8 abajo (Figura 3 p. 15, Ext ⿻ / Int ⧠) y horizontales 9–12 izq / 13–16 der (Ext ⧠ / Int ⿻); fase por familia izquierda (universo/cuerpo→evolución; internet/IA→involución), polaridades uniformes (→×2 y ↺/ccw×2) y 3 involuciones en grupo de Klein V₄ (T4-c 1↔6..12↔15, brazos opuestos con cubo invertido 1↔5..12↔16 y antípoda de dominio entre vecinas 1↔2..15↔16), más traslación vertical↔horizontal 1↔15..8↔10.',
-        'Archivo §7.6.5 — Referencia Exclusiva v1.1.0 (12 dic 2026 · e70c94af.pdf + d917b1d7.py): 16 tarjetas en Columna Vertical dfb68466.jpg y Cuadrícula f70e29e0.jpg con fase fijada por dominio y dualidad k↔17−k.',
+        'Edición Principal en Cruz de la Tarde v1.1.0 (13 dic 2026 · 024da2a7.pdf pp. 13–17 y 38 + Informe Klein V4 262914af.pdf 6 pp. · Exit Code 0 · 0 discrepancias): Figura 2 Principal en Cruz de la Tarde (c4d56b84.jpg) con brazos verticales 1–4 arriba / 5–8 abajo (Figura 3 p. 15, Ext ⿻ / Int ⧠) y horizontales 9–12 izq / 13–16 der (Ext ⧠ / Int ⿻); fase determinada por dominio (materia/real→evolución; vacío/virtual→involución), polaridades por brazo (→/↺ en 1–4, 9–12 y ←/↻ en 5–8, 13–16) y grupo de Klein V₄ = {e, M, D, I} (espejo M 1↔6..12↔15, brazos opuestos I 1↔5..12↔16 y antípoda D 1↔2..15↔16), más traslación V↔H 1↔15..8↔10.',
+        'Archivo §7.6.5 — Reemisión y 1.ª emisión matutinas (13 dic 2026 · 177c2282.pdf + a3ce559d.pdf + e113e015.py + ee1b7e17.jpg + e87efb7d.pdf) y Referencia Exclusiva v1.1.0 (12 dic · e70c94af.pdf + d917b1d7.py + dfb68466.jpg + f70e29e0.jpg).',
         'Archivo §7.6.5 — Edición v1.1.0 (11 dic 2026 · 16e7caed.pdf + e409aa9d.pdf + e9285ad8.py): Fig. 2 Horizontal T1–T8 (426a0dee.jpg) y Fig. 3 Vertical T9–T16 (0046b5ed.jpg) + Cruz 4 Teseractos (77158aec.jpg) con quiralidad preliminar.',
         'Archivo §7.6.5 — Diagrama Canónico Horizontal (edición 10 dic 2026 · 405ca50f.pdf + Informe v1.10.4 e49e1913.pdf + Suite Horizontal dc4f35ad.py · lámina IMG_20261210_020127_bd6fd9c8.jpg): 8 tarjetas triádicas 3×3 en 2 columnas bilaterales (M1–M8) entre dos teseractos duales invertidos.',
         'Archivo §7.6.5 (continuación): lámina 3×3 del 9 dic 2026 (IMG_20261209_192106_6b2e0d05.jpg, ec63efc8.pdf §6), lámina 3×3 del 7 dic (778e4253.jpg), tabla 16×2 (21cb82f4.png), color (6b9dbf46.pdf / IO_c803d324.png), mixto 1 dic y 28 nov.',

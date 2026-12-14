@@ -106,6 +106,8 @@ export interface TcaauCoreDocument {
     canonical_pdf_workspace_path: string;
     principal_dec13_pdf_path?: string;
     principal_dec13_pdf_workspace_path?: string;
+    morning_dec13_principal_pdf_path?: string;
+    morning_dec13_principal_pdf_workspace_path?: string;
     prior_dec13_principal_pdf_path?: string;
     prior_dec13_principal_pdf_workspace_path?: string;
     updated_canonical_pdf_path?: string;
@@ -141,6 +143,8 @@ export interface TcaauCoreDocument {
     v1_1_0_exclusive_audit_report_workspace_path?: string;
     v1_1_0_principal_audit_report_pdf_path?: string;
     v1_1_0_principal_audit_report_workspace_path?: string;
+    morning_dec13_audit_report_pdf_path?: string;
+    morning_dec13_audit_report_workspace_path?: string;
     python_audit_suite_path?: string;
     python_audit_suite_workspace_path?: string;
     horizontal_python_suite_path?: string;
@@ -154,6 +158,7 @@ export interface TcaauCoreDocument {
     horizontal_test_note_image_path?: string;
     horizontal_ci_note_image_path?: string;
     principal_cross_diagram_path?: string;
+    morning_dec13_cross_diagram_path?: string;
     exclusive_vertical_diagram_path?: string;
     exclusive_horizontal_diagram_path?: string;
     cross_family_horizontal_diagram_path?: string;
@@ -280,10 +285,10 @@ export interface TcaauCoreDocument {
       closed_items_note: string;
       domain_rules: Array<{
         domain: 'materia' | 'real' | 'virtual' | 'vacio';
+        phase: 'evolucion' | 'involucion';
         cube_style: 'solid' | 'dotted';
         cube_glyph: '⧠' | '⿻';
         line_type: 'straight' | 'loop';
-        uniform_polarity: '->' | 'ccw';
       }>;
       cross_tesseract_axes: {
         vertical_axis: {
@@ -334,10 +339,10 @@ export interface TcaauCoreDocument {
         antipodal_domain_pairs_count: number;
         disposition_dual_pairs_count: number;
         cross_family_sides_count: number;
-        phase_by_left_family_exact: boolean;
+        phase_by_domain_exact: boolean;
         role_by_group_disposition_exact: boolean;
         t4_a_domain_closure_exact: boolean;
-        t4_b_uniform_polarity_exact: boolean;
+        t4_b_arm_polarity_exact: boolean;
         t4_c_r8_symmetry_exact: boolean;
         opposite_arm_involution_exact?: boolean;
         antipode_involution_exact: boolean;
@@ -1340,10 +1345,10 @@ export interface TcaauCoreVerification {
     antipodalDomainPairsCount: number;
     dispositionDualPairsCount: number;
     crossFamilySidesCount: number;
-    phaseByLeftFamilyExact: boolean;
+    phaseByDomainExact: boolean;
     roleByGroupDispositionExact: boolean;
     t4aDomainClosureExact: boolean;
-    t4bUniformPolarityExact: boolean;
+    t4bArmPolarityExact: boolean;
     t4cR8SymmetryExact: boolean;
     oppositeArmInvolutionExact: boolean;
     antipodeInvolutionExact: boolean;
@@ -1419,6 +1424,7 @@ export interface TcaauCoreVerification {
     fixedPointHashMatchesEngine: boolean;
     fixedPointC1MatchesEngine: boolean;
     principalDec13PdfExists: boolean;
+    morningDec13PrincipalPdfExists: boolean;
     priorDec13PrincipalPdfExists: boolean;
     updatedCanonicalPdfExists: boolean;
     priorDec10CanonicalPdfExists: boolean;
@@ -1432,6 +1438,7 @@ export interface TcaauCoreVerification {
     v110AuditReportPdfExists: boolean;
     v110ExclusiveAuditReportPdfExists: boolean;
     v110PrincipalAuditReportPdfExists: boolean;
+    morningDec13AuditReportPdfExists: boolean;
     pythonAuditSuiteExists: boolean;
     horizontalPythonSuiteExists: boolean;
     v110PythonSuiteExists: boolean;
@@ -1471,6 +1478,7 @@ export interface TcaauCoreVerification {
 
 export interface TcaauCoreFilePresence {
   principalDec13Pdf?: boolean;
+  morningDec13PrincipalPdf?: boolean;
   priorDec13PrincipalPdf?: boolean;
   updatedCanonicalPdf?: boolean;
   priorDec10CanonicalPdf?: boolean;
@@ -1490,6 +1498,7 @@ export interface TcaauCoreFilePresence {
   v110AuditReportPdf?: boolean;
   v110ExclusiveAuditReportPdf?: boolean;
   v110PrincipalAuditReportPdf?: boolean;
+  morningDec13AuditReportPdf?: boolean;
   pythonAuditSuite?: boolean;
   horizontalPythonSuite?: boolean;
   v110PythonSuite?: boolean;
@@ -1498,6 +1507,7 @@ export interface TcaauCoreFilePresence {
   horizontalTestNoteImage?: boolean;
   horizontalCiNoteImage?: boolean;
   principalCrossDiagram?: boolean;
+  morningDec13CrossDiagram?: boolean;
   exclusiveVerticalDiagram?: boolean;
   exclusiveHorizontalDiagram?: boolean;
   crossFamilyHorizontalDiagram?: boolean;
@@ -2069,10 +2079,10 @@ export function verifyTcaauCore(
     antipodalDomainPairsCount: livePrincipal.verification.antipodalDomainPairsCount,
     dispositionDualPairsCount: livePrincipal.verification.dispositionDualPairsCount,
     crossFamilySidesCount: livePrincipal.verification.crossFamilySidesCount,
-    phaseByLeftFamilyExact: livePrincipal.verification.phaseByLeftFamilyExact,
+    phaseByDomainExact: livePrincipal.verification.phaseByDomainExact,
     roleByGroupDispositionExact: livePrincipal.verification.roleByGroupDispositionExact,
     t4aDomainClosureExact: livePrincipal.verification.t4aDomainClosureExact,
-    t4bUniformPolarityExact: livePrincipal.verification.t4bUniformPolarityExact,
+    t4bArmPolarityExact: livePrincipal.verification.t4bArmPolarityExact,
     t4cR8SymmetryExact: livePrincipal.verification.t4cR8SymmetryExact,
     oppositeArmInvolutionExact: livePrincipal.verification.oppositeArmInvolutionExact,
     antipodeInvolutionExact: livePrincipal.verification.antipodeInvolutionExact,
@@ -2098,10 +2108,10 @@ export function verifyTcaauCore(
         principalInv.antipodal_domain_pairs_count === 8 &&
         principalInv.disposition_dual_pairs_count === 8 &&
         principalInv.cross_family_sides_count === 16 &&
-        principalInv.phase_by_left_family_exact &&
+        principalInv.phase_by_domain_exact &&
         principalInv.role_by_group_disposition_exact &&
         principalInv.t4_a_domain_closure_exact &&
-        principalInv.t4_b_uniform_polarity_exact &&
+        principalInv.t4_b_arm_polarity_exact &&
         principalInv.t4_c_r8_symmetry_exact &&
         principalInv.opposite_arm_involution_exact &&
         principalInv.antipode_involution_exact &&
@@ -2247,6 +2257,10 @@ export function verifyTcaauCore(
     ? (options.filePresence.v110PrincipalAuditReportPdf ?? Boolean(options.filePresence.canonicalPdf))
     : (!core.canonical_edition.v1_1_0_principal_audit_report_workspace_path ||
         nodeFileExists(core.canonical_edition.v1_1_0_principal_audit_report_workspace_path));
+  const morningDec13AuditReportPdfExists = options?.filePresence
+    ? (options.filePresence.morningDec13AuditReportPdf ?? Boolean(options.filePresence.canonicalPdf))
+    : (!core.canonical_edition.morning_dec13_audit_report_workspace_path ||
+        nodeFileExists(core.canonical_edition.morning_dec13_audit_report_workspace_path));
   const pythonAuditSuiteExists = options?.filePresence
     ? (options.filePresence.pythonAuditSuite ?? Boolean(options.filePresence.canonicalPdf))
     : (!core.canonical_edition.python_audit_suite_workspace_path ||
@@ -2292,6 +2306,10 @@ export function verifyTcaauCore(
     ? (options.filePresence.principalDec13Pdf ?? Boolean(options.filePresence.canonicalPdf))
     : (!core.canonical_edition.principal_dec13_pdf_workspace_path ||
         nodeFileExists(core.canonical_edition.principal_dec13_pdf_workspace_path));
+  const morningDec13PrincipalPdfExists = options?.filePresence
+    ? (options.filePresence.morningDec13PrincipalPdf ?? Boolean(options.filePresence.canonicalPdf))
+    : (!core.canonical_edition.morning_dec13_principal_pdf_workspace_path ||
+        nodeFileExists(core.canonical_edition.morning_dec13_principal_pdf_workspace_path));
   const priorDec13PrincipalPdfExists = options?.filePresence
     ? (options.filePresence.priorDec13PrincipalPdf ?? Boolean(options.filePresence.canonicalPdf))
     : (!core.canonical_edition.prior_dec13_principal_pdf_workspace_path ||
@@ -2320,6 +2338,7 @@ export function verifyTcaauCore(
   const canonicalPdfExists = options?.filePresence
     ? Boolean(options.filePresence.canonicalPdf) &&
       principalDec13PdfExists &&
+      morningDec13PrincipalPdfExists &&
       priorDec13PrincipalPdfExists &&
       updatedCanonicalPdfExists &&
       priorDec10CanonicalPdfExists &&
@@ -2338,6 +2357,7 @@ export function verifyTcaauCore(
       v110AuditReportPdfExists &&
       v110ExclusiveAuditReportPdfExists &&
       v110PrincipalAuditReportPdfExists &&
+      morningDec13AuditReportPdfExists &&
       pythonAuditSuiteExists &&
       horizontalPythonSuiteExists &&
       v110PythonSuiteExists &&
@@ -2347,6 +2367,7 @@ export function verifyTcaauCore(
       priorTcdAuditedSourceExists
     : nodeFileExists(core.canonical_edition.canonical_pdf_workspace_path) &&
       principalDec13PdfExists &&
+      morningDec13PrincipalPdfExists &&
       priorDec13PrincipalPdfExists &&
       updatedCanonicalPdfExists &&
       priorDec10CanonicalPdfExists &&
@@ -2365,6 +2386,7 @@ export function verifyTcaauCore(
       v110AuditReportPdfExists &&
       v110ExclusiveAuditReportPdfExists &&
       v110PrincipalAuditReportPdfExists &&
+      morningDec13AuditReportPdfExists &&
       pythonAuditSuiteExists &&
       horizontalPythonSuiteExists &&
       v110PythonSuiteExists &&
@@ -2442,6 +2464,12 @@ export function verifyTcaauCore(
         nodeFileExists(
           `public/${core.canonical_edition.principal_cross_diagram_path.replace(/^\/+/, '')}`
         ));
+  const morningDec13CrossDiagramExists = options?.filePresence
+    ? (options.filePresence.morningDec13CrossDiagram ?? Boolean(options.filePresence.canonicalDiagram))
+    : (!core.canonical_edition.morning_dec13_cross_diagram_path ||
+        nodeFileExists(
+          `public/${core.canonical_edition.morning_dec13_cross_diagram_path.replace(/^\/+/, '')}`
+        ));
   const exclusiveVerticalDiagramExists = options?.filePresence
     ? (options.filePresence.exclusiveVerticalDiagram ?? Boolean(options.filePresence.canonicalDiagram))
     : (!core.canonical_edition.exclusive_vertical_diagram_path ||
@@ -2457,6 +2485,7 @@ export function verifyTcaauCore(
   const canonicalDiagramExists = options?.filePresence
     ? Boolean(options.filePresence.canonicalDiagram) &&
       principalCrossDiagramExists &&
+      morningDec13CrossDiagramExists &&
       exclusiveVerticalDiagramExists &&
       exclusiveHorizontalDiagramExists &&
       matrixBlocksDiagramExists &&
@@ -2471,6 +2500,7 @@ export function verifyTcaauCore(
         `public/${core.canonical_edition.canonical_diagram_path.replace(/^\/+/, '')}`
       ) &&
       principalCrossDiagramExists &&
+      morningDec13CrossDiagramExists &&
       exclusiveVerticalDiagramExists &&
       exclusiveHorizontalDiagramExists &&
       matrixBlocksDiagramExists &&
@@ -2741,7 +2771,7 @@ export function verifyTcaauCore(
   const v110PrincipalReport = erb?.v1_1_0_principal_audit_report;
   const v110PrincipalAuditReportVerified = Boolean(
     v110PrincipalReport &&
-      v110PrincipalReport.pages === 5 &&
+      v110PrincipalReport.pages === 6 &&
       v110PrincipalReport.cutoff_date === '2026-12-13' &&
       v110PrincipalReport.discrepancies_count === 0 &&
       v110PrincipalReport.exit_code === 0 &&
@@ -2771,6 +2801,7 @@ export function verifyTcaauCore(
     fixedPointHashMatchesEngine,
     fixedPointC1MatchesEngine,
     principalDec13PdfExists,
+    morningDec13PrincipalPdfExists,
     priorDec13PrincipalPdfExists,
     updatedCanonicalPdfExists,
     priorDec10CanonicalPdfExists,
@@ -2784,6 +2815,7 @@ export function verifyTcaauCore(
     v110AuditReportPdfExists,
     v110ExclusiveAuditReportPdfExists,
     v110PrincipalAuditReportPdfExists,
+    morningDec13AuditReportPdfExists,
     pythonAuditSuiteExists,
     horizontalPythonSuiteExists,
     v110PythonSuiteExists,
@@ -2806,7 +2838,7 @@ export function verifyTcaauCore(
     pythonAuditSuiteC1MatchesLiveEngine,
     verified: Boolean(
       erb &&
-        erb.source_documents?.length >= 38 &&
+        erb.source_documents?.length >= 41 &&
         firewallPresent &&
         circuitTotalSteps === 20 &&
         trajectoriesCount === 4 &&
@@ -2819,6 +2851,7 @@ export function verifyTcaauCore(
         fixedPointHashMatchesEngine &&
         fixedPointC1MatchesEngine &&
         principalDec13PdfExists &&
+        morningDec13PrincipalPdfExists &&
         priorDec13PrincipalPdfExists &&
         updatedCanonicalPdfExists &&
         priorDec10CanonicalPdfExists &&
@@ -2832,6 +2865,7 @@ export function verifyTcaauCore(
         v110AuditReportPdfExists &&
         v110ExclusiveAuditReportPdfExists &&
         v110PrincipalAuditReportPdfExists &&
+        morningDec13AuditReportPdfExists &&
         pythonAuditSuiteExists &&
         horizontalPythonSuiteExists &&
         v110PythonSuiteExists &&

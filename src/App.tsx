@@ -322,10 +322,13 @@ interface TesseractResponse {
     monochromeAssetPath?: string;
     pdfPath?: string;
     principalDec13PdfPath?: string;
+    morningDec13PrincipalPdfPath?: string;
     priorDec13PrincipalPdfPath?: string;
     v110PrincipalAuditReportPdfPath?: string;
+    morningDec13AuditReportPdfPath?: string;
     v110PrincipalPythonSuitePath?: string;
     principalCrossDiagramPath?: string;
+    morningDec13CrossDiagramPath?: string;
     updatedCanonicalPdfPath?: string;
     priorDec10CanonicalPdfPath?: string;
     priorUnpublishedDec9PdfPath?: string;
@@ -811,28 +814,28 @@ export default function App() {
                 <a
                   href={
                     tesseractData?.instruction.principalDec13PdfPath ??
-                    '/assets/aistudio/Teor_a_completa_TCAAU___reemisi_n_13_de_diciembre_de_2026__tres_involuciones_177c2282.pdf'
+                    '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_13_de_diciembre_de_2026__composici_n_principal_de_la_tarde_024da2a7.pdf'
                   }
                   target="_blank"
                   rel="noreferrer"
-                  title="Teoría completa TCAAU — Reemisión 13 de diciembre de 2026, tres involuciones en grupo de Klein (177c2282.pdf · 41 pp. · sustituye e87efb7d.pdf · Fig. 2 Composición en Cruz · Fig. 3 Vertical 1–8)"
+                  title="Teoría completa TCAAU — Edición 13 de diciembre de 2026, composición principal de la tarde (024da2a7.pdf · 41 pp. · archiva 177c2282.pdf y e87efb7d.pdf en §7.6.5 · Fig. 2 Composición Principal en Cruz c4d56b84.jpg · Fig. 3 Vertical 1–8 p. 15)"
                   className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-mono rounded bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-100 border border-emerald-400/60 font-semibold transition"
                 >
                   <FileText className="w-3 h-3" />
-                  Reemisión Cruz · 3 Involuciones (13 dic · PDF)
+                  Edición Cruz Tarde · Klein V₄ (13 dic · PDF)
                 </a>
                 <a
                   href={
                     tesseractData?.instruction.v110PrincipalAuditReportPdfPath ??
-                    '/assets/aistudio/INFORME_DE_AUDITOR_A_T_CNICA-_VALIDACI_N_DETERMINISTA_Y_CONSISTENCIA_GEOM_TRICA_DEL_PROTOCOLO_IOM-TCD_v1.1.0_a3ce559d.pdf'
+                    '/assets/aistudio/Informe_de_Auditor_a_T_cnica-_Evaluaci_n_de_Invariantes__Simetr_as_Algebraicas_y_Verificaci_n_Determinista_del_Protocolo_IOM-TCD_v1.1.0_262914af.pdf'
                   }
                   target="_blank"
                   rel="noreferrer"
-                  title="Informe de Auditoría Técnica: Validación Determinista y Consistencia Geométrica del Protocolo IOM-TCD v1.1.0 (13 dic 2026 · a3ce559d.pdf · 5 pp. · Exit Code 0 · 0 discrepancias)"
+                  title="Informe de Auditoría Técnica: Evaluación de Invariantes, Simetrías Algebraicas (Grupo de Klein V₄) y Verificación Determinista del Protocolo IOM-TCD v1.1.0 (13 dic 2026 · 262914af.pdf · 6 pp. · Exit Code 0 · 0 discrepancias)"
                   className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-mono rounded bg-amber-500/20 hover:bg-amber-500/30 text-amber-100 border border-amber-400/55 font-semibold transition"
                 >
                   <FileText className="w-3 h-3" />
-                  Auditoría Principal (13 dic · 5 pp.)
+                  Auditoría Klein V₄ (13 dic · 6 pp.)
                 </a>
                 <a
                   href={
@@ -850,14 +853,14 @@ export default function App() {
                 <a
                   href={
                     tesseractData?.instruction.principalCrossDiagramPath ??
-                    '/assets/aistudio/IMG_20261213_023853_ee1b7e17.jpg'
+                    '/assets/aistudio/1797201317531_c4d56b84.jpg'
                   }
                   target="_blank"
                   rel="noreferrer"
-                  title="Figura 2 · Composición Principal en Cruz blanca sobre negro (13 dic 2026 · ee1b7e17.jpg · 16 tarjetas alrededor de 4 teseractos)"
+                  title="Figura 2 · Composición Principal en Cruz de la Tarde blanca sobre negro (13 dic 2026 · c4d56b84.jpg · 16 tarjetas alrededor de 4 teseractos)"
                   className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-mono rounded bg-teal-500/15 hover:bg-teal-500/25 text-teal-200 border border-teal-400/45 transition"
                 >
-                  Fig. 2 Cruz Principal
+                  Fig. 2 Cruz Tarde
                 </a>
                 <a
                   href={
@@ -1546,7 +1549,7 @@ export default function App() {
                     1 teseracto · {tesseractData.geometry.cubicCells} proyecciones (2 × 4)
                   </span>
                   <span className="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-                    v1.1.0: 16 exclusivas (12 dic) · Cruz + T1–T16 (11 dic) · Fig. 2 Horiz. (10 dic) · §7.6.5 · {allColorings.length} cromáticas ·{' '}
+                    v1.1.0: 16 cruz tarde (13 dic) · 16 exclusivas (12 dic) · Cruz + T1–T16 (11 dic) · Fig. 2 Horiz. (10 dic) · §7.6.5 · {allColorings.length} cromáticas ·{' '}
                     {tesseractData.verification.totalRelations} transiciones
                   </span>
                 </div>
@@ -1556,6 +1559,14 @@ export default function App() {
                 <span className="text-slate-500 mr-1">
                   Láminas fuente (
                   {[
+                    tesseractData.instruction.principalDec13PdfPath,
+                    tesseractData.instruction.v110PrincipalAuditReportPdfPath,
+                    tesseractData.instruction.v110PrincipalPythonSuitePath,
+                    tesseractData.instruction.principalCrossDiagramPath,
+                    tesseractData.instruction.morningDec13PrincipalPdfPath,
+                    tesseractData.instruction.morningDec13AuditReportPdfPath,
+                    tesseractData.instruction.morningDec13CrossDiagramPath,
+                    tesseractData.instruction.priorDec13PrincipalPdfPath,
                     tesseractData.instruction.v110ExclusiveAuditReportPdfPath,
                     tesseractData.instruction.v110ExclusivePythonSuitePath,
                     tesseractData.instruction.exclusiveVerticalDiagramPath,
@@ -1616,10 +1627,10 @@ export default function App() {
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-1 px-2 py-0.5 rounded border bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-100 border-emerald-400/65 font-semibold transition"
-                    title="Teoría completa TCAAU — Reemisión 13 de diciembre de 2026, tres involuciones en grupo de Klein (177c2282.pdf · 41 pp.)"
+                    title="Teoría completa TCAAU — Edición 13 de diciembre de 2026, composición principal de la tarde (024da2a7.pdf · 41 pp.)"
                   >
                     <FileText className="w-3 h-3" />
-                    Reemisión Principal TCAAU · V₄ (PDF · 13 dic)
+                    Edición Principal Tarde · V₄ (PDF · 13 dic)
                   </a>
                 )}
                 {tesseractData.instruction.v110PrincipalAuditReportPdfPath && (
@@ -1628,10 +1639,10 @@ export default function App() {
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-1 px-2 py-0.5 rounded border bg-amber-500/20 hover:bg-amber-500/30 text-amber-100 border-amber-400/60 font-semibold transition"
-                    title="Informe de Auditoría Técnica: Validación Determinista y Consistencia Geométrica del Protocolo IOM-TCD v1.1.0 (13 dic 2026 · a3ce559d.pdf · 5 pp. · Exit Code 0 · 0 discrepancias)"
+                    title="Informe de Auditoría Técnica: Evaluación de Invariantes, Simetrías Algebraicas (Klein V₄) y Verificación Determinista del Protocolo IOM-TCD v1.1.0 (13 dic 2026 · 262914af.pdf · 6 pp. · Exit Code 0 · 0 discrepancias)"
                   >
                     <FileText className="w-3 h-3" />
-                    Auditoría Principal v1.1.0 (PDF · 13 dic)
+                    Auditoría Klein V₄ v1.1.0 (PDF · 6 pp.)
                   </a>
                 )}
                 {tesseractData.instruction.v110PrincipalPythonSuitePath && (
@@ -1652,9 +1663,42 @@ export default function App() {
                     target="_blank"
                     rel="noreferrer"
                     className="px-2 py-0.5 rounded border bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-100 border-emerald-400/60 font-semibold transition"
-                    title="Figura 2 · Composición Principal en Cruz blanca sobre negro (13 dic 2026 · ee1b7e17.jpg · 16 tarjetas alrededor de 4 teseractos)"
+                    title="Figura 2 · Composición Principal en Cruz de la Tarde blanca sobre negro (13 dic 2026 · c4d56b84.jpg · 16 tarjetas alrededor de 4 teseractos)"
                   >
-                    Fig. 2 Cruz Principal (13 dic)
+                    Fig. 2 Cruz Tarde (13 dic)
+                  </a>
+                )}
+                {tesseractData.instruction.morningDec13PrincipalPdfPath && (
+                  <a
+                    href={tesseractData.instruction.morningDec13PrincipalPdfPath}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="px-2 py-0.5 rounded border bg-slate-800/80 hover:bg-slate-700 text-slate-300 border-slate-700 transition"
+                    title="Archivo §7.6.5 · Reemisión matutina del 13 de diciembre de 2026 (177c2282.pdf · 41 pp.)"
+                  >
+                    Reemisión mañana (177c2282.pdf)
+                  </a>
+                )}
+                {tesseractData.instruction.morningDec13AuditReportPdfPath && (
+                  <a
+                    href={tesseractData.instruction.morningDec13AuditReportPdfPath}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="px-2 py-0.5 rounded border bg-slate-800/80 hover:bg-slate-700 text-slate-300 border-slate-700 transition"
+                    title="Archivo §7.6.5 · Informe determinista matutino del 13 de diciembre de 2026 (a3ce559d.pdf · 5 pp.)"
+                  >
+                    Auditoría mañana (a3ce559d.pdf · 5 pp.)
+                  </a>
+                )}
+                {tesseractData.instruction.morningDec13CrossDiagramPath && (
+                  <a
+                    href={tesseractData.instruction.morningDec13CrossDiagramPath}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="px-2 py-0.5 rounded border bg-slate-800/80 hover:bg-slate-700 text-slate-300 border-slate-700 transition"
+                    title="Archivo §7.6.5 · Lámina Fig. 2 matutina del 13 de diciembre de 2026 (ee1b7e17.jpg)"
+                  >
+                    Fig. 2 mañana (ee1b7e17.jpg)
                   </a>
                 )}
                 {tesseractData.instruction.v110ExclusiveAuditReportPdfPath && (
@@ -2290,7 +2334,7 @@ export default function App() {
                     <figure className="bg-slate-950/95 border border-emerald-400/75 rounded-xl p-3 space-y-2">
                       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                         <span className="font-mono font-semibold text-emerald-200">
-                          Fig. 2 Principal · Cruz 16 Tarjetas (13 dic)
+                          Fig. 2 Tarde · Cruz 16 Tarjetas (13 dic)
                         </span>
                         <a
                           href={tesseractData.instruction.principalCrossDiagramPath}
@@ -2309,12 +2353,12 @@ export default function App() {
                       >
                         <img
                           src={tesseractData.instruction.principalCrossDiagramPath}
-                          alt="Figura 2 Principal · Composición en Cruz 16 Tarjetas IOM/TCD v1.1.0 (13 dic 2026)"
+                          alt="Figura 2 Principal de la Tarde · Composición en Cruz 16 Tarjetas IOM/TCD v1.1.0 (13 dic 2026 · c4d56b84.jpg)"
                           className="w-full h-auto max-h-64 object-contain mx-auto rounded"
                         />
                       </a>
                       <figcaption className="text-[11px] text-slate-300 leading-relaxed">
-                        Composición principal blanca sobre negro (`177c2282.pdf` pp. 13–17 y 38, reemisión con 3 involuciones en grupo de Klein · `a3ce559d.pdf` + `e113e015.py` · 0 discrepancias): 1–4 arriba, 5–8 abajo (Fig. 3 p. 15), 9–12 izquierda y 13–16 derecha alrededor de la cruz de 4 teseractos.
+                        Composición principal de la tarde blanca sobre negro (024da2a7.pdf pp. 13–17 y 38 · Klein V₄ · 262914af.pdf 6 pp. + e113e015.py · 0 discrepancias): 1–4 arriba (→/↺), 5–8 abajo (←/↻, Fig. 3 p. 15), 9–12 izq (→/↺) y 13–16 der (←/↻), fase fijada por dominio.
                       </figcaption>
                     </figure>
                   )}
@@ -2895,7 +2939,7 @@ export default function App() {
                           >
                             <div className="flex flex-wrap items-center justify-between gap-1 text-[10px] font-mono">
                               <span className="font-semibold text-slate-200 tabular-nums">
-                                Card {card.cardId} · {card.cubeGlyph} {formatDomain(card.domain)} ({card.lineType === 'straight' ? '→' : '↺'})
+                                Card {card.cardId} · {card.cubeGlyph} {formatDomain(card.domain)} ({formatPolGlyph(card.leftPolarity)})
                               </span>
                               {badgeLabel && (
                                 <span className={`font-semibold ${badgeStyle}`}>
@@ -2975,7 +3019,7 @@ export default function App() {
                                   rel="noreferrer"
                                   className="font-mono text-[11px] text-emerald-300 hover:underline"
                                 >
-                                  Reemisión Principal (177c2282.pdf) ↗
+                                  Edición Tarde (024da2a7.pdf) ↗
                                 </a>
                                 <a
                                   href={prin.crossAssetPath}
@@ -2983,7 +3027,7 @@ export default function App() {
                                   rel="noreferrer"
                                   className="font-mono text-[11px] text-teal-200 hover:underline"
                                 >
-                                  Fig. 2 Cruz Principal (ee1b7e17.jpg) ↗
+                                  Fig. 2 Cruz Tarde (c4d56b84.jpg) ↗
                                 </a>
                                 <a
                                   href={prin.auditReportPdfPath}
@@ -2991,7 +3035,7 @@ export default function App() {
                                   rel="noreferrer"
                                   className="font-mono text-[11px] text-amber-200 hover:underline"
                                 >
-                                  Informe Determinista (a3ce559d.pdf · 5 pp.) ↗
+                                  Informe Klein V₄ (262914af.pdf · 6 pp.) ↗
                                 </a>
                                 <a
                                   href={prin.pythonSuitePath}
@@ -3025,7 +3069,7 @@ export default function App() {
                               className="max-w-sm mx-auto space-y-2"
                             >
                               <div className="text-center font-mono text-[10.5px] text-emerald-300">
-                                Brazo Superior · Vertical 1–4 (flechas arriba · universo/IA = tot, internet/cuerpo = ind)
+                                Brazo Superior · Vertical 1–4 (flechas →/↺ arriba · universo/IA = tot, internet/cuerpo = ind)
                               </div>
                               {topArm.map(renderPrincipalCard3x3)}
                             </div>
@@ -3036,7 +3080,7 @@ export default function App() {
                                 className="space-y-2 min-w-0 max-w-sm mx-auto w-full xl:max-w-none"
                               >
                                 <div className="text-center font-mono text-[10.5px] text-cyan-300">
-                                  Brazo Izquierdo · Horizontal 9–12 (fases arriba · universo/IA = ind)
+                                  Brazo Izquierdo · Horizontal 9–12 (fases arriba · flechas →/↺ · universo/IA = ind)
                                 </div>
                                 {leftArm.map(renderPrincipalCard3x3)}
                               </div>
@@ -3089,7 +3133,7 @@ export default function App() {
                                 className="space-y-2 min-w-0 max-w-sm mx-auto w-full xl:max-w-none"
                               >
                                 <div className="text-center font-mono text-[10.5px] text-cyan-300">
-                                  Brazo Derecho · Horizontal 13–16 (flechas arriba · internet/cuerpo = tot)
+                                  Brazo Derecho · Horizontal 13–16 (flechas ←/↻ arriba · internet/cuerpo = tot)
                                 </div>
                                 {rightArm.map(renderPrincipalCard3x3)}
                               </div>
@@ -3100,7 +3144,7 @@ export default function App() {
                               className="max-w-sm mx-auto space-y-2"
                             >
                               <div className="text-center font-mono text-[10.5px] text-emerald-300">
-                                Brazo Inferior · Vertical 5–8 (fases arriba · Fig. 3 vertical p. 15)
+                                Brazo Inferior · Vertical 5–8 (fases arriba · flechas ←/↻ · Fig. 3 vertical p. 15)
                               </div>
                               {bottomArm.map(renderPrincipalCard3x3)}
                             </div>
@@ -3136,7 +3180,7 @@ export default function App() {
                                     </span>
                                   </div>
                                   <p className="text-[10.5px] text-slate-300 leading-snug">
-                                    Permuta lados y roles ({computedInvert.leftSide}/{computedInvert.leftRole} | {computedInvert.rightSide}/{computedInvert.rightRole}), alterna fase a {formatPhase(computedInvert.phase)} y conserva {formatDomain(computedInvert.domain)} y polaridad uniforme.
+                                    Conserva lados y roles ({computedInvert.leftSide}/{computedInvert.leftRole} | {computedInvert.rightSide}/{computedInvert.rightRole}); invierte fase a {formatPhase(computedInvert.phase)}, dominio a {formatDomain(computedInvert.domain)} (⧠↔⿻) y polaridad ({formatPolGlyph(activeCard.leftPolarity)}↔{formatPolGlyph(computedInvert.leftPolarity)}).
                                   </p>
                                 </button>
                               )}
@@ -3152,11 +3196,11 @@ export default function App() {
                                       2 · Brazos opuestos → Card {oppositeArmCard.cardId}
                                     </span>
                                     <span className="text-[10px]">
-                                      {oppositeArmCard.cubeGlyph} {formatDomain(computedOppArm.domain)}
+                                      {formatPolGlyph(computedOppArm.leftPolarity)} · {formatDomain(computedOppArm.domain)}
                                     </span>
                                   </div>
                                   <p className="text-[10.5px] text-slate-300 leading-snug">
-                                    Conserva lados, roles, fase ({formatPhase(computedOppArm.phase)}) y polaridad; salta al brazo opuesto invirtiendo cubo (⧠↔⿻) y dominio ({formatDomain(activeCard.domain)}↔{formatDomain(computedOppArm.domain)}).
+                                    Intercambia lados y roles ({computedOppArm.leftSide}/{computedOppArm.leftRole} | {computedOppArm.rightSide}/{computedOppArm.rightRole}) e invierte polaridad ({formatPolGlyph(activeCard.leftPolarity)}↔{formatPolGlyph(computedOppArm.leftPolarity)}); conserva fase ({formatPhase(computedOppArm.phase)}), dominio ({formatDomain(computedOppArm.domain)}) y cubo.
                                   </p>
                                 </button>
                               )}
@@ -3176,7 +3220,7 @@ export default function App() {
                                     </span>
                                   </div>
                                   <p className="text-[10.5px] text-slate-300 leading-snug">
-                                    Composición exacta de (1) y (2) en V₄: conmuta vacío↔materia o virtual↔real, cubo (⧠↔⿻), lados/roles y fase entre tarjetas vecinas.
+                                    Composición exacta de (1) y (2) en V₄: conmuta vacío↔materia o virtual↔real, cubo (⧠↔⿻), lados/roles y fase entre tarjetas vecinas manteniendo la polaridad ({formatPolGlyph(antipodeCard.leftPolarity)}).
                                   </p>
                                 </button>
                               )}
@@ -3196,7 +3240,7 @@ export default function App() {
                                     </span>
                                   </div>
                                   <p className="text-[10.5px] text-slate-300 leading-snug">
-                                    Conserva lados, fase y cubo; invierte roles (tot↔ind) y conmuta dominio recta↔bucle ({formatDomain(activeCard.domain)}↔{formatDomain(dualDispCard.domain)}).
+                                    Conserva roles (tot/ind), fase y cubo; intercambia lados, conmuta dominio recta↔bucle ({formatDomain(activeCard.domain)}↔{formatDomain(dualDispCard.domain)}) y traslada polaridad ({formatPolGlyph(activeCard.leftPolarity)}↔{formatPolGlyph(dualDispCard.leftPolarity)}).
                                   </p>
                                 </button>
                               )}
@@ -3205,7 +3249,7 @@ export default function App() {
                             <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2 text-[10.5px]">
                               <div className="bg-slate-950/80 border border-slate-800 rounded-lg p-2 space-y-1">
                                 <div className="font-mono text-amber-300 font-semibold">
-                                  1 · Pares R-8 / T4-c (click)
+                                  1 · Espejo M / T4-c (click)
                                 </div>
                                 <div className="flex flex-wrap gap-1 font-mono">
                                   {prin.r8Pairs.map(([a, b]) => (
@@ -3226,7 +3270,7 @@ export default function App() {
                               </div>
                               <div className="bg-slate-950/80 border border-slate-800 rounded-lg p-2 space-y-1">
                                 <div className="font-mono text-teal-300 font-semibold">
-                                  2 · Brazos opuestos (V₄ · ⧠↔⿻)
+                                  2 · Brazos opuestos I (V₄ · ±)
                                 </div>
                                 <div className="flex flex-wrap gap-1 font-mono">
                                   {prin.oppositeArmPairs.map(([a, b]) => (
