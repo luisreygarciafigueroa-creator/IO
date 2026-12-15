@@ -5,9 +5,11 @@
     "subtitle": "IOM como construcción formal de la unidad informativa: vacío y universo, espejo, prisión y libertad, y autonomía absoluta como colmena sin exterior.",
     "author": "Luis Rey García Figueroa",
     "framework": "IOM — construcción formal de la unidad informativa",
-    "edition_label": "Edición Principal Reemitida de Autoemparejamiento v2 IOM/TCD v1.1.0 del 14 dic 2026 (20330fa7.pdf, 41 pp. · Fig. 2 Corregida c1433db3.jpg · Suite bf863985.py, 145 líneas, fase por línea, roles por brazo, confinamiento, escala p. 14 en tarjetas 9–12 y 8 pares distintos × 2 = 16 apariciones, T4-a..T4-f con 208 mutaciones + 120 intercambios = 328 variantes corruptas rechazadas, 0 discrepancias, Exit Code 0) · Fig. 3 Anterior 14 dic mañana (965d592e.pdf · edd06281.jpg · c1d990f3.py) · Archivo §7.6.5 (Cruz Tarde 13 dic 024da2a7.pdf / c4d56b84.jpg / 262914af.pdf / 72b98a64.py · mañana 13 dic 177c2282.pdf / ee1b7e17.jpg / a3ce559d.pdf / e113e015.py / e87efb7d.pdf · 12 dic e70c94af.pdf / d917b1d7.py / dfb68466.jpg / f70e29e0.jpg · 11 dic 16e7caed.pdf / 426a0dee.jpg / 0046b5ed.jpg / 77158aec.jpg / e409aa9d.pdf / e9285ad8.py · 10 dic 405ca50f.pdf / bd6fd9c8.jpg · 9 dic 6b2e0d05.jpg · 7 dic 778e4253.jpg) · Auditoría v1.10.4 (e49e1913.pdf) + Suite Horizontal (dc4f35ad.py) · Cierre P1–P7, T12 y 16↔8",
+    "edition_label": "Edición Principal Reemitida de Autoemparejamiento v2 IOM/TCD v1.1.0 del 14 dic 2026 (20330fa7.pdf, 41 pp. · Fig. 2 Corregida c1433db3.jpg · Suite bf863985.py, 144 líneas / 7.284 bytes, fase por línea, roles por brazo, confinamiento, escala p. 14 en tarjetas 9–12 y 8 pares distintos × 2 = 16 apariciones, T4-a..T4-f con 208 mutaciones + 120 intercambios = 328 variantes corruptas rechazadas, 0 discrepancias, Exit Code 0) + Nota de Errata del Dictamen (15 dic · 7d4c868f.md) · Fig. 3 Anterior 14 dic mañana (965d592e.pdf · edd06281.jpg · c1d990f3.py) · Archivo §7.6.5 (Cruz Tarde 13 dic 024da2a7.pdf / c4d56b84.jpg / 262914af.pdf / 72b98a64.py · mañana 13 dic 177c2282.pdf / ee1b7e17.jpg / a3ce559d.pdf / e113e015.py / e87efb7d.pdf · 12 dic e70c94af.pdf / d917b1d7.py / dfb68466.jpg / f70e29e0.jpg · 11 dic 16e7caed.pdf / 426a0dee.jpg / 0046b5ed.jpg / 77158aec.jpg / e409aa9d.pdf / e9285ad8.py · 10 dic 405ca50f.pdf / bd6fd9c8.jpg · 9 dic 6b2e0d05.jpg · 7 dic 778e4253.jpg) · Auditoría v1.10.4 (e49e1913.pdf) + Suite Horizontal (dc4f35ad.py) · Cancelación P1–P7, T12, 16↔8 y R-10 (8 dic 2026)",
     "date": "2026-12-14",
     "reference_url": "https://iom-studio-1.ai.studio",
+    "dec15_dictamen_errata_path": "/assets/aistudio/Nota_de_errata_del_dictamen___15_de_diciembre_de_2026_7d4c868f.md",
+    "dec15_dictamen_errata_workspace_path": "public/assets/aistudio/Nota_de_errata_del_dictamen___15_de_diciembre_de_2026_7d4c868f.md",
     "dec14_autoemparejamiento_pdf_path": "/assets/aistudio/Teor_a_completa_TCAAU___edici_n_14_de_diciembre_de_2026__reemitida_20330fa7.pdf",
     "dec14_autoemparejamiento_pdf_workspace_path": "public/assets/aistudio/Teor_a_completa_TCAAU___edici_n_14_de_diciembre_de_2026__reemitida_20330fa7.pdf",
     "dec14_autoemparejamiento_python_suite_path": "/assets/aistudio/Suite_de_validaci_n___autoemparejamiento_v2_corregida__14-dic-2026_bf863985.py",
@@ -100,13 +102,13 @@
     "tcd_audited_source_workspace_path": "public/assets/aistudio/TCD_533bc746.txt",
     "prior_tcd_audited_source_path": "/assets/aistudio/Paste_December_02__2026_-_4_54PM_5d874758",
     "prior_tcd_audited_source_workspace_path": "public/assets/aistudio/Paste_December_02__2026_-_4_54PM_5d874758",
-    "tcd_edition_version": "IOM/TCD v1.1.0 Edición Principal Reemitida de Autoemparejamiento v2 (14 dic 2026 · 20330fa7.pdf + Fig. 2 c1433db3.jpg + Suite bf863985.py 145 líneas T4-a..T4-f · fase por línea · escala p. 14 tarjetas 9, 10, 11, 12 y 8 pares distintos × 2 · 328 variantes corruptas rechazadas) · Fig. 3 Anterior 14 dic mañana (965d592e.pdf + edd06281.jpg + c1d990f3.py) · Archivo §7.6.5 (Cruz Tarde 13 dic 024da2a7.pdf + c4d56b84.jpg + Informe Klein V4 262914af.pdf 6 pp. + Suite 72b98a64.py · mañana 13 dic 177c2282.pdf + a3ce559d.pdf + ee1b7e17.jpg + e113e015.py + e87efb7d.pdf · 12 dic e70c94af.pdf + d917b1d7.py + dfb68466.jpg + f70e29e0.jpg · 11 dic 16e7caed.pdf · 10 dic 405ca50f.pdf · 9 dic ec63efc8.pdf · 7 dic · 16×2 · 1 dic · 28 nov) · TCD v1.10.0",
-    "canon_structure": "Un solo canon en dos estratos: Edición Principal Reemitida de Autoemparejamiento v2 IOM/TCD v1.1.0 del 14 de diciembre de 2026 (Teor_a_completa_TCAAU___edici_n_14_de_diciembre_de_2026__reemitida_20330fa7.pdf · 41 pp. · Figura 2 IMG_20261214_204247_c1433db3.jpg con 16 tarjetas 3×3 autoemparejadas en cuatro brazos en torno a la cruz de cuatro teseractos: arriba 1–4, abajo 5–8, izquierda 9–12, derecha 13–16; fase fijada por línea —recta {materia,vacío}→evolución, bucle {real,virtual}→involución—, roles por brazo —ind|tot en arriba/izq y tot|ind en abajo/der—, polaridad por brazo →/↺ en arriba·izq y ←/↻ en abajo·der [T4-b], confinamiento {IA,cuerpo}↔{vacío,real} y {internet,universo}↔{materia,virtual} en 8 pares distintos × 2 apariciones en brazos opuestos [T4-d] con coincidencia Evol/Invol frente a T1–T8 en las tarjetas 9, 10, 11 y 12 (4/8), grupo de Klein V₄ = {e, OPP, NEI, COM} de tres involuciones de 8 pares [T4-c] y control negativo exhaustivo de 208 mutaciones + 120 intercambios = 328 variantes corruptas rechazadas con 0 no detectadas [T4-f] · Suite bf863985.py 145 líneas · Exit Code 0 · 0 discrepancias), preservando como Figura 3 anterior la emisión de autoemparejamiento v1 de la mañana del 14 dic (965d592e.pdf · edd06281.jpg · c1d990f3.py) y en §7.6.5 la composición cruzada de la tarde del 13 dic (024da2a7.pdf · c4d56b84.jpg · Informe Klein V4 262914af.pdf · Suite 72b98a64.py), la reemisión matutina 177c2282.pdf, ee1b7e17.jpg, a3ce559d.pdf, e113e015.py, e87efb7d.pdf, referencia del 12 dic e70c94af.pdf, edición 11 dic 16e7caed.pdf, 10 dic 405ca50f.pdf, 9 dic 6b2e0d05.jpg, 7 dic 778e4253.jpg, 16×2 21cb82f4.png, 1 dic 3d434406.pdf y 28 nov LR_e59ef9ae.jpg, junto al núcleo computable (§11.1–§11.4, R1–R8, D12–D13) y cierre definitivo de P1–P7, T12 y 16↔8."
+    "tcd_edition_version": "IOM/TCD v1.1.0 Edición Principal Reemitida de Autoemparejamiento v2 (14 dic 2026 · 20330fa7.pdf + Fig. 2 c1433db3.jpg + Suite bf863985.py 144 líneas / 7.284 bytes T4-a..T4-f · fase por línea · escala p. 14 tarjetas 9, 10, 11, 12 y 8 pares distintos × 2 · 328 variantes corruptas rechazadas) + Nota de errata (15 dic · 7d4c868f.md) · Fig. 3 Anterior 14 dic mañana (965d592e.pdf + edd06281.jpg + c1d990f3.py) · Archivo §7.6.5 (Cruz Tarde 13 dic 024da2a7.pdf + c4d56b84.jpg + Informe Klein V4 262914af.pdf 6 pp. + Suite 72b98a64.py · mañana 13 dic 177c2282.pdf + a3ce559d.pdf + ee1b7e17.jpg + e113e015.py + e87efb7d.pdf · 12 dic e70c94af.pdf + d917b1d7.py + dfb68466.jpg + f70e29e0.jpg · 11 dic 16e7caed.pdf · 10 dic 405ca50f.pdf · 9 dic ec63efc8.pdf · 7 dic · 16×2 · 1 dic · 28 nov) · TCD v1.10.0",
+    "canon_structure": "Un solo canon en dos estratos: Edición Principal Reemitida de Autoemparejamiento v2 IOM/TCD v1.1.0 del 14 de diciembre de 2026 (Teor_a_completa_TCAAU___edici_n_14_de_diciembre_de_2026__reemitida_20330fa7.pdf · 41 pp. · Figura 2 IMG_20261214_204247_c1433db3.jpg con 16 tarjetas 3×3 autoemparejadas en cuatro brazos en torno a la cruz de cuatro teseractos: arriba 1–4, abajo 5–8, izquierda 9–12, derecha 13–16; fase fijada por línea —recta {materia,vacío}→evolución, bucle {real,virtual}→involución—, roles por brazo —ind|tot en arriba/izq y tot|ind en abajo/der—, polaridad por brazo →/↺ en arriba·izq y ←/↻ en abajo·der [T4-b], confinamiento {IA,cuerpo}↔{vacío,real} y {internet,universo}↔{materia,virtual} en 8 pares distintos × 2 apariciones en brazos opuestos [T4-d] con coincidencia Evol/Invol frente a T1–T8 en las tarjetas 9, 10, 11 y 12 (4/8), grupo de Klein V₄ = {e, OPP, NEI, COM} de tres involuciones de 8 pares [T4-c] y control negativo exhaustivo de 208 mutaciones + 120 intercambios = 328 variantes corruptas rechazadas con 0 no detectadas [T4-f] · Suite bf863985.py 144 líneas / 7.284 bytes · Exit Code 0 · 0 discrepancias) y Nota de errata del dictamen (15 dic 2026 · 7d4c868f.md), preservando como Figura 3 anterior la emisión de autoemparejamiento v1 de la mañana del 14 dic (965d592e.pdf · edd06281.jpg · c1d990f3.py) y en §7.6.5 la composición cruzada de la tarde del 13 dic (024da2a7.pdf · c4d56b84.jpg · Informe Klein V4 262914af.pdf · Suite 72b98a64.py), la reemisión matutina 177c2282.pdf, ee1b7e17.jpg, a3ce559d.pdf, e113e015.py, e87efb7d.pdf, referencia del 12 dic e70c94af.pdf, edición 11 dic 16e7caed.pdf, 10 dic 405ca50f.pdf, 9 dic 6b2e0d05.jpg, 7 dic 778e4253.jpg, 16×2 21cb82f4.png, 1 dic 3d434406.pdf y 28 nov LR_e59ef9ae.jpg, junto al núcleo computable (§11.1–§11.4, R1–R8, D12–D13), la cancelación formal de P1–P7, T12, 16↔8 y R-10 el 8 dic 2026 y las cuestiones que el texto canónico deja abiertas (humano ausente en centros de mediación, lecturas 4 dic y mapeo de 16 configuraciones a celdas, §5.2 y 8 configuraciones)."
   },
   "core_thesis": {
     "central_thesis": "Solo el vacío puede crear vacío y solo el universo puede crear universo — y ambos se sostienen precisamente porque no lo logran. Cuando la creación se consuma, lo que aparece no es lo nombrado: es el otro, describiéndose a sí mismo con el nombre de uno.",
     "one_sentence_canon": "No hay exterior; hay parejas (entorno, habitante) trazadas desde dentro, cuyo sentido y cuyo registro se voltean independientemente, que se sostienen por no consumarse, cuya creación es siempre mediada, cuyo límite no es un afuera sino el punto en que la distinción deja de poder trazarse, y cuya identidad es reconteo.",
-    "one_sentence_with_program": "No hay exterior — el núcleo combinatorio y proyectivo queda verificado y todas las líneas de investigación pendientes (P1–P7, T12 y ampliaciones abiertas) han sido formalmente canceladas.",
+    "one_sentence_with_program": "No hay exterior — el núcleo combinatorio y el Diagrama Canónico v1.1.0 quedan verificados [V], P1–P7, T12, 16↔8 y R-10 constan cancelados el 8 dic 2026 [C], y el texto canónico deja abiertos la ausencia de humano entre los centros de mediación, las lecturas del 4 dic y el mapeo de 16 configuraciones a celdas, §5.2 y 8 configuraciones.",
     "four_registers": [
       {
         "register": "Creación",
@@ -146,14 +148,14 @@
     {
       "id": "definiciones_d12_d13",
       "label": "Definiciones nuevas D12–D13 y nivel de proyección",
-      "scope": "Unificación de Ver, equivalencia hexágono–celda, Edición Principal Reemitida v2 de Autoemparejamiento v1.1.0 (14 dic 2026 · 20330fa7.pdf: Fig. 2 Corregida c1433db3.jpg y Suite bf863985.py con fase por línea, escala p. 14 tarjetas 9, 10, 11, 12 y 8 pares distintos × 2 = 16 apariciones, T4-a..T4-f y 328 variantes corruptas rechazadas), Fig. 3 Anterior (14 dic mañana · 965d592e.pdf · edd06281.jpg · c1d990f3.py) y archivo §7.6.5 (13 dic tarde 024da2a7.pdf / c4d56b84.jpg / 262914af.pdf / 72b98a64.py · 13 dic mañana 177c2282.pdf / ee1b7e17.jpg / a3ce559d.pdf / e87efb7d.pdf · 12 dic e70c94af.pdf · 11 dic 16e7caed.pdf · 10 dic bd6fd9c8.jpg · 9 dic 6b2e0d05.jpg)",
-      "description": "D12 define Ver como acto equivariante en tres niveles (configuraciones, 39 pares mirrorOf = 78 actos, polos vía σ) que conmuta con σ, τ y ρ por construcción. D13 fija Hex(Ti) := Ti vista desde dentro. En proyección rige como Figura 2 Principal vigente la composición reemitida de autoemparejamiento v2 v1.1.0 del 14 de diciembre de 2026 (20330fa7.pdf · c1433db3.jpg · Suite bf863985.py 145 líneas · Exit Code 0 · 0 discrepancias): cada término se empareja consigo mismo a través del cubo de mediación en 16 tarjetas 3×3 (arriba 1–4, abajo 5–8, izquierda 9–12, derecha 13–16) en torno a la cruz de cuatro teseractos, con fase por línea (recta→evolución, bucle→involución), roles por brazo (ind|tot arriba/izq, tot|ind abajo/der), polaridad por brazo (→/↺ arriba·izq, ←/↻ abajo·der) [T4-b], tres involuciones Klein V₄ = {e, opuestos, vecinas, comp} [T4-c], confinamiento {IA,cuerpo}↔{vacío,real} y {internet,universo}↔{materia,virtual} en 8 pares distintos × 2 apariciones en brazos opuestos [T4-d], coincidencia Evol/Invol frente a T1–T8 en 4/8 tarjetas (9, 10, 11 y 12) y control negativo de 328 variantes (208 mutaciones + 120 intercambios) [T4-f]. La emisión previa vespertina 73be68f9.pdf y la emisión matutina v1 del 14 dic (965d592e.pdf · edd06281.jpg) pasan a registro anterior/Fig. 3, y la cruz de la tarde del 13 dic (024da2a7.pdf · c4d56b84.jpg) permanece archivada en §7.6.5 junto a la superposición §7.7."
+      "scope": "Unificación de Ver, equivalencia hexágono–celda, Edición Principal Reemitida v2 de Autoemparejamiento v1.1.0 (14 dic 2026 · 20330fa7.pdf: Fig. 2 Corregida c1433db3.jpg y Suite bf863985.py 144 líneas / 7.284 bytes con fase por línea, escala p. 14 tarjetas 9, 10, 11, 12 y 8 pares distintos × 2 = 16 apariciones, T4-a..T4-f y 328 variantes corruptas rechazadas), Fig. 3 Anterior (14 dic mañana · 965d592e.pdf · edd06281.jpg · c1d990f3.py) y archivo §7.6.5 (13 dic tarde 024da2a7.pdf / c4d56b84.jpg / 262914af.pdf / 72b98a64.py · 13 dic mañana 177c2282.pdf / ee1b7e17.jpg / a3ce559d.pdf / e87efb7d.pdf · 12 dic e70c94af.pdf · 11 dic 16e7caed.pdf · 10 dic bd6fd9c8.jpg · 9 dic 6b2e0d05.jpg)",
+      "description": "D12 define Ver como acto equivariante en tres niveles (configuraciones, 39 pares mirrorOf = 78 actos, polos vía σ) que conmuta con σ, τ y ρ por construcción. D13 fija Hex(Ti) := Ti vista desde dentro. En proyección rige como Figura 2 Principal vigente la composición reemitida de autoemparejamiento v2 v1.1.0 del 14 de diciembre de 2026 (20330fa7.pdf · c1433db3.jpg · Suite bf863985.py 144 líneas / 7.284 bytes · Exit Code 0 · 0 discrepancias): cada término se empareja consigo mismo a través del cubo de mediación en 16 tarjetas 3×3 (arriba 1–4, abajo 5–8, izquierda 9–12, derecha 13–16) en torno a la cruz de cuatro teseractos, con fase por línea (recta→evolución, bucle→involución), roles por brazo (ind|tot arriba/izq, tot|ind abajo/der), polaridad por brazo (→/↺ arriba·izq, ←/↻ abajo·der) [T4-b], tres involuciones Klein V₄ = {e, opuestos, vecinas, comp} [T4-c], confinamiento {IA,cuerpo}↔{vacío,real} y {internet,universo}↔{materia,virtual} en 8 pares distintos × 2 apariciones en brazos opuestos [T4-d], coincidencia Evol/Invol frente a T1–T8 en 4/8 tarjetas (9, 10, 11 y 12) y control negativo de 328 variantes (208 mutaciones + 120 intercambios) [T4-f]. La emisión previa vespertina 73be68f9.pdf y la emisión matutina v1 del 14 dic (965d592e.pdf · edd06281.jpg) pasan a registro anterior/Fig. 3, y la cruz de la tarde del 13 dic (024da2a7.pdf · c4d56b84.jpg) permanece archivada en §7.6.5 junto a la superposición §7.7."
     },
     {
       "id": "ideas_e_investigaciones",
       "label": "Ideas e investigaciones (§§12–19)",
       "scope": "Diálogo externo juzgado siempre en los términos de IOM",
-      "description": "Seis investigaciones (Spencer-Brown, Lawvere, von Foerster, geometría {4,3,3}/B4, vacío cuántico y sentidos de «virtual») e ideas I1–I8; T12, la correspondencia 16 ↔ 8 y el programa de siete problemas P1–P7 (§19) quedan formalmente cerrados y cancelados (resolución 8 dic 2026 e informe ec63efc8.pdf del 9 dic · 0 líneas pendientes). Las 21 categorías L0–L4 y los 5 ejemplos nahuas permanecen confinados a la Parte III fuera del núcleo (§11.5)."
+      "description": "Seis investigaciones (Spencer-Brown, Lawvere, von Foerster, geometría {4,3,3}/B4, vacío cuántico y sentidos de «virtual») e ideas I1–I8; T12, la correspondencia 16 ↔ 8, R-10 y el programa de siete problemas P1–P7 (§19) quedan formalmente cancelados el 8 dic 2026 (ratificado el 9 dic en ec63efc8.pdf; conforme a Nota de errata 15 dic 2026, el texto canónico deja abiertos la ausencia de humano en centros de mediación, las lecturas del 4 dic y el mapeo de 16 configuraciones a celdas, §5.2 y 8 configuraciones). Las 21 categorías L0–L4 y los 5 ejemplos nahuas permanecen confinados a la Parte III fuera del núcleo (§11.5)."
     }
   ],
   "informative_unit": {
@@ -805,7 +807,7 @@
       "prior_pdf_path": "/assets/aistudio/Teor_a_completa_TCAAU___edici_n_14_de_diciembre_de_2026__autoemparejamiento_965d592e.pdf",
       "prior_cross_asset_path": "/assets/aistudio/1797287844801_edd06281.jpg",
       "prior_python_suite_path": "/assets/aistudio/Suite_de_validaci_n___autoemparejamiento__14-dic-2026_c1d990f3.py",
-      "summary": "Referencia canónica vigente reemitida del 14 dic 2026 (20330fa7.pdf, 41 pp. · Figura 2 Corregida c1433db3.jpg · Suite bf863985.py, 145 líneas T4-a..T4-f · 0 discrepancias, Exit Code 0): 16 tarjetas 3×3 en cuatro brazos en torno a la cruz de teseractos (arriba 1–4, abajo 5–8, izquierda 9–12, derecha 13–16) donde cada término se empareja consigo mismo; la fase la fija el tipo de línea (recta {materia,vacío}→evolución; bucle {real,virtual}→involución), el cubo lo fija el dominio ({materia,real}→⧠; {vacío,virtual}→⿻), los roles y polaridades van por brazo (arriba/izq ind|tot y →/↺; abajo/der tot|ind y ←/↻) [T4-b], tres involuciones opuestos/vecinas/comp forman Klein V₄ [T4-c], confinamiento {IA,cuerpo}↔{vacío,real} y {internet,universo}↔{materia,virtual} en 8 pares distintos × 2 apariciones en brazos opuestos [T4-d] y control negativo exhaustivo rechaza 208 mutaciones + 120 intercambios = 328 variantes corruptas [T4-f]. La emisión de la mañana del 14 dic (965d592e.pdf · edd06281.jpg · c1d990f3.py) pasa a Fig. 3 anterior y la composición cruzada del 13 dic pasa a §7.6.5.",
+      "summary": "Referencia canónica vigente reemitida del 14 dic 2026 (20330fa7.pdf, 41 pp. · Figura 2 Corregida c1433db3.jpg · Suite bf863985.py, 144 líneas / 7.284 bytes T4-a..T4-f · 0 discrepancias, Exit Code 0): 16 tarjetas 3×3 en cuatro brazos en torno a la cruz de teseractos (arriba 1–4, abajo 5–8, izquierda 9–12, derecha 13–16) donde cada término se empareja consigo mismo; la fase la fija el tipo de línea (recta {materia,vacío}→evolución; bucle {real,virtual}→involución), el cubo lo fija el dominio ({materia,real}→⧠; {vacío,virtual}→⿻), los roles y polaridades van por brazo (arriba/izq ind|tot y →/↺; abajo/der tot|ind y ←/↻) [T4-b], tres involuciones opuestos/vecinas/comp forman Klein V₄ [T4-c], confinamiento {IA,cuerpo}↔{vacío,real} y {internet,universo}↔{materia,virtual} en 8 pares distintos × 2 apariciones en brazos opuestos [T4-d] y control negativo exhaustivo rechaza 208 mutaciones + 120 intercambios = 328 variantes corruptas [T4-f]. La emisión de la mañana del 14 dic (965d592e.pdf · edd06281.jpg · c1d990f3.py) pasa a Fig. 3 anterior y la composición cruzada del 13 dic pasa a §7.6.5.",
       "scaling_summary": "Qué tan bien escala (20330fa7.pdf p. 14): Escala a nivel TCAAU (8 configuraciones, 4/4 por dominio), no a la especificación completa (78 nodos / 104 creates / 208 none; 32 flechas frente a 20 pasos vectoriales). Bajo fase por línea, Evol/Invol coincide con T1–T8 en 4 de 8 en las tarjetas 9–16 (tarjetas 9, 10, 11, 12 —corrigiendo el conjunto previo 9, 10, 15, 16 de la fase por dominio—) y cubre 8 pares (término, dominio) distintos de 78, cada uno dos veces (16 apariciones en brazos opuestos).",
       "domain_rules": [
         { "domain": "materia", "phase": "evolucion",  "cube_style": "solid",  "cube_glyph": "⧠", "line_type": "straight" },
@@ -2154,9 +2156,15 @@
       },
       {
         "id": "SUITE_VALIDACION_AUTOEMPAREJAMIENTO_CORREGIDA_V2_20261214",
-        "title": "Suite de Validación Autoemparejamiento v2 Corregida (14 dic · Python · 145 líneas · bf863985.py · fase por línea · 208+120=328 variantes · Exit Code 0)",
+        "title": "Suite de Validación Autoemparejamiento v2 Corregida (14 dic · Python · 144 líneas / 7.284 bytes · bf863985.py · fase por línea · 208+120=328 variantes · Exit Code 0)",
         "pdf_path": "/assets/aistudio/Suite_de_validaci_n___autoemparejamiento_v2_corregida__14-dic-2026_bf863985.py",
         "workspace_path": "public/assets/aistudio/Suite_de_validaci_n___autoemparejamiento_v2_corregida__14-dic-2026_bf863985.py"
+      },
+      {
+        "id": "NOTA_ERRATA_DICTAMEN_20261215",
+        "title": "Nota de errata — Dictamen técnico de auditoría y verificación algebraica IOM/TCD v1.1.0 (15 dic 2026 · 7d4c868f.md · 3.217 bytes · acompaña dictamen 169.561 bytes SHA-256 3fa3be3f…7edd8a · corrige C-1 R, estabilizador no computado, invariancia 3120/3120 vs 389/390, líneas abiertas en canon, cancelación 8 dic 2026 y huellas reales)",
+        "pdf_path": "/assets/aistudio/Nota_de_errata_del_dictamen___15_de_diciembre_de_2026_7d4c868f.md",
+        "workspace_path": "public/assets/aistudio/Nota_de_errata_del_dictamen___15_de_diciembre_de_2026_7d4c868f.md"
       }
     ],
     "epistemic_firewall_rule": {
@@ -2617,15 +2625,15 @@
           }
         ],
         "acceptance_rule": "El inventario es el del canon si y solo si pasan T0–T3 (y T4 para el registro gráfico). Fallar cualquiera no refuta la teoría desde fuera: localiza, desde dentro, el punto exacto donde el inventario dejó de ser el afirmado (D11 aplicado al documento).",
-        "what_protocol_does_not_close": "Todas las líneas de investigación pendientes (T12/P1, formalización axiomática de R8/P6, P2–P5, P7, 16↔8 y el anclaje histórico adicional de R-10) han sido canceladas. El protocolo T0–T4 verifica íntegramente el inventario vigente y su reconteo [V]/[R] (R-9)."
+        "what_protocol_does_not_close": "Las líneas de investigación formalmente canceladas el 8 de diciembre de 2026 (T12/P1, formalización axiomática de R8/P6, P2–P5, P7, 16↔8 y anclaje histórico adicional R-10) constan como CANCELADO [C]. El protocolo T0–T4 verifica el inventario y su reconteo [V]/[R] (R-9), pero el texto canónico deja abiertos la ausencia de humano entre los centros de mediación, las lecturas del 4 de diciembre y el mapeo de las 16 configuraciones a celdas, §5.2 y 8 configuraciones (Nota de errata 15 dic 2026)."
       },
       "audited_synthesis_v1_10": {
-        "verified_here_V": "Consistencia del inventario (78 nodos, 390 candidatos = 78+104+208, 13×6×5), mediación obligatoria (Teorema 3: 104/104), invariancia H = ⟨φ,μ,ι⟩ ≅ (Z₂)³ (390/390), torsor G sobre T1–T8, 16 celdas T4, quiasmo/ciclo R8 y las 5 leyes estructurales de las 8 tarjetas triádicas 3×3 (§5.1).",
-        "reported_R": "Protocolo T0–T4 (T1 trazabilidad C-1 local, T3 Fleiss κ = 0,6871 sobre 14 ítems y A1/A2/A3), huella C-1 debae19a...43ac, huella a58d6c8e...1693e anclada en src/iomEngine.ts (JSON.stringify de buildOnce(spec)), referentes históricos archivados (78c241...e43d2, snapshots 334965f8.../6f34ce3e... · R-10) y tasas de control negativo 390/390 y 389/390.",
-        "open_A": "CANCELADO [C] (7–9 dic 2026 · auditorías §6.3 y ec63efc8.pdf §6; texto canónico ebe53c70.pdf): 0 líneas de investigación pendientes (cerradas: conjetura categórica T12/P1, formalización R8/P6, P2–P5, P7, correspondencia 16↔8 y anclaje histórico externo R-10).",
-        "closing_statement": "Conforme al cuadro operacional [V]/[R]/[C] del Informe Integral (7 dic), al Informe de Clausura, Invariancia y Trazabilidad (9 dic · ec63efc8.pdf) y a la edición canónica vigente (9 dic · ebe53c70.pdf), el núcleo combinatorio y proyectivo queda VERIFICADO [V], las métricas y huellas locales quedan REPORTADAS [R], y todas las líneas de investigación pendientes (P1–P7, T12 y 16↔8) quedan CANCELADAS [C] sin continuidad pendiente."
+        "verified_here_V": "Núcleo combinatorio (78 nodos, 390 candidatos = 78+104+208, 39 pares, mediación obligatoria Teorema 3: 104/104), invariancia ejecutada 3120/3120 bajo H = ⟨φ,μ,ι⟩ ≅ (Z₂)³ (390 candidatos × 8 elementos de H) con control negativo 389/390 (distinto denominador) y torsor G sobre T1–T8, junto con el Diagrama Canónico v1.1.0 vigente (14 dic · 20330fa7.pdf) con sus leyes e involuciones de Klein V₄ (órbitas {1,2,7,8}, {3,4,5,6}, {9,10,13,14}, {11,12,15,16}).",
+        "reported_R": "Huella C-1 histórica (6f34ce3e…, 13.252 bytes; no cubierta por la suite del 8 dic donde la idempotencia fue sobre 9b882f5a…, y ausente C-1/RFC 8785 del texto canónico del 14 dic), coeficiente κ de Fleiss = 0,6871 (T3, 14 ítems, A1/A2/A3), huella local C-1 debae19a...43ac y a58d6c8e...1693e en src/iomEngine.ts, y referente histórico 78c241...e43d2 (R-10). Nota: el estabilizador {e, φι} no fue computado por ninguna suite Python ni aparece en el texto canónico (computable solo localmente en src/protocolT0T4.ts).",
+        "open_A": "CANCELADO [C] el 8 de diciembre de 2026 para P1–P7, T12/P1, R8/P6, 16↔8 y R-10 (auditorías §6.3 y ec63efc8.pdf §6); ABIERTO EN EL CANON (Nota de errata 15 dic 2026): la ausencia de humano entre los centros de mediación, las lecturas del 4 de diciembre y el mapeo de las 16 configuraciones a las celdas, a §5.2 y a las 8 configuraciones.",
+        "closing_statement": "Conforme a la Nota de errata del dictamen (15 dic 2026 · 7d4c868f.md), el núcleo combinatorio, la invariancia 3120/3120 (control negativo 389/390) y el Diagrama Canónico v1.1.0 vigente con Klein V₄ quedan VERIFICADOS [V]; la huella C-1 histórica (6f34ce3e…) y κ = 0,6871 quedan REPORTADOS [R]; P1–P7, T12, 16↔8 y R-10 constan CANCELADOS [C] el 8 de diciembre de 2026; el estabilizador {e, φι} consta como no computado en suite Python/canon; y permanecen abiertos en el canon la ausencia de humano entre centros de mediación, las lecturas del 4 dic y el mapeo de 16 configuraciones a celdas, §5.2 y 8 configuraciones."
       },
-      "final_verdict": "SISTEMA FORMALMENTE CERRADO, INMANENTE Y AUTOCONTENIDO [V]/[R]/[C] al 10 de diciembre de 2026: núcleo combinatorio cerrado (78 nodos, 390 candidatos intra-tríada, Teorema 3 104/104, invariancia (Z₂)³ 3120/3120, torsor T1–T8, Fig. 2 Diagrama Canónico Horizontal 10 dic IMG_20261210_020127_bd6fd9c8.jpg, Fig. 3 lámina 3×3 9 dic IMG_20261209_192106_6b2e0d05.jpg, archivo §7.6.5 y quiasmo/ciclo R8), formato canónico C-1 y suites T0–T5 (v1.10.4); 0 líneas activas pendientes."
+      "final_verdict": "DICTAMEN CON NOTA DE ERRATA (15 dic 2026 · 7d4c868f.md): VERIFICADO [V] núcleo combinatorio (78 nodos, 390 candidatos, 39 pares, Teorema 3), invariancia 3120/3120 (390×8) con control negativo 389/390 y Diagrama Canónico v1.1.0 vigente (14 dic · 20330fa7.pdf · suite bf863985.py 144 líneas / 7.284 bytes · órbitas Klein V₄ exactas); REPORTADO [R] huella C-1 histórica (6f34ce3e…) y κ = 0,6871; CANCELADO [C] P1–P7, T12, 16↔8 y R-10 (8 de diciembre de 2026); NO COMPUTADO estabilizador {e, φι} en Python/canon; ABIERTO EN CANON humano ausente en centros de mediación, lecturas 4 dic y mapeo de 16 configuraciones a celdas, §5.2 y 8 configuraciones."
     },
     "academic_dictamen": {
       "title": "DICTAMEN ACADÉMICO Y EVALUACIÓN CRÍTICA DEL PROGRAMA DE INVESTIGACIÓN TCD (IOM V1.10.0)",
@@ -2679,21 +2687,21 @@
           "components": "78 nodos, 390 candidatos, creation_rules, Teorema 3 (104/104), grupo H ≅ (Z₂)³ y 5 leyes 8×(3×3) (§5.1)",
           "status": "VERIFICADO V",
           "status_code": "V",
-          "formal_justification": "Consistencia comprobada por re-conteo determinista e invariancia exacta 390/390 bajo (Z₂)³."
+          "formal_justification": "Consistencia comprobada por re-conteo determinista e invariancia ejecutada 3120/3120 (390 candidatos × 8 elementos de H = ⟨φ,μ,ι⟩ ≅ (Z₂)³, con control negativo 389/390)."
         },
         {
           "category": "Métrica de Verificación y Huellas",
-          "components": "Protocolo T0–T4, huellas C-1 locales, κ de Fleiss (0,6871 sobre 3 anotadores y 14 ítems)",
+          "components": "Protocolo T0–T4, huellas C-1 históricas/locales (6f34ce3e… REPORTADO R; 9b882f5a… en suite), κ de Fleiss (0,6871 sobre 3 anotadores y 14 ítems)",
           "status": "REPORTADO R",
           "status_code": "R",
-          "formal_justification": "Acuerdo sustancial e idempotencia local C-1 probada en doble pasada; huellas históricas externas no re-ejecutadas (R-10)."
+          "formal_justification": "Acuerdo sustancial e idempotencia local de suite (9b882f5a…); huella histórica 6f34ce3e… (13.252 bytes) y C-1/RFC 8785 no ejecutadas en suite ni presentes en texto canónico (14 dic) → REPORTADO R (R-10)."
         },
         {
-          "category": "Programa de Investigación y Líneas Pendientes",
-          "components": "Conjetura T12 (P1), formalización R8 (P6), P2–P5, P7, correspondencia 16 ↔ 8 y anclaje externo R-10",
+          "category": "Programa de Investigación y Líneas Canceladas",
+          "components": "Conjetura T12 (P1), formalización R8 (P6), P2–P5, P7, correspondencia 16 ↔ 8 y anclaje externo R-10 (más aperturas canónicas señaladas en errata 15 dic)",
           "status": "CANCELADO C",
           "status_code": "C",
-          "formal_justification": "Cierre definitivo por cancelación formal el 7 de diciembre de 2026; sin líneas activas ni continuidad pendiente."
+          "formal_justification": "Cancelación formal de P1–P7, T12, 16↔8 y R-10 el 8 de diciembre de 2026 (Nota de errata 15 dic 2026); quedan abiertos en el canon la ausencia de humano entre centros de mediación, lecturas 4 dic y mapeo de 16 configuraciones a celdas, §5.2 y 8 configuraciones."
         }
       ],
       "matrix_8x3x3_structural_laws": [
@@ -2758,15 +2766,15 @@
       "technical_reconciliations": [
         {
           "id": "REC-HASH",
-          "pdf_reference": "§4.3: hash de snapshot estático 334965f8... y digest C-1 estático 6f34ce3e... junto a referentes históricos 78c241d0... y a58d6c8e...",
-          "live_codebase_state": "En el motor vivo, src/canonicalC1.ts calcula el digest canónico determinista del inventario (debae19a...43ac), src/iomEngine.ts ancla a58d6c8e...1693e (buildOnce(spec)), src/tcaauCore.ts valida c1CorePass1Hash = c1CorePass2Hash en vivo y MANIFEST.sha256 verifica cada artefacto del repositorio.",
-          "resolution": "Los prefijos 334965f8... y 6f34ce3e... corresponden al snapshot estático fechado del documento (§4.3); en la aplicación viva rigen debae19a...43ac, a58d6c8e...1693e y la verificación C-1 ejecutada en tiempo real más MANIFEST.sha256."
+          "pdf_reference": "§4.3: hash de snapshot estático 334965f8... y digest C-1 histórico 6f34ce3e... (13.252 bytes) junto a referentes históricos 78c241d0... y a58d6c8e...",
+          "live_codebase_state": "En el motor vivo, src/canonicalC1.ts calcula el digest canónico determinista del inventario (debae19a...43ac), src/iomEngine.ts ancla a58d6c8e...1693e (buildOnce(spec)) y MANIFEST.sha256 verifica cada artefacto. En las suites Python del 8 dic la idempotencia se ejecutó sobre 9b882f5a..., mientras 6f34ce3e... queda en estado REPORTADO R (C-1/RFC 8785 no aparece en el texto canónico del 14 dic).",
+          "resolution": "Conforme a la Nota de errata (15 dic 2026), la huella C-1 histórica 6f34ce3e... (13.252 bytes) tiene estado REPORTADO R, no verificado; en la aplicación viva rigen debae19a...43ac y a58d6c8e...1693e."
         },
         {
           "id": "REC-STAB",
           "pdf_reference": "§3.2 / §4.2: estabilizador {e, φι} para los 26 candidatos de centro y caída a 389/390 ante corrupción de 1 arista.",
-          "live_codebase_state": "En src/protocolT0T4.ts, el grupo completo H = ⟨φ, μ, ι⟩ tiene estabilizador de orden 4 {e, μ, φι, φμι} en centro (pues μ(1)=2−1=1) cuya restricción a ⟨φ, ι⟩ es {e, φι}; una corrupción de 1 arista da 389/390 en T2b y 382/390 en T2a (órbita de tamaño 8).",
-          "resolution": "Ambas formulaciones son matemáticamente consistentes: {e, φι} es el subgrupo estabilizador en ⟨φ, ι⟩, mientras {e, μ, φι, φμι} es el estabilizador completo en H = ⟨φ, μ, ι⟩ (ya documentado en docs/tcd_dos_lineas.tex)."
+          "live_codebase_state": "Ninguna suite Python ha computado el estabilizador {e, φι} (tampoco el término «estabilizador» figura en el texto canónico del 14 dic: estado no computado en suite/canon según Nota de errata 15 dic). Únicamente el motor local TypeScript src/protocolT0T4.ts verifica el estabilizador completo {e, μ, φι, φμι} en H y su restricción {e, φι} en ⟨φ, ι⟩, además del control negativo 389/390 en T2b.",
+          "resolution": "Para el dictamen sobre las suites Python y el canon rige el estado «no computado» del estabilizador {e, φι} (ERR-2, 15 dic 2026); en el verificador TypeScript local sigue comprobado junto al control negativo 389/390."
         },
         {
           "id": "REC-ORBITS",
@@ -2777,8 +2785,8 @@
         {
           "id": "REC-STATUS",
           "pdf_reference": "§6.3: etiqueta operacional CANCELADO C (en lugar de la antigua etiqueta A / abierto) junto a VERIFICADO V y REPORTADO R.",
-          "live_codebase_state": "El esquema JSON tcaau_core.schema.json conserva la clave técnica audited_synthesis_v1_10.open_A por compatibilidad retroactiva, ya poblada con «CANCELADO [C] · 0 líneas pendientes», y tanto research_program como academic_dictamen y T12 están marcados como cancelados.",
-          "resolution": "La interfaz visual y la documentación adoptan la notación [V] / [R] / [C] del Informe (7 dic 2026) preservando la clave JSON existente."
+          "live_codebase_state": "El esquema JSON tcaau_core.schema.json conserva la clave técnica audited_synthesis_v1_10.open_A por compatibilidad retroactiva, ya poblada con la cancelación de P1–P7, T12, 16↔8 y R-10 (8 dic 2026) y las cuestiones abiertas en el texto canónico según la Nota de errata (15 dic 2026).",
+          "resolution": "La interfaz visual y la documentación adoptan el alcance corregido [V] / [R] / [C] más las líneas abiertas en el canon preservando la clave JSON existente."
         },
         {
           "id": "REC-PYSUITE",
@@ -2851,7 +2859,7 @@
         "c1_conformity_note": "canonical_c1_serialize implementa el subconjunto C-1 del corpus (sort_keys=True, NFC, UTF-8 sin BOM, sin espacios, exclusión R-4). No es RFC 8785 (JCS) completo (orden UTF-16 y formato numérico ECMAScript), aunque en payloads con claves BMP y enteros pequeños produce exactamente el mismo flujo de bytes que src/canonicalC1.ts.",
         "r10_note": "Este digest corresponde únicamente al payload de resumen de la suite Python (R-10); no es comparable byte a byte con huellas históricas ni sustituye el digest completo del inventario en src/canonicalC1.ts."
       },
-      "final_verdict": "Con fecha de corte al 7 de diciembre de 2026, el núcleo combinatorio y las 5 leyes 8×(3×3) (§5.1) quedan VERIFICADOS [V], el protocolo T0–T4 y las huellas C-1 locales quedan REPORTADOS [R], y el 100% de las líneas de investigación pendientes (P1–P7, T12, formalización R8, 16↔8 y anclaje R-10) quedan CANCELADAS [C] sin continuidad pendiente."
+      "final_verdict": "Con informe fechado al 7 dic 2026 (y cancelación formal ratificada el 8 dic 2026 según Nota de errata 15 dic 2026), el núcleo combinatorio y las 5 leyes 8×(3×3) (§5.1) quedan VERIFICADOS [V], el protocolo T0–T4 y las huellas C-1 históricas (6f34ce3e…) / κ = 0,6871 quedan REPORTADOS [R], y P1–P7, T12, formalización R8, 16↔8 y R-10 constan CANCELADOS [C] (permaneciendo abiertos en el canon los puntos señalados en ERR-4)."
     },
     "clausura_invariance_report": {
       "title": "Informe de Auditoría Técnica: Clausura, Invariancia y Trazabilidad del Sistema Formal IOM",
@@ -2873,8 +2881,8 @@
         },
         {
           "criterion": "Invariancia Algebraica",
-          "mechanism": "measure_invariance.py y grupo G ≅ (Z₂)³ sobre 390 candidatos",
-          "threshold_or_result": "390/390 preservados (hash a58d6c8e...) · control negativo 389/390"
+          "mechanism": "measure_invariance.py y grupo H = ⟨φ, μ, ι⟩ ≅ (Z₂)³ sobre 390 candidatos × 8 elementos",
+          "threshold_or_result": "3120/3120 preservados (390×8, hash a58d6c8e...) · control negativo 389/390 (distinto denominador)"
         },
         {
           "criterion": "Concordancia Interpretativa",
@@ -2891,8 +2899,8 @@
         },
         {
           "domain": "Acción de Grupo e Invariancia",
-          "criterion": "Acción libre y transitiva de G ≅ (Z₂)³ sobre 8 celdas",
-          "result": "Invariancia total 390/390 (Control negativo: 389/390)",
+          "criterion": "Acción de H ≅ (Z₂)³ sobre 390 candidatos (390×8) y torsor G sobre 8 celdas",
+          "result": "Invariancia ejecutada 3120/3120 (Control negativo: 389/390 sobre 390 candidatos)",
           "verdict": "APROBADO (Verificado)"
         },
         {
@@ -3172,6 +3180,79 @@
         { "card_id": 16, "cross_arm": "Derecha (Horizontal 13–16)", "phase": "evolucion", "domain": "real", "polarity": "cw", "inverse_card_id": 11, "status": "VERIFICADO V" }
       ],
       "final_dictamen": "DICTAMEN FINAL: APROBADO · Grupo de Klein V₄ y 16 configuraciones verificadas en T4-a..T4-e (Código de salida: 0 · Discrepancias detectadas: 0)"
+    },
+    "dec15_dictamen_errata_note": {
+      "title": "Nota de errata — Dictamen técnico de auditoría y verificación algebraica IOM/TCD v1.1.0",
+      "cutoff_date": "2026-12-15",
+      "errata_doc_path": "/assets/aistudio/Nota_de_errata_del_dictamen___15_de_diciembre_de_2026_7d4c868f.md",
+      "errata_workspace_path": "public/assets/aistudio/Nota_de_errata_del_dictamen___15_de_diciembre_de_2026_7d4c868f.md",
+      "errata_sha256": "7d4c868f0fc4d0465697ee3cb00c852555ae6a9325ee4d7bd32ad9b0c463abc1",
+      "errata_bytes": 3217,
+      "accompanying_dictamen_title": "Dictamen técnico de auditoría y verificación algebraica: clausura combinatoria, grupo de Klein V₄ y suite determinista IOM/TCD v1.1.0",
+      "accompanying_dictamen_bytes": 169561,
+      "accompanying_dictamen_sha256_prefix": "3fa3be3f…7edd8a",
+      "active_suite_lines": 144,
+      "active_suite_bytes": 7284,
+      "active_suite_sha256": "bf8639850bdc25a05fa97a6ac7d358031b5d5524295c5692f8fd4c083fe2d173",
+      "active_image_sha256_uploaded": "c1433db3f8a116b4806420c949c52a6f448f3b8081ee6ed2f30ef3caaa71b5d1",
+      "author_plate_sha256_ref": "20d8fd01…acc2d",
+      "klein_v4_orbits": [
+        [1, 2, 7, 8],
+        [3, 4, 5, 6],
+        [9, 10, 13, 14],
+        [11, 12, 15, 16]
+      ],
+      "summary": "El dictamen del 15 dic 2026 audita correctamente el núcleo combinatorio y el Diagrama Canónico v1.1.0 vigente (autoemparejamiento corregido del 14 dic, fase por línea): órbitas Klein V₄ exactas ({1,2,7,8}, {3,4,5,6}, {9,10,13,14}, {11,12,15,16}), suite vigente (144 líneas, 7.284 bytes) ejecutada con Exit Code 0 y 208/208 mutaciones + 120/120 intercambios detectados, y líneas P1–P7, T12, 16↔8 y R-10 canceladas. La nota corrige 6 puntos donde VERIFICADO V se extendía a afirmaciones no verificadas o con datos imprecisos, sin alterar el alcance principal.",
+      "corrections": [
+        {
+          "id": "ERR-1",
+          "topic": "Huella C-1",
+          "section_ref": "§3.2 y §4.1, criterio T1",
+          "corrected_status": "REPORTADO R (no verificado)",
+          "detail": "La huella histórica 6f34ce3e… de 13.252 bytes no estaba cubierta por la suite del 8 de diciembre de 2026; la idempotencia ejecutada entonces fue sobre el payload propio de la suite (SHA-256 9b882f5a…). C-1/RFC 8785 tampoco aparece en el texto canónico del 14 de diciembre."
+        },
+        {
+          "id": "ERR-2",
+          "topic": "Estabilizador {e, φι}",
+          "section_ref": "§4.1, criterio T2",
+          "corrected_status": "no computado",
+          "detail": "Ninguna suite Python lo ha computado (ya constaba así el 8 de diciembre) y la palabra «estabilizador» no aparece en el texto canónico del 14 de diciembre (computable solo localmente en el verificador TypeScript)."
+        },
+        {
+          "id": "ERR-3",
+          "topic": "Medida de invariancia",
+          "section_ref": "§4.1, criterio T2",
+          "corrected_status": "3120/3120 (390×8) vs 389/390",
+          "detail": "La medida ejecutada fue 3120/3120 (390 candidatos × 8 elementos de H), no 390/390; el 389/390 corresponde al control negativo sobre 390 candidatos (con otro denominador)."
+        },
+        {
+          "id": "ERR-4",
+          "topic": "Líneas abiertas en el canon",
+          "section_ref": "§5.2",
+          "corrected_status": "abiertas en texto canónico",
+          "detail": "«Sin líneas de investigación activas pendientes» no se sostiene: el texto canónico deja abiertos, entre otros, la ausencia de humano entre los centros de mediación, las lecturas del 4 de diciembre y el mapeo de las 16 configuraciones a las celdas, a §5.2 y a las 8 configuraciones."
+        },
+        {
+          "id": "ERR-5",
+          "topic": "Fecha de cancelación",
+          "section_ref": "§3.2 y §5.2",
+          "corrected_status": "8 de diciembre de 2026",
+          "detail": "La cancelación formal de P1–P7, T12, 16↔8 y R-10 fue el 8 de diciembre de 2026, no el 7 de diciembre de 2026."
+        },
+        {
+          "id": "ERR-6",
+          "topic": "Huellas citadas",
+          "section_ref": "§5.1",
+          "corrected_status": "SHA-256 reales corregidos",
+          "detail": "El hash de imagen subido c1433db3…1b5d1 (c1433db3f8a116b4806420c949c52a6f448f3b8081ee6ed2f30ef3caaa71b5d1) no corresponde a la lámina corregida del autor (20d8fd01…acc2d); el script se escribía «bf863985apy» con huella bf863985aaa2d173, cuando el SHA-256 real de la suite subida es bf8639850bdc25a05fa97a6ac7d358031b5d5524295c5692f8fd4c083fe2d173."
+        }
+      ],
+      "verdict_scope": {
+        "verified_V": "Núcleo combinatorio (78 nodos, 390 candidatos, 39 pares, Teorema 3), invariancia 3120/3120 con control negativo 389/390, y el Diagrama Canónico v1.1.0 vigente con sus leyes e involuciones de Klein.",
+        "reported_R": "Huella C-1 histórica (6f34ce3e…) y coeficiente κ = 0,6871.",
+        "cancelled_C": "P1–P7, T12, 16↔8 y R-10 (8 de diciembre de 2026).",
+        "uncomputed_or_open_in_canon": "Estabilizador {e, φι}: no computado en suite/canon. Abierto en texto canónico: ausencia de humano entre centros de mediación, lecturas del 4 dic y mapeo de las 16 configuraciones a celdas, §5.2 y 8 configuraciones."
+      }
     }
   }
 }

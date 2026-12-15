@@ -63,7 +63,7 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
               href={core.canonical_edition.dec14_autoemparejamiento_pdf_path}
               target="_blank"
               rel="noreferrer"
-              title="Texto Principal TCAAU — Edición 14 de diciembre de 2026, reemitida v2 (20330fa7.pdf · 41 pp. · fase por línea · confinamiento · Klein V₄ · p. 14 escala 9–12 y 8×2=16 · Fig. 2 c1433db3.jpg · Suite bf863985.py 145 líneas)"
+              title="Texto Principal TCAAU — Edición 14 de diciembre de 2026, reemitida v2 (20330fa7.pdf · 41 pp. · fase por línea · confinamiento · Klein V₄ · p. 14 escala 9–12 y 8×2=16 · Fig. 2 c1433db3.jpg · Suite bf863985.py 144 líneas / 7.284 bytes)"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/25 hover:bg-emerald-500/35 border border-emerald-400/75 text-emerald-50 text-xs font-semibold transition"
             >
               <FileText className="w-3.5 h-3.5" />
@@ -75,11 +75,23 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
               href={core.canonical_edition.dec14_autoemparejamiento_python_suite_path}
               target="_blank"
               rel="noreferrer"
-              title="Suite de Validación Autoemparejamiento v2 Corregida (14 dic 2026 · bf863985.py · 145 líneas · T4-a..T4-f · 208+120=328 rechazadas · Exit Code 0)"
+              title="Suite de Validación Autoemparejamiento v2 Corregida (14 dic 2026 · bf863985.py · 144 líneas / 7.284 bytes · T4-a..T4-f · 208+120=328 rechazadas · Exit Code 0)"
               className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-cyan-500/25 hover:bg-cyan-500/35 border border-cyan-400/70 text-cyan-50 text-xs font-semibold transition"
             >
               <Download className="w-3.5 h-3.5" />
               Suite v2 Corregida (.py · 14 dic)
+            </a>
+          )}
+          {core.canonical_edition.dec15_dictamen_errata_path && (
+            <a
+              href={core.canonical_edition.dec15_dictamen_errata_path}
+              target="_blank"
+              rel="noreferrer"
+              title="Nota de errata — Dictamen técnico de auditoría IOM/TCD v1.1.0 (15 dic 2026 · 7d4c868f.md · 3.217 bytes · acompaña dictamen 169.561 bytes)"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-amber-500/25 hover:bg-amber-500/35 border border-amber-400/75 text-amber-50 text-xs font-semibold transition"
+            >
+              <FileText className="w-3.5 h-3.5" />
+              Nota de Errata (.md · 15 dic)
             </a>
           )}
           {core.canonical_edition.dec14_autoemparejamiento_cross_diagram_path && (
@@ -1430,14 +1442,14 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
           >
             <div className="space-y-0.5">
               <div className="font-mono font-semibold text-rose-200">
-                0 líneas de investigación pendientes — Líneas abiertas canceladas (cierre 8–11 dic 2026)
+                P1–P7, T12, 16↔8 y R-10 canceladas (8 dic 2026) · Cuestiones abiertas en el canon (Errata 15 dic)
               </div>
               <p className="text-slate-300 text-[11px] leading-relaxed">
-                Cierre ratificado en edición v1.1.0 del 11 dic 2026 (16e7caed.pdf + e409aa9d.pdf; previo 10 dic 405ca50f.pdf + e49e1913.pdf; 8–9 dic ebe53c70.pdf + ec63efc8.pdf §6 · E-11 983a176e.pdf): todas las líneas pendientes (T12 / Dep → Eq, P1–P7, biyección 16 ↔ 8, seguimiento histórico R-10 y directivas §6.2) han sido formalmente canceladas. El núcleo combinatorio, C-1 y el canon diagramático [V]/[R] permanecen íntegros.
+                Cancelación formal fijada el 8 de diciembre de 2026 (Nota de errata 15 dic · 7d4c868f.md; ratificada del 9 al 14 dic en ec63efc8.pdf y 20330fa7.pdf): P1–P7, T12 / Dep → Eq, 16 ↔ 8, R-10 y directivas §6.2 constan CANCELADOS [C]. Sin embargo, «sin líneas activas» no aplica al texto canónico, que deja abiertos la ausencia de humano entre centros de mediación, las lecturas del 4 de diciembre y el mapeo de las 16 configuraciones a las celdas, a §5.2 y a las 8 configuraciones.
               </p>
             </div>
             <span className="px-2 py-0.5 rounded bg-rose-500/20 border border-rose-400/40 font-mono text-[10.5px] text-rose-200 whitespace-nowrap">
-              P1–P7 ({verification.pendingResearchLinesCancelled.researchProgramCancelledCount}/7) · T12 · 16↔8 CANCELADAS
+              P1–P7 ({verification.pendingResearchLinesCancelled.researchProgramCancelledCount}/7) · T12 · 16↔8 CANCELADAS (8 dic 2026)
             </span>
           </div>
 
@@ -1619,7 +1631,7 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                     </p>
                   </div>
                   <div className="bg-slate-900/75 border border-rose-500/30 rounded p-2.5 space-y-1">
-                    <div className="font-mono font-semibold text-rose-300">[C] CANCELADO · Líneas canceladas (0 pendientes)</div>
+                    <div className="font-mono font-semibold text-rose-300">[C] CANCELADO (8 dic 2026) · Abierto en canon</div>
                     <p className="text-slate-300 leading-relaxed [overflow-wrap:anywhere]">
                       {erb.ontological_dictamen.audited_synthesis_v1_10.open_A}
                     </p>
@@ -1635,6 +1647,109 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
               {erb.ontological_dictamen.triad_identity_rule}
             </p>
           </div>
+
+          {erb.dec15_dictamen_errata_note && (() => {
+            const errata = erb.dec15_dictamen_errata_note!;
+            return (
+              <div
+                data-testid="v110-dec15-errata-card"
+                className="bg-amber-500/10 border border-amber-400/70 rounded-lg p-3.5 space-y-3"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="space-y-0.5 min-w-0">
+                    <span className="font-mono font-semibold text-amber-100 flex items-center gap-1.5 [overflow-wrap:anywhere]">
+                      <Shield className="w-3.5 h-3.5 shrink-0 text-amber-300" />
+                      {errata.title} (15 dic 2026)
+                    </span>
+                    <div className="text-[10.5px] font-mono text-slate-300">
+                      {errata.cutoff_date} · {errata.errata_bytes.toLocaleString('es-ES')} bytes · Dictamen acompañado: {errata.accompanying_dictamen_bytes.toLocaleString('es-ES')} bytes (SHA-256 {errata.accompanying_dictamen_sha256_prefix}) · Suite vigente: {errata.active_suite_lines} líneas / {errata.active_suite_bytes.toLocaleString('es-ES')} bytes ·{' '}
+                      {verification.resonancesAndBordersVerified.dec15ErrataNoteVerified
+                        ? 'ALCANCE CORREGIDO VERIFICADO [V]/[R]/[C]'
+                        : 'revisar'}
+                    </div>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2 shrink-0">
+                    <a
+                      href={errata.errata_doc_path}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-amber-500/25 hover:bg-amber-500/35 border border-amber-400/70 font-mono text-[10.5px] text-amber-50 transition"
+                    >
+                      <FileText className="w-3 h-3" />
+                      Nota de Errata (.md · 15 dic)
+                    </a>
+                  </div>
+                </div>
+
+                <p className="text-[11px] text-slate-200 leading-relaxed bg-slate-950/60 border border-amber-400/35 rounded px-3 py-2 [overflow-wrap:anywhere]">
+                  {errata.summary}
+                </p>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                  {errata.corrections.map((item) => (
+                    <div
+                      key={item.id}
+                      className="bg-slate-950/80 border border-slate-800 rounded p-2.5 space-y-1"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-1">
+                        <span className="font-mono font-semibold text-amber-300 text-[11px]">
+                          {item.id} · {item.topic}
+                        </span>
+                        <span className="font-mono text-[9.5px] px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-400/40 text-amber-200">
+                          {item.section_ref}
+                        </span>
+                      </div>
+                      <div className="font-mono text-[10.5px] text-cyan-300">
+                        Estado correcto: {item.corrected_status}
+                      </div>
+                      <p className="text-[10.5px] text-slate-300 leading-relaxed [overflow-wrap:anywhere]">
+                        {item.detail}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-2 text-[10.5px]">
+                  <div className="bg-emerald-500/10 border border-emerald-500/35 rounded p-2 space-y-0.5">
+                    <div className="font-mono font-semibold text-emerald-300">VERIFICADO V</div>
+                    <p className="text-slate-200 leading-relaxed [overflow-wrap:anywhere]">
+                      {errata.verdict_scope.verified_V}
+                    </p>
+                  </div>
+                  <div className="bg-sky-500/10 border border-sky-500/35 rounded p-2 space-y-0.5">
+                    <div className="font-mono font-semibold text-sky-300">REPORTADO R</div>
+                    <p className="text-slate-200 leading-relaxed [overflow-wrap:anywhere]">
+                      {errata.verdict_scope.reported_R}
+                    </p>
+                  </div>
+                  <div className="bg-rose-500/10 border border-rose-500/35 rounded p-2 space-y-0.5">
+                    <div className="font-mono font-semibold text-rose-300">CANCELADO C</div>
+                    <p className="text-slate-200 leading-relaxed [overflow-wrap:anywhere]">
+                      {errata.verdict_scope.cancelled_C}
+                    </p>
+                  </div>
+                  <div className="bg-amber-500/10 border border-amber-500/35 rounded p-2 space-y-0.5">
+                    <div className="font-mono font-semibold text-amber-300">No computado / Abierto en canon</div>
+                    <p className="text-slate-200 leading-relaxed [overflow-wrap:anywhere]">
+                      {errata.verdict_scope.uncomputed_or_open_in_canon}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="text-[10px] font-mono text-slate-400 flex flex-wrap gap-x-4 gap-y-1 [overflow-wrap:anywhere]">
+                  <span>
+                    Órbitas Klein V₄: {errata.klein_v4_orbits.map((o) => `{${o.join(',')}}`).join(' · ')}
+                  </span>
+                  <span>
+                    Suite real SHA-256: {errata.active_suite_sha256.slice(0, 16)}…{errata.active_suite_sha256.slice(-7)}
+                  </span>
+                  <span>
+                    Imagen subida: {errata.active_image_sha256_uploaded.slice(0, 8)}…{errata.active_image_sha256_uploaded.slice(-5)} vs lámina autor: {errata.author_plate_sha256_ref}
+                  </span>
+                </div>
+              </div>
+            );
+          })()}
 
           {core.tesseract_and_projections.autoemparejamiento_16_v1_1_0 && (() => {
             const auto = core.tesseract_and_projections.autoemparejamiento_16_v1_1_0!;
@@ -1673,7 +1788,7 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                       className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/55 font-mono text-[10.5px] text-cyan-100 transition"
                     >
                       <Download className="w-3 h-3" />
-                      Suite bf863985.py (145 lín.)
+                      Suite bf863985.py (144 lín.)
                     </a>
                     <a
                       href={auto.cross_asset_path}

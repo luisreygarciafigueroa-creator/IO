@@ -104,6 +104,8 @@ export interface TcaauCoreDocument {
     reference_url: string;
     canonical_pdf_path: string;
     canonical_pdf_workspace_path: string;
+    dec15_dictamen_errata_path?: string;
+    dec15_dictamen_errata_workspace_path?: string;
     dec14_autoemparejamiento_pdf_path?: string;
     dec14_autoemparejamiento_pdf_workspace_path?: string;
     dec14_autoemparejamiento_python_suite_path?: string;
@@ -1336,6 +1338,37 @@ export interface TcaauCoreDocument {
       }>;
       final_dictamen: string;
     };
+    dec15_dictamen_errata_note?: {
+      title: string;
+      cutoff_date: string;
+      errata_doc_path: string;
+      errata_workspace_path: string;
+      errata_sha256: string;
+      errata_bytes: number;
+      accompanying_dictamen_title: string;
+      accompanying_dictamen_bytes: number;
+      accompanying_dictamen_sha256_prefix: string;
+      active_suite_lines: number;
+      active_suite_bytes: number;
+      active_suite_sha256: string;
+      active_image_sha256_uploaded: string;
+      author_plate_sha256_ref: string;
+      klein_v4_orbits: number[][];
+      summary: string;
+      corrections: Array<{
+        id: string;
+        topic: string;
+        section_ref: string;
+        corrected_status: string;
+        detail: string;
+      }>;
+      verdict_scope: {
+        verified_V: string;
+        reported_R: string;
+        cancelled_C: string;
+        uncomputed_or_open_in_canon: string;
+      };
+    };
   };
 }
 
@@ -1511,6 +1544,7 @@ export interface TcaauCoreVerification {
     carrierStabilizerTrivial: boolean;
     fixedPointHashMatchesEngine: boolean;
     fixedPointC1MatchesEngine: boolean;
+    dec15DictamenErrataExists: boolean;
     dec14AutoemparejamientoPdfExists: boolean;
     dec14AutoemparejamientoPythonSuiteExists: boolean;
     priorDec14AutoemparejamientoPdfExists: boolean;
@@ -1550,6 +1584,7 @@ export interface TcaauCoreVerification {
     v110AuditReportVerified: boolean;
     v110ExclusiveAuditReportVerified: boolean;
     v110PrincipalAuditReportVerified: boolean;
+    dec15ErrataNoteVerified: boolean;
     pythonAuditSuiteVerified: boolean;
     pythonAuditSuiteC1MatchesLiveEngine: boolean;
     verified: boolean;
@@ -1570,6 +1605,7 @@ export interface TcaauCoreVerification {
 }
 
 export interface TcaauCoreFilePresence {
+  dec15DictamenErrata?: boolean;
   dec14AutoemparejamientoPdf?: boolean;
   dec14AutoemparejamientoPythonSuite?: boolean;
   dec14AutoemparejamientoCrossDiagram?: boolean;
@@ -2500,6 +2536,10 @@ export function verifyTcaauCore(
     : (!core.canonical_edition.prior_tcd_audited_source_workspace_path ||
         nodeFileExists(core.canonical_edition.prior_tcd_audited_source_workspace_path));
 
+  const dec15DictamenErrataExists = options?.filePresence
+    ? (options.filePresence.dec15DictamenErrata ?? Boolean(options.filePresence.canonicalPdf))
+    : (!core.canonical_edition.dec15_dictamen_errata_workspace_path ||
+        nodeFileExists(core.canonical_edition.dec15_dictamen_errata_workspace_path));
   const dec14AutoemparejamientoPdfExists = options?.filePresence
     ? (options.filePresence.dec14AutoemparejamientoPdf ?? Boolean(options.filePresence.canonicalPdf))
     : (!core.canonical_edition.dec14_autoemparejamiento_pdf_workspace_path ||
@@ -2551,6 +2591,7 @@ export function verifyTcaauCore(
 
   const canonicalPdfExists = options?.filePresence
     ? Boolean(options.filePresence.canonicalPdf) &&
+      dec15DictamenErrataExists &&
       dec14AutoemparejamientoPdfExists &&
       dec14AutoemparejamientoPythonSuiteExists &&
       priorDec14AutoemparejamientoPdfExists &&
@@ -2585,6 +2626,7 @@ export function verifyTcaauCore(
       tcdAuditedSourceExists &&
       priorTcdAuditedSourceExists
     : nodeFileExists(core.canonical_edition.canonical_pdf_workspace_path) &&
+      dec15DictamenErrataExists &&
       dec14AutoemparejamientoPdfExists &&
       dec14AutoemparejamientoPythonSuiteExists &&
       priorDec14AutoemparejamientoPdfExists &&
@@ -3028,6 +3070,52 @@ export function verifyTcaauCore(
       Boolean(v110PrincipalReport.final_dictamen)
   );
 
+  const dec15Errata = erb?.dec15_dictamen_errata_note;
+  const autoV2Spec = core.tesseract_and_projections.autoemparejamiento_16_v1_1_0;
+  const expectedOrbitsFromAutoV2 = (() => {
+    if (!autoV2Spec) return '';
+    const adj = new Map<number, Set<number>>();
+    for (let id = 1; id <= 16; id += 1) adj.set(id, new Set([id]));
+    for (const [a, b] of [...autoV2Spec.opp_pairs, ...autoV2Spec.nei_pairs, ...autoV2Spec.com_pairs]) {
+      adj.get(a)?.add(b);
+      adj.get(b)?.add(a);
+    }
+    const seen = new Set<number>();
+    const orbits: number[][] = [];
+    for (let id = 1; id <= 16; id += 1) {
+      if (seen.has(id)) continue;
+      const orb = Array.from(adj.get(id) ?? []).sort((x, y) => x - y);
+      for (const m of orb) seen.add(m);
+      orbits.push(orb);
+    }
+    return JSON.stringify(orbits);
+  })();
+  const dec15ErrataNoteVerified = Boolean(
+    dec15Errata &&
+      dec15Errata.cutoff_date === '2026-12-15' &&
+      dec15Errata.errata_bytes === 3217 &&
+      dec15Errata.accompanying_dictamen_bytes === 169561 &&
+      dec15Errata.active_suite_lines === 144 &&
+      dec15Errata.active_suite_bytes === 7284 &&
+      dec15Errata.errata_sha256 ===
+        '7d4c868f0fc4d0465697ee3cb00c852555ae6a9325ee4d7bd32ad9b0c463abc1' &&
+      dec15Errata.active_suite_sha256 ===
+        'bf8639850bdc25a05fa97a6ac7d358031b5d5524295c5692f8fd4c083fe2d173' &&
+      dec15Errata.active_image_sha256_uploaded ===
+        'c1433db3f8a116b4806420c949c52a6f448f3b8081ee6ed2f30ef3caaa71b5d1' &&
+      dec15Errata.klein_v4_orbits.length === 4 &&
+      JSON.stringify(dec15Errata.klein_v4_orbits.map((o) => [...o].sort((a, b) => a - b))) ===
+        expectedOrbitsFromAutoV2 &&
+      dec15Errata.corrections.length === 6 &&
+      dec15Errata.corrections.map((c) => c.id).join(',') === 'ERR-1,ERR-2,ERR-3,ERR-4,ERR-5,ERR-6' &&
+      Boolean(
+        dec15Errata.verdict_scope?.verified_V &&
+          dec15Errata.verdict_scope?.reported_R &&
+          dec15Errata.verdict_scope?.cancelled_C &&
+          dec15Errata.verdict_scope?.uncomputed_or_open_in_canon
+      )
+  );
+
   const resonancesAndBordersVerified = {
     resonancesCount,
     lexicalRulesCount,
@@ -3040,6 +3128,7 @@ export function verifyTcaauCore(
     carrierStabilizerTrivial,
     fixedPointHashMatchesEngine,
     fixedPointC1MatchesEngine,
+    dec15DictamenErrataExists,
     dec14AutoemparejamientoPdfExists,
     dec14AutoemparejamientoPythonSuiteExists,
     priorDec14AutoemparejamientoPdfExists,
@@ -3079,11 +3168,12 @@ export function verifyTcaauCore(
     v110AuditReportVerified,
     v110ExclusiveAuditReportVerified,
     v110PrincipalAuditReportVerified,
+    dec15ErrataNoteVerified,
     pythonAuditSuiteVerified,
     pythonAuditSuiteC1MatchesLiveEngine,
     verified: Boolean(
       erb &&
-        erb.source_documents?.length >= 49 &&
+        erb.source_documents?.length >= 50 &&
         firewallPresent &&
         circuitTotalSteps === 20 &&
         trajectoriesCount === 4 &&
@@ -3095,6 +3185,7 @@ export function verifyTcaauCore(
         mictlanExamplesCount === 5 &&
         fixedPointHashMatchesEngine &&
         fixedPointC1MatchesEngine &&
+        dec15DictamenErrataExists &&
         dec14AutoemparejamientoPdfExists &&
         dec14AutoemparejamientoPythonSuiteExists &&
         priorDec14AutoemparejamientoPdfExists &&
@@ -3132,6 +3223,7 @@ export function verifyTcaauCore(
         v110AuditReportVerified &&
         v110ExclusiveAuditReportVerified &&
         v110PrincipalAuditReportVerified &&
+        dec15ErrataNoteVerified &&
         pythonAuditSuiteVerified &&
         erb.audit_digests?.g_invariance_nominal === '390/390' &&
         erb.audit_digests?.g_invariance_negative_control === '389/390' &&

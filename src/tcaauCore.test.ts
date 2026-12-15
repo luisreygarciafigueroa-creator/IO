@@ -15,6 +15,14 @@ test('tcaauCore extracts complete canonical formal core (A1–A8, D10–D13, Cor
 
   assert.equal(core.canonical_edition.date, '2026-12-14');
   assert.equal(
+    core.canonical_edition.dec15_dictamen_errata_path,
+    '/assets/aistudio/Nota_de_errata_del_dictamen___15_de_diciembre_de_2026_7d4c868f.md'
+  );
+  assert.equal(
+    fs.existsSync(path.join(process.cwd(), core.canonical_edition.dec15_dictamen_errata_workspace_path!)),
+    true
+  );
+  assert.equal(
     core.canonical_edition.dec14_autoemparejamiento_pdf_path,
     '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_14_de_diciembre_de_2026__reemitida_20330fa7.pdf'
   );
@@ -627,6 +635,7 @@ test('verifyTcaauCore confirms live agreement with iomEngine 78/390/39(26+13) an
   assert.equal(v.resonancesAndBordersVerified.carrierStabilizerTrivial, true);
   assert.equal(v.resonancesAndBordersVerified.fixedPointHashMatchesEngine, true);
   assert.equal(v.resonancesAndBordersVerified.fixedPointC1MatchesEngine, true);
+  assert.equal(v.resonancesAndBordersVerified.dec15DictamenErrataExists, true);
   assert.equal(v.resonancesAndBordersVerified.dec14AutoemparejamientoPdfExists, true);
   assert.equal(v.resonancesAndBordersVerified.dec14AutoemparejamientoPythonSuiteExists, true);
   assert.equal(v.resonancesAndBordersVerified.priorDec14AutoemparejamientoPdfExists, true);
@@ -640,7 +649,7 @@ test('verifyTcaauCore confirms live agreement with iomEngine 78/390/39(26+13) an
   assert.equal(v.resonancesAndBordersVerified.morningDec13PythonSuiteExists, true);
   assert.equal(v.resonancesAndBordersVerified.updatedCanonicalPdfExists, true);
   assert.equal(v.resonancesAndBordersVerified.priorDec10CanonicalPdfExists, true);
-  assert.equal(v.resonancesAndBordersVerified.sourceDocumentsCount, 49);
+  assert.equal(v.resonancesAndBordersVerified.sourceDocumentsCount, 50);
   assert.equal(v.resonancesAndBordersVerified.technicalSpecPdfExists, true);
   assert.equal(v.resonancesAndBordersVerified.positionPaperPdfExists, true);
   assert.equal(v.resonancesAndBordersVerified.ontologicalDictamenPdfExists, true);
@@ -666,6 +675,7 @@ test('verifyTcaauCore confirms live agreement with iomEngine 78/390/39(26+13) an
   assert.equal(v.resonancesAndBordersVerified.v110AuditReportVerified, true);
   assert.equal(v.resonancesAndBordersVerified.v110ExclusiveAuditReportVerified, true);
   assert.equal(v.resonancesAndBordersVerified.v110PrincipalAuditReportVerified, true);
+  assert.equal(v.resonancesAndBordersVerified.dec15ErrataNoteVerified, true);
   assert.equal(v.resonancesAndBordersVerified.pythonAuditSuiteVerified, true);
   assert.equal(v.resonancesAndBordersVerified.pythonAuditSuiteC1MatchesLiveEngine, true);
   assert.equal(v.resonancesAndBordersVerified.verified, true);
@@ -755,7 +765,26 @@ test('verifyTcaauCore confirms live agreement with iomEngine 78/390/39(26+13) an
     { cell: 'T7', coordinates: [1, 1, 1] },
     { cell: 'T8', coordinates: [0, 1, 0] },
   ]);
-  assert.equal(snapshot.core.external_resonances_and_borders.source_documents.length, 49);
+  assert.equal(snapshot.core.external_resonances_and_borders.source_documents.length, 50);
+  const dec15Errata = snapshot.core.external_resonances_and_borders.dec15_dictamen_errata_note;
+  assert.ok(dec15Errata);
+  assert.equal(dec15Errata.cutoff_date, '2026-12-15');
+  assert.equal(dec15Errata.errata_bytes, 3217);
+  assert.equal(dec15Errata.accompanying_dictamen_bytes, 169561);
+  assert.equal(dec15Errata.active_suite_lines, 144);
+  assert.equal(dec15Errata.active_suite_bytes, 7284);
+  assert.deepEqual(dec15Errata.klein_v4_orbits, [
+    [1, 2, 7, 8],
+    [3, 4, 5, 6],
+    [9, 10, 13, 14],
+    [11, 12, 15, 16],
+  ]);
+  assert.deepEqual(
+    dec15Errata.corrections.map((c) => c.id),
+    ['ERR-1', 'ERR-2', 'ERR-3', 'ERR-4', 'ERR-5', 'ERR-6']
+  );
+  assert.ok(dec15Errata.verdict_scope.verified_V.includes('3120/3120'));
+  assert.ok(dec15Errata.verdict_scope.cancelled_C.includes('8 de diciembre de 2026'));
   const v110PrinReport = snapshot.core.external_resonances_and_borders.v1_1_0_principal_audit_report;
   assert.ok(v110PrinReport);
   assert.equal(

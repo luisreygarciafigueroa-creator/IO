@@ -1080,7 +1080,26 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
     );
   }
 
-  // Verify Dec 14, 2026 Afternoon Reissued Autoemparejamiento v2 (20330fa7.pdf + c1433db3.jpg + bf863985.py) and Morning Fig. 3 (965d592e.pdf + edd06281.jpg + c1d990f3.py)
+  // Verify Dec 15 Dictamen Errata Note & Dec 14, 2026 Afternoon Reissued Autoemparejamiento v2 (20330fa7.pdf + c1433db3.jpg + bf863985.py) and Morning Fig. 3 (965d592e.pdf + edd06281.jpg + c1d990f3.py)
+  assert.equal(
+    model.instruction.dec15DictamenErrataPath,
+    '/assets/aistudio/Nota_de_errata_del_dictamen___15_de_diciembre_de_2026_7d4c868f.md'
+  );
+  assert.equal(model.instruction.rules.length, 7);
+  assert.ok(
+    model.instruction.rules.some(
+      (r) =>
+        r.includes('144 líneas / 7.284 bytes') && r.includes('bf863985.py')
+    )
+  );
+  assert.ok(
+    model.instruction.rules.some(
+      (r) =>
+        r.includes('Nota de errata del dictamen') &&
+        r.includes('3120/3120') &&
+        r.includes('8 de diciembre de 2026')
+    )
+  );
   assert.equal(
     model.instruction.dec14AutoemparejamientoPdfPath,
     '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_14_de_diciembre_de_2026__reemitida_20330fa7.pdf'

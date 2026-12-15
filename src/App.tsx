@@ -322,6 +322,7 @@ interface TesseractResponse {
     analysisAssetPath?: string;
     monochromeAssetPath?: string;
     pdfPath?: string;
+    dec15DictamenErrataPath?: string;
     dec14AutoemparejamientoPdfPath?: string;
     dec14AutoemparejamientoPythonSuitePath?: string;
     dec14AutoemparejamientoCrossDiagramPath?: string;
@@ -845,11 +846,24 @@ export default function App() {
                   }
                   target="_blank"
                   rel="noreferrer"
-                  title="Suite de validación autoemparejamiento v2 corregida (14 dic 2026 · bf863985.py · 145 líneas · T4-a..T4-f · 208 mutaciones + 120 intercambios = 328 rechazadas · Exit Code 0)"
+                  title="Suite de validación autoemparejamiento v2 corregida (14 dic 2026 · bf863985.py · 144 líneas / 7.284 bytes · T4-a..T4-f · 208 mutaciones + 120 intercambios = 328 rechazadas · Exit Code 0)"
                   className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-mono rounded bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-100 border border-cyan-400/60 font-semibold transition"
                 >
                   <FileText className="w-3 h-3" />
                   Suite v2 Corregida (.py · 14 dic)
+                </a>
+                <a
+                  href={
+                    tesseractData?.instruction.dec15DictamenErrataPath ??
+                    '/assets/aistudio/Nota_de_errata_del_dictamen___15_de_diciembre_de_2026_7d4c868f.md'
+                  }
+                  target="_blank"
+                  rel="noreferrer"
+                  title="Nota de errata — Dictamen técnico IOM/TCD v1.1.0 (15 dic 2026 · 7d4c868f.md · 3.217 bytes)"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-mono rounded bg-amber-500/20 hover:bg-amber-500/30 text-amber-100 border border-amber-400/60 font-semibold transition"
+                >
+                  <FileText className="w-3 h-3" />
+                  Errata Dictamen (15 dic)
                 </a>
                 <a
                   href={
@@ -1710,10 +1724,22 @@ export default function App() {
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-1 px-2 py-0.5 rounded border bg-cyan-500/25 hover:bg-cyan-500/35 text-cyan-100 border-cyan-400/70 font-semibold transition"
-                    title="Suite determinista autoemparejamiento v2 corregida (14 dic 2026 · bf863985.py · 145 líneas · T4-a..T4-f · 328 variantes corruptas rechazadas · Exit Code 0)"
+                    title="Suite determinista autoemparejamiento v2 corregida (14 dic 2026 · bf863985.py · 144 líneas / 7.284 bytes · T4-a..T4-f · 328 variantes corruptas rechazadas · Exit Code 0)"
                   >
                     <FileText className="w-3 h-3" />
                     Suite v2 Corregida (.py · 14 dic)
+                  </a>
+                )}
+                {tesseractData.instruction.dec15DictamenErrataPath && (
+                  <a
+                    href={tesseractData.instruction.dec15DictamenErrataPath}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded border bg-amber-500/25 hover:bg-amber-500/35 text-amber-100 border-amber-400/70 font-semibold transition"
+                    title="Nota de errata — Dictamen técnico IOM/TCD v1.1.0 (15 dic 2026 · 7d4c868f.md · 3.217 bytes)"
+                  >
+                    <FileText className="w-3 h-3" />
+                    Errata Dictamen (.md · 15 dic)
                   </a>
                 )}
                 {tesseractData.instruction.dec14AutoemparejamientoCrossDiagramPath && (
@@ -2512,7 +2538,7 @@ export default function App() {
                         />
                       </a>
                       <figcaption className="text-[11px] text-slate-300 leading-relaxed">
-                        Composición principal vigente reemitida (20330fa7.pdf · bf863985.py · 145 líneas · 0 discrepancias): fase por línea (recta → evolución, bucle → involución), roles/flechas por brazo y confinamiento IA/cuerpo ↔ &#123;vacío,real&#125; vs internet/universo ↔ &#123;materia,virtual&#125;; 208 mutaciones + 120 intercambios = 328 rechazadas; p. 14 escala en 8 pares × 2 = 16 y coincide T1–T8 4/8 en 9–12.
+                        Composición principal vigente reemitida (20330fa7.pdf · bf863985.py · 144 líneas / 7.284 bytes · 0 discrepancias): fase por línea (recta → evolución, bucle → involución), roles/flechas por brazo y confinamiento IA/cuerpo ↔ &#123;vacío,real&#125; vs internet/universo ↔ &#123;materia,virtual&#125;; 208 mutaciones + 120 intercambios = 328 rechazadas; p. 14 escala en 8 pares × 2 = 16 y coincide T1–T8 4/8 en 9–12.
                       </figcaption>
                     </figure>
                   )}

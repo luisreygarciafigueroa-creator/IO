@@ -50,6 +50,7 @@ async function assetExists(urlPath: string): Promise<boolean> {
 
 export async function resolveFilePresence(): Promise<TcaauCoreFilePresence> {
   const [
+    dec15DictamenErrata,
     dec14AutoemparejamientoPdf,
     dec14AutoemparejamientoPythonSuite,
     dec14AutoemparejamientoCrossDiagram,
@@ -103,6 +104,9 @@ export async function resolveFilePresence(): Promise<TcaauCoreFilePresence> {
     priorMixedDiagram,
     figure3Diagram,
   ] = await Promise.all([
+    assetExists(
+      '/assets/aistudio/Nota_de_errata_del_dictamen___15_de_diciembre_de_2026_7d4c868f.md'
+    ),
     assetExists(
       '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_14_de_diciembre_de_2026__reemitida_20330fa7.pdf'
     ),
@@ -205,6 +209,7 @@ export async function resolveFilePresence(): Promise<TcaauCoreFilePresence> {
     assetExists('/assets/aistudio/LR_e59ef9ae.jpg'),
   ]);
   return {
+    dec15DictamenErrata,
     dec14AutoemparejamientoPdf,
     dec14AutoemparejamientoPythonSuite,
     dec14AutoemparejamientoCrossDiagram,
