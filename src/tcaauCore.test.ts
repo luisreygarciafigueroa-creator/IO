@@ -13,7 +13,73 @@ import {
 test('tcaauCore extracts complete canonical formal core (A1–A8, D10–D13, Corolario D11/P11, R1–R8, T1–T12, I1–I8, P1–P7)', () => {
   const core = loadTcaauCore();
 
-  assert.equal(core.canonical_edition.date, '2026-12-13');
+  assert.equal(core.canonical_edition.date, '2026-12-14');
+  assert.equal(
+    core.canonical_edition.dec14_autoemparejamiento_pdf_path,
+    '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_14_de_diciembre_de_2026__reemitida_20330fa7.pdf'
+  );
+  assert.equal(
+    core.canonical_edition.dec14_autoemparejamiento_python_suite_path,
+    '/assets/aistudio/Suite_de_validaci_n___autoemparejamiento_v2_corregida__14-dic-2026_bf863985.py'
+  );
+  assert.equal(
+    core.canonical_edition.dec14_autoemparejamiento_cross_diagram_path,
+    '/assets/aistudio/IMG_20261214_204247_c1433db3.jpg'
+  );
+  assert.equal(
+    core.canonical_edition.prior_dec14_autoemparejamiento_pdf_path,
+    '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_14_de_diciembre_de_2026__autoemparejamiento_965d592e.pdf'
+  );
+  assert.equal(
+    core.canonical_edition.prior_dec14_autoemparejamiento_python_suite_path,
+    '/assets/aistudio/Suite_de_validaci_n___autoemparejamiento__14-dic-2026_c1d990f3.py'
+  );
+  assert.equal(
+    core.canonical_edition.prior_dec14_autoemparejamiento_cross_diagram_path,
+    '/assets/aistudio/1797287844801_edd06281.jpg'
+  );
+  assert.equal(
+    fs.existsSync(path.join(process.cwd(), core.canonical_edition.dec14_autoemparejamiento_pdf_workspace_path!)),
+    true
+  );
+  assert.equal(
+    fs.existsSync(
+      path.join(process.cwd(), core.canonical_edition.dec14_autoemparejamiento_python_suite_workspace_path!)
+    ),
+    true
+  );
+  assert.equal(
+    fs.existsSync(
+      path.join(
+        process.cwd(),
+        'public',
+        core.canonical_edition.dec14_autoemparejamiento_cross_diagram_path!.replace(/^\/+/, '')
+      )
+    ),
+    true
+  );
+  assert.equal(
+    fs.existsSync(
+      path.join(process.cwd(), core.canonical_edition.prior_dec14_autoemparejamiento_pdf_workspace_path!)
+    ),
+    true
+  );
+  assert.equal(
+    fs.existsSync(
+      path.join(process.cwd(), core.canonical_edition.prior_dec14_autoemparejamiento_python_suite_workspace_path!)
+    ),
+    true
+  );
+  assert.equal(
+    fs.existsSync(
+      path.join(
+        process.cwd(),
+        'public',
+        core.canonical_edition.prior_dec14_autoemparejamiento_cross_diagram_path!.replace(/^\/+/, '')
+      )
+    ),
+    true
+  );
   assert.equal(
     core.canonical_edition.principal_dec13_pdf_path,
     '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_13_de_diciembre_de_2026__composici_n_principal_de_la_tarde_024da2a7.pdf'
@@ -561,6 +627,10 @@ test('verifyTcaauCore confirms live agreement with iomEngine 78/390/39(26+13) an
   assert.equal(v.resonancesAndBordersVerified.carrierStabilizerTrivial, true);
   assert.equal(v.resonancesAndBordersVerified.fixedPointHashMatchesEngine, true);
   assert.equal(v.resonancesAndBordersVerified.fixedPointC1MatchesEngine, true);
+  assert.equal(v.resonancesAndBordersVerified.dec14AutoemparejamientoPdfExists, true);
+  assert.equal(v.resonancesAndBordersVerified.dec14AutoemparejamientoPythonSuiteExists, true);
+  assert.equal(v.resonancesAndBordersVerified.priorDec14AutoemparejamientoPdfExists, true);
+  assert.equal(v.resonancesAndBordersVerified.priorDec14AutoemparejamientoPythonSuiteExists, true);
   assert.equal(v.resonancesAndBordersVerified.principalDec13PdfExists, true);
   assert.equal(v.resonancesAndBordersVerified.morningDec13PrincipalPdfExists, true);
   assert.equal(v.resonancesAndBordersVerified.priorDec13PrincipalPdfExists, true);
@@ -570,7 +640,7 @@ test('verifyTcaauCore confirms live agreement with iomEngine 78/390/39(26+13) an
   assert.equal(v.resonancesAndBordersVerified.morningDec13PythonSuiteExists, true);
   assert.equal(v.resonancesAndBordersVerified.updatedCanonicalPdfExists, true);
   assert.equal(v.resonancesAndBordersVerified.priorDec10CanonicalPdfExists, true);
-  assert.equal(v.resonancesAndBordersVerified.sourceDocumentsCount, 42);
+  assert.equal(v.resonancesAndBordersVerified.sourceDocumentsCount, 49);
   assert.equal(v.resonancesAndBordersVerified.technicalSpecPdfExists, true);
   assert.equal(v.resonancesAndBordersVerified.positionPaperPdfExists, true);
   assert.equal(v.resonancesAndBordersVerified.ontologicalDictamenPdfExists, true);
@@ -599,6 +669,29 @@ test('verifyTcaauCore confirms live agreement with iomEngine 78/390/39(26+13) an
   assert.equal(v.resonancesAndBordersVerified.pythonAuditSuiteVerified, true);
   assert.equal(v.resonancesAndBordersVerified.pythonAuditSuiteC1MatchesLiveEngine, true);
   assert.equal(v.resonancesAndBordersVerified.verified, true);
+  assert.equal(v.autoemparejamiento16V110Verified.assetPathsMatch, true);
+  assert.equal(v.autoemparejamiento16V110Verified.cardsCount, 16);
+  assert.equal(v.autoemparejamiento16V110Verified.t4aExact, true);
+  assert.equal(v.autoemparejamiento16V110Verified.t4bExact, true);
+  assert.equal(v.autoemparejamiento16V110Verified.t4cExact, true);
+  assert.equal(v.autoemparejamiento16V110Verified.t4dExact, true);
+  assert.equal(v.autoemparejamiento16V110Verified.t4eExact, true);
+  assert.equal(v.autoemparejamiento16V110Verified.t4fExact, true);
+  assert.equal(v.autoemparejamiento16V110Verified.mutationsCount, 208);
+  assert.equal(v.autoemparejamiento16V110Verified.swapsCount, 120);
+  assert.equal(v.autoemparejamiento16V110Verified.corruptVariantsRejected, 328);
+  assert.equal(v.autoemparejamiento16V110Verified.distinctTermDomainPairsCount, 8);
+  assert.equal(v.autoemparejamiento16V110Verified.termDomainPairOccurrences, 16);
+  assert.deepEqual(v.autoemparejamiento16V110Verified.t1T8MatchingCards9To16, [9, 10, 11, 12]);
+  assert.equal(v.autoemparejamiento16V110Verified.scalingSummaryPresent, true);
+  assert.equal(v.autoemparejamiento16V110Verified.discrepanciesCount, 0);
+  assert.equal(v.autoemparejamiento16V110Verified.exitCode, 0);
+  assert.equal(v.autoemparejamiento16V110Verified.verified, true);
+  assert.ok(
+    snapshot.core.tesseract_and_projections.autoemparejamiento_16_v1_1_0?.scaling_summary?.includes(
+      '9, 10, 11, 12'
+    )
+  );
   assert.equal(v.principalCross16V110Verified.assetPathsMatch, true);
   assert.equal(v.principalCross16V110Verified.cardsCount, 16);
   assert.equal(v.principalCross16V110Verified.r8InversePairsCount, 8);
@@ -662,7 +755,7 @@ test('verifyTcaauCore confirms live agreement with iomEngine 78/390/39(26+13) an
     { cell: 'T7', coordinates: [1, 1, 1] },
     { cell: 'T8', coordinates: [0, 1, 0] },
   ]);
-  assert.equal(snapshot.core.external_resonances_and_borders.source_documents.length, 42);
+  assert.equal(snapshot.core.external_resonances_and_borders.source_documents.length, 49);
   const v110PrinReport = snapshot.core.external_resonances_and_borders.v1_1_0_principal_audit_report;
   assert.ok(v110PrinReport);
   assert.equal(

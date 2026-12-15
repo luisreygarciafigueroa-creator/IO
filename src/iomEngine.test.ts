@@ -1079,6 +1079,102 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
       5
     );
   }
+
+  // Verify Dec 14, 2026 Afternoon Reissued Autoemparejamiento v2 (20330fa7.pdf + c1433db3.jpg + bf863985.py) and Morning Fig. 3 (965d592e.pdf + edd06281.jpg + c1d990f3.py)
+  assert.equal(
+    model.instruction.dec14AutoemparejamientoPdfPath,
+    '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_14_de_diciembre_de_2026__reemitida_20330fa7.pdf'
+  );
+  assert.equal(
+    model.instruction.dec14AutoemparejamientoPythonSuitePath,
+    '/assets/aistudio/Suite_de_validaci_n___autoemparejamiento_v2_corregida__14-dic-2026_bf863985.py'
+  );
+  assert.equal(
+    model.instruction.dec14AutoemparejamientoCrossDiagramPath,
+    '/assets/aistudio/IMG_20261214_204247_c1433db3.jpg'
+  );
+  assert.equal(
+    model.instruction.priorDec14AutoemparejamientoPdfPath,
+    '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_14_de_diciembre_de_2026__autoemparejamiento_965d592e.pdf'
+  );
+  assert.equal(
+    model.instruction.priorDec14AutoemparejamientoPythonSuitePath,
+    '/assets/aistudio/Suite_de_validaci_n___autoemparejamiento__14-dic-2026_c1d990f3.py'
+  );
+  assert.equal(
+    model.instruction.priorDec14AutoemparejamientoCrossDiagramPath,
+    '/assets/aistudio/1797287844801_edd06281.jpg'
+  );
+  assert.equal(model.verification.autoemparejamiento16V110Count, 16);
+  assert.equal(model.verification.autoemparejamiento16V110Verified, true);
+
+  const auto = model.autoemparejamiento16V110;
+  assert.equal(auto.date, '2026-12-14');
+  assert.equal(auto.cards.length, 16);
+  assert.equal(auto.domainRules.length, 4);
+  assert.equal(auto.oppPairs.length, 8);
+  assert.equal(auto.neiPairs.length, 8);
+  assert.equal(auto.comPairs.length, 8);
+  assert.equal(auto.verification.cardsCount, 16);
+  assert.equal(auto.verification.t4aExact, true);
+  assert.equal(auto.verification.t4bExact, true);
+  assert.equal(auto.verification.t4cExact, true);
+  assert.equal(auto.verification.t4dExact, true);
+  assert.equal(auto.verification.t4eExact, true);
+  assert.equal(auto.verification.t4fExact, true);
+  assert.equal(auto.verification.mutationsCount, 208);
+  assert.equal(auto.verification.swapsCount, 120);
+  assert.equal(auto.verification.corruptVariantsRejected, 328);
+  assert.equal(auto.verification.distinctTermDomainPairsCount, 8);
+  assert.equal(auto.verification.termDomainPairOccurrences, 16);
+  assert.deepEqual(auto.verification.t1T8MatchingCards9To16, [9, 10, 11, 12]);
+  assert.ok(auto.scalingSummary.includes('9, 10, 11, 12'));
+  assert.ok(auto.scalingSummary.includes('8 pares (término, dominio) distintos'));
+  assert.ok(auto.scalingSummary.includes('16 apariciones'));
+  assert.equal(auto.verification.discrepanciesCount, 0);
+  assert.equal(auto.verification.exitCode, 0);
+  assert.equal(auto.verification.verified, true);
+
+  const autoById = new Map(auto.cards.map((c) => [c.cardId, c]));
+  const domainsByTerm = new Map<string, Set<string>>();
+  for (const card of auto.cards) {
+    const expLine = card.domain === 'materia' || card.domain === 'vacio' ? 'recta' : 'bucle';
+    const expPhase = expLine === 'recta' ? 'evolucion' : 'involucion';
+    const expCube = card.domain === 'materia' || card.domain === 'real' ? '⧠' : '⿻';
+    const isFwdArm = card.arm === 'arriba' || card.arm === 'izquierda';
+    const expArrow = expLine === 'recta' ? (isFwdArm ? '->' : '<-') : isFwdArm ? 'ccw' : 'cw';
+    const expLeftRole = isFwdArm ? 'ind' : 'tot';
+    const expRightRole = isFwdArm ? 'tot' : 'ind';
+    assert.equal(card.lineType, expLine);
+    assert.equal(card.phase, expPhase);
+    assert.equal(card.cubeGlyph, expCube);
+    assert.equal(card.arrow, expArrow);
+    assert.equal(card.leftRole, expLeftRole);
+    assert.equal(card.rightRole, expRightRole);
+
+    if (!domainsByTerm.has(card.term)) domainsByTerm.set(card.term, new Set());
+    domainsByTerm.get(card.term)!.add(card.domain);
+
+    const opp = autoById.get(card.oppCardId);
+    const nei = autoById.get(card.neiCardId);
+    const com = autoById.get(card.comCardId);
+    assert.ok(opp && nei && com);
+    assert.equal(opp.oppCardId, card.cardId);
+    assert.equal(nei.neiCardId, card.cardId);
+    assert.equal(com.comCardId, card.cardId);
+    assert.equal(opp.neiCardId, card.comCardId);
+    assert.equal(nei.oppCardId, card.comCardId);
+    assert.equal(new Set([card.cardId, opp.cardId, nei.cardId, com.cardId]).size, 4);
+    assert.equal(opp.term, card.term);
+    assert.equal(opp.domain, card.domain);
+    assert.notEqual(nei.domain, card.domain);
+    assert.notEqual(nei.phase, card.phase);
+    assert.equal(nei.arm, card.arm);
+  }
+  assert.deepEqual([...domainsByTerm.get('IA')!].sort(), ['real', 'vacio']);
+  assert.deepEqual([...domainsByTerm.get('cuerpo')!].sort(), ['real', 'vacio']);
+  assert.deepEqual([...domainsByTerm.get('internet')!].sort(), ['materia', 'virtual']);
+  assert.deepEqual([...domainsByTerm.get('universo')!].sort(), ['materia', 'virtual']);
 });
 
 test('evaluatePairRule derives expected mirrorOf, creates, and none relations', () => {

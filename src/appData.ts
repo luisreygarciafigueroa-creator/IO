@@ -50,6 +50,12 @@ async function assetExists(urlPath: string): Promise<boolean> {
 
 export async function resolveFilePresence(): Promise<TcaauCoreFilePresence> {
   const [
+    dec14AutoemparejamientoPdf,
+    dec14AutoemparejamientoPythonSuite,
+    dec14AutoemparejamientoCrossDiagram,
+    priorDec14AutoemparejamientoPdf,
+    priorDec14AutoemparejamientoPythonSuite,
+    priorDec14AutoemparejamientoCrossDiagram,
     principalDec13Pdf,
     morningDec13PrincipalPdf,
     priorDec13PrincipalPdf,
@@ -97,6 +103,20 @@ export async function resolveFilePresence(): Promise<TcaauCoreFilePresence> {
     priorMixedDiagram,
     figure3Diagram,
   ] = await Promise.all([
+    assetExists(
+      '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_14_de_diciembre_de_2026__reemitida_20330fa7.pdf'
+    ),
+    assetExists(
+      '/assets/aistudio/Suite_de_validaci_n___autoemparejamiento_v2_corregida__14-dic-2026_bf863985.py'
+    ),
+    assetExists('/assets/aistudio/IMG_20261214_204247_c1433db3.jpg'),
+    assetExists(
+      '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_14_de_diciembre_de_2026__autoemparejamiento_965d592e.pdf'
+    ),
+    assetExists(
+      '/assets/aistudio/Suite_de_validaci_n___autoemparejamiento__14-dic-2026_c1d990f3.py'
+    ),
+    assetExists('/assets/aistudio/1797287844801_edd06281.jpg'),
     assetExists(
       '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_13_de_diciembre_de_2026__composici_n_principal_de_la_tarde_024da2a7.pdf'
     ),
@@ -185,6 +205,12 @@ export async function resolveFilePresence(): Promise<TcaauCoreFilePresence> {
     assetExists('/assets/aistudio/LR_e59ef9ae.jpg'),
   ]);
   return {
+    dec14AutoemparejamientoPdf,
+    dec14AutoemparejamientoPythonSuite,
+    dec14AutoemparejamientoCrossDiagram,
+    priorDec14AutoemparejamientoPdf,
+    priorDec14AutoemparejamientoPythonSuite,
+    priorDec14AutoemparejamientoCrossDiagram,
     principalDec13Pdf,
     morningDec13PrincipalPdf,
     priorDec13PrincipalPdf,
@@ -230,6 +256,8 @@ export async function resolveFilePresence(): Promise<TcaauCoreFilePresence> {
     canonicalDiagram:
       canonicalDiagramBilateral &&
       matrixBlocksDiagram &&
+      dec14AutoemparejamientoCrossDiagram &&
+      priorDec14AutoemparejamientoCrossDiagram &&
       principalCrossDiagram &&
       morningDec13CrossDiagram &&
       exclusiveVerticalDiagram &&

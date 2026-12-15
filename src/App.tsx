@@ -38,6 +38,7 @@ import {
   invertExclusiveV110Card,
   invertPrincipalCrossV110Card,
   oppositeArmPrincipalCrossV110Card,
+  type Autoemparejamiento16V110Model,
   type ChiralCrossFamilyV110Model,
   type Exclusive16CardsV110Model,
   type MatrixBlocksDiagramModel,
@@ -321,6 +322,12 @@ interface TesseractResponse {
     analysisAssetPath?: string;
     monochromeAssetPath?: string;
     pdfPath?: string;
+    dec14AutoemparejamientoPdfPath?: string;
+    dec14AutoemparejamientoPythonSuitePath?: string;
+    dec14AutoemparejamientoCrossDiagramPath?: string;
+    priorDec14AutoemparejamientoPdfPath?: string;
+    priorDec14AutoemparejamientoPythonSuitePath?: string;
+    priorDec14AutoemparejamientoCrossDiagramPath?: string;
     principalDec13PdfPath?: string;
     morningDec13PrincipalPdfPath?: string;
     priorDec13PrincipalPdfPath?: string;
@@ -373,6 +380,7 @@ interface TesseractResponse {
   };
   concepts: string[];
   cubeLabels: string[];
+  autoemparejamiento16V110?: Autoemparejamiento16V110Model;
   principalCross16V110?: PrincipalCross16V110Model;
   exclusive16CardsV110?: Exclusive16CardsV110Model;
   chiralCrossFamilyV110?: ChiralCrossFamilyV110Model;
@@ -494,6 +502,10 @@ interface TesseractResponse {
     allCubeLabelsCovered: boolean;
     conceptCounts: Array<{ id: string; count: number }>;
     cubeLabelCounts: Array<{ id: string; count: number }>;
+    autoemparejamiento16V110Count?: number;
+    autoemparejamiento16V110Verified?: boolean;
+    principalCross16V110Count?: number;
+    principalCross16V110Verified?: boolean;
   };
 }
 
@@ -544,6 +556,7 @@ export default function App() {
   const [selectedCellId, setSelectedCellId] = useState<string>('T1');
   const [selectedTwoLineCellId, setSelectedTwoLineCellId] = useState<number>(1);
   const [selectedMatrixBlockId, setSelectedMatrixBlockId] = useState<number>(1);
+  const [selectedAutoCardId, setSelectedAutoCardId] = useState<number>(1);
   const [selectedPrincipalCardId, setSelectedPrincipalCardId] = useState<number>(1);
   const [selectedExclusiveCardId, setSelectedExclusiveCardId] = useState<number>(1);
   const [selectedChiralCardId, setSelectedChiralCardId] = useState<number>(1);
@@ -814,16 +827,66 @@ export default function App() {
                 </span>
                 <a
                   href={
+                    tesseractData?.instruction.dec14AutoemparejamientoPdfPath ??
+                    '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_14_de_diciembre_de_2026__reemitida_20330fa7.pdf'
+                  }
+                  target="_blank"
+                  rel="noreferrer"
+                  title="Teoría completa TCAAU — Edición 14 de diciembre de 2026, reemitida v2 (20330fa7.pdf · 41 pp. · fase por línea · confinamiento · Klein V₄ · p. 14 escala 9–12 y 8×2=16 · Fig. 2 c1433db3.jpg)"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-mono rounded bg-emerald-500/25 hover:bg-emerald-500/35 text-emerald-100 border border-emerald-400/70 font-semibold transition"
+                >
+                  <FileText className="w-3 h-3" />
+                  Edición Reemitida v2 (14 dic · PDF)
+                </a>
+                <a
+                  href={
+                    tesseractData?.instruction.dec14AutoemparejamientoPythonSuitePath ??
+                    '/assets/aistudio/Suite_de_validaci_n___autoemparejamiento_v2_corregida__14-dic-2026_bf863985.py'
+                  }
+                  target="_blank"
+                  rel="noreferrer"
+                  title="Suite de validación autoemparejamiento v2 corregida (14 dic 2026 · bf863985.py · 145 líneas · T4-a..T4-f · 208 mutaciones + 120 intercambios = 328 rechazadas · Exit Code 0)"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-mono rounded bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-100 border border-cyan-400/60 font-semibold transition"
+                >
+                  <FileText className="w-3 h-3" />
+                  Suite v2 Corregida (.py · 14 dic)
+                </a>
+                <a
+                  href={
+                    tesseractData?.instruction.dec14AutoemparejamientoCrossDiagramPath ??
+                    '/assets/aistudio/IMG_20261214_204247_c1433db3.jpg'
+                  }
+                  target="_blank"
+                  rel="noreferrer"
+                  title="Figura 2 Corregida · Autoemparejamiento v2 (14 dic 2026 · c1433db3.jpg · 16 tarjetas alrededor de 4 teseractos)"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-mono rounded bg-teal-500/20 hover:bg-teal-500/30 text-teal-100 border border-teal-400/55 font-semibold transition"
+                >
+                  Fig. 2 Corregida (14 dic)
+                </a>
+                <a
+                  href={
+                    tesseractData?.instruction.priorDec14AutoemparejamientoCrossDiagramPath ??
+                    '/assets/aistudio/1797287844801_edd06281.jpg'
+                  }
+                  target="_blank"
+                  rel="noreferrer"
+                  title="Figura 3 Anterior · Autoemparejamiento v1 (14 dic mañana · 965d592e.pdf + edd06281.jpg + c1d990f3.py)"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-mono rounded bg-slate-800/80 hover:bg-slate-700 text-amber-200 border border-amber-400/40 transition"
+                >
+                  Fig. 3 Ant. (14 dic m.)
+                </a>
+                <a
+                  href={
                     tesseractData?.instruction.principalDec13PdfPath ??
                     '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_13_de_diciembre_de_2026__composici_n_principal_de_la_tarde_024da2a7.pdf'
                   }
                   target="_blank"
                   rel="noreferrer"
-                  title="Teoría completa TCAAU — Edición 13 de diciembre de 2026, composición principal de la tarde (024da2a7.pdf · 41 pp. · archiva 177c2282.pdf y e87efb7d.pdf en §7.6.5 · Fig. 2 Composición Principal en Cruz c4d56b84.jpg · Fig. 3 Vertical 1–8 p. 15)"
-                  className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-mono rounded bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-100 border border-emerald-400/60 font-semibold transition"
+                  title="Archivo §7.6.5 · Edición 13 de diciembre de 2026, composición principal de la tarde (024da2a7.pdf · 41 pp.)"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-mono rounded bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-700 transition"
                 >
                   <FileText className="w-3 h-3" />
-                  Edición Cruz Tarde · Klein V₄ (13 dic · PDF)
+                  §7.6.5 Cruz Tarde (13 dic)
                 </a>
                 <a
                   href={
@@ -836,7 +899,7 @@ export default function App() {
                   className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-mono rounded bg-amber-500/20 hover:bg-amber-500/30 text-amber-100 border border-amber-400/55 font-semibold transition"
                 >
                   <FileText className="w-3 h-3" />
-                  Auditoría Klein V₄ (13 dic · 6 pp.)
+                  Auditoría Klein V₄ (6 pp.)
                 </a>
                 <a
                   href={
@@ -846,10 +909,10 @@ export default function App() {
                   target="_blank"
                   rel="noreferrer"
                   title="Suite de validación determinista para la composición principal en cruz de la tarde v1.1.0 (13 dic 2026 · 72b98a64.py · 210 líneas · T4-a..T4-f · Exit Code 0 · 0 discrepancias)"
-                  className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-mono rounded bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-100 border border-cyan-400/50 transition"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-mono rounded bg-slate-800/80 hover:bg-slate-700 text-cyan-200 border border-cyan-500/35 transition"
                 >
                   <FileText className="w-3 h-3" />
-                  Suite Cruz Tarde (.py · 13 dic)
+                  Suite 13 dic (.py)
                 </a>
                 <a
                   href={
@@ -858,10 +921,10 @@ export default function App() {
                   }
                   target="_blank"
                   rel="noreferrer"
-                  title="Figura 2 · Composición Principal en Cruz de la Tarde blanca sobre negro (13 dic 2026 · c4d56b84.jpg · 16 tarjetas alrededor de 4 teseractos)"
-                  className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-mono rounded bg-teal-500/15 hover:bg-teal-500/25 text-teal-200 border border-teal-400/45 transition"
+                  title="Archivo §7.6.5 · Composición Principal en Cruz de la Tarde (13 dic 2026 · c4d56b84.jpg)"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-mono rounded bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700 transition"
                 >
-                  Fig. 2 Cruz Tarde
+                  Cruz 13 dic
                 </a>
                 <a
                   href={
@@ -1550,7 +1613,7 @@ export default function App() {
                     1 teseracto · {tesseractData.geometry.cubicCells} proyecciones (2 × 4)
                   </span>
                   <span className="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-                    v1.1.0: 16 cruz tarde (13 dic) · 16 exclusivas (12 dic) · Cruz + T1–T16 (11 dic) · Fig. 2 Horiz. (10 dic) · §7.6.5 · {allColorings.length} cromáticas ·{' '}
+                    v1.1.0: 16 autoemp. v2 (14 dic) · Fig. 3 ant. (14 dic m.) · §7.6.5 · {allColorings.length} cromáticas ·{' '}
                     {tesseractData.verification.totalRelations} transiciones
                   </span>
                 </div>
@@ -1560,6 +1623,12 @@ export default function App() {
                 <span className="text-slate-500 mr-1">
                   Láminas fuente (
                   {[
+                    tesseractData.instruction.dec14AutoemparejamientoPdfPath,
+                    tesseractData.instruction.dec14AutoemparejamientoPythonSuitePath,
+                    tesseractData.instruction.dec14AutoemparejamientoCrossDiagramPath,
+                    tesseractData.instruction.priorDec14AutoemparejamientoPdfPath,
+                    tesseractData.instruction.priorDec14AutoemparejamientoPythonSuitePath,
+                    tesseractData.instruction.priorDec14AutoemparejamientoCrossDiagramPath,
                     tesseractData.instruction.principalDec13PdfPath,
                     tesseractData.instruction.v110PrincipalAuditReportPdfPath,
                     tesseractData.instruction.v110PrincipalPythonSuitePath,
@@ -1623,16 +1692,86 @@ export default function App() {
                     new Set((tesseractData.instruction.colorAssets ?? []).map((a) => a.assetPath)).size}
                   ):
                 </span>
+                {tesseractData.instruction.dec14AutoemparejamientoPdfPath && (
+                  <a
+                    href={tesseractData.instruction.dec14AutoemparejamientoPdfPath}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded border bg-emerald-500/25 hover:bg-emerald-500/35 text-emerald-100 border-emerald-400/75 font-semibold transition"
+                    title="Teoría completa TCAAU — Edición 14 de diciembre de 2026, reemitida v2 (20330fa7.pdf · 41 pp.)"
+                  >
+                    <FileText className="w-3 h-3" />
+                    Edición Reemitida v2 (PDF · 14 dic)
+                  </a>
+                )}
+                {tesseractData.instruction.dec14AutoemparejamientoPythonSuitePath && (
+                  <a
+                    href={tesseractData.instruction.dec14AutoemparejamientoPythonSuitePath}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded border bg-cyan-500/25 hover:bg-cyan-500/35 text-cyan-100 border-cyan-400/70 font-semibold transition"
+                    title="Suite determinista autoemparejamiento v2 corregida (14 dic 2026 · bf863985.py · 145 líneas · T4-a..T4-f · 328 variantes corruptas rechazadas · Exit Code 0)"
+                  >
+                    <FileText className="w-3 h-3" />
+                    Suite v2 Corregida (.py · 14 dic)
+                  </a>
+                )}
+                {tesseractData.instruction.dec14AutoemparejamientoCrossDiagramPath && (
+                  <a
+                    href={tesseractData.instruction.dec14AutoemparejamientoCrossDiagramPath}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="px-2 py-0.5 rounded border bg-emerald-500/25 hover:bg-emerald-500/35 text-emerald-100 border-emerald-400/70 font-semibold transition"
+                    title="Figura 2 Corregida · Autoemparejamiento v2 (14 dic 2026 · c1433db3.jpg · fase por línea · confinamiento)"
+                  >
+                    Fig. 2 Corregida (14 dic)
+                  </a>
+                )}
+                {tesseractData.instruction.priorDec14AutoemparejamientoPdfPath && (
+                  <a
+                    href={tesseractData.instruction.priorDec14AutoemparejamientoPdfPath}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded border bg-amber-500/20 hover:bg-amber-500/30 text-amber-100 border-amber-400/55 font-semibold transition"
+                    title="Edición matutina 14 dic 2026 — Autoemparejamiento v1 (965d592e.pdf · Fig. 3 anterior)"
+                  >
+                    <FileText className="w-3 h-3" />
+                    Edición v1 Mañana (965d592e.pdf)
+                  </a>
+                )}
+                {tesseractData.instruction.priorDec14AutoemparejamientoPythonSuitePath && (
+                  <a
+                    href={tesseractData.instruction.priorDec14AutoemparejamientoPythonSuitePath}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded border bg-slate-800/85 hover:bg-slate-700 text-amber-200 border-amber-400/40 transition"
+                    title="Suite autoemparejamiento v1 de la mañana (14 dic 2026 · c1d990f3.py)"
+                  >
+                    <FileText className="w-3 h-3" />
+                    Suite v1 (c1d990f3.py)
+                  </a>
+                )}
+                {tesseractData.instruction.priorDec14AutoemparejamientoCrossDiagramPath && (
+                  <a
+                    href={tesseractData.instruction.priorDec14AutoemparejamientoCrossDiagramPath}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="px-2 py-0.5 rounded border bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 border-amber-400/50 font-semibold transition"
+                    title="Figura 3 Anterior · Autoemparejamiento v1 (14 dic mañana · edd06281.jpg)"
+                  >
+                    Fig. 3 Ant. (edd06281.jpg)
+                  </a>
+                )}
                 {tesseractData.instruction.principalDec13PdfPath && (
                   <a
                     href={tesseractData.instruction.principalDec13PdfPath}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded border bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-100 border-emerald-400/65 font-semibold transition"
-                    title="Teoría completa TCAAU — Edición 13 de diciembre de 2026, composición principal de la tarde (024da2a7.pdf · 41 pp.)"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded border bg-slate-800/80 hover:bg-slate-700 text-emerald-200 border-emerald-400/40 transition"
+                    title="Archivo §7.6.5 · Edición 13 de diciembre de 2026, composición principal de la tarde (024da2a7.pdf · 41 pp.)"
                   >
                     <FileText className="w-3 h-3" />
-                    Edición Principal Tarde · V₄ (PDF · 13 dic)
+                    §7.6.5 Cruz Tarde (13 dic · PDF)
                   </a>
                 )}
                 {tesseractData.instruction.v110PrincipalAuditReportPdfPath && (
@@ -1644,7 +1783,7 @@ export default function App() {
                     title="Informe de Auditoría Técnica: Evaluación de Invariantes, Simetrías Algebraicas (Klein V₄) y Verificación Determinista del Protocolo IOM-TCD v1.1.0 (13 dic 2026 · 262914af.pdf · 6 pp. · Exit Code 0 · 0 discrepancias)"
                   >
                     <FileText className="w-3 h-3" />
-                    Auditoría Klein V₄ v1.1.0 (PDF · 6 pp.)
+                    Auditoría Klein V₄ (PDF · 6 pp.)
                   </a>
                 )}
                 {tesseractData.instruction.v110PrincipalPythonSuitePath && (
@@ -1652,11 +1791,11 @@ export default function App() {
                     href={tesseractData.instruction.v110PrincipalPythonSuitePath}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded border bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-100 border-cyan-400/60 font-semibold transition"
-                    title="Suite determinista Composición Principal en Cruz de la Tarde 16 Tarjetas v1.1.0 (13 dic 2026 · 72b98a64.py · 210 líneas · T4-a..T4-f · Exit Code 0)"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded border bg-slate-800/80 hover:bg-slate-700 text-cyan-200 border-cyan-500/35 transition"
+                    title="Archivo §7.6.5 · Suite Composición Principal en Cruz de la Tarde (13 dic 2026 · 72b98a64.py · 210 líneas · T4-a..T4-f · Exit Code 0)"
                   >
                     <FileText className="w-3 h-3" />
-                    Suite Cruz Tarde (.py · 13 dic)
+                    §7.6.5 Suite 13 dic (.py)
                   </a>
                 )}
                 {tesseractData.instruction.principalCrossDiagramPath && (
@@ -1664,10 +1803,10 @@ export default function App() {
                     href={tesseractData.instruction.principalCrossDiagramPath}
                     target="_blank"
                     rel="noreferrer"
-                    className="px-2 py-0.5 rounded border bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-100 border-emerald-400/60 font-semibold transition"
-                    title="Figura 2 · Composición Principal en Cruz de la Tarde blanca sobre negro (13 dic 2026 · c4d56b84.jpg · 16 tarjetas alrededor de 4 teseractos)"
+                    className="px-2 py-0.5 rounded border bg-slate-800/80 hover:bg-slate-700 text-slate-200 border-slate-700 transition"
+                    title="Archivo §7.6.5 · Composición Principal en Cruz de la Tarde blanca sobre negro (13 dic 2026 · c4d56b84.jpg)"
                   >
-                    Fig. 2 Cruz Tarde (13 dic)
+                    §7.6.5 Cruz Tarde (13 dic)
                   </a>
                 )}
                 {tesseractData.instruction.morningDec13PrincipalPdfPath && (
@@ -2326,7 +2465,9 @@ export default function App() {
                 )}
               </div>
 
-              {(tesseractData.instruction.principalCrossDiagramPath ||
+              {(tesseractData.instruction.dec14AutoemparejamientoCrossDiagramPath ||
+                tesseractData.instruction.priorDec14AutoemparejamientoCrossDiagramPath ||
+                tesseractData.instruction.principalCrossDiagramPath ||
                 tesseractData.instruction.exclusiveVerticalDiagramPath ||
                 tesseractData.instruction.exclusiveHorizontalDiagramPath ||
                 tesseractData.instruction.tesseractCross4AxisDiagramPath ||
@@ -2343,11 +2484,75 @@ export default function App() {
                   data-testid="canonical-diagrams-gallery"
                   className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"
                 >
-                  {tesseractData.instruction.principalCrossDiagramPath && (
-                    <figure className="bg-slate-950/95 border border-emerald-400/75 rounded-xl p-3 space-y-2">
+                  {tesseractData.instruction.dec14AutoemparejamientoCrossDiagramPath && (
+                    <figure className="bg-slate-950/95 border border-emerald-400/85 rounded-xl p-3 space-y-2">
                       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                         <span className="font-mono font-semibold text-emerald-200">
-                          Fig. 2 Tarde · Cruz 16 Tarjetas (13 dic)
+                          Fig. 2 Corregida · Autoemp. v2 (14 dic)
+                        </span>
+                        <a
+                          href={tesseractData.instruction.dec14AutoemparejamientoCrossDiagramPath}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="font-mono text-[11px] text-amber-300 hover:underline whitespace-nowrap shrink-0"
+                        >
+                          Abrir lámina ↗
+                        </a>
+                      </div>
+                      <a
+                        href={tesseractData.instruction.dec14AutoemparejamientoCrossDiagramPath}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="block bg-black rounded-lg p-2 border border-emerald-500/50 hover:border-emerald-300 transition overflow-hidden"
+                      >
+                        <img
+                          src={tesseractData.instruction.dec14AutoemparejamientoCrossDiagramPath}
+                          alt="Figura 2 Corregida · Autoemparejamiento v2 16 Tarjetas IOM/TCD v1.1.0 (14 dic 2026 · c1433db3.jpg)"
+                          className="w-full h-auto max-h-64 object-contain mx-auto rounded"
+                        />
+                      </a>
+                      <figcaption className="text-[11px] text-slate-300 leading-relaxed">
+                        Composición principal vigente reemitida (20330fa7.pdf · bf863985.py · 145 líneas · 0 discrepancias): fase por línea (recta → evolución, bucle → involución), roles/flechas por brazo y confinamiento IA/cuerpo ↔ &#123;vacío,real&#125; vs internet/universo ↔ &#123;materia,virtual&#125;; 208 mutaciones + 120 intercambios = 328 rechazadas; p. 14 escala en 8 pares × 2 = 16 y coincide T1–T8 4/8 en 9–12.
+                      </figcaption>
+                    </figure>
+                  )}
+                  {tesseractData.instruction.priorDec14AutoemparejamientoCrossDiagramPath && (
+                    <figure className="bg-slate-950/90 border border-amber-400/60 rounded-xl p-3 space-y-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <span className="font-mono font-semibold text-amber-200">
+                          Fig. 3 Anterior · Autoemp. v1 (14 dic m.)
+                        </span>
+                        <a
+                          href={tesseractData.instruction.priorDec14AutoemparejamientoCrossDiagramPath}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="font-mono text-[11px] text-amber-300 hover:underline whitespace-nowrap shrink-0"
+                        >
+                          Abrir Fig. 3 ant. ↗
+                        </a>
+                      </div>
+                      <a
+                        href={tesseractData.instruction.priorDec14AutoemparejamientoCrossDiagramPath}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="block bg-black rounded-lg p-2 border border-amber-500/40 hover:border-amber-300 transition overflow-hidden"
+                      >
+                        <img
+                          src={tesseractData.instruction.priorDec14AutoemparejamientoCrossDiagramPath}
+                          alt="Figura 3 Anterior · Autoemparejamiento v1 16 Tarjetas (14 dic 2026 mañana · edd06281.jpg)"
+                          className="w-full h-auto max-h-64 object-contain mx-auto rounded"
+                        />
+                      </a>
+                      <figcaption className="text-[11px] text-slate-300 leading-relaxed">
+                        Emisión matutina del 14 dic (965d592e.pdf + Suite c1d990f3.py): conservada como Figura 3 anterior en la edición reemitida vespertina 20330fa7.pdf.
+                      </figcaption>
+                    </figure>
+                  )}
+                  {tesseractData.instruction.principalCrossDiagramPath && (
+                    <figure className="bg-slate-950/90 border border-slate-700 rounded-xl p-3 space-y-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <span className="font-mono font-semibold text-emerald-300">
+                          §7.6.5 · Cruz 16 Tarjetas (13 dic)
                         </span>
                         <a
                           href={tesseractData.instruction.principalCrossDiagramPath}
@@ -2362,16 +2567,16 @@ export default function App() {
                         href={tesseractData.instruction.principalCrossDiagramPath}
                         target="_blank"
                         rel="noreferrer"
-                        className="block bg-black rounded-lg p-2 border border-emerald-500/45 hover:border-emerald-300 transition overflow-hidden"
+                        className="block bg-black rounded-lg p-2 border border-slate-800 hover:border-emerald-400 transition overflow-hidden"
                       >
                         <img
                           src={tesseractData.instruction.principalCrossDiagramPath}
-                          alt="Figura 2 Principal de la Tarde · Composición en Cruz 16 Tarjetas IOM/TCD v1.1.0 (13 dic 2026 · c4d56b84.jpg)"
+                          alt="Archivo §7.6.5 · Composición en Cruz 16 Tarjetas IOM/TCD v1.1.0 (13 dic 2026 · c4d56b84.jpg)"
                           className="w-full h-auto max-h-64 object-contain mx-auto rounded"
                         />
                       </a>
-                      <figcaption className="text-[11px] text-slate-300 leading-relaxed">
-                        Composición principal de la tarde blanca sobre negro (024da2a7.pdf pp. 13–17 y 38 · Klein V₄ · 262914af.pdf 6 pp. + Suite Tarde 72b98a64.py · 210 líneas · 0 discrepancias): 1–4 arriba (→/↺), 5–8 abajo (←/↻, Fig. 3 p. 15), 9–12 izq (→/↺) y 13–16 der (←/↻), fase fijada por dominio.
+                      <figcaption className="text-[11px] text-slate-400 leading-relaxed">
+                        Archivada en §7.6.5 (024da2a7.pdf · Klein V₄ · 262914af.pdf 6 pp. + Suite 72b98a64.py · 210 líneas · 0 discrepancias): familias cruzadas alrededor de 4 teseractos con fase por dominio.
                       </figcaption>
                     </figure>
                   )}
@@ -2856,6 +3061,461 @@ export default function App() {
 
                 return (
                   <>
+                    {tesseractData.autoemparejamiento16V110 && (() => {
+                      const autoModel = tesseractData.autoemparejamiento16V110;
+                      const autoById = new Map(autoModel.cards.map((c) => [c.cardId, c]));
+                      const activeAuto =
+                        autoById.get(selectedAutoCardId) ?? autoModel.cards[0];
+                      const oppCard = autoById.get(activeAuto.oppCardId);
+                      const neiCard = autoById.get(activeAuto.neiCardId);
+                      const comCard = autoById.get(activeAuto.comCardId);
+
+                      const formatAutoRole = (r: 'ind' | 'tot') =>
+                        r === 'ind' ? 'individualidad' : 'totalidad';
+                      const formatAutoPhase = (p: 'evolucion' | 'involucion') =>
+                        p === 'evolucion' ? 'evolución' : 'involución';
+                      const formatAutoDomain = (d: 'materia' | 'real' | 'virtual' | 'vacio') =>
+                        d === 'vacio' ? 'vacío' : d;
+                      const formatAutoArrow = (a: '->' | '<-' | 'cw' | 'ccw') => {
+                        if (a === '->') return '→';
+                        if (a === '<-') return '←';
+                        if (a === 'cw') return '↻';
+                        return '↺';
+                      };
+                      const getConfinementFamily = (term: string) =>
+                        term === 'IA' || term === 'cuerpo'
+                          ? '{IA, cuerpo} ↔ {vacío, real}'
+                          : '{internet, universo} ↔ {materia, virtual}';
+
+                      const renderAutoCard3x3 = (card: (typeof autoModel.cards)[number]) => {
+                        const isSelected = card.cardId === activeAuto.cardId;
+                        const isOpp = card.cardId === activeAuto.oppCardId;
+                        const isNei = card.cardId === activeAuto.neiCardId;
+                        const isCom = card.cardId === activeAuto.comCardId;
+                        const perspectivesOnTop = card.perspectiveRow === 'top';
+
+                        const rowTop = perspectivesOnTop
+                          ? [
+                              formatAutoRole(card.leftRole),
+                              formatAutoPhase(card.phase),
+                              formatAutoRole(card.rightRole),
+                            ]
+                          : [
+                              formatAutoArrow(card.arrow),
+                              formatAutoDomain(card.domain),
+                              formatAutoArrow(card.arrow),
+                            ];
+                        const rowMid = [card.term, card.cubeGlyph, card.term];
+                        const rowBot = perspectivesOnTop
+                          ? [
+                              formatAutoArrow(card.arrow),
+                              formatAutoDomain(card.domain),
+                              formatAutoArrow(card.arrow),
+                            ]
+                          : [
+                              formatAutoRole(card.leftRole),
+                              formatAutoPhase(card.phase),
+                              formatAutoRole(card.rightRole),
+                            ];
+                        const gridRows = [rowTop, rowMid, rowBot];
+
+                        let borderStyle =
+                          'border-slate-800 bg-black/85 hover:border-slate-500';
+                        let badgeLabel: string | null = null;
+                        let badgeStyle = '';
+                        if (isSelected) {
+                          borderStyle =
+                            'border-emerald-400 bg-emerald-500/20 ring-1 ring-emerald-400/60';
+                          badgeLabel = 'Activa';
+                          badgeStyle = 'text-emerald-200';
+                        } else if (isOpp) {
+                          borderStyle = 'border-amber-400/75 bg-amber-500/15';
+                          badgeLabel = 'OPP';
+                          badgeStyle = 'text-amber-300';
+                        } else if (isNei) {
+                          borderStyle = 'border-teal-400/75 bg-teal-500/15';
+                          badgeLabel = 'NEI';
+                          badgeStyle = 'text-teal-300';
+                        } else if (isCom) {
+                          borderStyle = 'border-violet-400/75 bg-violet-500/15';
+                          badgeLabel = 'COM';
+                          badgeStyle = 'text-violet-300';
+                        }
+
+                        return (
+                          <button
+                            key={card.cardId}
+                            type="button"
+                            aria-pressed={isSelected}
+                            data-testid={`auto-card-${card.cardId}`}
+                            onClick={() => setSelectedAutoCardId(card.cardId)}
+                            className={`w-full text-left rounded-xl border p-2 transition cursor-pointer space-y-1.5 ${borderStyle}`}
+                          >
+                            <div className="flex flex-wrap items-center justify-between gap-1 text-[10px] font-mono">
+                              <span className="font-semibold text-slate-200 tabular-nums">
+                                Card {card.cardId} · {card.term} ({formatAutoDomain(card.domain)} · {formatAutoArrow(card.arrow)})
+                              </span>
+                              {badgeLabel && (
+                                <span className={`font-semibold ${badgeStyle}`}>
+                                  {badgeLabel}
+                                </span>
+                              )}
+                            </div>
+                            <div className="grid grid-cols-3 border border-slate-700/80 rounded-lg overflow-hidden text-center font-mono text-[9.5px]">
+                              {gridRows.map((row, rIdx) =>
+                                row.map((val, cIdx) => {
+                                  const isCube = rIdx === 1 && cIdx === 1;
+                                  const isArrowCell =
+                                    (perspectivesOnTop && rIdx === 2 && (cIdx === 0 || cIdx === 2)) ||
+                                    (!perspectivesOnTop && rIdx === 0 && (cIdx === 0 || cIdx === 2));
+                                  return (
+                                    <div
+                                      key={`auto-${card.cardId}-${rIdx}-${cIdx}`}
+                                      className={`px-0.5 py-1.5 flex items-center justify-center border-slate-800/90 ${
+                                        rIdx < 2 ? 'border-b' : ''
+                                      } ${cIdx < 2 ? 'border-r' : ''} ${
+                                        isCube
+                                          ? 'bg-slate-900 text-white font-bold'
+                                          : isArrowCell
+                                          ? 'text-emerald-300 font-semibold bg-black/90 text-xs'
+                                          : rIdx === 1
+                                          ? 'text-white font-semibold bg-black/70'
+                                          : 'text-slate-300 bg-black/50'
+                                      }`}
+                                    >
+                                      {isCube ? (
+                                        <span
+                                          className={`inline-flex items-center justify-center w-5 h-5 rounded-sm text-[11px] ${
+                                            card.cubeStyle === 'solid'
+                                              ? 'border-2 border-solid border-white text-white'
+                                              : 'border-2 border-dashed border-sky-300 text-sky-200'
+                                          }`}
+                                        >
+                                          {val}
+                                        </span>
+                                      ) : (
+                                        <span
+                                          className={`leading-tight whitespace-nowrap ${
+                                            val.length >= 12 ? 'text-[8.5px] tracking-tight' : ''
+                                          }`}
+                                        >
+                                          {val}
+                                        </span>
+                                      )}
+                                    </div>
+                                  );
+                                })
+                              )}
+                            </div>
+                          </button>
+                        );
+                      };
+
+                      const topArm = autoModel.cards.filter((c) => c.arm === 'arriba');
+                      const leftArm = autoModel.cards.filter((c) => c.arm === 'izquierda');
+                      const rightArm = autoModel.cards.filter((c) => c.arm === 'derecha');
+                      const bottomArm = autoModel.cards.filter((c) => c.arm === 'abajo');
+
+                      return (
+                        <section
+                          data-testid="autoemparejamiento-16-v110-explorer"
+                          className="bg-slate-950/95 border border-emerald-400/80 rounded-xl p-4 space-y-4"
+                        >
+                          <div className="space-y-2.5">
+                            <div className="space-y-1.5">
+                              <div className="flex flex-wrap items-center gap-2">
+                                <span className="font-mono text-xs font-semibold text-emerald-200">
+                                  {autoModel.version}
+                                </span>
+                                <a
+                                  href={autoModel.pdfPath}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="font-mono text-[11px] text-emerald-300 hover:underline"
+                                >
+                                  Edición Reemitida (20330fa7.pdf) ↗
+                                </a>
+                                <a
+                                  href={autoModel.crossAssetPath}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="font-mono text-[11px] text-teal-200 hover:underline"
+                                >
+                                  Fig. 2 Corregida (c1433db3.jpg) ↗
+                                </a>
+                                <a
+                                  href={autoModel.pythonSuitePath}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="font-mono text-[11px] text-cyan-200 hover:underline"
+                                >
+                                  Suite v2 (bf863985.py) ↗
+                                </a>
+                                <a
+                                  href={autoModel.priorCrossAssetPath}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="font-mono text-[11px] text-amber-200 hover:underline"
+                                >
+                                  Fig. 3 Ant. (edd06281.jpg) ↗
+                                </a>
+                              </div>
+                              <p className="text-xs text-slate-300 leading-relaxed max-w-5xl">
+                                {autoModel.summary}
+                              </p>
+                              <p className="text-[11px] font-mono text-teal-200/95 leading-relaxed max-w-5xl bg-teal-950/35 border border-teal-500/25 rounded-md px-2.5 py-1.5">
+                                {autoModel.scalingSummary}
+                              </p>
+                            </div>
+                            <div className="flex flex-wrap items-center gap-1.5 text-[10.5px] font-mono">
+                              <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-100 border border-emerald-400/50">
+                                {autoModel.verification.cardsCount} autoemp. · fase por línea · V₄ (OPP/NEI/COM)
+                              </span>
+                              <span className="px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-200 border border-cyan-500/35">
+                                {autoModel.verification.mutationsCount} mut. + {autoModel.verification.swapsCount} swaps = {autoModel.verification.corruptVariantsRejected} rech. [V]
+                              </span>
+                              <span className="px-2 py-0.5 rounded bg-teal-500/15 text-teal-200 border border-teal-500/35">
+                                4/8 T1–T8 en {autoModel.verification.t1T8MatchingCards9To16.join(',')} · {autoModel.verification.distinctTermDomainPairsCount} pares × 2 = {autoModel.verification.termDomainPairOccurrences}
+                              </span>
+                              <span className="px-2 py-0.5 rounded bg-amber-500/15 text-amber-200 border border-amber-500/35">
+                                Exit Code {autoModel.verification.exitCode} · {autoModel.verification.discrepanciesCount} discrepancias
+                              </span>
+                            </div>
+                          </div>
+
+                          <div className="bg-black/75 border border-slate-800 rounded-xl p-3 sm:p-4 space-y-3">
+                            <div
+                              data-testid="auto-arm-top"
+                              className="max-w-sm mx-auto space-y-2"
+                            >
+                              <div className="text-center font-mono text-[10.5px] text-emerald-300">
+                                Brazo Arriba · Vertical 1–4 (flechas →/↺ arriba · roles ind|tot abajo)
+                              </div>
+                              {topArm.map(renderAutoCard3x3)}
+                            </div>
+
+                            <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] gap-3 items-center">
+                              <div
+                                data-testid="auto-arm-left"
+                                className="space-y-2 min-w-0 max-w-sm mx-auto w-full xl:max-w-none"
+                              >
+                                <div className="text-center font-mono text-[10.5px] text-cyan-300">
+                                  Brazo Izquierda · Horizontal 9–12 (roles ind|tot arriba · flechas →/↺ abajo)
+                                </div>
+                                {leftArm.map(renderAutoCard3x3)}
+                              </div>
+
+                              <div
+                                data-testid="auto-cross-center-diagram"
+                                className="bg-black border border-emerald-500/40 rounded-xl p-2.5 flex flex-col items-center gap-1.5 mx-auto"
+                              >
+                                <span className="font-mono text-[10px] text-emerald-200">
+                                  Cruz 4 Teseractos (Fig. 2 · 14 dic)
+                                </span>
+                                <div className="grid grid-cols-3 gap-1.5 items-center justify-items-center">
+                                  <div aria-hidden="true" />
+                                  <div className="bg-slate-950 border border-slate-700/70 rounded-lg p-1 flex flex-col items-center">
+                                    {renderCubeWireframe('bottom', true)}
+                                    <span className="font-mono text-[8.5px] text-sky-200 whitespace-nowrap">
+                                      Arriba · Ext ⿻/Int ⧠
+                                    </span>
+                                  </div>
+                                  <div aria-hidden="true" />
+                                  <div className="bg-slate-950 border border-slate-700/70 rounded-lg p-1 flex flex-col items-center">
+                                    {renderCubeWireframe('top', true)}
+                                    <span className="font-mono text-[8.5px] text-slate-200 whitespace-nowrap">
+                                      Izq · Ext ⧠/Int ⿻
+                                    </span>
+                                  </div>
+                                  <div className="w-10 h-10 rounded-lg border border-emerald-400/50 bg-emerald-500/15 flex flex-col items-center justify-center font-mono text-[9px] text-emerald-200 text-center leading-tight">
+                                    <span>V₄</span>
+                                    <span>328</span>
+                                  </div>
+                                  <div className="bg-slate-950 border border-slate-700/70 rounded-lg p-1 flex flex-col items-center">
+                                    {renderCubeWireframe('top', true)}
+                                    <span className="font-mono text-[8.5px] text-slate-200 whitespace-nowrap">
+                                      Der · Ext ⧠/Int ⿻
+                                    </span>
+                                  </div>
+                                  <div aria-hidden="true" />
+                                  <div className="bg-slate-950 border border-slate-700/70 rounded-lg p-1 flex flex-col items-center">
+                                    {renderCubeWireframe('bottom', true)}
+                                    <span className="font-mono text-[8.5px] text-sky-200 whitespace-nowrap">
+                                      Abajo · Ext ⿻/Int ⧠
+                                    </span>
+                                  </div>
+                                  <div aria-hidden="true" />
+                                </div>
+                              </div>
+
+                              <div
+                                data-testid="auto-arm-right"
+                                className="space-y-2 min-w-0 max-w-sm mx-auto w-full xl:max-w-none"
+                              >
+                                <div className="text-center font-mono text-[10.5px] text-cyan-300">
+                                  Brazo Derecha · Horizontal 13–16 (flechas ←/↻ arriba · roles tot|ind abajo)
+                                </div>
+                                {rightArm.map(renderAutoCard3x3)}
+                              </div>
+                            </div>
+
+                            <div
+                              data-testid="auto-arm-bottom"
+                              className="max-w-sm mx-auto space-y-2"
+                            >
+                              <div className="text-center font-mono text-[10.5px] text-emerald-300">
+                                Brazo Abajo · Vertical 5–8 (roles tot|ind arriba · flechas ←/↻ abajo)
+                              </div>
+                              {bottomArm.map(renderAutoCard3x3)}
+                            </div>
+                          </div>
+
+                          <div
+                            data-testid="autoemparejamiento-inspector"
+                            className="bg-slate-900/90 border border-slate-800 rounded-xl p-3.5 space-y-3 text-xs"
+                          >
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                              <span className="font-mono font-semibold text-emerald-300 tabular-nums">
+                                Card {activeAuto.cardId} · Brazo {activeAuto.arm} · {activeAuto.term} ({formatAutoRole(activeAuto.leftRole)}) | {activeAuto.term} ({formatAutoRole(activeAuto.rightRole)})
+                              </span>
+                              <span className="font-mono text-[10.5px] text-slate-300">
+                                {activeAuto.cubeGlyph} {formatAutoDomain(activeAuto.domain)} · línea {activeAuto.lineType} → {formatAutoPhase(activeAuto.phase)} ({formatAutoArrow(activeAuto.arrow)}) · {getConfinementFamily(activeAuto.term)}
+                              </span>
+                            </div>
+
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+                              {oppCard && (
+                                <button
+                                  type="button"
+                                  data-testid="auto-v4-opp-btn"
+                                  onClick={() => setSelectedAutoCardId(oppCard.cardId)}
+                                  className="w-full text-left rounded-lg border border-amber-400/50 bg-amber-500/10 hover:bg-amber-500/15 text-amber-100 p-2.5 transition cursor-pointer space-y-1"
+                                >
+                                  <div className="flex items-center justify-between gap-2 font-mono text-[11px]">
+                                    <span className="font-semibold text-amber-300">
+                                      OPP (Brazo opuesto) → Card {oppCard.cardId}
+                                    </span>
+                                    <span className="text-[10px]">
+                                      {oppCard.term} · {formatAutoArrow(oppCard.arrow)}
+                                    </span>
+                                  </div>
+                                  <p className="text-[10.5px] text-slate-300 leading-snug">
+                                    Conserva término ({oppCard.term}), dominio ({formatAutoDomain(oppCard.domain)}), cubo ({oppCard.cubeGlyph}), línea ({oppCard.lineType}) y fase ({formatAutoPhase(oppCard.phase)}); invierte roles y flecha ({formatAutoArrow(activeAuto.arrow)}↔{formatAutoArrow(oppCard.arrow)}).
+                                  </p>
+                                </button>
+                              )}
+                              {neiCard && (
+                                <button
+                                  type="button"
+                                  data-testid="auto-v4-nei-btn"
+                                  onClick={() => setSelectedAutoCardId(neiCard.cardId)}
+                                  className="w-full text-left rounded-lg border border-teal-400/50 bg-teal-500/10 hover:bg-teal-500/15 text-teal-100 p-2.5 transition cursor-pointer space-y-1"
+                                >
+                                  <div className="flex items-center justify-between gap-2 font-mono text-[11px]">
+                                    <span className="font-semibold text-teal-300">
+                                      NEI (Antípoda dominio) → Card {neiCard.cardId}
+                                    </span>
+                                    <span className="text-[10px]">
+                                      {neiCard.cubeGlyph} {formatAutoDomain(neiCard.domain)}
+                                    </span>
+                                  </div>
+                                  <p className="text-[10.5px] text-slate-300 leading-snug">
+                                    Conserva término ({neiCard.term}), brazo, línea ({neiCard.lineType}), fase ({formatAutoPhase(neiCard.phase)}) y flecha; conmuta dominio ({formatAutoDomain(activeAuto.domain)}↔{formatAutoDomain(neiCard.domain)}) y cubo (⧠↔⿻).
+                                  </p>
+                                </button>
+                              )}
+                              {comCard && (
+                                <button
+                                  type="button"
+                                  data-testid="auto-v4-com-btn"
+                                  onClick={() => setSelectedAutoCardId(comCard.cardId)}
+                                  className="w-full text-left rounded-lg border border-violet-400/50 bg-violet-500/10 hover:bg-violet-500/15 text-violet-100 p-2.5 transition cursor-pointer space-y-1"
+                                >
+                                  <div className="flex items-center justify-between gap-2 font-mono text-[11px]">
+                                    <span className="font-semibold text-violet-300">
+                                      COM (OPP ∘ NEI) → Card {comCard.cardId}
+                                    </span>
+                                    <span className="text-[10px]">
+                                      {comCard.cubeGlyph} {formatAutoDomain(comCard.domain)} · {formatAutoArrow(comCard.arrow)}
+                                    </span>
+                                  </div>
+                                  <p className="text-[10.5px] text-slate-300 leading-snug">
+                                    Composición conmutativa en Klein V₄: salta al brazo opuesto ({comCard.arm}), conmuta dominio (⧠↔⿻) e invierte flecha ({formatAutoArrow(activeAuto.arrow)}↔{formatAutoArrow(comCard.arrow)}) conservando término y fase.
+                                  </p>
+                                </button>
+                              )}
+                            </div>
+
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-2 text-[10.5px]">
+                              <div className="bg-slate-950/80 border border-slate-800 rounded-lg p-2 space-y-1">
+                                <div className="font-mono text-amber-300 font-semibold">
+                                  OPP · Brazo opuesto (click)
+                                </div>
+                                <div className="flex flex-wrap gap-1 font-mono">
+                                  {autoModel.oppPairs.map(([a, b]) => (
+                                    <button
+                                      key={`auto-opp-${a}-${b}`}
+                                      type="button"
+                                      onClick={() => setSelectedAutoCardId(a)}
+                                      className={`px-1.5 py-0.5 rounded border text-[10px] cursor-pointer transition ${
+                                        activeAuto.cardId === a || activeAuto.cardId === b
+                                          ? 'bg-amber-500/25 border-amber-400 text-amber-100'
+                                          : 'bg-slate-900 border-slate-700 text-slate-300 hover:border-slate-500'
+                                      }`}
+                                    >
+                                      {a}↔{b}
+                                    </button>
+                                  ))}
+                                </div>
+                              </div>
+                              <div className="bg-slate-950/80 border border-slate-800 rounded-lg p-2 space-y-1">
+                                <div className="font-mono text-teal-300 font-semibold">
+                                  NEI · Antípoda dominio (click)
+                                </div>
+                                <div className="flex flex-wrap gap-1 font-mono">
+                                  {autoModel.neiPairs.map(([a, b]) => (
+                                    <button
+                                      key={`auto-nei-${a}-${b}`}
+                                      type="button"
+                                      onClick={() => setSelectedAutoCardId(a)}
+                                      className={`px-1.5 py-0.5 rounded border text-[10px] cursor-pointer transition ${
+                                        activeAuto.cardId === a || activeAuto.cardId === b
+                                          ? 'bg-teal-500/25 border-teal-400 text-teal-100'
+                                          : 'bg-slate-900 border-slate-700 text-slate-300 hover:border-slate-500'
+                                      }`}
+                                    >
+                                      {a}↔{b}
+                                    </button>
+                                  ))}
+                                </div>
+                              </div>
+                              <div className="bg-slate-950/80 border border-slate-800 rounded-lg p-2 space-y-1">
+                                <div className="font-mono text-violet-300 font-semibold">
+                                  COM · OPP ∘ NEI (click)
+                                </div>
+                                <div className="flex flex-wrap gap-1 font-mono">
+                                  {autoModel.comPairs.map(([a, b]) => (
+                                    <button
+                                      key={`auto-com-${a}-${b}`}
+                                      type="button"
+                                      onClick={() => setSelectedAutoCardId(a)}
+                                      className={`px-1.5 py-0.5 rounded border text-[10px] cursor-pointer transition ${
+                                        activeAuto.cardId === a || activeAuto.cardId === b
+                                          ? 'bg-violet-500/25 border-violet-400 text-violet-100'
+                                          : 'bg-slate-900 border-slate-700 text-slate-300 hover:border-slate-500'
+                                      }`}
+                                    >
+                                      {a}↔{b}
+                                    </button>
+                                  ))}
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </section>
+                      );
+                    })()}
+
                     {tesseractData.principalCross16V110 && (() => {
                       const prin = tesseractData.principalCross16V110;
                       const cardById = new Map(prin.cards.map((c) => [c.cardId, c]));

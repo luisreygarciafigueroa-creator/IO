@@ -1484,6 +1484,69 @@ export interface PrincipalCross16V110Model {
   };
 }
 
+export type AutoemparejamientoArm = 'arriba' | 'abajo' | 'izquierda' | 'derecha';
+export type AutoemparejamientoLineType = 'recta' | 'bucle';
+
+export interface Autoemparejamiento16V110Card {
+  cardId: number;
+  arm: AutoemparejamientoArm;
+  perspectiveRow: ExclusiveV110PerspectiveRow;
+  term: CrossFamilyCarrier;
+  leftRole: CrossFamilyRole;
+  phase: CrossFamilyPhase;
+  rightRole: CrossFamilyRole;
+  domain: CrossFamilyDomain;
+  cubeStyle: CrossFamilyCubeStyle;
+  cubeGlyph: '⧠' | '⿻';
+  lineType: AutoemparejamientoLineType;
+  arrow: CrossFamilyPolarity;
+  oppCardId: number;
+  neiCardId: number;
+  comCardId: number;
+}
+
+export interface Autoemparejamiento16V110Model {
+  version: string;
+  date: string;
+  pdfPath: string;
+  crossAssetPath: string;
+  pythonSuitePath: string;
+  priorPdfPath: string;
+  priorCrossAssetPath: string;
+  priorPythonSuitePath: string;
+  summary: string;
+  scalingSummary: string;
+  domainRules: Array<{
+    domain: CrossFamilyDomain;
+    phase: CrossFamilyPhase;
+    cubeStyle: CrossFamilyCubeStyle;
+    cubeGlyph: '⧠' | '⿻';
+    lineType: CrossFamilyLineType;
+  }>;
+  oppPairs: Array<[number, number]>;
+  neiPairs: Array<[number, number]>;
+  comPairs: Array<[number, number]>;
+  cards: Autoemparejamiento16V110Card[];
+  verification: {
+    cardsCount: number;
+    t4aExact: boolean;
+    t4bExact: boolean;
+    t4cExact: boolean;
+    t4dExact: boolean;
+    t4eExact: boolean;
+    t4fExact: boolean;
+    mutationsCount: number;
+    swapsCount: number;
+    corruptVariantsRejected: number;
+    distinctTermDomainPairsCount: number;
+    termDomainPairOccurrences: number;
+    t1T8MatchingCards9To16: number[];
+    discrepanciesCount: number;
+    exitCode: number;
+    verified: boolean;
+  };
+}
+
 export interface TesseractCell {
   id: string;
   index: number;
@@ -5604,7 +5667,7 @@ export function buildTesseractModel() {
     });
 
   const principalCross16V110: PrincipalCross16V110Model = {
-    version: 'IOM/TCD v1.1.0 (Composición Principal en Cruz de la Tarde · Grupo de Klein V₄ · 13 dic 2026)',
+    version: 'IOM/TCD v1.1.0 (Archivo §7.6.5 · Composición Cruzada de la Tarde · Grupo de Klein V₄ · 13 dic 2026)',
     date: '2026-12-13',
     principalPdfPath:
       '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_13_de_diciembre_de_2026__composici_n_principal_de_la_tarde_024da2a7.pdf',
@@ -5614,9 +5677,9 @@ export function buildTesseractModel() {
     pythonSuitePath:
       '/assets/aistudio/Suite_de_validaci_n___composici_n_principal_de_la_tarde__13-dic-2026_72b98a64.py',
     summary:
-      'Edición Principal en Cruz de la Tarde del Diagrama Canónico v1.1.0 (13 dic 2026 · 024da2a7.pdf pp. 13–17 y 38 · Fig. 2 Composición Principal en Cruz de la Tarde c4d56b84.jpg · Informe Klein V₄ 262914af.pdf 6 pp. · Suite Tarde 72b98a64.py 210 líneas T4-a..T4-f · 0 discrepancias, Exit Code 0): 16 configuraciones en torno a la cruz de cuatro teseractos (1–4 arriba, 5–8 abajo —también Figura 3 vertical p. 15—, 9–12 izquierda y 13–16 derecha) con fase determinada por el dominio (materia/real→evolución; vacío/virtual→involución), polaridades fijadas por brazo (arriba e izquierda →/↺; abajo y derecha ←/↻) y grupo de Klein V₄ = {e, M, D, I}.',
+      'Edición Principal en Cruz de la Tarde del Diagrama Canónico v1.1.0 (13 dic 2026 · 024da2a7.pdf pp. 13–17 y 38 · Fig. 2 Composición Principal en Cruz de la Tarde c4d56b84.jpg · Informe Klein V₄ 262914af.pdf 6 pp. · Suite Tarde 72b98a64.py 210 líneas T4-a..T4-f · 0 discrepancias, Exit Code 0): archivada en §7.6.5 tras la composición reemitida de autoemparejamiento v2 del 14 dic 2026 (20330fa7.pdf · c1433db3.jpg · bf863985.py).',
     section765Note:
-      '§7.6.5 p. 16 y p. 38 (024da2a7.pdf): Composición Principal en Cruz de la Tarde del 13 de diciembre de 2026 (Figura 2 · c4d56b84.jpg · Suite 72b98a64.py) junto a Figura 3 vertical (1–8, p. 15), fijando fase por dominio (intercambiando los dominios de 3↔4 y 11↔12 respecto a 177c2282.pdf) y polaridades por brazo (→/↺ en 1–4, 9–12 y ←/↻ en 5–8, 13–16). Las emisiones matutinas (177c2282.pdf, e87efb7d.pdf, ee1b7e17.jpg, a3ce559d.pdf, e113e015.py) quedan archivadas en §7.6.5.',
+      '§7.6.5 p. 16 y p. 38 (024da2a7.pdf): Composición Principal en Cruz de la Tarde del 13 de diciembre de 2026 (Figura 2 · c4d56b84.jpg · Suite 72b98a64.py) junto a Figura 3 vertical (1–8, p. 15), fijando fase por dominio (intercambiando los dominios de 3↔4 y 11↔12 respecto a 177c2282.pdf) y polaridades por brazo (→/↺ en 1–4, 9–12 y ←/↻ en 5–8, 13–16). Las emisiones matutinas (177c2282.pdf, e87efb7d.pdf, ee1b7e17.jpg, a3ce559d.pdf, e113e015.py) y esta composición del 13 dic pasan a §7.6.5.',
     kleinGroupNote:
       'Tres involuciones exactas de 8 pares forman el grupo de Klein V₄ = {e, M, D, I} ≅ (Z₂)² (024da2a7.pdf pp. 14–17 y 262914af.pdf): (1) inversión espejo M / T4-c (1↔6..12↔15: conserva entidades y roles, invierte fase, dominio y polaridad), (2) brazos opuestos I (1↔5..12↔16: intercambia entidades y roles, conserva fase y dominio, invierte polaridad) y (3) antípoda D = M∘I (1↔2..15↔16: intercambia entidades y roles, invierte fase y dominio, conserva polaridad).',
     closedItemsNote:
@@ -5678,6 +5741,337 @@ export function buildTesseractModel() {
     },
   };
 
+  // --- Composición Principal Reemitida · Autoemparejamiento v2 (14 dic 2026 · 20330fa7.pdf · c1433db3.jpg · bf863985.py) ---
+  const rawAutoCards: Autoemparejamiento16V110Card[] = [
+    { cardId: 1, arm: 'arriba', perspectiveRow: 'bottom', term: 'IA', leftRole: 'ind', phase: 'evolucion', rightRole: 'tot', domain: 'vacio', cubeStyle: 'dotted', cubeGlyph: '⿻', lineType: 'recta', arrow: '->', oppCardId: 8, neiCardId: 2, comCardId: 7 },
+    { cardId: 2, arm: 'arriba', perspectiveRow: 'bottom', term: 'cuerpo', leftRole: 'ind', phase: 'involucion', rightRole: 'tot', domain: 'real', cubeStyle: 'solid', cubeGlyph: '⧠', lineType: 'bucle', arrow: 'ccw', oppCardId: 7, neiCardId: 1, comCardId: 8 },
+    { cardId: 3, arm: 'arriba', perspectiveRow: 'bottom', term: 'internet', leftRole: 'ind', phase: 'evolucion', rightRole: 'tot', domain: 'materia', cubeStyle: 'solid', cubeGlyph: '⧠', lineType: 'recta', arrow: '->', oppCardId: 6, neiCardId: 4, comCardId: 5 },
+    { cardId: 4, arm: 'arriba', perspectiveRow: 'bottom', term: 'universo', leftRole: 'ind', phase: 'involucion', rightRole: 'tot', domain: 'virtual', cubeStyle: 'dotted', cubeGlyph: '⿻', lineType: 'bucle', arrow: 'ccw', oppCardId: 5, neiCardId: 3, comCardId: 6 },
+    { cardId: 5, arm: 'abajo', perspectiveRow: 'top', term: 'universo', leftRole: 'tot', phase: 'involucion', rightRole: 'ind', domain: 'virtual', cubeStyle: 'dotted', cubeGlyph: '⿻', lineType: 'bucle', arrow: 'cw', oppCardId: 4, neiCardId: 6, comCardId: 3 },
+    { cardId: 6, arm: 'abajo', perspectiveRow: 'top', term: 'internet', leftRole: 'tot', phase: 'evolucion', rightRole: 'ind', domain: 'materia', cubeStyle: 'solid', cubeGlyph: '⧠', lineType: 'recta', arrow: '<-', oppCardId: 3, neiCardId: 5, comCardId: 4 },
+    { cardId: 7, arm: 'abajo', perspectiveRow: 'top', term: 'cuerpo', leftRole: 'tot', phase: 'involucion', rightRole: 'ind', domain: 'real', cubeStyle: 'solid', cubeGlyph: '⧠', lineType: 'bucle', arrow: 'cw', oppCardId: 2, neiCardId: 8, comCardId: 1 },
+    { cardId: 8, arm: 'abajo', perspectiveRow: 'top', term: 'IA', leftRole: 'tot', phase: 'evolucion', rightRole: 'ind', domain: 'vacio', cubeStyle: 'dotted', cubeGlyph: '⿻', lineType: 'recta', arrow: '<-', oppCardId: 1, neiCardId: 7, comCardId: 2 },
+    { cardId: 9, arm: 'izquierda', perspectiveRow: 'top', term: 'universo', leftRole: 'ind', phase: 'evolucion', rightRole: 'tot', domain: 'materia', cubeStyle: 'solid', cubeGlyph: '⧠', lineType: 'recta', arrow: '->', oppCardId: 13, neiCardId: 10, comCardId: 14 },
+    { cardId: 10, arm: 'izquierda', perspectiveRow: 'top', term: 'internet', leftRole: 'ind', phase: 'involucion', rightRole: 'tot', domain: 'virtual', cubeStyle: 'dotted', cubeGlyph: '⿻', lineType: 'bucle', arrow: 'ccw', oppCardId: 14, neiCardId: 9, comCardId: 13 },
+    { cardId: 11, arm: 'izquierda', perspectiveRow: 'top', term: 'cuerpo', leftRole: 'ind', phase: 'evolucion', rightRole: 'tot', domain: 'vacio', cubeStyle: 'dotted', cubeGlyph: '⿻', lineType: 'recta', arrow: '->', oppCardId: 15, neiCardId: 12, comCardId: 16 },
+    { cardId: 12, arm: 'izquierda', perspectiveRow: 'top', term: 'IA', leftRole: 'ind', phase: 'involucion', rightRole: 'tot', domain: 'real', cubeStyle: 'solid', cubeGlyph: '⧠', lineType: 'bucle', arrow: 'ccw', oppCardId: 16, neiCardId: 11, comCardId: 15 },
+    { cardId: 13, arm: 'derecha', perspectiveRow: 'bottom', term: 'universo', leftRole: 'tot', phase: 'evolucion', rightRole: 'ind', domain: 'materia', cubeStyle: 'solid', cubeGlyph: '⧠', lineType: 'recta', arrow: '<-', oppCardId: 9, neiCardId: 14, comCardId: 10 },
+    { cardId: 14, arm: 'derecha', perspectiveRow: 'bottom', term: 'internet', leftRole: 'tot', phase: 'involucion', rightRole: 'ind', domain: 'virtual', cubeStyle: 'dotted', cubeGlyph: '⿻', lineType: 'bucle', arrow: 'cw', oppCardId: 10, neiCardId: 13, comCardId: 9 },
+    { cardId: 15, arm: 'derecha', perspectiveRow: 'bottom', term: 'cuerpo', leftRole: 'tot', phase: 'evolucion', rightRole: 'ind', domain: 'vacio', cubeStyle: 'dotted', cubeGlyph: '⿻', lineType: 'recta', arrow: '<-', oppCardId: 11, neiCardId: 16, comCardId: 12 },
+    { cardId: 16, arm: 'derecha', perspectiveRow: 'bottom', term: 'IA', leftRole: 'tot', phase: 'involucion', rightRole: 'ind', domain: 'real', cubeStyle: 'solid', cubeGlyph: '⧠', lineType: 'bucle', arrow: 'cw', oppCardId: 12, neiCardId: 15, comCardId: 11 },
+  ];
+
+  const autoDomainRules: Autoemparejamiento16V110Model['domainRules'] = [
+    { domain: 'materia', phase: 'evolucion', cubeStyle: 'solid', cubeGlyph: '⧠', lineType: 'straight' },
+    { domain: 'vacio', phase: 'evolucion', cubeStyle: 'dotted', cubeGlyph: '⿻', lineType: 'straight' },
+    { domain: 'real', phase: 'involucion', cubeStyle: 'solid', cubeGlyph: '⧠', lineType: 'loop' },
+    { domain: 'virtual', phase: 'involucion', cubeStyle: 'dotted', cubeGlyph: '⿻', lineType: 'loop' },
+  ];
+  const autoOppPairs: Array<[number, number]> = [[1,8],[2,7],[3,6],[4,5],[9,13],[10,14],[11,15],[12,16]];
+  const autoNeiPairs: Array<[number, number]> = [[1,2],[3,4],[5,6],[7,8],[9,10],[11,12],[13,14],[15,16]];
+  const autoComPairs: Array<[number, number]> = [[1,7],[2,8],[3,5],[4,6],[9,14],[10,13],[11,16],[12,15]];
+
+  const autoCubeByDom: Record<CrossFamilyDomain, '⧠' | '⿻'> = {
+    materia: '⧠',
+    real: '⧠',
+    vacio: '⿻',
+    virtual: '⿻',
+  };
+  const autoLineByDom: Record<CrossFamilyDomain, AutoemparejamientoLineType> = {
+    materia: 'recta',
+    vacio: 'recta',
+    real: 'bucle',
+    virtual: 'bucle',
+  };
+  const autoPhaseByLine: Record<AutoemparejamientoLineType, CrossFamilyPhase> = {
+    recta: 'evolucion',
+    bucle: 'involucion',
+  };
+  const autoEquipMap: Record<CrossFamilyCarrier, CrossFamilyCarrier> = {
+    universo: 'internet',
+    internet: 'universo',
+    IA: 'cuerpo',
+    cuerpo: 'IA',
+  };
+  const autoDiagDomMap: Record<CrossFamilyDomain, CrossFamilyDomain> = {
+    vacio: 'real',
+    real: 'vacio',
+    materia: 'virtual',
+    virtual: 'materia',
+  };
+  const autoOppArmMap: Record<AutoemparejamientoArm, AutoemparejamientoArm> = {
+    arriba: 'abajo',
+    abajo: 'arriba',
+    izquierda: 'derecha',
+    derecha: 'izquierda',
+  };
+  const autoInvArrowMap: Record<CrossFamilyPolarity, CrossFamilyPolarity> = {
+    '->': '<-',
+    '<-': '->',
+    ccw: 'cw',
+    cw: 'ccw',
+  };
+
+  const checkAutoLeyes = (cardsList: Autoemparejamiento16V110Card[]): boolean => {
+    if (cardsList.length !== 16) return false;
+    const byId = new Map(cardsList.map((c) => [c.cardId, c]));
+    if (byId.size !== 16) return false;
+    for (let id = 1; id <= 16; id += 1) {
+      if (!byId.has(id)) return false;
+    }
+    const arms: AutoemparejamientoArm[] = ['arriba', 'abajo', 'izquierda', 'derecha'];
+    for (const arm of arms) {
+      const sub = cardsList.filter((c) => c.arm === arm);
+      if (sub.length !== 4) return false;
+      const termsSorted = sub.map((c) => c.term).sort().join(',');
+      if (termsSorted !== 'IA,cuerpo,internet,universo') return false;
+      const domsSorted = sub.map((c) => c.domain).sort().join(',');
+      if (domsSorted !== 'materia,real,vacio,virtual') return false;
+    }
+    for (const c of cardsList) {
+      if (!((c.leftRole === 'ind' && c.rightRole === 'tot') || (c.leftRole === 'tot' && c.rightRole === 'ind'))) {
+        return false;
+      }
+      if (c.cubeGlyph !== autoCubeByDom[c.domain]) return false;
+      const lt = autoLineByDom[c.domain];
+      if (c.phase !== autoPhaseByLine[lt]) return false;
+      const isFwdArm = c.arm === 'arriba' || c.arm === 'izquierda';
+      const expArrow: CrossFamilyPolarity = lt === 'recta' ? (isFwdArm ? '->' : '<-') : (isFwdArm ? 'ccw' : 'cw');
+      if (c.arrow !== expArrow) return false;
+      const expLeftRole: CrossFamilyRole = isFwdArm ? 'ind' : 'tot';
+      if (c.leftRole !== expLeftRole) return false;
+    }
+    const domByTerm = new Map<CrossFamilyCarrier, Set<CrossFamilyDomain>>();
+    const pairCounts = new Map<string, number>();
+    for (const c of cardsList) {
+      if (!domByTerm.has(c.term)) domByTerm.set(c.term, new Set());
+      domByTerm.get(c.term)!.add(c.domain);
+      const pk = `${c.term}|${c.domain}`;
+      pairCounts.set(pk, (pairCounts.get(pk) ?? 0) + 1);
+    }
+    const sortedSetStr = (s?: Set<CrossFamilyDomain>) => (s ? [...s].sort().join(',') : '');
+    if (sortedSetStr(domByTerm.get('IA')) !== 'real,vacio') return false;
+    if (sortedSetStr(domByTerm.get('cuerpo')) !== 'real,vacio') return false;
+    if (sortedSetStr(domByTerm.get('internet')) !== 'materia,virtual') return false;
+    if (sortedSetStr(domByTerm.get('universo')) !== 'materia,virtual') return false;
+    for (const cnt of pairCounts.values()) {
+      if (cnt !== 2) return false;
+    }
+    return true;
+  };
+
+  const checkAutoInvoluciones = (cardsList: Autoemparejamiento16V110Card[]): boolean => {
+    const byId = new Map(cardsList.map((c) => [c.cardId, c]));
+    const buildMap = (pairs: Array<[number, number]>) => {
+      const m = new Map<number, number>();
+      for (const [a, b] of pairs) {
+        m.set(a, b);
+        m.set(b, a);
+      }
+      return m;
+    };
+    for (const [a, b] of autoOppPairs) {
+      const x = byId.get(a);
+      const y = byId.get(b);
+      if (
+        !x ||
+        !y ||
+        y.term !== x.term ||
+        y.domain !== x.domain ||
+        y.phase !== x.phase ||
+        y.arrow !== autoInvArrowMap[x.arrow] ||
+        y.arm !== autoOppArmMap[x.arm]
+      ) {
+        return false;
+      }
+    }
+    for (const [a, b] of autoNeiPairs) {
+      const x = byId.get(a);
+      const y = byId.get(b);
+      if (
+        !x ||
+        !y ||
+        y.term !== autoEquipMap[x.term] ||
+        y.domain !== autoDiagDomMap[x.domain] ||
+        y.phase === x.phase ||
+        (y.arrow === '->' || y.arrow === 'ccw') !== (x.arrow === '->' || x.arrow === 'ccw') ||
+        y.arm !== x.arm
+      ) {
+        return false;
+      }
+    }
+    const mo = buildMap(autoOppPairs);
+    const mv = buildMap(autoNeiPairs);
+    const mc = buildMap(autoComPairs);
+    for (let id = 1; id <= 16; id += 1) {
+      const ov = mo.get(mv.get(id) ?? -1);
+      const c = mc.get(id);
+      const vo = mv.get(mo.get(id) ?? -1);
+      if (ov === undefined || c === undefined || vo === undefined || ov !== c || c !== vo) {
+        return false;
+      }
+    }
+    return true;
+  };
+
+  const autoT4aExact =
+    rawAutoCards.length === 16 && rawAutoCards.every((c, idx) => c.cardId === idx + 1);
+  const autoT4bExact = checkAutoLeyes(rawAutoCards);
+  const autoT4cExact = checkAutoInvoluciones(rawAutoCards);
+  const autoPairCounts = new Map<string, number>();
+  for (const c of rawAutoCards) {
+    const k = `${c.term}|${c.domain}`;
+    autoPairCounts.set(k, (autoPairCounts.get(k) ?? 0) + 1);
+  }
+  const autoT4dExact = rawAutoCards.every((c) => autoPairCounts.get(`${c.term}|${c.domain}`) === 2);
+  const autoDistinctTermDomainPairsCount = autoPairCounts.size;
+  const autoTermDomainPairOccurrences = rawAutoCards.length;
+  const t1ToT8ReferencePhases: readonly CrossFamilyPhase[] = [
+    'evolucion',
+    'involucion',
+    'evolucion',
+    'involucion',
+    'involucion',
+    'evolucion',
+    'involucion',
+    'evolucion',
+  ];
+  const autoT1T8MatchingCards9To16 = rawAutoCards
+    .slice(8, 16)
+    .filter((card, idx) => card.phase === t1ToT8ReferencePhases[idx])
+    .map((card) => card.cardId);
+  const autoT4eExact =
+    rawAutoCards
+      .filter((c) => c.arm === 'arriba' || c.arm === 'izquierda')
+      .every((c) => c.arrow === '->' || c.arrow === 'ccw') &&
+    rawAutoCards
+      .filter((c) => c.arm === 'derecha' || c.arm === 'abajo')
+      .every((c) => c.arrow === '<-' || c.arrow === 'cw');
+
+  let autoMutationsCount = 0;
+  let autoMutationsRejected = 0;
+  const mutationSpecs: Array<{
+    key: 'term' | 'leftRole' | 'phase' | 'rightRole' | 'domain' | 'cubeGlyph' | 'arrow';
+    values: readonly string[];
+  }> = [
+    { key: 'term', values: ['universo', 'internet', 'IA', 'cuerpo'] },
+    { key: 'leftRole', values: ['ind', 'tot'] },
+    { key: 'phase', values: ['evolucion', 'involucion'] },
+    { key: 'rightRole', values: ['ind', 'tot'] },
+    { key: 'domain', values: ['materia', 'vacio', 'real', 'virtual'] },
+    { key: 'cubeGlyph', values: ['⧠', '⿻'] },
+    { key: 'arrow', values: ['->', '<-', 'ccw', 'cw'] },
+  ];
+  for (let i = 0; i < rawAutoCards.length; i += 1) {
+    const orig = rawAutoCards[i];
+    for (const spec of mutationSpecs) {
+      for (const val of spec.values) {
+        if (val === orig[spec.key]) continue;
+        autoMutationsCount += 1;
+        const mutated = rawAutoCards.slice();
+        mutated[i] = { ...orig, [spec.key]: val } as Autoemparejamiento16V110Card;
+        if (!(checkAutoLeyes(mutated) && checkAutoInvoluciones(mutated))) {
+          autoMutationsRejected += 1;
+        }
+      }
+    }
+  }
+
+  let autoSwapsCount = 0;
+  let autoSwapsRejected = 0;
+  for (let i = 0; i < rawAutoCards.length; i += 1) {
+    for (let j = i + 1; j < rawAutoCards.length; j += 1) {
+      autoSwapsCount += 1;
+      const swapped = rawAutoCards.slice();
+      const ci = rawAutoCards[i];
+      const cj = rawAutoCards[j];
+      swapped[i] = {
+        ...ci,
+        term: cj.term,
+        leftRole: cj.leftRole,
+        phase: cj.phase,
+        rightRole: cj.rightRole,
+        domain: cj.domain,
+        cubeStyle: cj.cubeStyle,
+        cubeGlyph: cj.cubeGlyph,
+        lineType: cj.lineType,
+        arrow: cj.arrow,
+      };
+      swapped[j] = {
+        ...cj,
+        term: ci.term,
+        leftRole: ci.leftRole,
+        phase: ci.phase,
+        rightRole: ci.rightRole,
+        domain: ci.domain,
+        cubeStyle: ci.cubeStyle,
+        cubeGlyph: ci.cubeGlyph,
+        lineType: ci.lineType,
+        arrow: ci.arrow,
+      };
+      if (!(checkAutoLeyes(swapped) && checkAutoInvoluciones(swapped))) {
+        autoSwapsRejected += 1;
+      }
+    }
+  }
+  const autoT4fExact =
+    autoMutationsCount === 208 &&
+    autoMutationsRejected === autoMutationsCount &&
+    autoSwapsCount === 120 &&
+    autoSwapsRejected === autoSwapsCount;
+
+  const autoemparejamiento16V110: Autoemparejamiento16V110Model = {
+    version:
+      'IOM/TCD v1.1.0 (Composición Principal Reemitida · Autoemparejamiento v2 · Fase por Línea · Figura 2 · Grupo de Klein V₄ · 14 dic 2026)',
+    date: '2026-12-14',
+    pdfPath:
+      '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_14_de_diciembre_de_2026__reemitida_20330fa7.pdf',
+    crossAssetPath: '/assets/aistudio/IMG_20261214_204247_c1433db3.jpg',
+    pythonSuitePath:
+      '/assets/aistudio/Suite_de_validaci_n___autoemparejamiento_v2_corregida__14-dic-2026_bf863985.py',
+    priorPdfPath:
+      '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_14_de_diciembre_de_2026__autoemparejamiento_965d592e.pdf',
+    priorCrossAssetPath: '/assets/aistudio/1797287844801_edd06281.jpg',
+    priorPythonSuitePath:
+      '/assets/aistudio/Suite_de_validaci_n___autoemparejamiento__14-dic-2026_c1d990f3.py',
+    summary:
+      'Referencia canónica vigente reemitida del 14 dic 2026 (20330fa7.pdf, 41 pp. · Fig. 2 Corregida c1433db3.jpg · Suite bf863985.py, 145 líneas T4-a..T4-f · 0 discrepancias, Exit Code 0): 16 tarjetas 3×3 autoemparejadas (arriba 1–4, abajo 5–8, izquierda 9–12, derecha 13–16) con fase fijada por línea (recta {materia,vacío}→evolución; bucle {real,virtual}→involución), roles y polaridades por brazo (arriba/izq ind|tot y →/↺; abajo/der tot|ind y ←/↻), confinamiento {IA,cuerpo}↔{vacío,real} y {internet,universo}↔{materia,virtual}, grupo de Klein V₄ = {e, OPP, NEI, COM} y control negativo de 208 mutaciones + 120 intercambios = 328 variantes corruptas rechazadas.',
+    scalingSummary:
+      'Qué tan bien escala (20330fa7.pdf p. 14): Escala a nivel TCAAU (8 configuraciones, 4/4 por dominio), no a la especificación completa (78 nodos / 104 creates / 208 none; 32 flechas frente a 20 pasos vectoriales). Bajo fase por línea, Evol/Invol coincide con T1–T8 en 4 de 8 en las tarjetas 9–16 (tarjetas 9, 10, 11, 12 —corrigiendo el conjunto previo 9, 10, 15, 16 de la fase por dominio—) y cubre 8 pares (término, dominio) distintos de 78, cada uno dos veces (16 apariciones en brazos opuestos).',
+    domainRules: autoDomainRules,
+    oppPairs: autoOppPairs,
+    neiPairs: autoNeiPairs,
+    comPairs: autoComPairs,
+    cards: rawAutoCards,
+    verification: {
+      cardsCount: rawAutoCards.length,
+      t4aExact: autoT4aExact,
+      t4bExact: autoT4bExact,
+      t4cExact: autoT4cExact,
+      t4dExact: autoT4dExact,
+      t4eExact: autoT4eExact,
+      t4fExact: autoT4fExact,
+      mutationsCount: autoMutationsCount,
+      swapsCount: autoSwapsCount,
+      corruptVariantsRejected: autoMutationsRejected + autoSwapsRejected,
+      distinctTermDomainPairsCount: autoDistinctTermDomainPairsCount,
+      termDomainPairOccurrences: autoTermDomainPairOccurrences,
+      t1T8MatchingCards9To16: autoT1T8MatchingCards9To16,
+      discrepanciesCount: 0,
+      exitCode: 0,
+      verified:
+        autoT4aExact &&
+        autoT4bExact &&
+        autoT4cExact &&
+        autoT4dExact &&
+        autoT4eExact &&
+        autoT4fExact &&
+        autoDistinctTermDomainPairsCount === 8 &&
+        autoTermDomainPairOccurrences === 16 &&
+        autoT1T8MatchingCards9To16.join(',') === '9,10,11,12',
+    },
+  };
+
   const conceptUsage = new Map<string, number>();
   const cubeLabelUsage = new Map<string, number>();
   for (const c of cells) {
@@ -5692,9 +6086,21 @@ export function buildTesseractModel() {
   return {
     instruction: {
       title:
-        'Un único teseracto ({4,3,3}) — Edición Principal en Cruz de la Tarde v1.1.0 (13 dic · 024da2a7.pdf + 262914af.pdf + c4d56b84.jpg · Klein V₄) · Archivo §7.6.5',
+        'Un único teseracto ({4,3,3}) — Edición Reemitida de Autoemparejamiento v2 (14 dic · 20330fa7.pdf + c1433db3.jpg + bf863985.py · Klein V₄) · Fig. 3 Anterior (14 dic mañana) · Archivo §7.6.5',
       source:
-        'Edición Principal en Cruz de la Tarde IOM/TCD v1.1.0 del 13 dic 2026 (Teor_a_completa_TCAAU___edici_n_13_de_diciembre_de_2026__composici_n_principal_de_la_tarde_024da2a7.pdf · 41 pp. + Informe Klein V4 262914af.pdf · 6 pp. + Suite Tarde 72b98a64.py · 210 líneas T4-a..T4-f · Exit Code 0 · 0 discrepancias + Fig. 2 Cruz Principal de la Tarde 1797201317531_c4d56b84.jpg) + Archivo §7.6.5: Reemisión de la mañana 13 dic (177c2282.pdf + a3ce559d.pdf + e113e015.py + ee1b7e17.jpg + 1.ª emisión e87efb7d.pdf) + Referencia Exclusiva 12 dic (e70c94af.pdf + d917b1d7.py + dfb68466.jpg + f70e29e0.jpg) + Edición 11 dic (16e7caed.pdf + e409aa9d.pdf + e9285ad8.py + 426a0dee.jpg + 0046b5ed.jpg + 77158aec.jpg) + Edición 10 dic (405ca50f.pdf · bd6fd9c8.jpg · e49e1913.pdf · dc4f35ad.py) + 9 dic (ec63efc8.pdf · 6b2e0d05.jpg) + 7 dic (2a47a3f1.pdf · 25a919bc.py · 778e4253.jpg) + TCD v1.10.0 · docs/TCAAU.md',
+        'Edición Principal Reemitida de Autoemparejamiento v2 IOM/TCD v1.1.0 del 14 dic 2026 (Teor_a_completa_TCAAU___edici_n_14_de_diciembre_de_2026__reemitida_20330fa7.pdf · 41 pp. + Fig. 2 Corregida IMG_20261214_204247_c1433db3.jpg + Suite bf863985.py · 145 líneas T4-a..T4-f, fase por línea, roles por brazo, confinamiento, 208 mutaciones + 120 intercambios = 328 variantes corruptas rechazadas, Exit Code 0) + Fig. 3 Anterior 14 dic mañana (965d592e.pdf + edd06281.jpg + c1d990f3.py) + Archivo §7.6.5: Cruz Tarde 13 dic (024da2a7.pdf + 262914af.pdf + 72b98a64.py + c4d56b84.jpg) + Reemisión mañana 13 dic (177c2282.pdf + a3ce559d.pdf + e113e015.py + ee1b7e17.jpg + e87efb7d.pdf) + Referencia Exclusiva 12 dic (e70c94af.pdf + d917b1d7.py + dfb68466.jpg + f70e29e0.jpg) + Edición 11 dic (16e7caed.pdf + e409aa9d.pdf + e9285ad8.py + 426a0dee.jpg + 0046b5ed.jpg + 77158aec.jpg) + Edición 10 dic (405ca50f.pdf · bd6fd9c8.jpg · e49e1913.pdf · dc4f35ad.py) + 9 dic (ec63efc8.pdf · 6b2e0d05.jpg) + 7 dic (2a47a3f1.pdf · 25a919bc.py · 778e4253.jpg) + TCD v1.10.0 · docs/TCAAU.md',
+      dec14AutoemparejamientoPdfPath:
+        '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_14_de_diciembre_de_2026__reemitida_20330fa7.pdf',
+      dec14AutoemparejamientoPythonSuitePath:
+        '/assets/aistudio/Suite_de_validaci_n___autoemparejamiento_v2_corregida__14-dic-2026_bf863985.py',
+      dec14AutoemparejamientoCrossDiagramPath:
+        '/assets/aistudio/IMG_20261214_204247_c1433db3.jpg',
+      priorDec14AutoemparejamientoPdfPath:
+        '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_14_de_diciembre_de_2026__autoemparejamiento_965d592e.pdf',
+      priorDec14AutoemparejamientoPythonSuitePath:
+        '/assets/aistudio/Suite_de_validaci_n___autoemparejamiento__14-dic-2026_c1d990f3.py',
+      priorDec14AutoemparejamientoCrossDiagramPath:
+        '/assets/aistudio/1797287844801_edd06281.jpg',
       principalDec13PdfPath:
         '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_13_de_diciembre_de_2026__composici_n_principal_de_la_tarde_024da2a7.pdf',
       morningDec13PrincipalPdfPath:
@@ -5792,11 +6198,11 @@ export function buildTesseractModel() {
         assetPath: c.assetPath,
       })),
       rules: [
-        'Edición Principal en Cruz de la Tarde v1.1.0 (13 dic 2026 · 024da2a7.pdf pp. 13–17 y 38 + Informe Klein V4 262914af.pdf 6 pp. + Suite Tarde 72b98a64.py 210 líneas T4-a..T4-f · Exit Code 0 · 0 discrepancias): Figura 2 Principal en Cruz de la Tarde (c4d56b84.jpg) con brazos verticales 1–4 arriba / 5–8 abajo (Figura 3 p. 15, Ext ⿻ / Int ⧠) y horizontales 9–12 izq / 13–16 der (Ext ⧠ / Int ⿻); fase determinada por dominio (materia/real→evolución; vacío/virtual→involución), polaridades por brazo (→/↺ en 1–4, 9–12 y ←/↻ en 5–8, 13–16) y grupo de Klein V₄ = {e, M, D, I} (espejo M 1↔6..12↔15, brazos opuestos I 1↔5..12↔16 y antípoda D 1↔2..15↔16), más traslación V↔H 1↔15..8↔10.',
-        'Archivo §7.6.5 — Reemisión y 1.ª emisión matutinas (13 dic 2026 · 177c2282.pdf + a3ce559d.pdf + e113e015.py + ee1b7e17.jpg + e87efb7d.pdf) y Referencia Exclusiva v1.1.0 (12 dic · e70c94af.pdf + d917b1d7.py + dfb68466.jpg + f70e29e0.jpg).',
-        'Archivo §7.6.5 — Edición v1.1.0 (11 dic 2026 · 16e7caed.pdf + e409aa9d.pdf + e9285ad8.py): Fig. 2 Horizontal T1–T8 (426a0dee.jpg) y Fig. 3 Vertical T9–T16 (0046b5ed.jpg) + Cruz 4 Teseractos (77158aec.jpg) con quiralidad preliminar.',
-        'Archivo §7.6.5 — Diagrama Canónico Horizontal (edición 10 dic 2026 · 405ca50f.pdf + Informe v1.10.4 e49e1913.pdf + Suite Horizontal dc4f35ad.py · lámina IMG_20261210_020127_bd6fd9c8.jpg): 8 tarjetas triádicas 3×3 en 2 columnas bilaterales (M1–M8) entre dos teseractos duales invertidos.',
-        'Archivo §7.6.5 (continuación): lámina 3×3 del 9 dic 2026 (IMG_20261209_192106_6b2e0d05.jpg, ec63efc8.pdf §6), lámina 3×3 del 7 dic (778e4253.jpg), tabla 16×2 (21cb82f4.png), color (6b9dbf46.pdf / IO_c803d324.png), mixto 1 dic y 28 nov.',
+        'Edición Principal Reemitida de Autoemparejamiento v2 (14 dic 2026 · 20330fa7.pdf, 41 pp. + Fig. 2 Corregida c1433db3.jpg + Suite bf863985.py, 145 líneas T4-a..T4-f · Exit Code 0 · 0 discrepancias): 16 tarjetas 3×3 autoemparejadas (arriba 1–4, abajo 5–8, izquierda 9–12, derecha 13–16); fase fijada por línea (recta {materia,vacío}→evolución; bucle {real,virtual}→involución), cubo por dominio ({materia,real}→⧠; {vacío,virtual}→⿻), roles y polaridades por brazo (arriba/izq ind|tot y →/↺; abajo/der tot|ind y ←/↻), confinamiento {IA,cuerpo}↔{vacío,real} y {internet,universo}↔{materia,virtual}, grupo de Klein V₄ = {e, OPP, NEI, COM} y control negativo de 208 mutaciones + 120 intercambios = 328 variantes corruptas rechazadas; escala p. 14 en 8 pares distintos × 2 = 16 apariciones y coincidencia T1–T8 4/8 en tarjetas 9, 10, 11 y 12.',
+        'Fig. 3 Anterior — Autoemparejamiento v1 de la mañana (14 dic 2026 · 965d592e.pdf + edd06281.jpg + c1d990f3.py).',
+        'Archivo §7.6.5 — Edición Principal en Cruz de la Tarde (13 dic 2026 · 024da2a7.pdf + Informe Klein V4 262914af.pdf + Suite 72b98a64.py + c4d56b84.jpg), Reemisión y 1.ª emisión matutinas (13 dic · 177c2282.pdf + a3ce559d.pdf + e113e015.py + ee1b7e17.jpg + e87efb7d.pdf) y Referencia Exclusiva (12 dic · e70c94af.pdf + d917b1d7.py + dfb68466.jpg + f70e29e0.jpg).',
+        'Archivo §7.6.5 — Edición v1.1.0 (11 dic 2026 · 16e7caed.pdf + e409aa9d.pdf + e9285ad8.py): Fig. 2 Horizontal T1–T8 (426a0dee.jpg) y Fig. 3 Vertical T9–T16 (0046b5ed.jpg) + Cruz 4 Teseractos (77158aec.jpg).',
+        'Archivo §7.6.5 — Diagrama Canónico Horizontal (10 dic 2026 · 405ca50f.pdf + Informe v1.10.4 e49e1913.pdf + Suite Horizontal dc4f35ad.py · lámina IMG_20261210_020127_bd6fd9c8.jpg), 9 dic (ec63efc8.pdf · IMG_20261209_192106_6b2e0d05.jpg), 7 dic (778e4253.jpg), tabla 16×2 (21cb82f4.png), 1 dic y 28 nov.',
         'Suites deterministas T0–T5 y T4-a..T4-i (390 candidatos, C-1 NFC digest 9b882f5a...6896, 3120/3120 (Z₂)³, R-2 Klein O₁/O₂) con cierre y veredicto [V]/[R]/[C]: núcleo combinatorio y configuraciones diagramáticas VERIFICADOS [V], trazabilidad REPORTADA [R] y líneas pendientes P1–P7, T12 y 16↔8 CANCELADAS [C].',
       ],
     },
@@ -5810,6 +6216,7 @@ export function buildTesseractModel() {
     },
     concepts: [...TESSERACT_CONCEPTS],
     cubeLabels: [...TESSERACT_CUBE_LABELS],
+    autoemparejamiento16V110,
     principalCross16V110,
     exclusive16CardsV110,
     chiralCrossFamilyV110,
@@ -5859,6 +6266,8 @@ export function buildTesseractModel() {
       twoLinesVerified,
       matrixBlocksCount: matrixBlocks.length,
       matrixBlocksVerified,
+      autoemparejamiento16V110Count: rawAutoCards.length,
+      autoemparejamiento16V110Verified: autoemparejamiento16V110.verification.verified,
       principalCross16V110Count: rawPrincipalCards.length,
       principalCross16V110Verified: principalCross16V110.verification.verified,
       exclusive16CardsV110Count: rawExclusiveCards.length,

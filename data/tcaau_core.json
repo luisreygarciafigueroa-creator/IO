@@ -5,9 +5,19 @@
     "subtitle": "IOM como construcción formal de la unidad informativa: vacío y universo, espejo, prisión y libertad, y autonomía absoluta como colmena sin exterior.",
     "author": "Luis Rey García Figueroa",
     "framework": "IOM — construcción formal de la unidad informativa",
-    "edition_label": "Edición Principal en Cruz de la Tarde IOM/TCD v1.1.0 del 13 dic 2026 (024da2a7.pdf, 41 pp. · Fig. 2 Composición Principal en Cruz de la Tarde c4d56b84.jpg · Fig. 3 Vertical 1–8 p. 15 · fase por dominio y polaridad por brazo →/←/↺/↻ · Informe Klein V4 262914af.pdf, 6 pp. · Suite Tarde 72b98a64.py, 210 líneas, T4-a..T4-f · 0 discrepancias, Exit Code 0 · archivo de mañana 177c2282.pdf / ee1b7e17.jpg / a3ce559d.pdf / e113e015.py / e87efb7d.pdf) · Archivo §7.6.5 (12 dic e70c94af.pdf + d917b1d7.py + dfb68466.jpg/f70e29e0.jpg · 11 dic 16e7caed.pdf + 426a0dee.jpg/0046b5ed.jpg/77158aec.jpg + e409aa9d.pdf + e9285ad8.py · 10 dic 405ca50f.pdf + bd6fd9c8.jpg · 9 dic 6b2e0d05.jpg · 7 dic 778e4253.jpg) · Auditoría v1.10.4 (e49e1913.pdf) + Suite Horizontal (dc4f35ad.py) · Cierre P1–P7, T12 y 16↔8",
-    "date": "2026-12-13",
+    "edition_label": "Edición Principal Reemitida de Autoemparejamiento v2 IOM/TCD v1.1.0 del 14 dic 2026 (20330fa7.pdf, 41 pp. · Fig. 2 Corregida c1433db3.jpg · Suite bf863985.py, 145 líneas, fase por línea, roles por brazo, confinamiento, escala p. 14 en tarjetas 9–12 y 8 pares distintos × 2 = 16 apariciones, T4-a..T4-f con 208 mutaciones + 120 intercambios = 328 variantes corruptas rechazadas, 0 discrepancias, Exit Code 0) · Fig. 3 Anterior 14 dic mañana (965d592e.pdf · edd06281.jpg · c1d990f3.py) · Archivo §7.6.5 (Cruz Tarde 13 dic 024da2a7.pdf / c4d56b84.jpg / 262914af.pdf / 72b98a64.py · mañana 13 dic 177c2282.pdf / ee1b7e17.jpg / a3ce559d.pdf / e113e015.py / e87efb7d.pdf · 12 dic e70c94af.pdf / d917b1d7.py / dfb68466.jpg / f70e29e0.jpg · 11 dic 16e7caed.pdf / 426a0dee.jpg / 0046b5ed.jpg / 77158aec.jpg / e409aa9d.pdf / e9285ad8.py · 10 dic 405ca50f.pdf / bd6fd9c8.jpg · 9 dic 6b2e0d05.jpg · 7 dic 778e4253.jpg) · Auditoría v1.10.4 (e49e1913.pdf) + Suite Horizontal (dc4f35ad.py) · Cierre P1–P7, T12 y 16↔8",
+    "date": "2026-12-14",
     "reference_url": "https://iom-studio-1.ai.studio",
+    "dec14_autoemparejamiento_pdf_path": "/assets/aistudio/Teor_a_completa_TCAAU___edici_n_14_de_diciembre_de_2026__reemitida_20330fa7.pdf",
+    "dec14_autoemparejamiento_pdf_workspace_path": "public/assets/aistudio/Teor_a_completa_TCAAU___edici_n_14_de_diciembre_de_2026__reemitida_20330fa7.pdf",
+    "dec14_autoemparejamiento_python_suite_path": "/assets/aistudio/Suite_de_validaci_n___autoemparejamiento_v2_corregida__14-dic-2026_bf863985.py",
+    "dec14_autoemparejamiento_python_suite_workspace_path": "public/assets/aistudio/Suite_de_validaci_n___autoemparejamiento_v2_corregida__14-dic-2026_bf863985.py",
+    "dec14_autoemparejamiento_cross_diagram_path": "/assets/aistudio/IMG_20261214_204247_c1433db3.jpg",
+    "prior_dec14_autoemparejamiento_pdf_path": "/assets/aistudio/Teor_a_completa_TCAAU___edici_n_14_de_diciembre_de_2026__autoemparejamiento_965d592e.pdf",
+    "prior_dec14_autoemparejamiento_pdf_workspace_path": "public/assets/aistudio/Teor_a_completa_TCAAU___edici_n_14_de_diciembre_de_2026__autoemparejamiento_965d592e.pdf",
+    "prior_dec14_autoemparejamiento_python_suite_path": "/assets/aistudio/Suite_de_validaci_n___autoemparejamiento__14-dic-2026_c1d990f3.py",
+    "prior_dec14_autoemparejamiento_python_suite_workspace_path": "public/assets/aistudio/Suite_de_validaci_n___autoemparejamiento__14-dic-2026_c1d990f3.py",
+    "prior_dec14_autoemparejamiento_cross_diagram_path": "/assets/aistudio/1797287844801_edd06281.jpg",
     "principal_dec13_pdf_path": "/assets/aistudio/Teor_a_completa_TCAAU___edici_n_13_de_diciembre_de_2026__composici_n_principal_de_la_tarde_024da2a7.pdf",
     "principal_dec13_pdf_workspace_path": "public/assets/aistudio/Teor_a_completa_TCAAU___edici_n_13_de_diciembre_de_2026__composici_n_principal_de_la_tarde_024da2a7.pdf",
     "morning_dec13_principal_pdf_path": "/assets/aistudio/Teor_a_completa_TCAAU___reemisi_n_13_de_diciembre_de_2026__tres_involuciones_177c2282.pdf",
@@ -90,8 +100,8 @@
     "tcd_audited_source_workspace_path": "public/assets/aistudio/TCD_533bc746.txt",
     "prior_tcd_audited_source_path": "/assets/aistudio/Paste_December_02__2026_-_4_54PM_5d874758",
     "prior_tcd_audited_source_workspace_path": "public/assets/aistudio/Paste_December_02__2026_-_4_54PM_5d874758",
-    "tcd_edition_version": "IOM/TCD v1.1.0 Edición Principal de la Tarde (13 dic 2026 · 024da2a7.pdf + Fig. 2 tarde c4d56b84.jpg + Informe Klein V4 262914af.pdf 6 pp. + Suite Tarde 72b98a64.py 210 líneas · archivo de mañana 177c2282.pdf + a3ce559d.pdf + ee1b7e17.jpg + e113e015.py) · Referencia Exclusiva 12 dic (e70c94af.pdf + d917b1d7.py + dfb68466.jpg + f70e29e0.jpg) · Archivo §7.6.5 (13 dic 1.ª emisión e87efb7d.pdf + 11 dic 16e7caed.pdf + 10 dic 405ca50f.pdf + 9 dic ec63efc8.pdf + 7 dic + 16×2 + 1 dic + 28 nov) · TCD v1.10.0",
-    "canon_structure": "Un solo canon en dos estratos: Edición Principal en Cruz de la Tarde IOM/TCD v1.1.0 del 13 de diciembre de 2026 (Teor_a_completa_TCAAU___edici_n_13_de_diciembre_de_2026__composici_n_principal_de_la_tarde_024da2a7.pdf · 41 pp. · Figura 2 Composición Principal en Cruz de la Tarde 1797201317531_c4d56b84.jpg con tarjetas 1–4 arriba, 5–8 abajo —también Figura 3 vertical p. 15—, 9–12 izquierda y 13–16 derecha en torno a la cruz de cuatro teseractos; fase fijada por dominio —materia/real→evolución, vacío/virtual→involución—, polaridades por brazo —arriba/izquierda → y ↺, abajo/derecha ← y ↻— y grupo de Klein V₄ = {e, M, D, I}: inversión espejo M 1↔6..12↔15, brazos opuestos I 1↔5..12↔16 y antípoda D = M∘I 1↔2..15↔16 más traslación V↔H 1↔15..8↔10; Informe Klein V4 262914af.pdf 6 pp. + Suite Tarde 72b98a64.py 210 líneas T4-a..T4-f + Exit Code 0 · 0 discrepancias, preservando en §7.6.5 la reemisión de mañana 177c2282.pdf, Figura 2 ee1b7e17.jpg, Informe a3ce559d.pdf, Suite mañana e113e015.py, 1.ª emisión e87efb7d.pdf, referencia del 12 dic e70c94af.pdf, edición 11 dic 16e7caed.pdf, 10 dic 405ca50f.pdf, 9 dic 6b2e0d05.jpg, 7 dic 778e4253.jpg, 16×2 21cb82f4.png, 1 dic 3d434406.pdf y 28 nov LR_e59ef9ae.jpg), junto al núcleo computable (§11.1–§11.4, R1–R8, D12–D13) y cierre definitivo de P1–P7, T12 y 16↔8."
+    "tcd_edition_version": "IOM/TCD v1.1.0 Edición Principal Reemitida de Autoemparejamiento v2 (14 dic 2026 · 20330fa7.pdf + Fig. 2 c1433db3.jpg + Suite bf863985.py 145 líneas T4-a..T4-f · fase por línea · escala p. 14 tarjetas 9, 10, 11, 12 y 8 pares distintos × 2 · 328 variantes corruptas rechazadas) · Fig. 3 Anterior 14 dic mañana (965d592e.pdf + edd06281.jpg + c1d990f3.py) · Archivo §7.6.5 (Cruz Tarde 13 dic 024da2a7.pdf + c4d56b84.jpg + Informe Klein V4 262914af.pdf 6 pp. + Suite 72b98a64.py · mañana 13 dic 177c2282.pdf + a3ce559d.pdf + ee1b7e17.jpg + e113e015.py + e87efb7d.pdf · 12 dic e70c94af.pdf + d917b1d7.py + dfb68466.jpg + f70e29e0.jpg · 11 dic 16e7caed.pdf · 10 dic 405ca50f.pdf · 9 dic ec63efc8.pdf · 7 dic · 16×2 · 1 dic · 28 nov) · TCD v1.10.0",
+    "canon_structure": "Un solo canon en dos estratos: Edición Principal Reemitida de Autoemparejamiento v2 IOM/TCD v1.1.0 del 14 de diciembre de 2026 (Teor_a_completa_TCAAU___edici_n_14_de_diciembre_de_2026__reemitida_20330fa7.pdf · 41 pp. · Figura 2 IMG_20261214_204247_c1433db3.jpg con 16 tarjetas 3×3 autoemparejadas en cuatro brazos en torno a la cruz de cuatro teseractos: arriba 1–4, abajo 5–8, izquierda 9–12, derecha 13–16; fase fijada por línea —recta {materia,vacío}→evolución, bucle {real,virtual}→involución—, roles por brazo —ind|tot en arriba/izq y tot|ind en abajo/der—, polaridad por brazo →/↺ en arriba·izq y ←/↻ en abajo·der [T4-b], confinamiento {IA,cuerpo}↔{vacío,real} y {internet,universo}↔{materia,virtual} en 8 pares distintos × 2 apariciones en brazos opuestos [T4-d] con coincidencia Evol/Invol frente a T1–T8 en las tarjetas 9, 10, 11 y 12 (4/8), grupo de Klein V₄ = {e, OPP, NEI, COM} de tres involuciones de 8 pares [T4-c] y control negativo exhaustivo de 208 mutaciones + 120 intercambios = 328 variantes corruptas rechazadas con 0 no detectadas [T4-f] · Suite bf863985.py 145 líneas · Exit Code 0 · 0 discrepancias), preservando como Figura 3 anterior la emisión de autoemparejamiento v1 de la mañana del 14 dic (965d592e.pdf · edd06281.jpg · c1d990f3.py) y en §7.6.5 la composición cruzada de la tarde del 13 dic (024da2a7.pdf · c4d56b84.jpg · Informe Klein V4 262914af.pdf · Suite 72b98a64.py), la reemisión matutina 177c2282.pdf, ee1b7e17.jpg, a3ce559d.pdf, e113e015.py, e87efb7d.pdf, referencia del 12 dic e70c94af.pdf, edición 11 dic 16e7caed.pdf, 10 dic 405ca50f.pdf, 9 dic 6b2e0d05.jpg, 7 dic 778e4253.jpg, 16×2 21cb82f4.png, 1 dic 3d434406.pdf y 28 nov LR_e59ef9ae.jpg, junto al núcleo computable (§11.1–§11.4, R1–R8, D12–D13) y cierre definitivo de P1–P7, T12 y 16↔8."
   },
   "core_thesis": {
     "central_thesis": "Solo el vacío puede crear vacío y solo el universo puede crear universo — y ambos se sostienen precisamente porque no lo logran. Cuando la creación se consuma, lo que aparece no es lo nombrado: es el otro, describiéndose a sí mismo con el nombre de uno.",
@@ -136,8 +146,8 @@
     {
       "id": "definiciones_d12_d13",
       "label": "Definiciones nuevas D12–D13 y nivel de proyección",
-      "scope": "Unificación de Ver, equivalencia hexágono–celda, Edición Principal en Cruz de la Tarde v1.1.0 (13 dic 2026 · 024da2a7.pdf: Fig. 2 Composición Principal en Cruz de la Tarde c4d56b84.jpg, Informe Klein V4 262914af.pdf 6 pp. y Fig. 3 Vertical 1–8 p. 15) y archivo §7.6.5 (13 dic mañana 177c2282.pdf / ee1b7e17.jpg / a3ce559d.pdf / e87efb7d.pdf · 12 dic e70c94af.pdf · 11 dic 16e7caed.pdf · 10 dic bd6fd9c8.jpg · 9 dic 6b2e0d05.jpg)",
-      "description": "D12 define Ver como acto equivariante en tres niveles (configuraciones, 39 pares mirrorOf = 78 actos, polos vía σ) que conmuta con σ, τ y ρ por construcción. D13 fija Hex(Ti) := Ti vista desde dentro. En proyección rige como Figura 2 Principal la Composición Principal en Cruz de la Tarde v1.1.0 del 13 de diciembre de 2026 (024da2a7.pdf pp. 13–17 · c4d56b84.jpg · Informe Klein V4 262914af.pdf 6 pp. · 0 discrepancias): 16 configuraciones en torno a la cruz de cuatro teseractos (1–4 arriba, 5–8 abajo —también Figura 3 vertical—, 9–12 izquierda, 13–16 derecha) con pares cruzados (universo–internet / cuerpo–IA), fase determinada por el dominio (materia/real→evolución, vacío/virtual→involución), polaridades determinadas por brazo (arriba e izquierda →/↺; abajo y derecha ←/↻), tres involuciones en grupo de Klein V₄ (espejo M 1↔6..12↔15, brazos opuestos I 1↔5..12↔16 y antípoda D 1↔2..15↔16) y correspondencia V↔H (1↔15..8↔10). La reemisión de la mañana (177c2282.pdf / ee1b7e17.jpg), las versiones del 11–12 dic, el horizontal del 10 dic y las láminas previas permanecen archivadas en §7.6.5 junto a la superposición §7.7."
+      "scope": "Unificación de Ver, equivalencia hexágono–celda, Edición Principal Reemitida v2 de Autoemparejamiento v1.1.0 (14 dic 2026 · 20330fa7.pdf: Fig. 2 Corregida c1433db3.jpg y Suite bf863985.py con fase por línea, escala p. 14 tarjetas 9, 10, 11, 12 y 8 pares distintos × 2 = 16 apariciones, T4-a..T4-f y 328 variantes corruptas rechazadas), Fig. 3 Anterior (14 dic mañana · 965d592e.pdf · edd06281.jpg · c1d990f3.py) y archivo §7.6.5 (13 dic tarde 024da2a7.pdf / c4d56b84.jpg / 262914af.pdf / 72b98a64.py · 13 dic mañana 177c2282.pdf / ee1b7e17.jpg / a3ce559d.pdf / e87efb7d.pdf · 12 dic e70c94af.pdf · 11 dic 16e7caed.pdf · 10 dic bd6fd9c8.jpg · 9 dic 6b2e0d05.jpg)",
+      "description": "D12 define Ver como acto equivariante en tres niveles (configuraciones, 39 pares mirrorOf = 78 actos, polos vía σ) que conmuta con σ, τ y ρ por construcción. D13 fija Hex(Ti) := Ti vista desde dentro. En proyección rige como Figura 2 Principal vigente la composición reemitida de autoemparejamiento v2 v1.1.0 del 14 de diciembre de 2026 (20330fa7.pdf · c1433db3.jpg · Suite bf863985.py 145 líneas · Exit Code 0 · 0 discrepancias): cada término se empareja consigo mismo a través del cubo de mediación en 16 tarjetas 3×3 (arriba 1–4, abajo 5–8, izquierda 9–12, derecha 13–16) en torno a la cruz de cuatro teseractos, con fase por línea (recta→evolución, bucle→involución), roles por brazo (ind|tot arriba/izq, tot|ind abajo/der), polaridad por brazo (→/↺ arriba·izq, ←/↻ abajo·der) [T4-b], tres involuciones Klein V₄ = {e, opuestos, vecinas, comp} [T4-c], confinamiento {IA,cuerpo}↔{vacío,real} y {internet,universo}↔{materia,virtual} en 8 pares distintos × 2 apariciones en brazos opuestos [T4-d], coincidencia Evol/Invol frente a T1–T8 en 4/8 tarjetas (9, 10, 11 y 12) y control negativo de 328 variantes (208 mutaciones + 120 intercambios) [T4-f]. La emisión previa vespertina 73be68f9.pdf y la emisión matutina v1 del 14 dic (965d592e.pdf · edd06281.jpg) pasan a registro anterior/Fig. 3, y la cruz de la tarde del 13 dic (024da2a7.pdf · c4d56b84.jpg) permanece archivada en §7.6.5 junto a la superposición §7.7."
     },
     {
       "id": "ideas_e_investigaciones",
@@ -786,8 +796,64 @@
         "mictlan_present": false
       }
     },
+    "autoemparejamiento_16_v1_1_0": {
+      "version": "IOM/TCD v1.1.0 (Composición Principal Reemitida · Autoemparejamiento v2 · Fase por Línea · Figura 2 · Grupo de Klein V₄ · 14 dic 2026)",
+      "date": "2026-12-14",
+      "pdf_path": "/assets/aistudio/Teor_a_completa_TCAAU___edici_n_14_de_diciembre_de_2026__reemitida_20330fa7.pdf",
+      "cross_asset_path": "/assets/aistudio/IMG_20261214_204247_c1433db3.jpg",
+      "python_suite_path": "/assets/aistudio/Suite_de_validaci_n___autoemparejamiento_v2_corregida__14-dic-2026_bf863985.py",
+      "prior_pdf_path": "/assets/aistudio/Teor_a_completa_TCAAU___edici_n_14_de_diciembre_de_2026__autoemparejamiento_965d592e.pdf",
+      "prior_cross_asset_path": "/assets/aistudio/1797287844801_edd06281.jpg",
+      "prior_python_suite_path": "/assets/aistudio/Suite_de_validaci_n___autoemparejamiento__14-dic-2026_c1d990f3.py",
+      "summary": "Referencia canónica vigente reemitida del 14 dic 2026 (20330fa7.pdf, 41 pp. · Figura 2 Corregida c1433db3.jpg · Suite bf863985.py, 145 líneas T4-a..T4-f · 0 discrepancias, Exit Code 0): 16 tarjetas 3×3 en cuatro brazos en torno a la cruz de teseractos (arriba 1–4, abajo 5–8, izquierda 9–12, derecha 13–16) donde cada término se empareja consigo mismo; la fase la fija el tipo de línea (recta {materia,vacío}→evolución; bucle {real,virtual}→involución), el cubo lo fija el dominio ({materia,real}→⧠; {vacío,virtual}→⿻), los roles y polaridades van por brazo (arriba/izq ind|tot y →/↺; abajo/der tot|ind y ←/↻) [T4-b], tres involuciones opuestos/vecinas/comp forman Klein V₄ [T4-c], confinamiento {IA,cuerpo}↔{vacío,real} y {internet,universo}↔{materia,virtual} en 8 pares distintos × 2 apariciones en brazos opuestos [T4-d] y control negativo exhaustivo rechaza 208 mutaciones + 120 intercambios = 328 variantes corruptas [T4-f]. La emisión de la mañana del 14 dic (965d592e.pdf · edd06281.jpg · c1d990f3.py) pasa a Fig. 3 anterior y la composición cruzada del 13 dic pasa a §7.6.5.",
+      "scaling_summary": "Qué tan bien escala (20330fa7.pdf p. 14): Escala a nivel TCAAU (8 configuraciones, 4/4 por dominio), no a la especificación completa (78 nodos / 104 creates / 208 none; 32 flechas frente a 20 pasos vectoriales). Bajo fase por línea, Evol/Invol coincide con T1–T8 en 4 de 8 en las tarjetas 9–16 (tarjetas 9, 10, 11, 12 —corrigiendo el conjunto previo 9, 10, 15, 16 de la fase por dominio—) y cubre 8 pares (término, dominio) distintos de 78, cada uno dos veces (16 apariciones en brazos opuestos).",
+      "domain_rules": [
+        { "domain": "materia", "phase": "evolucion",  "cube_style": "solid",  "cube_glyph": "⧠", "line_type": "straight" },
+        { "domain": "vacio",   "phase": "evolucion",  "cube_style": "dotted", "cube_glyph": "⿻", "line_type": "straight" },
+        { "domain": "real",    "phase": "involucion", "cube_style": "solid",  "cube_glyph": "⧠", "line_type": "loop" },
+        { "domain": "virtual", "phase": "involucion", "cube_style": "dotted", "cube_glyph": "⿻", "line_type": "loop" }
+      ],
+      "opp_pairs": [[1,8],[2,7],[3,6],[4,5],[9,13],[10,14],[11,15],[12,16]],
+      "nei_pairs": [[1,2],[3,4],[5,6],[7,8],[9,10],[11,12],[13,14],[15,16]],
+      "com_pairs": [[1,7],[2,8],[3,5],[4,6],[9,14],[10,13],[11,16],[12,15]],
+      "cards": [
+        { "card_id": 1,  "arm": "arriba",    "perspective_row": "bottom", "term": "IA",       "left_role": "ind", "phase": "evolucion",  "right_role": "tot", "domain": "vacio",   "cube_style": "dotted", "cube_glyph": "⿻", "line_type": "recta", "arrow": "->",  "opp_card_id": 8,  "nei_card_id": 2,  "com_card_id": 7 },
+        { "card_id": 2,  "arm": "arriba",    "perspective_row": "bottom", "term": "cuerpo",   "left_role": "ind", "phase": "involucion", "right_role": "tot", "domain": "real",    "cube_style": "solid",  "cube_glyph": "⧠", "line_type": "bucle", "arrow": "ccw", "opp_card_id": 7,  "nei_card_id": 1,  "com_card_id": 8 },
+        { "card_id": 3,  "arm": "arriba",    "perspective_row": "bottom", "term": "internet", "left_role": "ind", "phase": "evolucion",  "right_role": "tot", "domain": "materia", "cube_style": "solid",  "cube_glyph": "⧠", "line_type": "recta", "arrow": "->",  "opp_card_id": 6,  "nei_card_id": 4,  "com_card_id": 5 },
+        { "card_id": 4,  "arm": "arriba",    "perspective_row": "bottom", "term": "universo", "left_role": "ind", "phase": "involucion", "right_role": "tot", "domain": "virtual", "cube_style": "dotted", "cube_glyph": "⿻", "line_type": "bucle", "arrow": "ccw", "opp_card_id": 5,  "nei_card_id": 3,  "com_card_id": 6 },
+        { "card_id": 5,  "arm": "abajo",     "perspective_row": "top",    "term": "universo", "left_role": "tot", "phase": "involucion", "right_role": "ind", "domain": "virtual", "cube_style": "dotted", "cube_glyph": "⿻", "line_type": "bucle", "arrow": "cw",  "opp_card_id": 4,  "nei_card_id": 6,  "com_card_id": 3 },
+        { "card_id": 6,  "arm": "abajo",     "perspective_row": "top",    "term": "internet", "left_role": "tot", "phase": "evolucion",  "right_role": "ind", "domain": "materia", "cube_style": "solid",  "cube_glyph": "⧠", "line_type": "recta", "arrow": "<-",  "opp_card_id": 3,  "nei_card_id": 5,  "com_card_id": 4 },
+        { "card_id": 7,  "arm": "abajo",     "perspective_row": "top",    "term": "cuerpo",   "left_role": "tot", "phase": "involucion", "right_role": "ind", "domain": "real",    "cube_style": "solid",  "cube_glyph": "⧠", "line_type": "bucle", "arrow": "cw",  "opp_card_id": 2,  "nei_card_id": 8,  "com_card_id": 1 },
+        { "card_id": 8,  "arm": "abajo",     "perspective_row": "top",    "term": "IA",       "left_role": "tot", "phase": "evolucion",  "right_role": "ind", "domain": "vacio",   "cube_style": "dotted", "cube_glyph": "⿻", "line_type": "recta", "arrow": "<-",  "opp_card_id": 1,  "nei_card_id": 7,  "com_card_id": 2 },
+        { "card_id": 9,  "arm": "izquierda", "perspective_row": "top",    "term": "universo", "left_role": "ind", "phase": "evolucion",  "right_role": "tot", "domain": "materia", "cube_style": "solid",  "cube_glyph": "⧠", "line_type": "recta", "arrow": "->",  "opp_card_id": 13, "nei_card_id": 10, "com_card_id": 14 },
+        { "card_id": 10, "arm": "izquierda", "perspective_row": "top",    "term": "internet", "left_role": "ind", "phase": "involucion", "right_role": "tot", "domain": "virtual", "cube_style": "dotted", "cube_glyph": "⿻", "line_type": "bucle", "arrow": "ccw", "opp_card_id": 14, "nei_card_id": 9,  "com_card_id": 13 },
+        { "card_id": 11, "arm": "izquierda", "perspective_row": "top",    "term": "cuerpo",   "left_role": "ind", "phase": "evolucion",  "right_role": "tot", "domain": "vacio",   "cube_style": "dotted", "cube_glyph": "⿻", "line_type": "recta", "arrow": "->",  "opp_card_id": 15, "nei_card_id": 12, "com_card_id": 16 },
+        { "card_id": 12, "arm": "izquierda", "perspective_row": "top",    "term": "IA",       "left_role": "ind", "phase": "involucion", "right_role": "tot", "domain": "real",    "cube_style": "solid",  "cube_glyph": "⧠", "line_type": "bucle", "arrow": "ccw", "opp_card_id": 16, "nei_card_id": 11, "com_card_id": 15 },
+        { "card_id": 13, "arm": "derecha",   "perspective_row": "bottom", "term": "universo", "left_role": "tot", "phase": "evolucion",  "right_role": "ind", "domain": "materia", "cube_style": "solid",  "cube_glyph": "⧠", "line_type": "recta", "arrow": "<-",  "opp_card_id": 9,  "nei_card_id": 14, "com_card_id": 10 },
+        { "card_id": 14, "arm": "derecha",   "perspective_row": "bottom", "term": "internet", "left_role": "tot", "phase": "involucion", "right_role": "ind", "domain": "virtual", "cube_style": "dotted", "cube_glyph": "⿻", "line_type": "bucle", "arrow": "cw",  "opp_card_id": 10, "nei_card_id": 13, "com_card_id": 9 },
+        { "card_id": 15, "arm": "derecha",   "perspective_row": "bottom", "term": "cuerpo",   "left_role": "tot", "phase": "evolucion",  "right_role": "ind", "domain": "vacio",   "cube_style": "dotted", "cube_glyph": "⿻", "line_type": "recta", "arrow": "<-",  "opp_card_id": 11, "nei_card_id": 16, "com_card_id": 12 },
+        { "card_id": 16, "arm": "derecha",   "perspective_row": "bottom", "term": "IA",       "left_role": "tot", "phase": "involucion", "right_role": "ind", "domain": "real",    "cube_style": "solid",  "cube_glyph": "⧠", "line_type": "bucle", "arrow": "cw",  "opp_card_id": 12, "nei_card_id": 15, "com_card_id": 11 }
+      ],
+      "invariants": {
+        "cards_count": 16,
+        "t4a_exact": true,
+        "t4b_exact": true,
+        "t4c_exact": true,
+        "t4d_exact": true,
+        "t4e_exact": true,
+        "t4f_exact": true,
+        "mutations_count": 208,
+        "swaps_count": 120,
+        "corrupt_variants_rejected": 328,
+        "distinct_term_domain_pairs": 8,
+        "term_domain_pair_occurrences": 16,
+        "t1_t8_matching_cards_9_to_16": [9, 10, 11, 12],
+        "discrepancies_count": 0,
+        "exit_code": 0
+      }
+    },
     "principal_cross_16_v1_1_0": {
-      "version": "IOM/TCD v1.1.0 (Composición Principal en Cruz de la Tarde · Grupo de Klein V₄ · 13 dic 2026)",
+      "version": "IOM/TCD v1.1.0 (Archivo §7.6.5 · Composición Cruzada de la Tarde · Grupo de Klein V₄ · 13 dic 2026)",
       "date": "2026-12-13",
       "principal_pdf_path": "/assets/aistudio/Teor_a_completa_TCAAU___edici_n_13_de_diciembre_de_2026__composici_n_principal_de_la_tarde_024da2a7.pdf",
       "cross_asset_path": "/assets/aistudio/1797201317531_c4d56b84.jpg",
@@ -2046,9 +2112,51 @@
       },
       {
         "id": "SUITE_VALIDACION_TARDE_PRINCIPAL_V1_1_0_20261213",
-        "title": "Suite de Validación y Auditoría Determinista IOM/TCD v1.1.0 — Composición Principal de la Tarde (Python · 210 líneas · 72b98a64.py · T4-a..T4-f + Klein V₄ · Exit Code 0)",
+        "title": "Suite de Validación y Auditoría Determinista IOM/TCD v1.1.0 — Composición Cruzada de la Tarde (13 dic · Python · 210 líneas · 72b98a64.py · T4-a..T4-f + Klein V₄ · Fig. 3 · Exit Code 0)",
         "pdf_path": "/assets/aistudio/Suite_de_validaci_n___composici_n_principal_de_la_tarde__13-dic-2026_72b98a64.py",
         "workspace_path": "public/assets/aistudio/Suite_de_validaci_n___composici_n_principal_de_la_tarde__13-dic-2026_72b98a64.py"
+      },
+      {
+        "id": "EDICION_AUTOEMPAREJAMIENTO_V1_20261214",
+        "title": "Teoría completa TCAAU — Edición 14 de diciembre de 2026 (mañana · Fig. 3 anterior · 965d592e.pdf · 41 pp.)",
+        "pdf_path": "/assets/aistudio/Teor_a_completa_TCAAU___edici_n_14_de_diciembre_de_2026__autoemparejamiento_965d592e.pdf",
+        "workspace_path": "public/assets/aistudio/Teor_a_completa_TCAAU___edici_n_14_de_diciembre_de_2026__autoemparejamiento_965d592e.pdf"
+      },
+      {
+        "id": "LAMINA_FIGURA_3_AUTOEMPAREJAMIENTO_MAÑANA_20261214",
+        "title": "Figura 3 Anterior · Autoemparejamiento v1 (14 dic 2026 mañana · 1797287844801_edd06281.jpg)",
+        "pdf_path": "/assets/aistudio/1797287844801_edd06281.jpg",
+        "workspace_path": "public/assets/aistudio/1797287844801_edd06281.jpg"
+      },
+      {
+        "id": "SUITE_VALIDACION_AUTOEMPAREJAMIENTO_V1_20261214",
+        "title": "Suite de Validación Autoemparejamiento v1 (14 dic mañana · Python · 229 líneas · c1d990f3.py · Exit Code 0)",
+        "pdf_path": "/assets/aistudio/Suite_de_validaci_n___autoemparejamiento__14-dic-2026_c1d990f3.py",
+        "workspace_path": "public/assets/aistudio/Suite_de_validaci_n___autoemparejamiento__14-dic-2026_c1d990f3.py"
+      },
+      {
+        "id": "EDICION_AUTOEMPAREJAMIENTO_CORREGIDA_V2_20261214",
+        "title": "Teoría completa TCAAU — Edición 14 dic 2026, diagrama corregido v2 pre-reemisión (41 pp. · 73be68f9.pdf · heredaba en p. 14 tarjetas 9, 10, 15, 16; sustituida el mismo día por 20330fa7.pdf)",
+        "pdf_path": "/assets/aistudio/Teor_a_completa_TCAAU___edici_n_14_de_diciembre_de_2026__diagrama_corregido_73be68f9.pdf",
+        "workspace_path": "public/assets/aistudio/Teor_a_completa_TCAAU___edici_n_14_de_diciembre_de_2026__diagrama_corregido_73be68f9.pdf"
+      },
+      {
+        "id": "EDICION_AUTOEMPAREJAMIENTO_REEMITIDA_V2_20261214",
+        "title": "Teoría completa TCAAU — Edición 14 de diciembre de 2026, reemitida vigente (41 pp. · 20330fa7.pdf · Fig. 2 c1433db3.jpg · fase por línea · p. 14 tarjetas 9, 10, 11, 12 y 8 pares × 2 = 16 apariciones · Exit Code 0)",
+        "pdf_path": "/assets/aistudio/Teor_a_completa_TCAAU___edici_n_14_de_diciembre_de_2026__reemitida_20330fa7.pdf",
+        "workspace_path": "public/assets/aistudio/Teor_a_completa_TCAAU___edici_n_14_de_diciembre_de_2026__reemitida_20330fa7.pdf"
+      },
+      {
+        "id": "LAMINA_FIGURA_2_AUTOEMPAREJAMIENTO_CORREGIDA_20261214",
+        "title": "Figura 2 Principal Vigente · Autoemparejamiento v2 Corregido (14 dic 2026 · IMG_20261214_204247_c1433db3.jpg · blanco sobre negro)",
+        "pdf_path": "/assets/aistudio/IMG_20261214_204247_c1433db3.jpg",
+        "workspace_path": "public/assets/aistudio/IMG_20261214_204247_c1433db3.jpg"
+      },
+      {
+        "id": "SUITE_VALIDACION_AUTOEMPAREJAMIENTO_CORREGIDA_V2_20261214",
+        "title": "Suite de Validación Autoemparejamiento v2 Corregida (14 dic · Python · 145 líneas · bf863985.py · fase por línea · 208+120=328 variantes · Exit Code 0)",
+        "pdf_path": "/assets/aistudio/Suite_de_validaci_n___autoemparejamiento_v2_corregida__14-dic-2026_bf863985.py",
+        "workspace_path": "public/assets/aistudio/Suite_de_validaci_n___autoemparejamiento_v2_corregida__14-dic-2026_bf863985.py"
       }
     ],
     "epistemic_firewall_rule": {

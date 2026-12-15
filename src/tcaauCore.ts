@@ -104,6 +104,16 @@ export interface TcaauCoreDocument {
     reference_url: string;
     canonical_pdf_path: string;
     canonical_pdf_workspace_path: string;
+    dec14_autoemparejamiento_pdf_path?: string;
+    dec14_autoemparejamiento_pdf_workspace_path?: string;
+    dec14_autoemparejamiento_python_suite_path?: string;
+    dec14_autoemparejamiento_python_suite_workspace_path?: string;
+    dec14_autoemparejamiento_cross_diagram_path?: string;
+    prior_dec14_autoemparejamiento_pdf_path?: string;
+    prior_dec14_autoemparejamiento_pdf_workspace_path?: string;
+    prior_dec14_autoemparejamiento_python_suite_path?: string;
+    prior_dec14_autoemparejamiento_python_suite_workspace_path?: string;
+    prior_dec14_autoemparejamiento_cross_diagram_path?: string;
     principal_dec13_pdf_path?: string;
     principal_dec13_pdf_workspace_path?: string;
     morning_dec13_principal_pdf_path?: string;
@@ -272,6 +282,62 @@ export interface TcaauCoreDocument {
       cells: number;
       euler_characteristic_4d: number;
       dual: string;
+    };
+    autoemparejamiento_16_v1_1_0?: {
+      version: string;
+      date: string;
+      pdf_path: string;
+      cross_asset_path: string;
+      python_suite_path: string;
+      prior_pdf_path?: string;
+      prior_cross_asset_path?: string;
+      prior_python_suite_path?: string;
+      summary: string;
+      scaling_summary?: string;
+      domain_rules: Array<{
+        domain: 'materia' | 'real' | 'virtual' | 'vacio';
+        phase: 'evolucion' | 'involucion';
+        cube_style: 'solid' | 'dotted';
+        cube_glyph: '⧠' | '⿻';
+        line_type: 'straight' | 'loop';
+      }>;
+      opp_pairs: Array<[number, number]>;
+      nei_pairs: Array<[number, number]>;
+      com_pairs: Array<[number, number]>;
+      cards: Array<{
+        card_id: number;
+        arm: 'arriba' | 'abajo' | 'izquierda' | 'derecha';
+        perspective_row: 'top' | 'bottom';
+        term: 'universo' | 'internet' | 'IA' | 'cuerpo';
+        left_role: 'ind' | 'tot';
+        phase: 'evolucion' | 'involucion';
+        right_role: 'ind' | 'tot';
+        domain: 'materia' | 'real' | 'virtual' | 'vacio';
+        cube_style: 'solid' | 'dotted';
+        cube_glyph: '⧠' | '⿻';
+        line_type: 'recta' | 'bucle';
+        arrow: '->' | '<-' | 'cw' | 'ccw';
+        opp_card_id: number;
+        nei_card_id: number;
+        com_card_id: number;
+      }>;
+      invariants: {
+        cards_count: number;
+        t4a_exact: boolean;
+        t4b_exact: boolean;
+        t4c_exact: boolean;
+        t4d_exact: boolean;
+        t4e_exact: boolean;
+        t4f_exact: boolean;
+        mutations_count: number;
+        swaps_count: number;
+        corrupt_variants_rejected: number;
+        distinct_term_domain_pairs?: number;
+        term_domain_pair_occurrences?: number;
+        t1_t8_matching_cards_9_to_16?: number[];
+        discrepancies_count: number;
+        exit_code: number;
+      };
     };
     principal_cross_16_v1_1_0?: {
       version: string;
@@ -1339,6 +1405,26 @@ export interface TcaauCoreVerification {
     mictlanAbsent: boolean;
     verified: boolean;
   };
+  autoemparejamiento16V110Verified: {
+    assetPathsMatch: boolean;
+    cardsCount: number;
+    t4aExact: boolean;
+    t4bExact: boolean;
+    t4cExact: boolean;
+    t4dExact: boolean;
+    t4eExact: boolean;
+    t4fExact: boolean;
+    mutationsCount: number;
+    swapsCount: number;
+    corruptVariantsRejected: number;
+    distinctTermDomainPairsCount: number;
+    termDomainPairOccurrences: number;
+    t1T8MatchingCards9To16: number[];
+    scalingSummaryPresent: boolean;
+    discrepanciesCount: number;
+    exitCode: number;
+    verified: boolean;
+  };
   principalCross16V110Verified: {
     assetPathsMatch: boolean;
     cardsCount: number;
@@ -1425,6 +1511,10 @@ export interface TcaauCoreVerification {
     carrierStabilizerTrivial: boolean;
     fixedPointHashMatchesEngine: boolean;
     fixedPointC1MatchesEngine: boolean;
+    dec14AutoemparejamientoPdfExists: boolean;
+    dec14AutoemparejamientoPythonSuiteExists: boolean;
+    priorDec14AutoemparejamientoPdfExists: boolean;
+    priorDec14AutoemparejamientoPythonSuiteExists: boolean;
     principalDec13PdfExists: boolean;
     morningDec13PrincipalPdfExists: boolean;
     priorDec13PrincipalPdfExists: boolean;
@@ -1480,6 +1570,12 @@ export interface TcaauCoreVerification {
 }
 
 export interface TcaauCoreFilePresence {
+  dec14AutoemparejamientoPdf?: boolean;
+  dec14AutoemparejamientoPythonSuite?: boolean;
+  dec14AutoemparejamientoCrossDiagram?: boolean;
+  priorDec14AutoemparejamientoPdf?: boolean;
+  priorDec14AutoemparejamientoPythonSuite?: boolean;
+  priorDec14AutoemparejamientoCrossDiagram?: boolean;
   principalDec13Pdf?: boolean;
   morningDec13PrincipalPdf?: boolean;
   priorDec13PrincipalPdf?: boolean;
@@ -2032,6 +2128,100 @@ export function verifyTcaauCore(
     ),
   };
 
+  const autoCore = core.tesseract_and_projections.autoemparejamiento_16_v1_1_0;
+  const liveAuto = tesseract.autoemparejamiento16V110;
+  const autoAssetPathsMatch = Boolean(
+    autoCore &&
+      autoCore.pdf_path === core.canonical_edition.dec14_autoemparejamiento_pdf_path &&
+      autoCore.pdf_path === liveAuto.pdfPath &&
+      autoCore.cross_asset_path === core.canonical_edition.dec14_autoemparejamiento_cross_diagram_path &&
+      autoCore.cross_asset_path === liveAuto.crossAssetPath &&
+      autoCore.python_suite_path === core.canonical_edition.dec14_autoemparejamiento_python_suite_path &&
+      autoCore.python_suite_path === liveAuto.pythonSuitePath &&
+      autoCore.prior_pdf_path === core.canonical_edition.prior_dec14_autoemparejamiento_pdf_path &&
+      autoCore.prior_pdf_path === liveAuto.priorPdfPath &&
+      autoCore.prior_cross_asset_path === core.canonical_edition.prior_dec14_autoemparejamiento_cross_diagram_path &&
+      autoCore.prior_cross_asset_path === liveAuto.priorCrossAssetPath &&
+      autoCore.prior_python_suite_path === core.canonical_edition.prior_dec14_autoemparejamiento_python_suite_path &&
+      autoCore.prior_python_suite_path === liveAuto.priorPythonSuitePath
+  );
+  const autoCardsMatchEngine = Boolean(
+    autoCore &&
+      autoCore.cards.length === liveAuto.cards.length &&
+      autoCore.cards.every((c, idx) => {
+        const live = liveAuto.cards[idx];
+        return Boolean(
+          live &&
+            c.card_id === live.cardId &&
+            c.arm === live.arm &&
+            c.perspective_row === live.perspectiveRow &&
+            c.term === live.term &&
+            c.left_role === live.leftRole &&
+            c.phase === live.phase &&
+            c.right_role === live.rightRole &&
+            c.domain === live.domain &&
+            c.cube_style === live.cubeStyle &&
+            c.cube_glyph === live.cubeGlyph &&
+            c.line_type === live.lineType &&
+            c.arrow === live.arrow &&
+            c.opp_card_id === live.oppCardId &&
+            c.nei_card_id === live.neiCardId &&
+            c.com_card_id === live.comCardId
+        );
+      })
+  );
+  const autoInv = autoCore?.invariants;
+  const autoScalingSummaryPresent = Boolean(autoCore?.scaling_summary && liveAuto.scalingSummary);
+  const autoemparejamiento16V110Verified = {
+    assetPathsMatch: autoAssetPathsMatch,
+    cardsCount: liveAuto.verification.cardsCount,
+    t4aExact: liveAuto.verification.t4aExact,
+    t4bExact: liveAuto.verification.t4bExact,
+    t4cExact: liveAuto.verification.t4cExact,
+    t4dExact: liveAuto.verification.t4dExact,
+    t4eExact: liveAuto.verification.t4eExact,
+    t4fExact: liveAuto.verification.t4fExact,
+    mutationsCount: liveAuto.verification.mutationsCount,
+    swapsCount: liveAuto.verification.swapsCount,
+    corruptVariantsRejected: liveAuto.verification.corruptVariantsRejected,
+    distinctTermDomainPairsCount: liveAuto.verification.distinctTermDomainPairsCount,
+    termDomainPairOccurrences: liveAuto.verification.termDomainPairOccurrences,
+    t1T8MatchingCards9To16: liveAuto.verification.t1T8MatchingCards9To16,
+    scalingSummaryPresent: autoScalingSummaryPresent,
+    discrepanciesCount: liveAuto.verification.discrepanciesCount,
+    exitCode: liveAuto.verification.exitCode,
+    verified: Boolean(
+      autoCore &&
+        autoInv &&
+        autoAssetPathsMatch &&
+        autoCardsMatchEngine &&
+        autoScalingSummaryPresent &&
+        autoCore.domain_rules.length === 4 &&
+        autoCore.opp_pairs.length === 8 &&
+        autoCore.nei_pairs.length === 8 &&
+        autoCore.com_pairs.length === 8 &&
+        autoInv.cards_count === 16 &&
+        autoInv.t4a_exact &&
+        autoInv.t4b_exact &&
+        autoInv.t4c_exact &&
+        autoInv.t4d_exact &&
+        autoInv.t4e_exact &&
+        autoInv.t4f_exact &&
+        autoInv.mutations_count === 208 &&
+        autoInv.swaps_count === 120 &&
+        autoInv.corrupt_variants_rejected === 328 &&
+        autoInv.distinct_term_domain_pairs === 8 &&
+        autoInv.term_domain_pair_occurrences === 16 &&
+        autoInv.t1_t8_matching_cards_9_to_16?.join(',') === '9,10,11,12' &&
+        liveAuto.verification.distinctTermDomainPairsCount === 8 &&
+        liveAuto.verification.termDomainPairOccurrences === 16 &&
+        liveAuto.verification.t1T8MatchingCards9To16.join(',') === '9,10,11,12' &&
+        autoInv.discrepancies_count === 0 &&
+        autoInv.exit_code === 0 &&
+        liveAuto.verification.verified
+    ),
+  };
+
   const principalCore = core.tesseract_and_projections.principal_cross_16_v1_1_0;
   const livePrincipal = tesseract.principalCross16V110;
   const principalAssetPathsMatch = Boolean(
@@ -2310,6 +2500,22 @@ export function verifyTcaauCore(
     : (!core.canonical_edition.prior_tcd_audited_source_workspace_path ||
         nodeFileExists(core.canonical_edition.prior_tcd_audited_source_workspace_path));
 
+  const dec14AutoemparejamientoPdfExists = options?.filePresence
+    ? (options.filePresence.dec14AutoemparejamientoPdf ?? Boolean(options.filePresence.canonicalPdf))
+    : (!core.canonical_edition.dec14_autoemparejamiento_pdf_workspace_path ||
+        nodeFileExists(core.canonical_edition.dec14_autoemparejamiento_pdf_workspace_path));
+  const dec14AutoemparejamientoPythonSuiteExists = options?.filePresence
+    ? (options.filePresence.dec14AutoemparejamientoPythonSuite ?? Boolean(options.filePresence.canonicalPdf))
+    : (!core.canonical_edition.dec14_autoemparejamiento_python_suite_workspace_path ||
+        nodeFileExists(core.canonical_edition.dec14_autoemparejamiento_python_suite_workspace_path));
+  const priorDec14AutoemparejamientoPdfExists = options?.filePresence
+    ? (options.filePresence.priorDec14AutoemparejamientoPdf ?? Boolean(options.filePresence.canonicalPdf))
+    : (!core.canonical_edition.prior_dec14_autoemparejamiento_pdf_workspace_path ||
+        nodeFileExists(core.canonical_edition.prior_dec14_autoemparejamiento_pdf_workspace_path));
+  const priorDec14AutoemparejamientoPythonSuiteExists = options?.filePresence
+    ? (options.filePresence.priorDec14AutoemparejamientoPythonSuite ?? Boolean(options.filePresence.canonicalPdf))
+    : (!core.canonical_edition.prior_dec14_autoemparejamiento_python_suite_workspace_path ||
+        nodeFileExists(core.canonical_edition.prior_dec14_autoemparejamiento_python_suite_workspace_path));
   const principalDec13PdfExists = options?.filePresence
     ? (options.filePresence.principalDec13Pdf ?? Boolean(options.filePresence.canonicalPdf))
     : (!core.canonical_edition.principal_dec13_pdf_workspace_path ||
@@ -2345,6 +2551,10 @@ export function verifyTcaauCore(
 
   const canonicalPdfExists = options?.filePresence
     ? Boolean(options.filePresence.canonicalPdf) &&
+      dec14AutoemparejamientoPdfExists &&
+      dec14AutoemparejamientoPythonSuiteExists &&
+      priorDec14AutoemparejamientoPdfExists &&
+      priorDec14AutoemparejamientoPythonSuiteExists &&
       principalDec13PdfExists &&
       morningDec13PrincipalPdfExists &&
       priorDec13PrincipalPdfExists &&
@@ -2375,6 +2585,10 @@ export function verifyTcaauCore(
       tcdAuditedSourceExists &&
       priorTcdAuditedSourceExists
     : nodeFileExists(core.canonical_edition.canonical_pdf_workspace_path) &&
+      dec14AutoemparejamientoPdfExists &&
+      dec14AutoemparejamientoPythonSuiteExists &&
+      priorDec14AutoemparejamientoPdfExists &&
+      priorDec14AutoemparejamientoPythonSuiteExists &&
       principalDec13PdfExists &&
       morningDec13PrincipalPdfExists &&
       priorDec13PrincipalPdfExists &&
@@ -2468,6 +2682,18 @@ export function verifyTcaauCore(
         nodeFileExists(
           `public/${core.canonical_edition.horizontal_ci_note_image_path.replace(/^\/+/, '')}`
         ));
+  const dec14AutoemparejamientoCrossDiagramExists = options?.filePresence
+    ? (options.filePresence.dec14AutoemparejamientoCrossDiagram ?? Boolean(options.filePresence.canonicalDiagram))
+    : (!core.canonical_edition.dec14_autoemparejamiento_cross_diagram_path ||
+        nodeFileExists(
+          `public/${core.canonical_edition.dec14_autoemparejamiento_cross_diagram_path.replace(/^\/+/, '')}`
+        ));
+  const priorDec14AutoemparejamientoCrossDiagramExists = options?.filePresence
+    ? (options.filePresence.priorDec14AutoemparejamientoCrossDiagram ?? Boolean(options.filePresence.canonicalDiagram))
+    : (!core.canonical_edition.prior_dec14_autoemparejamiento_cross_diagram_path ||
+        nodeFileExists(
+          `public/${core.canonical_edition.prior_dec14_autoemparejamiento_cross_diagram_path.replace(/^\/+/, '')}`
+        ));
   const principalCrossDiagramExists = options?.filePresence
     ? (options.filePresence.principalCrossDiagram ?? Boolean(options.filePresence.canonicalDiagram))
     : (!core.canonical_edition.principal_cross_diagram_path ||
@@ -2494,6 +2720,8 @@ export function verifyTcaauCore(
         ));
   const canonicalDiagramExists = options?.filePresence
     ? Boolean(options.filePresence.canonicalDiagram) &&
+      dec14AutoemparejamientoCrossDiagramExists &&
+      priorDec14AutoemparejamientoCrossDiagramExists &&
       principalCrossDiagramExists &&
       morningDec13CrossDiagramExists &&
       exclusiveVerticalDiagramExists &&
@@ -2509,6 +2737,8 @@ export function verifyTcaauCore(
     : nodeFileExists(
         `public/${core.canonical_edition.canonical_diagram_path.replace(/^\/+/, '')}`
       ) &&
+      dec14AutoemparejamientoCrossDiagramExists &&
+      priorDec14AutoemparejamientoCrossDiagramExists &&
       principalCrossDiagramExists &&
       morningDec13CrossDiagramExists &&
       exclusiveVerticalDiagramExists &&
@@ -2810,6 +3040,10 @@ export function verifyTcaauCore(
     carrierStabilizerTrivial,
     fixedPointHashMatchesEngine,
     fixedPointC1MatchesEngine,
+    dec14AutoemparejamientoPdfExists,
+    dec14AutoemparejamientoPythonSuiteExists,
+    priorDec14AutoemparejamientoPdfExists,
+    priorDec14AutoemparejamientoPythonSuiteExists,
     principalDec13PdfExists,
     morningDec13PrincipalPdfExists,
     priorDec13PrincipalPdfExists,
@@ -2849,7 +3083,7 @@ export function verifyTcaauCore(
     pythonAuditSuiteC1MatchesLiveEngine,
     verified: Boolean(
       erb &&
-        erb.source_documents?.length >= 42 &&
+        erb.source_documents?.length >= 49 &&
         firewallPresent &&
         circuitTotalSteps === 20 &&
         trajectoriesCount === 4 &&
@@ -2861,6 +3095,10 @@ export function verifyTcaauCore(
         mictlanExamplesCount === 5 &&
         fixedPointHashMatchesEngine &&
         fixedPointC1MatchesEngine &&
+        dec14AutoemparejamientoPdfExists &&
+        dec14AutoemparejamientoPythonSuiteExists &&
+        priorDec14AutoemparejamientoPdfExists &&
+        priorDec14AutoemparejamientoPythonSuiteExists &&
         principalDec13PdfExists &&
         morningDec13PrincipalPdfExists &&
         priorDec13PrincipalPdfExists &&
@@ -2926,6 +3164,7 @@ export function verifyTcaauCore(
     zeroInterTriadCrossings &&
     twoLinesDiagramVerified.verified &&
     matrixBlocksDiagramVerified.verified &&
+    autoemparejamiento16V110Verified.verified &&
     principalCross16V110Verified.verified &&
     exclusive16CardsV110Verified.verified &&
     chiralCrossFamilyV110Verified.verified &&
@@ -2977,6 +3216,7 @@ export function verifyTcaauCore(
     },
     twoLinesDiagramVerified,
     matrixBlocksDiagramVerified,
+    autoemparejamiento16V110Verified,
     principalCross16V110Verified,
     exclusive16CardsV110Verified,
     chiralCrossFamilyV110Verified,
