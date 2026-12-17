@@ -1,4 +1,5 @@
 import express from 'express';
+import http from 'node:http';
 import path from 'node:path';
 import fs from 'node:fs';
 import {
@@ -37,11 +38,22 @@ function sendInternalError(res: express.Response, context: string, error: unknow
   return res.status(500).json({ error: 'Error interno del servidor.' });
 }
 
-const PORT = Number(process.env.PORT ?? 3000);
-const HOST = '0.0.0.0';
+function readCliFlag(flagName: string): string | undefined {
+  const idx = process.argv.indexOf(flagName);
+  if (idx !== -1 && idx + 1 < process.argv.length) {
+    return process.argv[idx + 1];
+  }
+  const prefix = `${flagName}=`;
+  const eqArg = process.argv.find((arg) => arg.startsWith(prefix));
+  return eqArg ? eqArg.slice(prefix.length) : undefined;
+}
+
+const PORT = Number(readCliFlag('--port') ?? process.env.PORT ?? 3000);
+const HOST = readCliFlag('--host') ?? process.env.HOST ?? '0.0.0.0';
 
 async function startServer() {
   const app = express();
+  const httpServer = http.createServer(app);
   app.disable('x-powered-by');
   app.use((req, res, next) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');
@@ -254,14 +266,29 @@ async function startServer() {
   const distDir = path.join(process.cwd(), 'dist');
   const publicDir = path.join(process.cwd(), 'public');
 
-  if (!isProd) {
-    const { createServer: createViteServer } = await import('vite');
-    const vite = await createViteServer({
-      server: { middlewareMode: true },
-      appType: 'spa',
+  if (!isProd || !fs.existsSync(distDir)) {
+    const vitePromise = import('vite').then(({ createServer: createViteServer }) =>
+      createViteServer({
+        server: {
+          middlewareMode: true,
+          hmr: false,
+        },
+        appType: 'spa',
+      })
+    );
+    vitePromise.catch((err) => {
+      console.error('Failed to initialize Vite middleware:', err);
+      process.exit(1);
     });
-    app.use(vite.middlewares);
-  } else if (fs.existsSync(distDir)) {
+    app.use(async (req, res, next) => {
+      try {
+        const vite = await vitePromise;
+        return vite.middlewares(req, res, next);
+      } catch (err) {
+        return next(err);
+      }
+    });
+  } else {
     app.use(express.static(distDir));
     if (fs.existsSync(publicDir)) {
       app.use(express.static(publicDir));
@@ -274,7 +301,7 @@ async function startServer() {
     });
   }
 
-  app.listen(PORT, HOST, () => {
+  httpServer.listen(PORT, HOST, () => {
     console.log(`IOM server listening on http://${HOST}:${PORT}`);
   });
 }
