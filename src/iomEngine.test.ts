@@ -1080,16 +1080,42 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
     );
   }
 
-  // Verify Dec 15 Dictamen Errata Note & Dec 14, 2026 Afternoon Reissued Autoemparejamiento v2 (20330fa7.pdf + c1433db3.jpg + bf863985.py) and Morning Fig. 3 (965d592e.pdf + edd06281.jpg + c1d990f3.py)
+  // Verify Dec 16 Principal Edition (8191210f.pdf + 84dfe6f5.jpg + 4109aea1.py), Dec 16 Ontological Analysis (7f6c8d9a.pdf), Dec 15 Errata Note, Dec 14 Reissued v2 Fig. 3 Anterior (20330fa7.pdf + c1433db3.jpg + bf863985.py) and §7.6.5 v1 (965d592e.pdf + edd06281.jpg + c1d990f3.py)
+  assert.equal(
+    model.instruction.dec16PdfPath,
+    '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_16_de_diciembre_de_2026_8191210f.pdf'
+  );
+  assert.equal(
+    model.instruction.dec16PythonSuitePath,
+    '/assets/aistudio/Suite_de_validaci_n___autoemparejamiento_16-dic-2026_4109aea1.py'
+  );
+  assert.equal(
+    model.instruction.dec16CrossDiagramPath,
+    '/assets/aistudio/1797483447182_84dfe6f5.jpg'
+  );
+  assert.equal(
+    model.instruction.dec16OntologicalAnalysisPdfPath,
+    '/assets/aistudio/An_lisis_Ontol_gico_de_la_TCAAU-_Autocreaci_n__Din_micas_de_Clausura_y_Colapso_Especular_en_Sistemas_Sin_Contenedor_Ex_geno_7f6c8d9a.pdf'
+  );
   assert.equal(
     model.instruction.dec15DictamenErrataPath,
     '/assets/aistudio/Nota_de_errata_del_dictamen___15_de_diciembre_de_2026_7d4c868f.md'
   );
-  assert.equal(model.instruction.rules.length, 7);
+  assert.equal(model.instruction.rules.length, 8);
   assert.ok(
     model.instruction.rules.some(
       (r) =>
-        r.includes('144 líneas / 7.284 bytes') && r.includes('bf863985.py')
+        r.includes('145 líneas / 144 no vacías / 7.305 bytes') &&
+        r.includes('4109aea1.py') &&
+        r.includes('8191210f.pdf')
+    )
+  );
+  assert.ok(
+    model.instruction.rules.some(
+      (r) =>
+        r.includes('Análisis Ontológico de la TCAAU') &&
+        r.includes('7f6c8d9a.pdf') &&
+        r.includes('κ = 0,6871')
     )
   );
   assert.ok(
@@ -1128,12 +1154,61 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
   assert.equal(model.verification.autoemparejamiento16V110Verified, true);
 
   const auto = model.autoemparejamiento16V110;
-  assert.equal(auto.date, '2026-12-14');
+  assert.equal(auto.date, '2026-12-16');
+  assert.equal(
+    auto.pdfPath,
+    '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_16_de_diciembre_de_2026_8191210f.pdf'
+  );
+  assert.equal(auto.crossAssetPath, '/assets/aistudio/1797483447182_84dfe6f5.jpg');
+  assert.equal(
+    auto.pythonSuitePath,
+    '/assets/aistudio/Suite_de_validaci_n___autoemparejamiento_16-dic-2026_4109aea1.py'
+  );
+  assert.equal(
+    auto.priorPdfPath,
+    '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_14_de_diciembre_de_2026__reemitida_20330fa7.pdf'
+  );
+  assert.equal(auto.priorCrossAssetPath, '/assets/aistudio/IMG_20261214_204247_c1433db3.jpg');
+  assert.equal(
+    auto.priorPythonSuitePath,
+    '/assets/aistudio/Suite_de_validaci_n___autoemparejamiento_v2_corregida__14-dic-2026_bf863985.py'
+  );
+  assert.equal(
+    auto.priorV1PdfPath,
+    '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_14_de_diciembre_de_2026__autoemparejamiento_965d592e.pdf'
+  );
+  assert.equal(auto.priorV1CrossAssetPath, '/assets/aistudio/1797287844801_edd06281.jpg');
+  assert.equal(
+    auto.priorV1PythonSuitePath,
+    '/assets/aistudio/Suite_de_validaci_n___autoemparejamiento__14-dic-2026_c1d990f3.py'
+  );
+  assert.ok(auto.proseDiscrepancyNote.includes('1↔5'));
+  assert.ok(auto.proseDiscrepancyNote.includes('7f6c8d9a.pdf'));
   assert.equal(auto.cards.length, 16);
   assert.equal(auto.domainRules.length, 4);
   assert.equal(auto.oppPairs.length, 8);
   assert.equal(auto.neiPairs.length, 8);
   assert.equal(auto.comPairs.length, 8);
+  assert.deepEqual(auto.oppPairs, [
+    [1, 5],
+    [2, 6],
+    [3, 7],
+    [4, 8],
+    [9, 13],
+    [10, 14],
+    [11, 15],
+    [12, 16],
+  ]);
+  assert.deepEqual(auto.comPairs, [
+    [1, 6],
+    [2, 5],
+    [3, 8],
+    [4, 7],
+    [9, 14],
+    [10, 13],
+    [11, 16],
+    [12, 15],
+  ]);
   assert.equal(auto.verification.cardsCount, 16);
   assert.equal(auto.verification.t4aExact, true);
   assert.equal(auto.verification.t4bExact, true);
@@ -1190,10 +1265,10 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
     assert.notEqual(nei.phase, card.phase);
     assert.equal(nei.arm, card.arm);
   }
-  assert.deepEqual([...domainsByTerm.get('IA')!].sort(), ['real', 'vacio']);
   assert.deepEqual([...domainsByTerm.get('cuerpo')!].sort(), ['real', 'vacio']);
+  assert.deepEqual([...domainsByTerm.get('universo')!].sort(), ['real', 'vacio']);
+  assert.deepEqual([...domainsByTerm.get('IA')!].sort(), ['materia', 'virtual']);
   assert.deepEqual([...domainsByTerm.get('internet')!].sort(), ['materia', 'virtual']);
-  assert.deepEqual([...domainsByTerm.get('universo')!].sort(), ['materia', 'virtual']);
 });
 
 test('evaluatePairRule derives expected mirrorOf, creates, and none relations', () => {

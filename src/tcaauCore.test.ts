@@ -13,7 +13,41 @@ import {
 test('tcaauCore extracts complete canonical formal core (A1–A8, D10–D13, Corolario D11/P11, R1–R8, T1–T12, I1–I8, P1–P7)', () => {
   const core = loadTcaauCore();
 
-  assert.equal(core.canonical_edition.date, '2026-12-14');
+  assert.equal(core.canonical_edition.date, '2026-12-16');
+  assert.equal(
+    core.canonical_edition.dec16_pdf_path,
+    '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_16_de_diciembre_de_2026_8191210f.pdf'
+  );
+  assert.equal(
+    core.canonical_edition.dec16_python_suite_path,
+    '/assets/aistudio/Suite_de_validaci_n___autoemparejamiento_16-dic-2026_4109aea1.py'
+  );
+  assert.equal(
+    core.canonical_edition.dec16_cross_diagram_path,
+    '/assets/aistudio/1797483447182_84dfe6f5.jpg'
+  );
+  assert.equal(
+    core.canonical_edition.dec16_ontological_analysis_pdf_path,
+    '/assets/aistudio/An_lisis_Ontol_gico_de_la_TCAAU-_Autocreaci_n__Din_micas_de_Clausura_y_Colapso_Especular_en_Sistemas_Sin_Contenedor_Ex_geno_7f6c8d9a.pdf'
+  );
+  assert.equal(
+    fs.existsSync(path.join(process.cwd(), core.canonical_edition.dec16_pdf_workspace_path!)),
+    true
+  );
+  assert.equal(
+    fs.existsSync(path.join(process.cwd(), core.canonical_edition.dec16_python_suite_workspace_path!)),
+    true
+  );
+  assert.equal(
+    fs.existsSync(
+      path.join(process.cwd(), 'public', core.canonical_edition.dec16_cross_diagram_path!.replace(/^\/+/, ''))
+    ),
+    true
+  );
+  assert.equal(
+    fs.existsSync(path.join(process.cwd(), core.canonical_edition.dec16_ontological_analysis_workspace_path!)),
+    true
+  );
   assert.equal(
     core.canonical_edition.dec15_dictamen_errata_path,
     '/assets/aistudio/Nota_de_errata_del_dictamen___15_de_diciembre_de_2026_7d4c868f.md'
@@ -635,6 +669,9 @@ test('verifyTcaauCore confirms live agreement with iomEngine 78/390/39(26+13) an
   assert.equal(v.resonancesAndBordersVerified.carrierStabilizerTrivial, true);
   assert.equal(v.resonancesAndBordersVerified.fixedPointHashMatchesEngine, true);
   assert.equal(v.resonancesAndBordersVerified.fixedPointC1MatchesEngine, true);
+  assert.equal(v.resonancesAndBordersVerified.dec16PdfExists, true);
+  assert.equal(v.resonancesAndBordersVerified.dec16PythonSuiteExists, true);
+  assert.equal(v.resonancesAndBordersVerified.dec16OntologicalAnalysisPdfExists, true);
   assert.equal(v.resonancesAndBordersVerified.dec15DictamenErrataExists, true);
   assert.equal(v.resonancesAndBordersVerified.dec14AutoemparejamientoPdfExists, true);
   assert.equal(v.resonancesAndBordersVerified.dec14AutoemparejamientoPythonSuiteExists, true);
@@ -649,7 +686,7 @@ test('verifyTcaauCore confirms live agreement with iomEngine 78/390/39(26+13) an
   assert.equal(v.resonancesAndBordersVerified.morningDec13PythonSuiteExists, true);
   assert.equal(v.resonancesAndBordersVerified.updatedCanonicalPdfExists, true);
   assert.equal(v.resonancesAndBordersVerified.priorDec10CanonicalPdfExists, true);
-  assert.equal(v.resonancesAndBordersVerified.sourceDocumentsCount, 50);
+  assert.equal(v.resonancesAndBordersVerified.sourceDocumentsCount, 54);
   assert.equal(v.resonancesAndBordersVerified.technicalSpecPdfExists, true);
   assert.equal(v.resonancesAndBordersVerified.positionPaperPdfExists, true);
   assert.equal(v.resonancesAndBordersVerified.ontologicalDictamenPdfExists, true);
@@ -675,6 +712,7 @@ test('verifyTcaauCore confirms live agreement with iomEngine 78/390/39(26+13) an
   assert.equal(v.resonancesAndBordersVerified.v110AuditReportVerified, true);
   assert.equal(v.resonancesAndBordersVerified.v110ExclusiveAuditReportVerified, true);
   assert.equal(v.resonancesAndBordersVerified.v110PrincipalAuditReportVerified, true);
+  assert.equal(v.resonancesAndBordersVerified.dec16OntologicalAnalysisVerified, true);
   assert.equal(v.resonancesAndBordersVerified.dec15ErrataNoteVerified, true);
   assert.equal(v.resonancesAndBordersVerified.pythonAuditSuiteVerified, true);
   assert.equal(v.resonancesAndBordersVerified.pythonAuditSuiteC1MatchesLiveEngine, true);
@@ -697,11 +735,18 @@ test('verifyTcaauCore confirms live agreement with iomEngine 78/390/39(26+13) an
   assert.equal(v.autoemparejamiento16V110Verified.discrepanciesCount, 0);
   assert.equal(v.autoemparejamiento16V110Verified.exitCode, 0);
   assert.equal(v.autoemparejamiento16V110Verified.verified, true);
-  assert.ok(
-    snapshot.core.tesseract_and_projections.autoemparejamiento_16_v1_1_0?.scaling_summary?.includes(
-      '9, 10, 11, 12'
-    )
+  const autoJson = snapshot.core.tesseract_and_projections.autoemparejamiento_16_v1_1_0;
+  assert.ok(autoJson?.scaling_summary?.includes('9, 10, 11, 12'));
+  assert.equal(autoJson?.date, '2026-12-16');
+  assert.equal(
+    autoJson?.pdf_path,
+    '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_16_de_diciembre_de_2026_8191210f.pdf'
   );
+  assert.equal(
+    autoJson?.prior_v1_pdf_path,
+    '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_14_de_diciembre_de_2026__autoemparejamiento_965d592e.pdf'
+  );
+  assert.ok(autoJson?.prose_discrepancy_note?.includes('1↔5'));
   assert.equal(v.principalCross16V110Verified.assetPathsMatch, true);
   assert.equal(v.principalCross16V110Verified.cardsCount, 16);
   assert.equal(v.principalCross16V110Verified.r8InversePairsCount, 8);
@@ -765,7 +810,15 @@ test('verifyTcaauCore confirms live agreement with iomEngine 78/390/39(26+13) an
     { cell: 'T7', coordinates: [1, 1, 1] },
     { cell: 'T8', coordinates: [0, 1, 0] },
   ]);
-  assert.equal(snapshot.core.external_resonances_and_borders.source_documents.length, 50);
+  assert.equal(snapshot.core.external_resonances_and_borders.source_documents.length, 54);
+  const ontDec16 = snapshot.core.external_resonances_and_borders.ontological_analysis_dec16;
+  assert.ok(ontDec16);
+  assert.equal(ontDec16.cutoff_date, '2026-12-16');
+  assert.equal(ontDec16.bytes, 165887);
+  assert.equal(ontDec16.pages, 6);
+  assert.equal(ontDec16.fleiss_kappa, 0.6871);
+  assert.ok(ontDec16.invariance_claim_note.includes('389/390'));
+  assert.ok(ontDec16.klein_v4_orbits_prose_note.includes('1↔5'));
   const dec15Errata = snapshot.core.external_resonances_and_borders.dec15_dictamen_errata_note;
   assert.ok(dec15Errata);
   assert.equal(dec15Errata.cutoff_date, '2026-12-15');

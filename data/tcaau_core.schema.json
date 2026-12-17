@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://iom-studio-1.ai.studio/schemas/tcaau_core.schema.json",
   "title": "TCAAU Formal Core (Núcleo Formal Legible por Máquina)",
-  "description": "Esquema formal de la Teoría de la Creación Autónoma Absoluta del Universo (TCAAU) — Edición Principal Reemitida de Autoemparejamiento v2 IOM/TCD v1.1.0 del 14 de diciembre de 2026 (20330fa7.pdf, 41 pp. · Fig. 2 Corregida c1433db3.jpg · Suite bf863985.py 144 líneas / 7.284 bytes T4-a..T4-f con 208 mutaciones + 120 intercambios = 328 variantes corruptas rechazadas, 0 discrepancias, Exit Code 0) y Nota de errata del dictamen técnico del 15 de diciembre de 2026 (7d4c868f.md · alcance [V]/[R]/[C], invariancia 3120/3120 con 389/390, cancelación el 8 dic 2026 y acotación de líneas abiertas en el canon) · archivo §7.6.5 · Informe IOM v1.10.4 (e49e1913.pdf) + Suite Horizontal (dc4f35ad.py) + TCD v1.10.0, axiomas A1–A8, definiciones D10–D13, proposición P11, corolario D11/P11, corolarios C15–C17, proposiciones R1–R8, inventario combinatorio verificable, acción de G definida sobre (Z2)^3 (§11.1), geometría {4,3,3}, superposición §7.7, integración §§11.2–11.6, teoremas T1–T12, ideas I1–I8 y programa P1–P7.",
+  "description": "Esquema formal de la Teoría de la Creación Autónoma Absoluta del Universo (TCAAU) — Edición Principal del 16 de diciembre de 2026 IOM/TCD v1.1.0 (8191210f.pdf, 41 pp. · Fig. 2 Principal 84dfe6f5.jpg · Suite 4109aea1.py 145 líneas / 144 no vacías / 7.305 bytes T4-a..T4-f con 208 mutaciones + 120 intercambios = 328 variantes corruptas rechazadas, 0 discrepancias, Exit Code 0) y Análisis Ontológico de la TCAAU (16 dic 2026 · 7f6c8d9a.pdf, 6 pp., κ = 0,6871) + Nota de errata del dictamen técnico del 15 de diciembre de 2026 (7d4c868f.md) · Fig. 3 Anterior 14 dic v2 (20330fa7.pdf · c1433db3.jpg · bf863985.py) · archivo §7.6.5 · Informe IOM v1.10.4 (e49e1913.pdf) + Suite Horizontal (dc4f35ad.py) + TCD v1.10.0, axiomas A1–A8, definiciones D10–D13, proposición P11, corolario D11/P11, corolarios C15–C17, proposiciones R1–R8, inventario combinatorio verificable, acción de G definida sobre (Z2)^3 (§11.1), geometría {4,3,3}, superposición §7.7, integración §§11.2–11.6, teoremas T1–T12, ideas I1–I8 y programa P1–P7.",
   "type": "object",
   "required": [
     "schema_version",
@@ -61,6 +61,13 @@
         "edition_label": { "type": "string" },
         "date": { "type": "string" },
         "reference_url": { "type": "string" },
+        "dec16_pdf_path": { "type": "string" },
+        "dec16_pdf_workspace_path": { "type": "string" },
+        "dec16_python_suite_path": { "type": "string" },
+        "dec16_python_suite_workspace_path": { "type": "string" },
+        "dec16_cross_diagram_path": { "type": "string" },
+        "dec16_ontological_analysis_pdf_path": { "type": "string" },
+        "dec16_ontological_analysis_workspace_path": { "type": "string" },
         "dec15_dictamen_errata_path": { "type": "string" },
         "dec15_dictamen_errata_workspace_path": { "type": "string" },
         "dec14_autoemparejamiento_pdf_path": { "type": "string" },
@@ -744,8 +751,12 @@
             "prior_pdf_path": { "type": "string" },
             "prior_cross_asset_path": { "type": "string" },
             "prior_python_suite_path": { "type": "string" },
+            "prior_v1_pdf_path": { "type": "string" },
+            "prior_v1_cross_asset_path": { "type": "string" },
+            "prior_v1_python_suite_path": { "type": "string" },
             "summary": { "type": "string" },
             "scaling_summary": { "type": "string" },
+            "prose_discrepancy_note": { "type": "string" },
             "domain_rules": {
               "type": "array",
               "minItems": 4,
@@ -2284,7 +2295,8 @@
         "stratification_levels",
         "audit_digests",
         "ontological_dictamen",
-        "dec15_dictamen_errata_note"
+        "dec15_dictamen_errata_note",
+        "ontological_analysis_dec16"
       ],
       "additionalProperties": false,
       "properties": {
@@ -3426,6 +3438,42 @@
                 "uncomputed_or_open_in_canon": { "type": "string" }
               }
             }
+          }
+        },
+        "ontological_analysis_dec16": {
+          "type": "object",
+          "required": [
+            "title",
+            "cutoff_date",
+            "pdf_path",
+            "workspace_path",
+            "sha256",
+            "bytes",
+            "pages",
+            "summary",
+            "core_axioms_and_closure",
+            "klein_v4_section_summary",
+            "invariance_claim_note",
+            "klein_v4_orbits_prose_note",
+            "fleiss_kappa",
+            "closing_premise"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "title": { "type": "string" },
+            "cutoff_date": { "type": "string", "const": "2026-12-16" },
+            "pdf_path": { "type": "string" },
+            "workspace_path": { "type": "string" },
+            "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+            "bytes": { "type": "integer", "const": 165887 },
+            "pages": { "type": "integer", "const": 6 },
+            "summary": { "type": "string" },
+            "core_axioms_and_closure": { "type": "string" },
+            "klein_v4_section_summary": { "type": "string" },
+            "invariance_claim_note": { "type": "string" },
+            "klein_v4_orbits_prose_note": { "type": "string" },
+            "fleiss_kappa": { "type": "number", "const": 0.6871 },
+            "closing_premise": { "type": "string" }
           }
         }
       }

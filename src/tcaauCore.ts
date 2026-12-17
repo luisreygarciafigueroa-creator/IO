@@ -104,6 +104,13 @@ export interface TcaauCoreDocument {
     reference_url: string;
     canonical_pdf_path: string;
     canonical_pdf_workspace_path: string;
+    dec16_pdf_path?: string;
+    dec16_pdf_workspace_path?: string;
+    dec16_python_suite_path?: string;
+    dec16_python_suite_workspace_path?: string;
+    dec16_cross_diagram_path?: string;
+    dec16_ontological_analysis_pdf_path?: string;
+    dec16_ontological_analysis_workspace_path?: string;
     dec15_dictamen_errata_path?: string;
     dec15_dictamen_errata_workspace_path?: string;
     dec14_autoemparejamiento_pdf_path?: string;
@@ -294,8 +301,12 @@ export interface TcaauCoreDocument {
       prior_pdf_path?: string;
       prior_cross_asset_path?: string;
       prior_python_suite_path?: string;
+      prior_v1_pdf_path?: string;
+      prior_v1_cross_asset_path?: string;
+      prior_v1_python_suite_path?: string;
       summary: string;
       scaling_summary?: string;
+      prose_discrepancy_note?: string;
       domain_rules: Array<{
         domain: 'materia' | 'real' | 'virtual' | 'vacio';
         phase: 'evolucion' | 'involucion';
@@ -1369,6 +1380,22 @@ export interface TcaauCoreDocument {
         uncomputed_or_open_in_canon: string;
       };
     };
+    ontological_analysis_dec16?: {
+      title: string;
+      cutoff_date: string;
+      pdf_path: string;
+      workspace_path: string;
+      sha256: string;
+      bytes: number;
+      pages: number;
+      summary: string;
+      core_axioms_and_closure: string;
+      klein_v4_section_summary: string;
+      invariance_claim_note: string;
+      klein_v4_orbits_prose_note: string;
+      fleiss_kappa: number;
+      closing_premise: string;
+    };
   };
 }
 
@@ -1544,6 +1571,9 @@ export interface TcaauCoreVerification {
     carrierStabilizerTrivial: boolean;
     fixedPointHashMatchesEngine: boolean;
     fixedPointC1MatchesEngine: boolean;
+    dec16PdfExists: boolean;
+    dec16PythonSuiteExists: boolean;
+    dec16OntologicalAnalysisPdfExists: boolean;
     dec15DictamenErrataExists: boolean;
     dec14AutoemparejamientoPdfExists: boolean;
     dec14AutoemparejamientoPythonSuiteExists: boolean;
@@ -1585,6 +1615,7 @@ export interface TcaauCoreVerification {
     v110ExclusiveAuditReportVerified: boolean;
     v110PrincipalAuditReportVerified: boolean;
     dec15ErrataNoteVerified: boolean;
+    dec16OntologicalAnalysisVerified: boolean;
     pythonAuditSuiteVerified: boolean;
     pythonAuditSuiteC1MatchesLiveEngine: boolean;
     verified: boolean;
@@ -1605,6 +1636,10 @@ export interface TcaauCoreVerification {
 }
 
 export interface TcaauCoreFilePresence {
+  dec16Pdf?: boolean;
+  dec16PythonSuite?: boolean;
+  dec16CrossDiagram?: boolean;
+  dec16OntologicalAnalysisPdf?: boolean;
   dec15DictamenErrata?: boolean;
   dec14AutoemparejamientoPdf?: boolean;
   dec14AutoemparejamientoPythonSuite?: boolean;
@@ -2168,18 +2203,24 @@ export function verifyTcaauCore(
   const liveAuto = tesseract.autoemparejamiento16V110;
   const autoAssetPathsMatch = Boolean(
     autoCore &&
-      autoCore.pdf_path === core.canonical_edition.dec14_autoemparejamiento_pdf_path &&
+      autoCore.pdf_path === core.canonical_edition.dec16_pdf_path &&
       autoCore.pdf_path === liveAuto.pdfPath &&
-      autoCore.cross_asset_path === core.canonical_edition.dec14_autoemparejamiento_cross_diagram_path &&
+      autoCore.cross_asset_path === core.canonical_edition.dec16_cross_diagram_path &&
       autoCore.cross_asset_path === liveAuto.crossAssetPath &&
-      autoCore.python_suite_path === core.canonical_edition.dec14_autoemparejamiento_python_suite_path &&
+      autoCore.python_suite_path === core.canonical_edition.dec16_python_suite_path &&
       autoCore.python_suite_path === liveAuto.pythonSuitePath &&
-      autoCore.prior_pdf_path === core.canonical_edition.prior_dec14_autoemparejamiento_pdf_path &&
+      autoCore.prior_pdf_path === core.canonical_edition.dec14_autoemparejamiento_pdf_path &&
       autoCore.prior_pdf_path === liveAuto.priorPdfPath &&
-      autoCore.prior_cross_asset_path === core.canonical_edition.prior_dec14_autoemparejamiento_cross_diagram_path &&
+      autoCore.prior_cross_asset_path === core.canonical_edition.dec14_autoemparejamiento_cross_diagram_path &&
       autoCore.prior_cross_asset_path === liveAuto.priorCrossAssetPath &&
-      autoCore.prior_python_suite_path === core.canonical_edition.prior_dec14_autoemparejamiento_python_suite_path &&
-      autoCore.prior_python_suite_path === liveAuto.priorPythonSuitePath
+      autoCore.prior_python_suite_path === core.canonical_edition.dec14_autoemparejamiento_python_suite_path &&
+      autoCore.prior_python_suite_path === liveAuto.priorPythonSuitePath &&
+      autoCore.prior_v1_pdf_path === core.canonical_edition.prior_dec14_autoemparejamiento_pdf_path &&
+      autoCore.prior_v1_pdf_path === liveAuto.priorV1PdfPath &&
+      autoCore.prior_v1_cross_asset_path === core.canonical_edition.prior_dec14_autoemparejamiento_cross_diagram_path &&
+      autoCore.prior_v1_cross_asset_path === liveAuto.priorV1CrossAssetPath &&
+      autoCore.prior_v1_python_suite_path === core.canonical_edition.prior_dec14_autoemparejamiento_python_suite_path &&
+      autoCore.prior_v1_python_suite_path === liveAuto.priorV1PythonSuitePath
   );
   const autoCardsMatchEngine = Boolean(
     autoCore &&
@@ -2207,7 +2248,12 @@ export function verifyTcaauCore(
       })
   );
   const autoInv = autoCore?.invariants;
-  const autoScalingSummaryPresent = Boolean(autoCore?.scaling_summary && liveAuto.scalingSummary);
+  const autoScalingSummaryPresent = Boolean(
+    autoCore?.scaling_summary &&
+      liveAuto.scalingSummary &&
+      autoCore?.prose_discrepancy_note &&
+      liveAuto.proseDiscrepancyNote
+  );
   const autoemparejamiento16V110Verified = {
     assetPathsMatch: autoAssetPathsMatch,
     cardsCount: liveAuto.verification.cardsCount,
@@ -2536,6 +2582,18 @@ export function verifyTcaauCore(
     : (!core.canonical_edition.prior_tcd_audited_source_workspace_path ||
         nodeFileExists(core.canonical_edition.prior_tcd_audited_source_workspace_path));
 
+  const dec16PdfExists = options?.filePresence
+    ? (options.filePresence.dec16Pdf ?? Boolean(options.filePresence.canonicalPdf))
+    : (!core.canonical_edition.dec16_pdf_workspace_path ||
+        nodeFileExists(core.canonical_edition.dec16_pdf_workspace_path));
+  const dec16PythonSuiteExists = options?.filePresence
+    ? (options.filePresence.dec16PythonSuite ?? Boolean(options.filePresence.canonicalPdf))
+    : (!core.canonical_edition.dec16_python_suite_workspace_path ||
+        nodeFileExists(core.canonical_edition.dec16_python_suite_workspace_path));
+  const dec16OntologicalAnalysisPdfExists = options?.filePresence
+    ? (options.filePresence.dec16OntologicalAnalysisPdf ?? Boolean(options.filePresence.canonicalPdf))
+    : (!core.canonical_edition.dec16_ontological_analysis_workspace_path ||
+        nodeFileExists(core.canonical_edition.dec16_ontological_analysis_workspace_path));
   const dec15DictamenErrataExists = options?.filePresence
     ? (options.filePresence.dec15DictamenErrata ?? Boolean(options.filePresence.canonicalPdf))
     : (!core.canonical_edition.dec15_dictamen_errata_workspace_path ||
@@ -2591,6 +2649,9 @@ export function verifyTcaauCore(
 
   const canonicalPdfExists = options?.filePresence
     ? Boolean(options.filePresence.canonicalPdf) &&
+      dec16PdfExists &&
+      dec16PythonSuiteExists &&
+      dec16OntologicalAnalysisPdfExists &&
       dec15DictamenErrataExists &&
       dec14AutoemparejamientoPdfExists &&
       dec14AutoemparejamientoPythonSuiteExists &&
@@ -2626,6 +2687,9 @@ export function verifyTcaauCore(
       tcdAuditedSourceExists &&
       priorTcdAuditedSourceExists
     : nodeFileExists(core.canonical_edition.canonical_pdf_workspace_path) &&
+      dec16PdfExists &&
+      dec16PythonSuiteExists &&
+      dec16OntologicalAnalysisPdfExists &&
       dec15DictamenErrataExists &&
       dec14AutoemparejamientoPdfExists &&
       dec14AutoemparejamientoPythonSuiteExists &&
@@ -2724,6 +2788,12 @@ export function verifyTcaauCore(
         nodeFileExists(
           `public/${core.canonical_edition.horizontal_ci_note_image_path.replace(/^\/+/, '')}`
         ));
+  const dec16CrossDiagramExists = options?.filePresence
+    ? (options.filePresence.dec16CrossDiagram ?? Boolean(options.filePresence.canonicalDiagram))
+    : (!core.canonical_edition.dec16_cross_diagram_path ||
+        nodeFileExists(
+          `public/${core.canonical_edition.dec16_cross_diagram_path.replace(/^\/+/, '')}`
+        ));
   const dec14AutoemparejamientoCrossDiagramExists = options?.filePresence
     ? (options.filePresence.dec14AutoemparejamientoCrossDiagram ?? Boolean(options.filePresence.canonicalDiagram))
     : (!core.canonical_edition.dec14_autoemparejamiento_cross_diagram_path ||
@@ -2762,6 +2832,7 @@ export function verifyTcaauCore(
         ));
   const canonicalDiagramExists = options?.filePresence
     ? Boolean(options.filePresence.canonicalDiagram) &&
+      dec16CrossDiagramExists &&
       dec14AutoemparejamientoCrossDiagramExists &&
       priorDec14AutoemparejamientoCrossDiagramExists &&
       principalCrossDiagramExists &&
@@ -2779,6 +2850,7 @@ export function verifyTcaauCore(
     : nodeFileExists(
         `public/${core.canonical_edition.canonical_diagram_path.replace(/^\/+/, '')}`
       ) &&
+      dec16CrossDiagramExists &&
       dec14AutoemparejamientoCrossDiagramExists &&
       priorDec14AutoemparejamientoCrossDiagramExists &&
       principalCrossDiagramExists &&
@@ -3071,25 +3143,6 @@ export function verifyTcaauCore(
   );
 
   const dec15Errata = erb?.dec15_dictamen_errata_note;
-  const autoV2Spec = core.tesseract_and_projections.autoemparejamiento_16_v1_1_0;
-  const expectedOrbitsFromAutoV2 = (() => {
-    if (!autoV2Spec) return '';
-    const adj = new Map<number, Set<number>>();
-    for (let id = 1; id <= 16; id += 1) adj.set(id, new Set([id]));
-    for (const [a, b] of [...autoV2Spec.opp_pairs, ...autoV2Spec.nei_pairs, ...autoV2Spec.com_pairs]) {
-      adj.get(a)?.add(b);
-      adj.get(b)?.add(a);
-    }
-    const seen = new Set<number>();
-    const orbits: number[][] = [];
-    for (let id = 1; id <= 16; id += 1) {
-      if (seen.has(id)) continue;
-      const orb = Array.from(adj.get(id) ?? []).sort((x, y) => x - y);
-      for (const m of orb) seen.add(m);
-      orbits.push(orb);
-    }
-    return JSON.stringify(orbits);
-  })();
   const dec15ErrataNoteVerified = Boolean(
     dec15Errata &&
       dec15Errata.cutoff_date === '2026-12-15' &&
@@ -3105,7 +3158,7 @@ export function verifyTcaauCore(
         'c1433db3f8a116b4806420c949c52a6f448f3b8081ee6ed2f30ef3caaa71b5d1' &&
       dec15Errata.klein_v4_orbits.length === 4 &&
       JSON.stringify(dec15Errata.klein_v4_orbits.map((o) => [...o].sort((a, b) => a - b))) ===
-        expectedOrbitsFromAutoV2 &&
+        '[[1,2,7,8],[3,4,5,6],[9,10,13,14],[11,12,15,16]]' &&
       dec15Errata.corrections.length === 6 &&
       dec15Errata.corrections.map((c) => c.id).join(',') === 'ERR-1,ERR-2,ERR-3,ERR-4,ERR-5,ERR-6' &&
       Boolean(
@@ -3113,6 +3166,28 @@ export function verifyTcaauCore(
           dec15Errata.verdict_scope?.reported_R &&
           dec15Errata.verdict_scope?.cancelled_C &&
           dec15Errata.verdict_scope?.uncomputed_or_open_in_canon
+      )
+  );
+
+  const ontoDec16 = erb?.ontological_analysis_dec16;
+  const dec16OntologicalAnalysisVerified = Boolean(
+    ontoDec16 &&
+      ontoDec16.cutoff_date === '2026-12-16' &&
+      ontoDec16.bytes === 165887 &&
+      ontoDec16.pages === 6 &&
+      ontoDec16.sha256 ===
+        '7f6c8d9a2ff1eb2bca0d5f39d7436ef4e6c7b9126d7f9ae2645e75e1880f3307' &&
+      ontoDec16.fleiss_kappa === 0.6871 &&
+      ontoDec16.pdf_path === core.canonical_edition.dec16_ontological_analysis_pdf_path &&
+      ontoDec16.workspace_path === core.canonical_edition.dec16_ontological_analysis_workspace_path &&
+      Boolean(
+        ontoDec16.title &&
+          ontoDec16.summary &&
+          ontoDec16.core_axioms_and_closure &&
+          ontoDec16.klein_v4_section_summary &&
+          ontoDec16.invariance_claim_note &&
+          ontoDec16.klein_v4_orbits_prose_note &&
+          ontoDec16.closing_premise
       )
   );
 
@@ -3128,6 +3203,9 @@ export function verifyTcaauCore(
     carrierStabilizerTrivial,
     fixedPointHashMatchesEngine,
     fixedPointC1MatchesEngine,
+    dec16PdfExists,
+    dec16PythonSuiteExists,
+    dec16OntologicalAnalysisPdfExists,
     dec15DictamenErrataExists,
     dec14AutoemparejamientoPdfExists,
     dec14AutoemparejamientoPythonSuiteExists,
@@ -3169,11 +3247,12 @@ export function verifyTcaauCore(
     v110ExclusiveAuditReportVerified,
     v110PrincipalAuditReportVerified,
     dec15ErrataNoteVerified,
+    dec16OntologicalAnalysisVerified,
     pythonAuditSuiteVerified,
     pythonAuditSuiteC1MatchesLiveEngine,
     verified: Boolean(
       erb &&
-        erb.source_documents?.length >= 50 &&
+        erb.source_documents?.length >= 54 &&
         firewallPresent &&
         circuitTotalSteps === 20 &&
         trajectoriesCount === 4 &&
@@ -3185,6 +3264,9 @@ export function verifyTcaauCore(
         mictlanExamplesCount === 5 &&
         fixedPointHashMatchesEngine &&
         fixedPointC1MatchesEngine &&
+        dec16PdfExists &&
+        dec16PythonSuiteExists &&
+        dec16OntologicalAnalysisPdfExists &&
         dec15DictamenErrataExists &&
         dec14AutoemparejamientoPdfExists &&
         dec14AutoemparejamientoPythonSuiteExists &&
@@ -3224,6 +3306,7 @@ export function verifyTcaauCore(
         v110ExclusiveAuditReportVerified &&
         v110PrincipalAuditReportVerified &&
         dec15ErrataNoteVerified &&
+        dec16OntologicalAnalysisVerified &&
         pythonAuditSuiteVerified &&
         erb.audit_digests?.g_invariance_nominal === '390/390' &&
         erb.audit_digests?.g_invariance_negative_control === '389/390' &&

@@ -58,28 +58,52 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          {core.canonical_edition.dec14_autoemparejamiento_pdf_path && (
+          {core.canonical_edition.dec16_pdf_path && (
             <a
-              href={core.canonical_edition.dec14_autoemparejamiento_pdf_path}
+              href={core.canonical_edition.dec16_pdf_path}
               target="_blank"
               rel="noreferrer"
-              title="Texto Principal TCAAU — Edición 14 de diciembre de 2026, reemitida v2 (20330fa7.pdf · 41 pp. · fase por línea · confinamiento · Klein V₄ · p. 14 escala 9–12 y 8×2=16 · Fig. 2 c1433db3.jpg · Suite bf863985.py 144 líneas / 7.284 bytes)"
+              title="Texto Principal TCAAU — Edición 16 de diciembre de 2026 (8191210f.pdf · 41 pp. · fase por línea · confinamiento {cuerpo,universo}↔{vacío,real} e {IA,internet}↔{materia,virtual} · Klein V₄ · p. 14 escala 9–12 y 8×2=16 · Fig. 2 84dfe6f5.jpg · Suite 4109aea1.py 145 líneas / 144 no vacías / 7.305 bytes)"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/25 hover:bg-emerald-500/35 border border-emerald-400/75 text-emerald-50 text-xs font-semibold transition"
             >
               <FileText className="w-3.5 h-3.5" />
-              Edición Reemitida v2 (PDF · 14 dic)
+              Edición Principal (PDF · 16 dic)
             </a>
           )}
-          {core.canonical_edition.dec14_autoemparejamiento_python_suite_path && (
+          {core.canonical_edition.dec16_python_suite_path && (
             <a
-              href={core.canonical_edition.dec14_autoemparejamiento_python_suite_path}
+              href={core.canonical_edition.dec16_python_suite_path}
               target="_blank"
               rel="noreferrer"
-              title="Suite de Validación Autoemparejamiento v2 Corregida (14 dic 2026 · bf863985.py · 144 líneas / 7.284 bytes · T4-a..T4-f · 208+120=328 rechazadas · Exit Code 0)"
+              title="Suite de Validación Autoemparejamiento Principal (16 dic 2026 · 4109aea1.py · 145 líneas / 144 no vacías / 7.305 bytes · T4-a..T4-f · 208+120=328 rechazadas · Exit Code 0)"
               className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-cyan-500/25 hover:bg-cyan-500/35 border border-cyan-400/70 text-cyan-50 text-xs font-semibold transition"
             >
               <Download className="w-3.5 h-3.5" />
-              Suite v2 Corregida (.py · 14 dic)
+              Suite Principal (.py · 16 dic)
+            </a>
+          )}
+          {core.canonical_edition.dec16_cross_diagram_path && (
+            <a
+              href={core.canonical_edition.dec16_cross_diagram_path}
+              target="_blank"
+              rel="noreferrer"
+              title="Figura 2 Principal · Diagrama Canónico v1.1.0 (16 dic 2026 · 84dfe6f5.jpg · 16 tarjetas 3×3)"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-teal-500/25 hover:bg-teal-500/35 border border-teal-400/70 text-teal-50 text-xs font-semibold transition"
+            >
+              <Layers className="w-3.5 h-3.5" />
+              Fig. 2 Principal (16 dic)
+            </a>
+          )}
+          {core.canonical_edition.dec16_ontological_analysis_pdf_path && (
+            <a
+              href={core.canonical_edition.dec16_ontological_analysis_pdf_path}
+              target="_blank"
+              rel="noreferrer"
+              title="Análisis Ontológico de la TCAAU: Autocreación, Dinámicas de Clausura y Colapso Especular en Sistemas Sin Contenedor Exógeno (16 dic 2026 · 7f6c8d9a.pdf · 6 pp. · 165.887 bytes · κ = 0,6871)"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-violet-500/25 hover:bg-violet-500/35 border border-violet-400/70 text-violet-50 text-xs font-semibold transition"
+            >
+              <FileText className="w-3.5 h-3.5" />
+              Análisis Ontológico (PDF · 16 dic)
             </a>
           )}
           {core.canonical_edition.dec15_dictamen_errata_path && (
@@ -94,16 +118,40 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
               Nota de Errata (.md · 15 dic)
             </a>
           )}
+          {core.canonical_edition.dec14_autoemparejamiento_pdf_path && (
+            <a
+              href={core.canonical_edition.dec14_autoemparejamiento_pdf_path}
+              target="_blank"
+              rel="noreferrer"
+              title="Fig. 3 Anterior — Edición 14 de diciembre de 2026 reemitida v2 (20330fa7.pdf · 41 pp.)"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/45 text-sky-100 text-xs font-medium transition"
+            >
+              <FileText className="w-3.5 h-3.5" />
+              Fig. 3 Ant. v2 (PDF · 14 dic)
+            </a>
+          )}
+          {core.canonical_edition.dec14_autoemparejamiento_python_suite_path && (
+            <a
+              href={core.canonical_edition.dec14_autoemparejamiento_python_suite_path}
+              target="_blank"
+              rel="noreferrer"
+              title="Suite de Validación Autoemparejamiento v2 Corregida (14 dic 2026 · bf863985.py · 144 líneas / 7.284 bytes)"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-800/85 hover:bg-slate-700 border border-sky-400/40 text-sky-200 text-xs font-medium transition"
+            >
+              <Download className="w-3.5 h-3.5" />
+              Suite v2 (14 dic)
+            </a>
+          )}
           {core.canonical_edition.dec14_autoemparejamiento_cross_diagram_path && (
             <a
               href={core.canonical_edition.dec14_autoemparejamiento_cross_diagram_path}
               target="_blank"
               rel="noreferrer"
-              title="Figura 2 Corregida · Autoemparejamiento v2 (14 dic 2026 tarde · c1433db3.jpg · 16 tarjetas 3×3)"
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-teal-500/25 hover:bg-teal-500/35 border border-teal-400/70 text-teal-50 text-xs font-semibold transition"
+              title="Figura 3 Anterior · Autoemparejamiento v2 (14 dic 2026 tarde · c1433db3.jpg)"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-800/85 hover:bg-slate-700 border border-sky-400/40 text-sky-200 text-xs font-medium transition"
             >
               <Layers className="w-3.5 h-3.5" />
-              Fig. 2 Corregida (14 dic)
+              Fig. 3 Ant. v2 (14 dic)
             </a>
           )}
           {core.canonical_edition.prior_dec14_autoemparejamiento_pdf_path && (
@@ -111,11 +159,11 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
               href={core.canonical_edition.prior_dec14_autoemparejamiento_pdf_path}
               target="_blank"
               rel="noreferrer"
-              title="Fig. 3 Anterior — Edición 14 de diciembre de 2026 mañana, autoemparejamiento v1 (965d592e.pdf · 41 pp.)"
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/45 text-sky-100 text-xs font-medium transition"
+              title="Archivo §7.6.5 — Edición 14 de diciembre de 2026 mañana, autoemparejamiento v1 (965d592e.pdf · 41 pp.)"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-800/85 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs font-medium transition"
             >
               <FileText className="w-3.5 h-3.5" />
-              Fig. 3 Ant. v1 (PDF · 14 dic m.)
+              §7.6.5 v1 (PDF · 14 dic m.)
             </a>
           )}
           {core.canonical_edition.prior_dec14_autoemparejamiento_cross_diagram_path && (
@@ -123,11 +171,11 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
               href={core.canonical_edition.prior_dec14_autoemparejamiento_cross_diagram_path}
               target="_blank"
               rel="noreferrer"
-              title="Figura 3 Anterior · Autoemparejamiento v1 (14 dic 2026 mañana · edd06281.jpg)"
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-800/85 hover:bg-slate-700 border border-sky-400/40 text-sky-200 text-xs font-medium transition"
+              title="Archivo §7.6.5 · Autoemparejamiento v1 (14 dic 2026 mañana · edd06281.jpg)"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-800/85 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs font-medium transition"
             >
               <Layers className="w-3.5 h-3.5" />
-              Fig. 3 Ant. (14 dic m.)
+              §7.6.5 v1 (14 dic m.)
             </a>
           )}
           {core.canonical_edition.principal_dec13_pdf_path && (
@@ -605,9 +653,9 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
           </div>
         </div>
         <div className="bg-slate-950/70 border border-slate-800 rounded-lg p-2.5">
-          <div className="text-[11px] text-slate-400">Edición Reemitida v2 (14 dic) · Autoemp. V₄ &amp; §7.6.5</div>
+          <div className="text-[11px] text-slate-400">Edición Principal (16 dic) · Autoemp. V₄ &amp; §7.6.5</div>
           <div className="font-mono text-amber-300 font-semibold mt-0.5">
-            {verification.autoemparejamiento16V110Verified.cardsCount} autoemp. v2 ·{' '}
+            {verification.autoemparejamiento16V110Verified.cardsCount} autoemp. ·{' '}
             {verification.autoemparejamiento16V110Verified.corruptVariantsRejected} rech. ·{' '}
             {verification.principalCross16V110Verified.cardsCount} §7.6.5
           </div>
@@ -616,6 +664,7 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
             verification.protocolT0T4.allPassed &&
             verification.autoemparejamiento16V110Verified.verified &&
             verification.principalCross16V110Verified.verified &&
+            verification.resonancesAndBordersVerified.dec16OntologicalAnalysisVerified &&
             verification.resonancesAndBordersVerified.v110PrincipalAuditReportVerified &&
             verification.exclusive16CardsV110Verified.verified &&
             verification.chiralCrossFamilyV110Verified.verified &&
@@ -847,17 +896,27 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="font-semibold text-white flex items-center gap-1.5">
                   <Compass className="w-3.5 h-3.5 text-amber-400" />
-                  Fig. 2 Corregida (14 dic), Fig. 3 Ant. (14 dic m.) y Archivo §7.6.5
+                  Fig. 2 Principal (16 dic), Fig. 3 Ant. v2 (14 dic) y Archivo §7.6.5
                 </div>
                 <div className="flex flex-wrap items-center gap-2 text-[10.5px] font-mono">
+                  {core.canonical_edition.dec16_cross_diagram_path && (
+                    <a
+                      href={core.canonical_edition.dec16_cross_diagram_path}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-emerald-300 font-semibold hover:underline"
+                    >
+                      Fig. 2 Principal (16 dic)
+                    </a>
+                  )}
                   {core.canonical_edition.dec14_autoemparejamiento_cross_diagram_path && (
                     <a
                       href={core.canonical_edition.dec14_autoemparejamiento_cross_diagram_path}
                       target="_blank"
                       rel="noreferrer"
-                      className="text-emerald-300 font-semibold hover:underline"
+                      className="text-sky-300 hover:underline"
                     >
-                      Fig. 2 Corregida v2 (14 dic)
+                      Fig. 3 Ant. v2 (14 dic)
                     </a>
                   )}
                   {core.canonical_edition.prior_dec14_autoemparejamiento_cross_diagram_path && (
@@ -865,9 +924,9 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                       href={core.canonical_edition.prior_dec14_autoemparejamiento_cross_diagram_path}
                       target="_blank"
                       rel="noreferrer"
-                      className="text-sky-300 hover:underline"
+                      className="text-slate-300 hover:underline"
                     >
-                      Fig. 3 Ant. v1 (14 dic m.)
+                      §7.6.5 · Autoemp. v1 (14 dic m.)
                     </a>
                   )}
                   {core.canonical_edition.principal_cross_diagram_path && (
@@ -967,7 +1026,7 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
               </p>
               <div className="flex flex-wrap gap-1.5 text-[10.5px] font-mono">
                 <span className="px-2 py-0.5 rounded bg-emerald-500/20 border border-emerald-500/45 text-emerald-100 font-semibold">
-                  Autoemp. v2 Reem. (14 dic · 20330fa7.pdf) · {verification.autoemparejamiento16V110Verified.cardsCount} tarjetas · {verification.autoemparejamiento16V110Verified.corruptVariantsRejected} rech. · 4/8 T1–T8 ({verification.autoemparejamiento16V110Verified.t1T8MatchingCards9To16.join(',')}) · Klein V₄:{' '}
+                  Principal (16 dic · 8191210f.pdf) · {verification.autoemparejamiento16V110Verified.cardsCount} tarjetas · {verification.autoemparejamiento16V110Verified.corruptVariantsRejected} rech. · 4/8 T1–T8 ({verification.autoemparejamiento16V110Verified.t1T8MatchingCards9To16.join(',')}) · Klein V₄:{' '}
                   {verification.autoemparejamiento16V110Verified.verified ? '[V]' : 'revisar'}
                 </span>
                 <span className="px-2 py-0.5 rounded bg-sky-500/15 border border-sky-500/30 text-sky-200">
@@ -1002,22 +1061,41 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                 data-testid="inventory-diagrams-preview"
                 className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"
               >
-                {core.canonical_edition.dec14_autoemparejamiento_cross_diagram_path && (
+                {core.canonical_edition.dec16_cross_diagram_path && (
                   <a
-                    href={core.canonical_edition.dec14_autoemparejamiento_cross_diagram_path}
+                    href={core.canonical_edition.dec16_cross_diagram_path}
                     target="_blank"
                     rel="noreferrer"
                     className="block bg-emerald-950/40 border border-emerald-500/55 hover:border-emerald-400 rounded-lg p-2 space-y-1.5 transition"
                   >
                     <div className="bg-black rounded p-1.5 h-28 flex items-center justify-center overflow-hidden">
                       <img
-                        src={core.canonical_edition.dec14_autoemparejamiento_cross_diagram_path}
-                        alt="Figura 2 Corregida · Autoemparejamiento v2 (14 dic 2026 tarde · c1433db3.jpg)"
+                        src={core.canonical_edition.dec16_cross_diagram_path}
+                        alt="Figura 2 Principal · Diagrama Canónico v1.1.0 (16 dic 2026 · 84dfe6f5.jpg)"
                         className="w-full h-full object-contain mx-auto"
                       />
                     </div>
                     <div className="font-mono text-[10.5px] text-emerald-200 font-semibold leading-snug">
-                      Fig. 2 Corregida · Autoemp. v2 (14 dic)
+                      Fig. 2 Principal (16 dic · 84dfe6f5.jpg)
+                    </div>
+                  </a>
+                )}
+                {core.canonical_edition.dec14_autoemparejamiento_cross_diagram_path && (
+                  <a
+                    href={core.canonical_edition.dec14_autoemparejamiento_cross_diagram_path}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="block bg-slate-900/90 border border-sky-500/40 hover:border-sky-400/70 rounded-lg p-2 space-y-1.5 transition"
+                  >
+                    <div className="bg-black rounded p-1.5 h-28 flex items-center justify-center overflow-hidden">
+                      <img
+                        src={core.canonical_edition.dec14_autoemparejamiento_cross_diagram_path}
+                        alt="Figura 3 Anterior · Autoemparejamiento v2 (14 dic 2026 tarde · c1433db3.jpg)"
+                        className="w-full h-full object-contain mx-auto"
+                      />
+                    </div>
+                    <div className="font-mono text-[10.5px] text-sky-300 leading-snug">
+                      Fig. 3 Ant. · Autoemp. v2 (14 dic)
                     </div>
                   </a>
                 )}
@@ -1026,17 +1104,17 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                     href={core.canonical_edition.prior_dec14_autoemparejamiento_cross_diagram_path}
                     target="_blank"
                     rel="noreferrer"
-                    className="block bg-slate-900/90 border border-sky-500/40 hover:border-sky-400/70 rounded-lg p-2 space-y-1.5 transition"
+                    className="block bg-slate-900/90 border border-slate-800 hover:border-amber-400/60 rounded-lg p-2 space-y-1.5 transition"
                   >
                     <div className="bg-black rounded p-1.5 h-28 flex items-center justify-center overflow-hidden">
                       <img
                         src={core.canonical_edition.prior_dec14_autoemparejamiento_cross_diagram_path}
-                        alt="Figura 3 Anterior · Autoemparejamiento v1 (14 dic 2026 mañana · edd06281.jpg)"
+                        alt="Archivo §7.6.5 · Autoemparejamiento v1 (14 dic 2026 mañana · edd06281.jpg)"
                         className="w-full h-full object-contain mx-auto"
                       />
                     </div>
-                    <div className="font-mono text-[10.5px] text-sky-300 leading-snug">
-                      Fig. 3 Ant. · Autoemp. v1 (14 dic m.)
+                    <div className="font-mono text-[10.5px] text-slate-300 leading-snug">
+                      §7.6.5 · Autoemp. v1 (14 dic m.)
                     </div>
                   </a>
                 )}
@@ -1648,6 +1726,77 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
             </p>
           </div>
 
+          {erb.ontological_analysis_dec16 && (() => {
+            const ont = erb.ontological_analysis_dec16!;
+            return (
+              <div
+                data-testid="v110-dec16-ontological-card"
+                className="bg-violet-500/10 border border-violet-400/70 rounded-lg p-3.5 space-y-3"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="space-y-0.5 min-w-0">
+                    <span className="font-mono font-semibold text-violet-100 flex items-center gap-1.5 [overflow-wrap:anywhere]">
+                      <Shield className="w-3.5 h-3.5 shrink-0 text-violet-300" />
+                      {ont.title}
+                    </span>
+                    <div className="text-[10.5px] font-mono text-slate-300">
+                      {ont.cutoff_date} · {ont.pages} pp. · {ont.bytes.toLocaleString('es-ES')} bytes · SHA-256 {ont.sha256.slice(0, 12)}…{ont.sha256.slice(-6)} · Fleiss κ = {ont.fleiss_kappa} ·{' '}
+                      {verification.resonancesAndBordersVerified.dec16OntologicalAnalysisVerified
+                        ? 'VERIFICADO Y ACOTADO [V]/[R]'
+                        : 'revisar'}
+                    </div>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2 shrink-0">
+                    <a
+                      href={ont.pdf_path}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-violet-500/25 hover:bg-violet-500/35 border border-violet-400/70 font-mono text-[10.5px] text-violet-50 transition"
+                    >
+                      <FileText className="w-3 h-3" />
+                      Análisis Ontológico (.pdf · 16 dic)
+                    </a>
+                  </div>
+                </div>
+
+                <p className="text-[11px] text-slate-200 leading-relaxed bg-slate-950/60 border border-violet-400/35 rounded px-3 py-2 [overflow-wrap:anywhere]">
+                  {ont.summary}
+                </p>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-[10.5px]">
+                  <div className="bg-slate-950/80 border border-slate-800 rounded p-2.5 space-y-1">
+                    <div className="font-mono font-semibold text-violet-300">Axiomas y Clausura (§1–§4)</div>
+                    <p className="text-slate-300 leading-relaxed [overflow-wrap:anywhere]">
+                      {ont.core_axioms_and_closure}
+                    </p>
+                  </div>
+                  <div className="bg-slate-950/80 border border-slate-800 rounded p-2.5 space-y-1">
+                    <div className="font-mono font-semibold text-cyan-300">Colmena Anidada &amp; Diagrama §5.2</div>
+                    <p className="text-slate-300 leading-relaxed [overflow-wrap:anywhere]">
+                      {ont.klein_v4_section_summary}
+                    </p>
+                  </div>
+                  <div className="bg-amber-500/10 border border-amber-400/40 rounded p-2.5 space-y-1">
+                    <div className="font-mono font-semibold text-amber-300">Acotación de Invariancia (§1.2 · ERR-3)</div>
+                    <p className="text-slate-200 leading-relaxed [overflow-wrap:anywhere]">
+                      {ont.invariance_claim_note}
+                    </p>
+                  </div>
+                  <div className="bg-amber-500/10 border border-amber-400/40 rounded p-2.5 space-y-1">
+                    <div className="font-mono font-semibold text-amber-300">Acotación de Prosa V₄ (§5.2)</div>
+                    <p className="text-slate-200 leading-relaxed [overflow-wrap:anywhere]">
+                      {ont.klein_v4_orbits_prose_note}
+                    </p>
+                  </div>
+                </div>
+
+                <p className="text-[11px] font-mono text-emerald-200/95 bg-emerald-950/30 border border-emerald-500/30 rounded px-3 py-2 italic [overflow-wrap:anywhere]">
+                  {ont.closing_premise}
+                </p>
+              </div>
+            );
+          })()}
+
           {erb.dec15_dictamen_errata_note && (() => {
             const errata = erb.dec15_dictamen_errata_note!;
             return (
@@ -1738,13 +1887,13 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
 
                 <div className="text-[10px] font-mono text-slate-400 flex flex-wrap gap-x-4 gap-y-1 [overflow-wrap:anywhere]">
                   <span>
-                    Órbitas Klein V₄: {errata.klein_v4_orbits.map((o) => `{${o.join(',')}}`).join(' · ')}
+                    Órbitas Klein V₄ (errata 15 dic): {errata.klein_v4_orbits.map((o) => `{${o.join(',')}}`).join(' · ')}
                   </span>
                   <span>
-                    Suite real SHA-256: {errata.active_suite_sha256.slice(0, 16)}…{errata.active_suite_sha256.slice(-7)}
+                    Suite bf863985 SHA-256: {errata.active_suite_sha256.slice(0, 16)}…{errata.active_suite_sha256.slice(-7)}
                   </span>
                   <span>
-                    Imagen subida: {errata.active_image_sha256_uploaded.slice(0, 8)}…{errata.active_image_sha256_uploaded.slice(-5)} vs lámina autor: {errata.author_plate_sha256_ref}
+                    Imagen c1433db3 subida: {errata.active_image_sha256_uploaded.slice(0, 8)}…{errata.active_image_sha256_uploaded.slice(-5)} vs lámina autor: {errata.author_plate_sha256_ref}
                   </span>
                 </div>
               </div>
@@ -1762,7 +1911,7 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                   <div className="space-y-0.5 min-w-0">
                     <span className="font-mono font-semibold text-emerald-50 flex items-center gap-1.5 [overflow-wrap:anywhere]">
                       <Shield className="w-3.5 h-3.5 shrink-0 text-emerald-300" />
-                      Edición Principal Reemitida v2 · Autoemparejamiento V₄ (14 dic 2026)
+                      Edición Principal · Autoemparejamiento V₄ (16 dic 2026)
                     </span>
                     <div className="text-[10.5px] font-mono text-slate-300">
                       {auto.version} · {auto.invariants.cards_count} tarjetas · T4-a..T4-f · {auto.invariants.mutations_count} mutaciones + {auto.invariants.swaps_count} intercambios = {auto.invariants.corrupt_variants_rejected} rechazadas · Exit Code {auto.invariants.exit_code} ·{' '}
@@ -1779,7 +1928,7 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                       className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-emerald-500/25 hover:bg-emerald-500/35 border border-emerald-400/60 font-mono text-[10.5px] text-emerald-50 transition"
                     >
                       <FileText className="w-3 h-3" />
-                      PDF Reemitido v2 (41 pp. · 14 dic)
+                      PDF Principal (41 pp. · 16 dic)
                     </a>
                     <a
                       href={auto.python_suite_path}
@@ -1788,16 +1937,25 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                       className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/55 font-mono text-[10.5px] text-cyan-100 transition"
                     >
                       <Download className="w-3 h-3" />
-                      Suite bf863985.py (144 lín.)
+                      Suite 4109aea1.py (145 lín. / 144 no vac.)
                     </a>
                     <a
                       href={auto.cross_asset_path}
                       target="_blank"
                       rel="noreferrer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-teal-500/20 hover:bg-teal-500/30 border border-teal-400/55 font-mono text-[10.5px] text-teal-100 transition"
+                    >
+                      <Layers className="w-3 h-3" />
+                      Fig. 2 Principal ↗
+                    </a>
+                    <a
+                      href={auto.prior_cross_asset_path}
+                      target="_blank"
+                      rel="noreferrer"
                       className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/55 font-mono text-[10.5px] text-amber-100 transition"
                     >
                       <Layers className="w-3 h-3" />
-                      Fig. 2 Corregida ↗
+                      Fig. 3 Ant. v2 ↗
                     </a>
                   </div>
                 </div>
@@ -1807,6 +1965,11 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                 {auto.scaling_summary && (
                   <p className="text-[11px] font-mono text-teal-100 bg-teal-500/10 border border-teal-400/40 rounded px-3 py-2 [overflow-wrap:anywhere]">
                     {auto.scaling_summary}
+                  </p>
+                )}
+                {auto.prose_discrepancy_note && (
+                  <p className="text-[11px] font-mono text-amber-100 bg-amber-500/10 border border-amber-400/40 rounded px-3 py-2 [overflow-wrap:anywhere]">
+                    {auto.prose_discrepancy_note}
                   </p>
                 )}
               </div>

@@ -50,6 +50,10 @@ async function assetExists(urlPath: string): Promise<boolean> {
 
 export async function resolveFilePresence(): Promise<TcaauCoreFilePresence> {
   const [
+    dec16Pdf,
+    dec16PythonSuite,
+    dec16CrossDiagram,
+    dec16OntologicalAnalysisPdf,
     dec15DictamenErrata,
     dec14AutoemparejamientoPdf,
     dec14AutoemparejamientoPythonSuite,
@@ -104,6 +108,12 @@ export async function resolveFilePresence(): Promise<TcaauCoreFilePresence> {
     priorMixedDiagram,
     figure3Diagram,
   ] = await Promise.all([
+    assetExists('/assets/aistudio/Teor_a_completa_TCAAU___edici_n_16_de_diciembre_de_2026_8191210f.pdf'),
+    assetExists('/assets/aistudio/Suite_de_validaci_n___autoemparejamiento_16-dic-2026_4109aea1.py'),
+    assetExists('/assets/aistudio/1797483447182_84dfe6f5.jpg'),
+    assetExists(
+      '/assets/aistudio/An_lisis_Ontol_gico_de_la_TCAAU-_Autocreaci_n__Din_micas_de_Clausura_y_Colapso_Especular_en_Sistemas_Sin_Contenedor_Ex_geno_7f6c8d9a.pdf'
+    ),
     assetExists(
       '/assets/aistudio/Nota_de_errata_del_dictamen___15_de_diciembre_de_2026_7d4c868f.md'
     ),
@@ -209,6 +219,10 @@ export async function resolveFilePresence(): Promise<TcaauCoreFilePresence> {
     assetExists('/assets/aistudio/LR_e59ef9ae.jpg'),
   ]);
   return {
+    dec16Pdf,
+    dec16PythonSuite,
+    dec16CrossDiagram,
+    dec16OntologicalAnalysisPdf,
     dec15DictamenErrata,
     dec14AutoemparejamientoPdf,
     dec14AutoemparejamientoPythonSuite,
@@ -261,6 +275,7 @@ export async function resolveFilePresence(): Promise<TcaauCoreFilePresence> {
     canonicalDiagram:
       canonicalDiagramBilateral &&
       matrixBlocksDiagram &&
+      dec16CrossDiagram &&
       dec14AutoemparejamientoCrossDiagram &&
       priorDec14AutoemparejamientoCrossDiagram &&
       principalCrossDiagram &&
