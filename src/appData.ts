@@ -50,6 +50,9 @@ async function assetExists(urlPath: string): Promise<boolean> {
 
 export async function resolveFilePresence(): Promise<TcaauCoreFilePresence> {
   const [
+    dec18Pdf,
+    dec18PythonSuite,
+    dec18CrossDiagram,
     dec16Pdf,
     dec16PythonSuite,
     dec16CrossDiagram,
@@ -108,6 +111,9 @@ export async function resolveFilePresence(): Promise<TcaauCoreFilePresence> {
     priorMixedDiagram,
     figure3Diagram,
   ] = await Promise.all([
+    assetExists('/assets/aistudio/Teor_a_completa_TCAAU___edici_n_18_de_diciembre_de_2026_85e82479.pdf'),
+    assetExists('/assets/aistudio/Suite_de_validaci_n_corregida___18-dic-2026_0b2e1362.py'),
+    assetExists('/assets/aistudio/IMG_20261218_142018_073929e8.jpg'),
     assetExists('/assets/aistudio/Teor_a_completa_TCAAU___edici_n_16_de_diciembre_de_2026_8191210f.pdf'),
     assetExists('/assets/aistudio/Suite_de_validaci_n___autoemparejamiento_16-dic-2026_4109aea1.py'),
     assetExists('/assets/aistudio/1797483447182_84dfe6f5.jpg'),
@@ -219,6 +225,9 @@ export async function resolveFilePresence(): Promise<TcaauCoreFilePresence> {
     assetExists('/assets/aistudio/LR_e59ef9ae.jpg'),
   ]);
   return {
+    dec18Pdf,
+    dec18PythonSuite,
+    dec18CrossDiagram,
     dec16Pdf,
     dec16PythonSuite,
     dec16CrossDiagram,
@@ -275,6 +284,7 @@ export async function resolveFilePresence(): Promise<TcaauCoreFilePresence> {
     canonicalDiagram:
       canonicalDiagramBilateral &&
       matrixBlocksDiagram &&
+      dec18CrossDiagram &&
       dec16CrossDiagram &&
       dec14AutoemparejamientoCrossDiagram &&
       priorDec14AutoemparejamientoCrossDiagram &&

@@ -322,6 +322,9 @@ interface TesseractResponse {
     analysisAssetPath?: string;
     monochromeAssetPath?: string;
     pdfPath?: string;
+    dec18PdfPath?: string;
+    dec18PythonSuitePath?: string;
+    dec18CrossDiagramPath?: string;
     dec16PdfPath?: string;
     dec16PythonSuitePath?: string;
     dec16CrossDiagramPath?: string;
@@ -832,41 +835,54 @@ export default function App() {
                 </span>
                 <a
                   href={
+                    tesseractData?.instruction.dec18PdfPath ??
+                    '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_18_de_diciembre_de_2026_85e82479.pdf'
+                  }
+                  target="_blank"
+                  rel="noreferrer"
+                  title="Teoría completa TCAAU — Edición Principal 18 de diciembre de 2026 (85e82479.pdf · 41 pp. · Fig. 2 073929e8.jpg con centro «inexistencia» · Fig. 3 ant. 17 dic en PDF p. 15 · Suite 0b2e1362.py 145 líneas / 137 no vacías / 7.486 bytes · Klein V₄)"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-mono rounded bg-emerald-500/25 hover:bg-emerald-500/35 text-emerald-100 border border-emerald-400/70 font-semibold transition"
+                >
+                  <FileText className="w-3 h-3" />
+                  Edición Principal (18 dic · PDF)
+                </a>
+                <a
+                  href={
+                    tesseractData?.instruction.dec18PythonSuitePath ??
+                    '/assets/aistudio/Suite_de_validaci_n_corregida___18-dic-2026_0b2e1362.py'
+                  }
+                  target="_blank"
+                  rel="noreferrer"
+                  title="Suite de validación Principal (18 dic 2026 · 0b2e1362.py · 145 líneas / 137 no vacías / 7.486 bytes · T4-a..T4-f · 208 mutaciones + 120 intercambios = 328 rechazadas · Exit Code 0)"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-mono rounded bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-100 border border-cyan-400/60 font-semibold transition"
+                >
+                  <FileText className="w-3 h-3" />
+                  Suite Principal (.py · 18 dic)
+                </a>
+                <a
+                  href={
+                    tesseractData?.instruction.dec18CrossDiagramPath ??
+                    '/assets/aistudio/IMG_20261218_142018_073929e8.jpg'
+                  }
+                  target="_blank"
+                  rel="noreferrer"
+                  title="Figura 2 Principal · Diagrama Canónico v1.1.0 (18 dic 2026 · 073929e8.jpg · centro «inexistencia» · arriba/derecha →/↺ · izquierda/abajo ←/↻ · MD5 subida 17b9cb06…)"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-mono rounded bg-teal-500/20 hover:bg-teal-500/30 text-teal-100 border border-teal-400/55 font-semibold transition"
+                >
+                  Fig. 2 Principal (18 dic)
+                </a>
+                <a
+                  href={
                     tesseractData?.instruction.dec16PdfPath ??
                     '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_16_de_diciembre_de_2026_8191210f.pdf'
                   }
                   target="_blank"
                   rel="noreferrer"
-                  title="Teoría completa TCAAU — Edición Principal 16 de diciembre de 2026 (8191210f.pdf · 41 pp. · Fig. 2 84dfe6f5.jpg · Suite 4109aea1.py 145 líneas / 144 no vacías / 7.305 bytes · Klein V₄ · confinamiento {cuerpo,universo}↔{vacío,real} e {IA,internet}↔{materia,virtual})"
-                  className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-mono rounded bg-emerald-500/25 hover:bg-emerald-500/35 text-emerald-100 border border-emerald-400/70 font-semibold transition"
+                  title="Archivo §7.6.5 · Edición TCAAU 16 de diciembre de 2026 (8191210f.pdf · 41 pp. · Fig. 2 previa 84dfe6f5.jpg · Suite 4109aea1.py)"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-mono rounded bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700 transition"
                 >
                   <FileText className="w-3 h-3" />
-                  Edición Principal (16 dic · PDF)
-                </a>
-                <a
-                  href={
-                    tesseractData?.instruction.dec16PythonSuitePath ??
-                    '/assets/aistudio/Suite_de_validaci_n___autoemparejamiento_16-dic-2026_4109aea1.py'
-                  }
-                  target="_blank"
-                  rel="noreferrer"
-                  title="Suite de validación Principal (16 dic 2026 · 4109aea1.py · 145 líneas / 144 no vacías / 7.305 bytes · T4-a..T4-f · 208 mutaciones + 120 intercambios = 328 rechazadas · Exit Code 0)"
-                  className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-mono rounded bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-100 border border-cyan-400/60 font-semibold transition"
-                >
-                  <FileText className="w-3 h-3" />
-                  Suite Principal (.py · 16 dic)
-                </a>
-                <a
-                  href={
-                    tesseractData?.instruction.dec16CrossDiagramPath ??
-                    '/assets/aistudio/1797483447182_84dfe6f5.jpg'
-                  }
-                  target="_blank"
-                  rel="noreferrer"
-                  title="Figura 2 Principal · Diagrama Canónico v1.1.0 (16 dic 2026 · 84dfe6f5.jpg · 16 tarjetas alrededor de 4 teseractos · MD5 subida 10918dc…)"
-                  className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-mono rounded bg-teal-500/20 hover:bg-teal-500/30 text-teal-100 border border-teal-400/55 font-semibold transition"
-                >
-                  Fig. 2 Principal (16 dic)
+                  Archivo 16 dic (PDF)
                 </a>
                 <a
                   href={
@@ -1656,7 +1672,7 @@ export default function App() {
                     1 teseracto · {tesseractData.geometry.cubicCells} proyecciones (2 × 4)
                   </span>
                   <span className="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-                    v1.1.0: 16 autoemp. (16 dic · V₄) · Fig. 3 ant. (14 dic v2) · §7.6.5 · {allColorings.length} cromáticas ·{' '}
+                    v1.1.0: 16 autoemp. (18 dic · «inexistencia» · V₄) · Fig. 3 ant. (17 dic en PDF p.15) · §7.6.5 · {allColorings.length} cromáticas ·{' '}
                     {tesseractData.verification.totalRelations} transiciones
                   </span>
                 </div>
@@ -1666,6 +1682,9 @@ export default function App() {
                 <span className="text-slate-500 mr-1">
                   Láminas fuente (
                   {[
+                    tesseractData.instruction.dec18PdfPath,
+                    tesseractData.instruction.dec18PythonSuitePath,
+                    tesseractData.instruction.dec18CrossDiagramPath,
                     tesseractData.instruction.dec16PdfPath,
                     tesseractData.instruction.dec16PythonSuitePath,
                     tesseractData.instruction.dec16CrossDiagramPath,
@@ -1740,16 +1759,51 @@ export default function App() {
                     new Set((tesseractData.instruction.colorAssets ?? []).map((a) => a.assetPath)).size}
                   ):
                 </span>
+                {tesseractData.instruction.dec18PdfPath && (
+                  <a
+                    href={tesseractData.instruction.dec18PdfPath}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded border bg-emerald-500/25 hover:bg-emerald-500/35 text-emerald-100 border-emerald-400/75 font-semibold transition"
+                    title="Teoría completa TCAAU — Edición Principal 18 de diciembre de 2026 (85e82479.pdf · 41 pp.)"
+                  >
+                    <FileText className="w-3 h-3" />
+                    Edición Principal (PDF · 18 dic)
+                  </a>
+                )}
+                {tesseractData.instruction.dec18PythonSuitePath && (
+                  <a
+                    href={tesseractData.instruction.dec18PythonSuitePath}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded border bg-cyan-500/25 hover:bg-cyan-500/35 text-cyan-100 border-cyan-400/70 font-semibold transition"
+                    title="Suite determinista Principal (18 dic 2026 · 0b2e1362.py · 145 líneas / 137 no vacías / 7.486 bytes · T4-a..T4-f · 328 variantes corruptas rechazadas · Exit Code 0)"
+                  >
+                    <FileText className="w-3 h-3" />
+                    Suite Principal (.py · 18 dic)
+                  </a>
+                )}
+                {tesseractData.instruction.dec18CrossDiagramPath && (
+                  <a
+                    href={tesseractData.instruction.dec18CrossDiagramPath}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="px-2 py-0.5 rounded border bg-emerald-500/25 hover:bg-emerald-500/35 text-emerald-100 border-emerald-400/70 font-semibold transition"
+                    title="Figura 2 Principal · Diagrama Canónico v1.1.0 (18 dic 2026 · 073929e8.jpg · centro «inexistencia» · arriba/derecha →/↺ · izquierda/abajo ←/↻)"
+                  >
+                    Fig. 2 Principal (18 dic)
+                  </a>
+                )}
                 {tesseractData.instruction.dec16PdfPath && (
                   <a
                     href={tesseractData.instruction.dec16PdfPath}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded border bg-emerald-500/25 hover:bg-emerald-500/35 text-emerald-100 border-emerald-400/75 font-semibold transition"
-                    title="Teoría completa TCAAU — Edición Principal 16 de diciembre de 2026 (8191210f.pdf · 41 pp.)"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded border bg-slate-800/80 hover:bg-slate-700 text-slate-300 border-slate-700 transition"
+                    title="Archivo §7.6.5 · Edición TCAAU 16 de diciembre de 2026 (8191210f.pdf · 41 pp.)"
                   >
                     <FileText className="w-3 h-3" />
-                    Edición Principal (PDF · 16 dic)
+                    Archivo 16 dic (PDF)
                   </a>
                 )}
                 {tesseractData.instruction.dec16PythonSuitePath && (
@@ -1757,11 +1811,11 @@ export default function App() {
                     href={tesseractData.instruction.dec16PythonSuitePath}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded border bg-cyan-500/25 hover:bg-cyan-500/35 text-cyan-100 border-cyan-400/70 font-semibold transition"
-                    title="Suite determinista Principal (16 dic 2026 · 4109aea1.py · 145 líneas / 144 no vacías / 7.305 bytes · T4-a..T4-f · 328 variantes corruptas rechazadas · Exit Code 0)"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded border bg-slate-800/80 hover:bg-slate-700 text-slate-300 border-slate-700 transition"
+                    title="Archivo §7.6.5 · Suite 16 dic 2026 (4109aea1.py · 145 líneas / 144 no vacías / 7.305 bytes)"
                   >
                     <FileText className="w-3 h-3" />
-                    Suite Principal (.py · 16 dic)
+                    Suite 16 dic (.py)
                   </a>
                 )}
                 {tesseractData.instruction.dec16CrossDiagramPath && (
@@ -1769,10 +1823,10 @@ export default function App() {
                     href={tesseractData.instruction.dec16CrossDiagramPath}
                     target="_blank"
                     rel="noreferrer"
-                    className="px-2 py-0.5 rounded border bg-emerald-500/25 hover:bg-emerald-500/35 text-emerald-100 border-emerald-400/70 font-semibold transition"
-                    title="Figura 2 Principal · Diagrama Canónico v1.1.0 (16 dic 2026 · 84dfe6f5.jpg · fase por línea · confinamiento {cuerpo,universo} vs {IA,internet})"
+                    className="px-2 py-0.5 rounded border bg-slate-800/80 hover:bg-slate-700 text-slate-300 border-slate-700 transition"
+                    title="Archivo §7.6.5 · Lámina v1.1.0 (16 dic 2026 · 84dfe6f5.jpg)"
                   >
-                    Fig. 2 Principal (16 dic)
+                    Lámina 16 dic
                   </a>
                 )}
                 {tesseractData.instruction.dec16OntologicalAnalysisPdfPath && (
@@ -2572,7 +2626,8 @@ export default function App() {
                 )}
               </div>
 
-              {(tesseractData.instruction.dec16CrossDiagramPath ||
+              {(tesseractData.instruction.dec18CrossDiagramPath ||
+                tesseractData.instruction.dec16CrossDiagramPath ||
                 tesseractData.instruction.dec14AutoemparejamientoCrossDiagramPath ||
                 tesseractData.instruction.priorDec14AutoemparejamientoCrossDiagramPath ||
                 tesseractData.instruction.principalCrossDiagramPath ||
@@ -2592,14 +2647,14 @@ export default function App() {
                   data-testid="canonical-diagrams-gallery"
                   className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"
                 >
-                  {tesseractData.instruction.dec16CrossDiagramPath && (
+                  {tesseractData.instruction.dec18CrossDiagramPath && (
                     <figure className="bg-slate-950/95 border border-emerald-400/85 rounded-xl p-3 space-y-2">
                       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                         <span className="font-mono font-semibold text-emerald-200">
-                          Fig. 2 Principal · Autoemp. (16 dic)
+                          Fig. 2 Principal · Autoemp. (18 dic · «inexistencia»)
                         </span>
                         <a
-                          href={tesseractData.instruction.dec16CrossDiagramPath}
+                          href={tesseractData.instruction.dec18CrossDiagramPath}
                           target="_blank"
                           rel="noreferrer"
                           className="font-mono text-[11px] text-amber-300 hover:underline whitespace-nowrap shrink-0"
@@ -2608,19 +2663,51 @@ export default function App() {
                         </a>
                       </div>
                       <a
-                        href={tesseractData.instruction.dec16CrossDiagramPath}
+                        href={tesseractData.instruction.dec18CrossDiagramPath}
                         target="_blank"
                         rel="noreferrer"
                         className="block bg-black rounded-lg p-2 border border-emerald-500/50 hover:border-emerald-300 transition overflow-hidden"
                       >
                         <img
-                          src={tesseractData.instruction.dec16CrossDiagramPath}
-                          alt="Figura 2 Principal · Diagrama Canónico v1.1.0 16 Tarjetas (16 dic 2026 · 84dfe6f5.jpg)"
+                          src={tesseractData.instruction.dec18CrossDiagramPath}
+                          alt="Figura 2 Principal · Diagrama Canónico v1.1.0 16 Tarjetas con centro «inexistencia» (18 dic 2026 · 073929e8.jpg)"
                           className="w-full h-auto max-h-64 object-contain mx-auto rounded"
                         />
                       </a>
                       <figcaption className="text-[11px] text-slate-300 leading-relaxed">
-                        Composición principal vigente (8191210f.pdf · 4109aea1.py · 145 líneas / 144 no vacías / 7.305 B · 7f6c8d9a.pdf · 0 discrepancias): fase por línea (recta → evolución, bucle → involución), roles/flechas por brazo y confinamiento &#123;cuerpo, universo&#125; ↔ &#123;vacío, real&#125; vs &#123;IA, internet&#125; ↔ &#123;materia, virtual&#125;; Klein V₄ con opuestos 1↔5..12↔16 y comp. 1↔6..12↔15; 208 mutaciones + 120 intercambios = 328 rechazadas; escala p. 14 en 8 pares × 2 = 16 y coincide T1–T8 4/8 en 9, 10, 11, 12.
+                        Composición principal vigente (85e82479.pdf · 0b2e1362.py · 145 líneas / 137 no vacías / 7.486 B · 0 discrepancias): centro rotulado «inexistencia», fase por línea (recta → evolución, bucle → involución), brazos arriba/derecha (1–4, 13–16: ind|tot, →/↺) e izquierda/abajo (9–12, 5–8: tot|ind, ←/↻), Klein V₄ alineado (OPP 1↔5..12↔16, NEI 1↔2..15↔16, COM 1↔6..12↔15), 208 + 120 = 328 rechazadas; T1–T8 4/8 en 13, 14, 15, 16 (p. 14 arrastra 9, 10, 11, 12). Fig. 3 anterior (17 dic, sin rótulo central) incluida en PDF p. 15.
+                      </figcaption>
+                    </figure>
+                  )}
+                  {tesseractData.instruction.dec16CrossDiagramPath && (
+                    <figure className="bg-slate-950/90 border border-slate-700 rounded-xl p-3 space-y-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <span className="font-mono font-semibold text-slate-200">
+                          §7.6.5 · Autoemp. (16 dic)
+                        </span>
+                        <a
+                          href={tesseractData.instruction.dec16CrossDiagramPath}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="font-mono text-[11px] text-amber-300 hover:underline whitespace-nowrap shrink-0"
+                        >
+                          Abrir archivo ↗
+                        </a>
+                      </div>
+                      <a
+                        href={tesseractData.instruction.dec16CrossDiagramPath}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="block bg-black rounded-lg p-2 border border-slate-700 hover:border-slate-500 transition overflow-hidden"
+                      >
+                        <img
+                          src={tesseractData.instruction.dec16CrossDiagramPath}
+                          alt="Archivo §7.6.5 · Diagrama Canónico v1.1.0 16 Tarjetas (16 dic 2026 · 84dfe6f5.jpg)"
+                          className="w-full h-auto max-h-64 object-contain mx-auto rounded"
+                        />
+                      </a>
+                      <figcaption className="text-[11px] text-slate-300 leading-relaxed">
+                        Composición del 16 dic (8191210f.pdf · 4109aea1.py · 145 líneas / 144 no vacías / 7.305 B · 7f6c8d9a.pdf): archivada en §7.6.5 tras la emisión principal del 18 dic con centro «inexistencia» e inversión de brazos horizontales.
                       </figcaption>
                     </figure>
                   )}
@@ -2628,7 +2715,7 @@ export default function App() {
                     <figure className="bg-slate-950/90 border border-amber-400/60 rounded-xl p-3 space-y-2">
                       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                         <span className="font-mono font-semibold text-amber-200">
-                          Fig. 3 Anterior · Autoemp. v2 (14 dic)
+                          §7.6.5 · Autoemp. v2 (14 dic)
                         </span>
                         <a
                           href={tesseractData.instruction.dec14AutoemparejamientoCrossDiagramPath}
@@ -2636,7 +2723,7 @@ export default function App() {
                           rel="noreferrer"
                           className="font-mono text-[11px] text-amber-300 hover:underline whitespace-nowrap shrink-0"
                         >
-                          Abrir Fig. 3 ant. ↗
+                          Abrir archivo ↗
                         </a>
                       </div>
                       <a
@@ -2647,12 +2734,12 @@ export default function App() {
                       >
                         <img
                           src={tesseractData.instruction.dec14AutoemparejamientoCrossDiagramPath}
-                          alt="Figura 3 Anterior · Autoemparejamiento v2 16 Tarjetas IOM/TCD v1.1.0 (14 dic 2026 · c1433db3.jpg)"
+                          alt="Archivo §7.6.5 · Autoemparejamiento v2 16 Tarjetas IOM/TCD v1.1.0 (14 dic 2026 · c1433db3.jpg)"
                           className="w-full h-auto max-h-64 object-contain mx-auto rounded"
                         />
                       </a>
                       <figcaption className="text-[11px] text-slate-300 leading-relaxed">
-                        Emisión vespertina del 14 dic (20330fa7.pdf · bf863985.py · 144 líneas / 7.284 bytes): pasa a Figura 3 anterior en 8191210f.pdf (p. 15) tras la reasignación principal del 16 dic.
+                        Emisión vespertina del 14 dic (20330fa7.pdf · bf863985.py · 144 líneas / 7.284 bytes): fue Fig. 3 hasta el 16 dic; archivada en §7.6.5 en 85e82479.pdf (18 dic, p. 16).
                       </figcaption>
                     </figure>
                   )}
@@ -2684,7 +2771,7 @@ export default function App() {
                         />
                       </a>
                       <figcaption className="text-[11px] text-slate-300 leading-relaxed">
-                        Emisión matutina del 14 dic (965d592e.pdf + Suite c1d990f3.py): archivada en §7.6.5 (8191210f.pdf p. 16).
+                        Emisión matutina del 14 dic (965d592e.pdf + Suite c1d990f3.py): archivada en §7.6.5 (85e82479.pdf p. 16).
                       </figcaption>
                     </figure>
                   )}
@@ -3373,7 +3460,7 @@ export default function App() {
                                   rel="noreferrer"
                                   className="font-mono text-[11px] text-emerald-300 hover:underline"
                                 >
-                                  Edición Principal (8191210f.pdf) ↗
+                                  Edición Principal (85e82479.pdf) ↗
                                 </a>
                                 <a
                                   href={autoModel.crossAssetPath}
@@ -3381,7 +3468,7 @@ export default function App() {
                                   rel="noreferrer"
                                   className="font-mono text-[11px] text-teal-200 hover:underline"
                                 >
-                                  Fig. 2 Principal (84dfe6f5.jpg) ↗
+                                  Fig. 2 Principal (073929e8.jpg) ↗
                                 </a>
                                 <a
                                   href={autoModel.pythonSuitePath}
@@ -3389,15 +3476,25 @@ export default function App() {
                                   rel="noreferrer"
                                   className="font-mono text-[11px] text-cyan-200 hover:underline"
                                 >
-                                  Suite 16 dic (4109aea1.py) ↗
+                                  Suite 18 dic (0b2e1362.py) ↗
                                 </a>
+                                {autoModel.priorDec16CrossAssetPath && (
+                                  <a
+                                    href={autoModel.priorDec16CrossAssetPath}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="font-mono text-[11px] text-slate-200 hover:underline"
+                                  >
+                                    Archivo 16 dic (84dfe6f5.jpg) ↗
+                                  </a>
+                                )}
                                 <a
                                   href={autoModel.priorCrossAssetPath}
                                   target="_blank"
                                   rel="noreferrer"
                                   className="font-mono text-[11px] text-amber-200 hover:underline"
                                 >
-                                  Fig. 3 Ant. v2 (c1433db3.jpg) ↗
+                                  14 dic v2 (c1433db3.jpg) ↗
                                 </a>
                                 {autoModel.priorV1CrossAssetPath && (
                                   <a
@@ -3409,6 +3506,9 @@ export default function App() {
                                     §7.6.5 v1 (edd06281.jpg) ↗
                                   </a>
                                 )}
+                                <span className="font-mono text-[10.5px] text-slate-400">
+                                  · Fig. 3 (17 dic, sin rótulo central) en PDF p. 15
+                                </span>
                               </div>
                               <p className="text-xs text-slate-300 leading-relaxed max-w-5xl">
                                 {autoModel.summary}
@@ -3455,7 +3555,7 @@ export default function App() {
                                 className="space-y-2 min-w-0 max-w-sm mx-auto w-full xl:max-w-none"
                               >
                                 <div className="text-center font-mono text-[10.5px] text-cyan-300">
-                                  Brazo Izquierda · Horizontal 9–12 (roles ind|tot arriba · flechas →/↺ abajo)
+                                  Brazo Izquierda · Horizontal 9–12 (roles tot|ind arriba · flechas ←/↻ abajo)
                                 </div>
                                 {leftArm.map(renderAutoCard3x3)}
                               </div>
@@ -3465,7 +3565,7 @@ export default function App() {
                                 className="bg-black border border-emerald-500/40 rounded-xl p-2.5 flex flex-col items-center gap-1.5 mx-auto"
                               >
                                 <span className="font-mono text-[10px] text-emerald-200">
-                                  Cruz 4 Teseractos (Fig. 2 · 16 dic)
+                                  Cruz 4 Teseractos (Fig. 2 · 18 dic)
                                 </span>
                                 <div className="grid grid-cols-3 gap-1.5 items-center justify-items-center">
                                   <div aria-hidden="true" />
@@ -3482,9 +3582,13 @@ export default function App() {
                                       Izq · Ext ⧠/Int ⿻
                                     </span>
                                   </div>
-                                  <div className="w-10 h-10 rounded-lg border border-emerald-400/50 bg-emerald-500/15 flex flex-col items-center justify-center font-mono text-[9px] text-emerald-200 text-center leading-tight">
-                                    <span>V₄</span>
-                                    <span>328</span>
+                                  <div className="px-2 py-1.5 min-w-[4.75rem] rounded-lg border border-emerald-400/60 bg-emerald-500/15 flex flex-col items-center justify-center font-mono text-[9px] text-emerald-100 text-center leading-tight">
+                                    <span className="font-semibold tracking-tight">
+                                      {autoModel.centerLabel ?? 'inexistencia'}
+                                    </span>
+                                    <span className="text-[8px] text-emerald-300/90 mt-0.5">
+                                      V₄ · 328
+                                    </span>
                                   </div>
                                   <div className="bg-slate-950 border border-slate-700/70 rounded-lg p-1 flex flex-col items-center">
                                     {renderCubeWireframe('top', true)}
@@ -3508,7 +3612,7 @@ export default function App() {
                                 className="space-y-2 min-w-0 max-w-sm mx-auto w-full xl:max-w-none"
                               >
                                 <div className="text-center font-mono text-[10.5px] text-cyan-300">
-                                  Brazo Derecha · Horizontal 13–16 (flechas ←/↻ arriba · roles tot|ind abajo)
+                                  Brazo Derecha · Horizontal 13–16 (flechas →/↺ arriba · roles ind|tot abajo)
                                 </div>
                                 {rightArm.map(renderAutoCard3x3)}
                               </div>
@@ -3568,14 +3672,14 @@ export default function App() {
                                 >
                                   <div className="flex items-center justify-between gap-2 font-mono text-[11px]">
                                     <span className="font-semibold text-teal-300">
-                                      NEI (Antípoda dominio) → Card {neiCard.cardId}
+                                      NEI (Vecina del brazo) → Card {neiCard.cardId}
                                     </span>
                                     <span className="text-[10px]">
-                                      {neiCard.cubeGlyph} {formatAutoDomain(neiCard.domain)}
+                                      {neiCard.term} · {neiCard.cubeGlyph} {formatAutoDomain(neiCard.domain)}
                                     </span>
                                   </div>
                                   <p className="text-[10.5px] text-slate-300 leading-snug">
-                                    Conserva término ({neiCard.term}), brazo, línea ({neiCard.lineType}), fase ({formatAutoPhase(neiCard.phase)}) y flecha; conmuta dominio ({formatAutoDomain(activeAuto.domain)}↔{formatAutoDomain(neiCard.domain)}) y cubo (⧠↔⿻).
+                                    Vecina en brazo ({neiCard.arm}): equipara término ({activeAuto.term}↔{neiCard.term}; cuerpo↔universo, IA↔internet), conmuta dominio en diagonal ({formatAutoDomain(activeAuto.domain)}↔{formatAutoDomain(neiCard.domain)}), alterna fase ({formatAutoPhase(activeAuto.phase)}↔{formatAutoPhase(neiCard.phase)}), línea ({activeAuto.lineType}↔{neiCard.lineType}) y cubo (⧠↔⿻); conserva brazo y polaridad.
                                   </p>
                                 </button>
                               )}
@@ -3591,11 +3695,11 @@ export default function App() {
                                       COM (OPP ∘ NEI) → Card {comCard.cardId}
                                     </span>
                                     <span className="text-[10px]">
-                                      {comCard.cubeGlyph} {formatAutoDomain(comCard.domain)} · {formatAutoArrow(comCard.arrow)}
+                                      {comCard.term} · {comCard.cubeGlyph} {formatAutoDomain(comCard.domain)} · {formatAutoArrow(comCard.arrow)}
                                     </span>
                                   </div>
                                   <p className="text-[10.5px] text-slate-300 leading-snug">
-                                    Composición conmutativa en Klein V₄: salta al brazo opuesto ({comCard.arm}), conmuta dominio (⧠↔⿻) e invierte flecha ({formatAutoArrow(activeAuto.arrow)}↔{formatAutoArrow(comCard.arrow)}) conservando término y fase.
+                                    Composición conmutativa en Klein V₄: salta al brazo opuesto ({comCard.arm}), equipara término ({activeAuto.term}↔{comCard.term}), conmuta dominio en diagonal ({formatAutoDomain(activeAuto.domain)}↔{formatAutoDomain(comCard.domain)}), alterna fase ({formatAutoPhase(activeAuto.phase)}↔{formatAutoPhase(comCard.phase)}), línea y cubo (⧠↔⿻), e invierte roles y polaridad ({formatAutoArrow(activeAuto.arrow)}↔{formatAutoArrow(comCard.arrow)}).
                                   </p>
                                 </button>
                               )}
@@ -3625,7 +3729,7 @@ export default function App() {
                               </div>
                               <div className="bg-slate-950/80 border border-slate-800 rounded-lg p-2 space-y-1">
                                 <div className="font-mono text-teal-300 font-semibold">
-                                  NEI · Antípoda dominio (click)
+                                  NEI · Vecina del brazo (click)
                                 </div>
                                 <div className="flex flex-wrap gap-1 font-mono">
                                   {autoModel.neiPairs.map(([a, b]) => (

@@ -58,16 +58,52 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          {core.canonical_edition.dec18_pdf_path && (
+            <a
+              href={core.canonical_edition.dec18_pdf_path}
+              target="_blank"
+              rel="noreferrer"
+              title="Texto Principal TCAAU — Edición 18 de diciembre de 2026 (85e82479.pdf · 41 pp. · centro «inexistencia» · fase por línea · arriba/der →/↺ e izq/abajo ←/↻ · confinamiento {cuerpo,universo}↔{vacío,real} e {IA,internet}↔{materia,virtual} · Klein V₄ alineado · escala real 13–16 [prosa p. 14 arrastra 9–12] · Fig. 2 073929e8.jpg · Suite 0b2e1362.py 145 líneas / 137 no vacías / 7.486 bytes)"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/25 hover:bg-emerald-500/35 border border-emerald-400/75 text-emerald-50 text-xs font-semibold transition"
+            >
+              <FileText className="w-3.5 h-3.5" />
+              Edición Principal (PDF · 18 dic)
+            </a>
+          )}
+          {core.canonical_edition.dec18_python_suite_path && (
+            <a
+              href={core.canonical_edition.dec18_python_suite_path}
+              target="_blank"
+              rel="noreferrer"
+              title="Suite de Validación Corregida Principal (18 dic 2026 · 0b2e1362.py · 145 líneas / 137 no vacías / 7.486 bytes · T4-a..T4-f · 208+120=328 rechazadas · Exit Code 0)"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-cyan-500/25 hover:bg-cyan-500/35 border border-cyan-400/70 text-cyan-50 text-xs font-semibold transition"
+            >
+              <Download className="w-3.5 h-3.5" />
+              Suite Principal (.py · 18 dic)
+            </a>
+          )}
+          {core.canonical_edition.dec18_cross_diagram_path && (
+            <a
+              href={core.canonical_edition.dec18_cross_diagram_path}
+              target="_blank"
+              rel="noreferrer"
+              title="Figura 2 Principal · Diagrama Canónico v1.1.0 con centro «inexistencia» (18 dic 2026 · 073929e8.jpg · 16 tarjetas 3×3)"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-teal-500/25 hover:bg-teal-500/35 border border-teal-400/70 text-teal-50 text-xs font-semibold transition"
+            >
+              <Layers className="w-3.5 h-3.5" />
+              Fig. 2 Principal (18 dic)
+            </a>
+          )}
           {core.canonical_edition.dec16_pdf_path && (
             <a
               href={core.canonical_edition.dec16_pdf_path}
               target="_blank"
               rel="noreferrer"
-              title="Texto Principal TCAAU — Edición 16 de diciembre de 2026 (8191210f.pdf · 41 pp. · fase por línea · confinamiento {cuerpo,universo}↔{vacío,real} e {IA,internet}↔{materia,virtual} · Klein V₄ · p. 14 escala 9–12 y 8×2=16 · Fig. 2 84dfe6f5.jpg · Suite 4109aea1.py 145 líneas / 144 no vacías / 7.305 bytes)"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/25 hover:bg-emerald-500/35 border border-emerald-400/75 text-emerald-50 text-xs font-semibold transition"
+              title="Archivo §7.6.5 — Edición TCAAU del 16 de diciembre de 2026 (8191210f.pdf · 41 pp. · Fig. 2 84dfe6f5.jpg · Suite 4109aea1.py)"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700/80 border border-slate-600/70 text-slate-200 text-xs font-semibold transition"
             >
               <FileText className="w-3.5 h-3.5" />
-              Edición Principal (PDF · 16 dic)
+              Archivo 16 dic (PDF)
             </a>
           )}
           {core.canonical_edition.dec16_python_suite_path && (
@@ -75,11 +111,11 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
               href={core.canonical_edition.dec16_python_suite_path}
               target="_blank"
               rel="noreferrer"
-              title="Suite de Validación Autoemparejamiento Principal (16 dic 2026 · 4109aea1.py · 145 líneas / 144 no vacías / 7.305 bytes · T4-a..T4-f · 208+120=328 rechazadas · Exit Code 0)"
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-cyan-500/25 hover:bg-cyan-500/35 border border-cyan-400/70 text-cyan-50 text-xs font-semibold transition"
+              title="Archivo — Suite Autoemparejamiento (16 dic 2026 · 4109aea1.py · 145 líneas / 144 no vacías / 7.305 bytes)"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700/80 border border-slate-600/70 text-slate-200 text-xs font-semibold transition"
             >
               <Download className="w-3.5 h-3.5" />
-              Suite Principal (.py · 16 dic)
+              Suite 16 dic (.py)
             </a>
           )}
           {core.canonical_edition.dec16_cross_diagram_path && (
@@ -87,11 +123,11 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
               href={core.canonical_edition.dec16_cross_diagram_path}
               target="_blank"
               rel="noreferrer"
-              title="Figura 2 Principal · Diagrama Canónico v1.1.0 (16 dic 2026 · 84dfe6f5.jpg · 16 tarjetas 3×3)"
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-teal-500/25 hover:bg-teal-500/35 border border-teal-400/70 text-teal-50 text-xs font-semibold transition"
+              title="Archivo — Lámina del 16 dic 2026 (84dfe6f5.jpg · arriba/izq →/↺)"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700/80 border border-slate-600/70 text-slate-200 text-xs font-semibold transition"
             >
               <Layers className="w-3.5 h-3.5" />
-              Fig. 2 Principal (16 dic)
+              Lámina 16 dic
             </a>
           )}
           {core.canonical_edition.dec16_ontological_analysis_pdf_path && (
@@ -653,7 +689,7 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
           </div>
         </div>
         <div className="bg-slate-950/70 border border-slate-800 rounded-lg p-2.5">
-          <div className="text-[11px] text-slate-400">Edición Principal (16 dic) · Autoemp. V₄ &amp; §7.6.5</div>
+          <div className="text-[11px] text-slate-400">Edición Principal (18 dic) · Autoemp. V₄ &amp; §7.6.5</div>
           <div className="font-mono text-amber-300 font-semibold mt-0.5">
             {verification.autoemparejamiento16V110Verified.cardsCount} autoemp. ·{' '}
             {verification.autoemparejamiento16V110Verified.corruptVariantsRejected} rech. ·{' '}
@@ -896,17 +932,27 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="font-semibold text-white flex items-center gap-1.5">
                   <Compass className="w-3.5 h-3.5 text-amber-400" />
-                  Fig. 2 Principal (16 dic), Fig. 3 Ant. v2 (14 dic) y Archivo §7.6.5
+                  Fig. 2 Principal (18 dic), Archivo 16 dic y §7.6.5
                 </div>
                 <div className="flex flex-wrap items-center gap-2 text-[10.5px] font-mono">
+                  {core.canonical_edition.dec18_cross_diagram_path && (
+                    <a
+                      href={core.canonical_edition.dec18_cross_diagram_path}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-emerald-300 font-semibold hover:underline"
+                    >
+                      Fig. 2 Principal (18 dic)
+                    </a>
+                  )}
                   {core.canonical_edition.dec16_cross_diagram_path && (
                     <a
                       href={core.canonical_edition.dec16_cross_diagram_path}
                       target="_blank"
                       rel="noreferrer"
-                      className="text-emerald-300 font-semibold hover:underline"
+                      className="text-slate-300 hover:underline"
                     >
-                      Fig. 2 Principal (16 dic)
+                      §7.6.5 · Autoemp. (16 dic)
                     </a>
                   )}
                   {core.canonical_edition.dec14_autoemparejamiento_cross_diagram_path && (
@@ -1026,7 +1072,7 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
               </p>
               <div className="flex flex-wrap gap-1.5 text-[10.5px] font-mono">
                 <span className="px-2 py-0.5 rounded bg-emerald-500/20 border border-emerald-500/45 text-emerald-100 font-semibold">
-                  Principal (16 dic · 8191210f.pdf) · {verification.autoemparejamiento16V110Verified.cardsCount} tarjetas · {verification.autoemparejamiento16V110Verified.corruptVariantsRejected} rech. · 4/8 T1–T8 ({verification.autoemparejamiento16V110Verified.t1T8MatchingCards9To16.join(',')}) · Klein V₄:{' '}
+                  Principal (18 dic · 85e82479.pdf · «inexistencia») · {verification.autoemparejamiento16V110Verified.cardsCount} tarjetas · {verification.autoemparejamiento16V110Verified.corruptVariantsRejected} rech. · 4/8 T1–T8 ({verification.autoemparejamiento16V110Verified.t1T8MatchingCards9To16.join(',')}) · Klein V₄:{' '}
                   {verification.autoemparejamiento16V110Verified.verified ? '[V]' : 'revisar'}
                 </span>
                 <span className="px-2 py-0.5 rounded bg-sky-500/15 border border-sky-500/30 text-sky-200">
@@ -1061,22 +1107,41 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                 data-testid="inventory-diagrams-preview"
                 className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"
               >
-                {core.canonical_edition.dec16_cross_diagram_path && (
+                {core.canonical_edition.dec18_cross_diagram_path && (
                   <a
-                    href={core.canonical_edition.dec16_cross_diagram_path}
+                    href={core.canonical_edition.dec18_cross_diagram_path}
                     target="_blank"
                     rel="noreferrer"
                     className="block bg-emerald-950/40 border border-emerald-500/55 hover:border-emerald-400 rounded-lg p-2 space-y-1.5 transition"
                   >
                     <div className="bg-black rounded p-1.5 h-28 flex items-center justify-center overflow-hidden">
                       <img
-                        src={core.canonical_edition.dec16_cross_diagram_path}
-                        alt="Figura 2 Principal · Diagrama Canónico v1.1.0 (16 dic 2026 · 84dfe6f5.jpg)"
+                        src={core.canonical_edition.dec18_cross_diagram_path}
+                        alt="Figura 2 Principal · Diagrama Canónico v1.1.0 con centro «inexistencia» (18 dic 2026 · 073929e8.jpg)"
                         className="w-full h-full object-contain mx-auto"
                       />
                     </div>
-                    <div className="font-mono text-[10.5px] text-emerald-200 font-semibold leading-snug">
-                      Fig. 2 Principal (16 dic · 84dfe6f5.jpg)
+                    <div className="font-mono text-[10.5px] text-emerald-200 font-semibold leading-snug break-words">
+                      Fig. 2 Principal (18 dic · «inexistencia»)
+                    </div>
+                  </a>
+                )}
+                {core.canonical_edition.dec16_cross_diagram_path && (
+                  <a
+                    href={core.canonical_edition.dec16_cross_diagram_path}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="block bg-slate-900/90 border border-slate-700 hover:border-emerald-400/60 rounded-lg p-2 space-y-1.5 transition"
+                  >
+                    <div className="bg-black rounded p-1.5 h-28 flex items-center justify-center overflow-hidden">
+                      <img
+                        src={core.canonical_edition.dec16_cross_diagram_path}
+                        alt="Archivo §7.6.5 · Diagrama Canónico v1.1.0 (16 dic 2026 · 84dfe6f5.jpg)"
+                        className="w-full h-full object-contain mx-auto"
+                      />
+                    </div>
+                    <div className="font-mono text-[10.5px] text-slate-200 leading-snug">
+                      §7.6.5 · Autoemp. (16 dic · 84dfe6f5.jpg)
                     </div>
                   </a>
                 )}
@@ -1911,7 +1976,7 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                   <div className="space-y-0.5 min-w-0">
                     <span className="font-mono font-semibold text-emerald-50 flex items-center gap-1.5 [overflow-wrap:anywhere]">
                       <Shield className="w-3.5 h-3.5 shrink-0 text-emerald-300" />
-                      Edición Principal · Autoemparejamiento V₄ (16 dic 2026)
+                      Edición Principal · Autoemparejamiento V₄ (18 dic 2026 · «inexistencia»)
                     </span>
                     <div className="text-[10.5px] font-mono text-slate-300">
                       {auto.version} · {auto.invariants.cards_count} tarjetas · T4-a..T4-f · {auto.invariants.mutations_count} mutaciones + {auto.invariants.swaps_count} intercambios = {auto.invariants.corrupt_variants_rejected} rechazadas · Exit Code {auto.invariants.exit_code} ·{' '}
@@ -1920,7 +1985,7 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                       {verification.autoemparejamiento16V110Verified.verified ? 'VERIFICADO [V]' : 'revisar'}
                     </div>
                   </div>
-                  <div className="flex flex-wrap items-center gap-2 shrink-0">
+                  <div className="flex flex-wrap items-center gap-2">
                     <a
                       href={auto.pdf_path}
                       target="_blank"
@@ -1928,7 +1993,7 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                       className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-emerald-500/25 hover:bg-emerald-500/35 border border-emerald-400/60 font-mono text-[10.5px] text-emerald-50 transition"
                     >
                       <FileText className="w-3 h-3" />
-                      PDF Principal (41 pp. · 16 dic)
+                      PDF Principal (41 pp. · 18 dic)
                     </a>
                     <a
                       href={auto.python_suite_path}
@@ -1937,7 +2002,7 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                       className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/55 font-mono text-[10.5px] text-cyan-100 transition"
                     >
                       <Download className="w-3 h-3" />
-                      Suite 4109aea1.py (145 lín. / 144 no vac.)
+                      Suite 0b2e1362.py (145 lín. / 137 no vac.)
                     </a>
                     <a
                       href={auto.cross_asset_path}
@@ -1948,6 +2013,17 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                       <Layers className="w-3 h-3" />
                       Fig. 2 Principal ↗
                     </a>
+                    {auto.prior_dec16_cross_asset_path && (
+                      <a
+                        href={auto.prior_dec16_cross_asset_path}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-slate-800/80 hover:bg-slate-700/80 border border-slate-600/60 font-mono text-[10.5px] text-slate-200 transition"
+                      >
+                        <Layers className="w-3 h-3" />
+                        Archivo 16 dic ↗
+                      </a>
+                    )}
                     <a
                       href={auto.prior_cross_asset_path}
                       target="_blank"
@@ -1955,7 +2031,7 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                       className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/55 font-mono text-[10.5px] text-amber-100 transition"
                     >
                       <Layers className="w-3 h-3" />
-                      Fig. 3 Ant. v2 ↗
+                      14 dic v2 ↗
                     </a>
                   </div>
                 </div>

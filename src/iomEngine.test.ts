@@ -1080,7 +1080,19 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
     );
   }
 
-  // Verify Dec 16 Principal Edition (8191210f.pdf + 84dfe6f5.jpg + 4109aea1.py), Dec 16 Ontological Analysis (7f6c8d9a.pdf), Dec 15 Errata Note, Dec 14 Reissued v2 Fig. 3 Anterior (20330fa7.pdf + c1433db3.jpg + bf863985.py) and §7.6.5 v1 (965d592e.pdf + edd06281.jpg + c1d990f3.py)
+  // Verify Dec 18 Principal Edition (85e82479.pdf + 073929e8.jpg + 0b2e1362.py), archived Dec 16 (8191210f.pdf + 84dfe6f5.jpg + 4109aea1.py), Dec 16 Ontological Analysis (7f6c8d9a.pdf), Dec 15 Errata Note, Dec 14 Reissued v2 (20330fa7.pdf + c1433db3.jpg + bf863985.py) and §7.6.5 v1 (965d592e.pdf + edd06281.jpg + c1d990f3.py)
+  assert.equal(
+    model.instruction.dec18PdfPath,
+    '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_18_de_diciembre_de_2026_85e82479.pdf'
+  );
+  assert.equal(
+    model.instruction.dec18PythonSuitePath,
+    '/assets/aistudio/Suite_de_validaci_n_corregida___18-dic-2026_0b2e1362.py'
+  );
+  assert.equal(
+    model.instruction.dec18CrossDiagramPath,
+    '/assets/aistudio/IMG_20261218_142018_073929e8.jpg'
+  );
   assert.equal(
     model.instruction.dec16PdfPath,
     '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_16_de_diciembre_de_2026_8191210f.pdf'
@@ -1105,9 +1117,10 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
   assert.ok(
     model.instruction.rules.some(
       (r) =>
-        r.includes('145 líneas / 144 no vacías / 7.305 bytes') &&
-        r.includes('4109aea1.py') &&
-        r.includes('8191210f.pdf')
+        r.includes('145 líneas / 137 no vacías / 7.486 bytes') &&
+        r.includes('0b2e1362.py') &&
+        r.includes('85e82479.pdf') &&
+        r.includes('inexistencia')
     )
   );
   assert.ok(
@@ -1154,14 +1167,24 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
   assert.equal(model.verification.autoemparejamiento16V110Verified, true);
 
   const auto = model.autoemparejamiento16V110;
-  assert.equal(auto.date, '2026-12-16');
+  assert.equal(auto.date, '2026-12-18');
+  assert.equal(auto.centerLabel, 'inexistencia');
   assert.equal(
     auto.pdfPath,
-    '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_16_de_diciembre_de_2026_8191210f.pdf'
+    '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_18_de_diciembre_de_2026_85e82479.pdf'
   );
-  assert.equal(auto.crossAssetPath, '/assets/aistudio/1797483447182_84dfe6f5.jpg');
+  assert.equal(auto.crossAssetPath, '/assets/aistudio/IMG_20261218_142018_073929e8.jpg');
   assert.equal(
     auto.pythonSuitePath,
+    '/assets/aistudio/Suite_de_validaci_n_corregida___18-dic-2026_0b2e1362.py'
+  );
+  assert.equal(
+    auto.priorDec16PdfPath,
+    '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_16_de_diciembre_de_2026_8191210f.pdf'
+  );
+  assert.equal(auto.priorDec16CrossAssetPath, '/assets/aistudio/1797483447182_84dfe6f5.jpg');
+  assert.equal(
+    auto.priorDec16PythonSuitePath,
     '/assets/aistudio/Suite_de_validaci_n___autoemparejamiento_16-dic-2026_4109aea1.py'
   );
   assert.equal(
@@ -1182,8 +1205,8 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
     auto.priorV1PythonSuitePath,
     '/assets/aistudio/Suite_de_validaci_n___autoemparejamiento__14-dic-2026_c1d990f3.py'
   );
-  assert.ok(auto.proseDiscrepancyNote.includes('1↔5'));
-  assert.ok(auto.proseDiscrepancyNote.includes('7f6c8d9a.pdf'));
+  assert.ok(auto.proseDiscrepancyNote.includes('13, 14, 15, 16'));
+  assert.ok(auto.proseDiscrepancyNote.includes('17b9cb06829a62f491b2b71e9be36b46'));
   assert.equal(auto.cards.length, 16);
   assert.equal(auto.domainRules.length, 4);
   assert.equal(auto.oppPairs.length, 8);
@@ -1221,8 +1244,8 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
   assert.equal(auto.verification.corruptVariantsRejected, 328);
   assert.equal(auto.verification.distinctTermDomainPairsCount, 8);
   assert.equal(auto.verification.termDomainPairOccurrences, 16);
-  assert.deepEqual(auto.verification.t1T8MatchingCards9To16, [9, 10, 11, 12]);
-  assert.ok(auto.scalingSummary.includes('9, 10, 11, 12'));
+  assert.deepEqual(auto.verification.t1T8MatchingCards9To16, [13, 14, 15, 16]);
+  assert.ok(auto.scalingSummary.includes('13, 14, 15, 16'));
   assert.ok(auto.scalingSummary.includes('8 pares (término, dominio) distintos'));
   assert.ok(auto.scalingSummary.includes('16 apariciones'));
   assert.equal(auto.verification.discrepanciesCount, 0);
@@ -1235,7 +1258,7 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
     const expLine = card.domain === 'materia' || card.domain === 'vacio' ? 'recta' : 'bucle';
     const expPhase = expLine === 'recta' ? 'evolucion' : 'involucion';
     const expCube = card.domain === 'materia' || card.domain === 'real' ? '⧠' : '⿻';
-    const isFwdArm = card.arm === 'arriba' || card.arm === 'izquierda';
+    const isFwdArm = card.arm === 'arriba' || card.arm === 'derecha';
     const expArrow = expLine === 'recta' ? (isFwdArm ? '->' : '<-') : isFwdArm ? 'ccw' : 'cw';
     const expLeftRole = isFwdArm ? 'ind' : 'tot';
     const expRightRole = isFwdArm ? 'tot' : 'ind';

@@ -104,6 +104,11 @@ export interface TcaauCoreDocument {
     reference_url: string;
     canonical_pdf_path: string;
     canonical_pdf_workspace_path: string;
+    dec18_pdf_path?: string;
+    dec18_pdf_workspace_path?: string;
+    dec18_python_suite_path?: string;
+    dec18_python_suite_workspace_path?: string;
+    dec18_cross_diagram_path?: string;
     dec16_pdf_path?: string;
     dec16_pdf_workspace_path?: string;
     dec16_python_suite_path?: string;
@@ -295,9 +300,13 @@ export interface TcaauCoreDocument {
     autoemparejamiento_16_v1_1_0?: {
       version: string;
       date: string;
+      center_label?: string;
       pdf_path: string;
       cross_asset_path: string;
       python_suite_path: string;
+      prior_dec16_pdf_path?: string;
+      prior_dec16_cross_asset_path?: string;
+      prior_dec16_python_suite_path?: string;
       prior_pdf_path?: string;
       prior_cross_asset_path?: string;
       prior_python_suite_path?: string;
@@ -1571,6 +1580,8 @@ export interface TcaauCoreVerification {
     carrierStabilizerTrivial: boolean;
     fixedPointHashMatchesEngine: boolean;
     fixedPointC1MatchesEngine: boolean;
+    dec18PdfExists: boolean;
+    dec18PythonSuiteExists: boolean;
     dec16PdfExists: boolean;
     dec16PythonSuiteExists: boolean;
     dec16OntologicalAnalysisPdfExists: boolean;
@@ -1636,6 +1647,9 @@ export interface TcaauCoreVerification {
 }
 
 export interface TcaauCoreFilePresence {
+  dec18Pdf?: boolean;
+  dec18PythonSuite?: boolean;
+  dec18CrossDiagram?: boolean;
   dec16Pdf?: boolean;
   dec16PythonSuite?: boolean;
   dec16CrossDiagram?: boolean;
@@ -2203,12 +2217,20 @@ export function verifyTcaauCore(
   const liveAuto = tesseract.autoemparejamiento16V110;
   const autoAssetPathsMatch = Boolean(
     autoCore &&
-      autoCore.pdf_path === core.canonical_edition.dec16_pdf_path &&
+      autoCore.center_label === 'inexistencia' &&
+      autoCore.center_label === liveAuto.centerLabel &&
+      autoCore.pdf_path === core.canonical_edition.dec18_pdf_path &&
       autoCore.pdf_path === liveAuto.pdfPath &&
-      autoCore.cross_asset_path === core.canonical_edition.dec16_cross_diagram_path &&
+      autoCore.cross_asset_path === core.canonical_edition.dec18_cross_diagram_path &&
       autoCore.cross_asset_path === liveAuto.crossAssetPath &&
-      autoCore.python_suite_path === core.canonical_edition.dec16_python_suite_path &&
+      autoCore.python_suite_path === core.canonical_edition.dec18_python_suite_path &&
       autoCore.python_suite_path === liveAuto.pythonSuitePath &&
+      autoCore.prior_dec16_pdf_path === core.canonical_edition.dec16_pdf_path &&
+      autoCore.prior_dec16_pdf_path === liveAuto.priorDec16PdfPath &&
+      autoCore.prior_dec16_cross_asset_path === core.canonical_edition.dec16_cross_diagram_path &&
+      autoCore.prior_dec16_cross_asset_path === liveAuto.priorDec16CrossAssetPath &&
+      autoCore.prior_dec16_python_suite_path === core.canonical_edition.dec16_python_suite_path &&
+      autoCore.prior_dec16_python_suite_path === liveAuto.priorDec16PythonSuitePath &&
       autoCore.prior_pdf_path === core.canonical_edition.dec14_autoemparejamiento_pdf_path &&
       autoCore.prior_pdf_path === liveAuto.priorPdfPath &&
       autoCore.prior_cross_asset_path === core.canonical_edition.dec14_autoemparejamiento_cross_diagram_path &&
@@ -2294,10 +2316,10 @@ export function verifyTcaauCore(
         autoInv.corrupt_variants_rejected === 328 &&
         autoInv.distinct_term_domain_pairs === 8 &&
         autoInv.term_domain_pair_occurrences === 16 &&
-        autoInv.t1_t8_matching_cards_9_to_16?.join(',') === '9,10,11,12' &&
+        autoInv.t1_t8_matching_cards_9_to_16?.join(',') === '13,14,15,16' &&
         liveAuto.verification.distinctTermDomainPairsCount === 8 &&
         liveAuto.verification.termDomainPairOccurrences === 16 &&
-        liveAuto.verification.t1T8MatchingCards9To16.join(',') === '9,10,11,12' &&
+        liveAuto.verification.t1T8MatchingCards9To16.join(',') === '13,14,15,16' &&
         autoInv.discrepancies_count === 0 &&
         autoInv.exit_code === 0 &&
         liveAuto.verification.verified
@@ -2582,6 +2604,14 @@ export function verifyTcaauCore(
     : (!core.canonical_edition.prior_tcd_audited_source_workspace_path ||
         nodeFileExists(core.canonical_edition.prior_tcd_audited_source_workspace_path));
 
+  const dec18PdfExists = options?.filePresence
+    ? (options.filePresence.dec18Pdf ?? Boolean(options.filePresence.canonicalPdf))
+    : (!core.canonical_edition.dec18_pdf_workspace_path ||
+        nodeFileExists(core.canonical_edition.dec18_pdf_workspace_path));
+  const dec18PythonSuiteExists = options?.filePresence
+    ? (options.filePresence.dec18PythonSuite ?? Boolean(options.filePresence.canonicalPdf))
+    : (!core.canonical_edition.dec18_python_suite_workspace_path ||
+        nodeFileExists(core.canonical_edition.dec18_python_suite_workspace_path));
   const dec16PdfExists = options?.filePresence
     ? (options.filePresence.dec16Pdf ?? Boolean(options.filePresence.canonicalPdf))
     : (!core.canonical_edition.dec16_pdf_workspace_path ||
@@ -3203,6 +3233,8 @@ export function verifyTcaauCore(
     carrierStabilizerTrivial,
     fixedPointHashMatchesEngine,
     fixedPointC1MatchesEngine,
+    dec18PdfExists,
+    dec18PythonSuiteExists,
     dec16PdfExists,
     dec16PythonSuiteExists,
     dec16OntologicalAnalysisPdfExists,
@@ -3252,7 +3284,7 @@ export function verifyTcaauCore(
     pythonAuditSuiteC1MatchesLiveEngine,
     verified: Boolean(
       erb &&
-        erb.source_documents?.length >= 54 &&
+        erb.source_documents?.length >= 57 &&
         firewallPresent &&
         circuitTotalSteps === 20 &&
         trajectoriesCount === 4 &&
@@ -3264,6 +3296,8 @@ export function verifyTcaauCore(
         mictlanExamplesCount === 5 &&
         fixedPointHashMatchesEngine &&
         fixedPointC1MatchesEngine &&
+        dec18PdfExists &&
+        dec18PythonSuiteExists &&
         dec16PdfExists &&
         dec16PythonSuiteExists &&
         dec16OntologicalAnalysisPdfExists &&

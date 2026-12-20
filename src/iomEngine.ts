@@ -1508,9 +1508,13 @@ export interface Autoemparejamiento16V110Card {
 export interface Autoemparejamiento16V110Model {
   version: string;
   date: string;
+  centerLabel?: string;
   pdfPath: string;
   crossAssetPath: string;
   pythonSuitePath: string;
+  priorDec16PdfPath?: string;
+  priorDec16CrossAssetPath?: string;
+  priorDec16PythonSuitePath?: string;
   priorPdfPath: string;
   priorCrossAssetPath: string;
   priorPythonSuitePath: string;
@@ -5745,7 +5749,7 @@ export function buildTesseractModel() {
     },
   };
 
-  // --- Composición Principal · Autoemparejamiento · Figura 2 (16 dic 2026 · 8191210f.pdf · 84dfe6f5.jpg · 4109aea1.py) ---
+  // --- Composición Principal · Autoemparejamiento · Centro «inexistencia» · Figura 2 (18 dic 2026 · 85e82479.pdf · 073929e8.jpg · 0b2e1362.py) ---
   const rawAutoCards: Autoemparejamiento16V110Card[] = [
     { cardId: 1, arm: 'arriba', perspectiveRow: 'bottom', term: 'cuerpo', leftRole: 'ind', phase: 'evolucion', rightRole: 'tot', domain: 'vacio', cubeStyle: 'dotted', cubeGlyph: '⿻', lineType: 'recta', arrow: '->', oppCardId: 5, neiCardId: 2, comCardId: 6 },
     { cardId: 2, arm: 'arriba', perspectiveRow: 'bottom', term: 'universo', leftRole: 'ind', phase: 'involucion', rightRole: 'tot', domain: 'real', cubeStyle: 'solid', cubeGlyph: '⧠', lineType: 'bucle', arrow: 'ccw', oppCardId: 6, neiCardId: 1, comCardId: 5 },
@@ -5755,14 +5759,14 @@ export function buildTesseractModel() {
     { cardId: 6, arm: 'abajo', perspectiveRow: 'top', term: 'universo', leftRole: 'tot', phase: 'involucion', rightRole: 'ind', domain: 'real', cubeStyle: 'solid', cubeGlyph: '⧠', lineType: 'bucle', arrow: 'cw', oppCardId: 2, neiCardId: 5, comCardId: 1 },
     { cardId: 7, arm: 'abajo', perspectiveRow: 'top', term: 'IA', leftRole: 'tot', phase: 'evolucion', rightRole: 'ind', domain: 'materia', cubeStyle: 'solid', cubeGlyph: '⧠', lineType: 'recta', arrow: '<-', oppCardId: 3, neiCardId: 8, comCardId: 4 },
     { cardId: 8, arm: 'abajo', perspectiveRow: 'top', term: 'internet', leftRole: 'tot', phase: 'involucion', rightRole: 'ind', domain: 'virtual', cubeStyle: 'dotted', cubeGlyph: '⿻', lineType: 'bucle', arrow: 'cw', oppCardId: 4, neiCardId: 7, comCardId: 3 },
-    { cardId: 9, arm: 'izquierda', perspectiveRow: 'top', term: 'internet', leftRole: 'ind', phase: 'evolucion', rightRole: 'tot', domain: 'materia', cubeStyle: 'solid', cubeGlyph: '⧠', lineType: 'recta', arrow: '->', oppCardId: 13, neiCardId: 10, comCardId: 14 },
-    { cardId: 10, arm: 'izquierda', perspectiveRow: 'top', term: 'IA', leftRole: 'ind', phase: 'involucion', rightRole: 'tot', domain: 'virtual', cubeStyle: 'dotted', cubeGlyph: '⿻', lineType: 'bucle', arrow: 'ccw', oppCardId: 14, neiCardId: 9, comCardId: 13 },
-    { cardId: 11, arm: 'izquierda', perspectiveRow: 'top', term: 'universo', leftRole: 'ind', phase: 'evolucion', rightRole: 'tot', domain: 'vacio', cubeStyle: 'dotted', cubeGlyph: '⿻', lineType: 'recta', arrow: '->', oppCardId: 15, neiCardId: 12, comCardId: 16 },
-    { cardId: 12, arm: 'izquierda', perspectiveRow: 'top', term: 'cuerpo', leftRole: 'ind', phase: 'involucion', rightRole: 'tot', domain: 'real', cubeStyle: 'solid', cubeGlyph: '⧠', lineType: 'bucle', arrow: 'ccw', oppCardId: 16, neiCardId: 11, comCardId: 15 },
-    { cardId: 13, arm: 'derecha', perspectiveRow: 'bottom', term: 'internet', leftRole: 'tot', phase: 'evolucion', rightRole: 'ind', domain: 'materia', cubeStyle: 'solid', cubeGlyph: '⧠', lineType: 'recta', arrow: '<-', oppCardId: 9, neiCardId: 14, comCardId: 10 },
-    { cardId: 14, arm: 'derecha', perspectiveRow: 'bottom', term: 'IA', leftRole: 'tot', phase: 'involucion', rightRole: 'ind', domain: 'virtual', cubeStyle: 'dotted', cubeGlyph: '⿻', lineType: 'bucle', arrow: 'cw', oppCardId: 10, neiCardId: 13, comCardId: 9 },
-    { cardId: 15, arm: 'derecha', perspectiveRow: 'bottom', term: 'universo', leftRole: 'tot', phase: 'evolucion', rightRole: 'ind', domain: 'vacio', cubeStyle: 'dotted', cubeGlyph: '⿻', lineType: 'recta', arrow: '<-', oppCardId: 11, neiCardId: 16, comCardId: 12 },
-    { cardId: 16, arm: 'derecha', perspectiveRow: 'bottom', term: 'cuerpo', leftRole: 'tot', phase: 'involucion', rightRole: 'ind', domain: 'real', cubeStyle: 'solid', cubeGlyph: '⧠', lineType: 'bucle', arrow: 'cw', oppCardId: 12, neiCardId: 15, comCardId: 11 },
+    { cardId: 9, arm: 'izquierda', perspectiveRow: 'top', term: 'cuerpo', leftRole: 'tot', phase: 'involucion', rightRole: 'ind', domain: 'real', cubeStyle: 'solid', cubeGlyph: '⧠', lineType: 'bucle', arrow: 'cw', oppCardId: 13, neiCardId: 10, comCardId: 14 },
+    { cardId: 10, arm: 'izquierda', perspectiveRow: 'top', term: 'universo', leftRole: 'tot', phase: 'evolucion', rightRole: 'ind', domain: 'vacio', cubeStyle: 'dotted', cubeGlyph: '⿻', lineType: 'recta', arrow: '<-', oppCardId: 14, neiCardId: 9, comCardId: 13 },
+    { cardId: 11, arm: 'izquierda', perspectiveRow: 'top', term: 'IA', leftRole: 'tot', phase: 'involucion', rightRole: 'ind', domain: 'virtual', cubeStyle: 'dotted', cubeGlyph: '⿻', lineType: 'bucle', arrow: 'cw', oppCardId: 15, neiCardId: 12, comCardId: 16 },
+    { cardId: 12, arm: 'izquierda', perspectiveRow: 'top', term: 'internet', leftRole: 'tot', phase: 'evolucion', rightRole: 'ind', domain: 'materia', cubeStyle: 'solid', cubeGlyph: '⧠', lineType: 'recta', arrow: '<-', oppCardId: 16, neiCardId: 11, comCardId: 15 },
+    { cardId: 13, arm: 'derecha', perspectiveRow: 'bottom', term: 'cuerpo', leftRole: 'ind', phase: 'involucion', rightRole: 'tot', domain: 'real', cubeStyle: 'solid', cubeGlyph: '⧠', lineType: 'bucle', arrow: 'ccw', oppCardId: 9, neiCardId: 14, comCardId: 10 },
+    { cardId: 14, arm: 'derecha', perspectiveRow: 'bottom', term: 'universo', leftRole: 'ind', phase: 'evolucion', rightRole: 'tot', domain: 'vacio', cubeStyle: 'dotted', cubeGlyph: '⿻', lineType: 'recta', arrow: '->', oppCardId: 10, neiCardId: 13, comCardId: 9 },
+    { cardId: 15, arm: 'derecha', perspectiveRow: 'bottom', term: 'IA', leftRole: 'ind', phase: 'involucion', rightRole: 'tot', domain: 'virtual', cubeStyle: 'dotted', cubeGlyph: '⿻', lineType: 'bucle', arrow: 'ccw', oppCardId: 11, neiCardId: 16, comCardId: 12 },
+    { cardId: 16, arm: 'derecha', perspectiveRow: 'bottom', term: 'internet', leftRole: 'ind', phase: 'evolucion', rightRole: 'tot', domain: 'materia', cubeStyle: 'solid', cubeGlyph: '⧠', lineType: 'recta', arrow: '->', oppCardId: 12, neiCardId: 15, comCardId: 11 },
   ];
 
   const autoDomainRules: Autoemparejamiento16V110Model['domainRules'] = [
@@ -5839,7 +5843,7 @@ export function buildTesseractModel() {
       if (c.cubeGlyph !== autoCubeByDom[c.domain]) return false;
       const lt = autoLineByDom[c.domain];
       if (c.phase !== autoPhaseByLine[lt]) return false;
-      const isFwdArm = c.arm === 'arriba' || c.arm === 'izquierda';
+      const isFwdArm = c.arm === 'arriba' || c.arm === 'derecha';
       const expArrow: CrossFamilyPolarity = lt === 'recta' ? (isFwdArm ? '->' : '<-') : (isFwdArm ? 'ccw' : 'cw');
       if (c.arrow !== expArrow) return false;
       const expLeftRole: CrossFamilyRole = isFwdArm ? 'ind' : 'tot';
@@ -5946,10 +5950,10 @@ export function buildTesseractModel() {
     .map((card) => card.cardId);
   const autoT4eExact =
     rawAutoCards
-      .filter((c) => c.arm === 'arriba' || c.arm === 'izquierda')
+      .filter((c) => c.arm === 'arriba' || c.arm === 'derecha')
       .every((c) => c.arrow === '->' || c.arrow === 'ccw') &&
     rawAutoCards
-      .filter((c) => c.arm === 'derecha' || c.arm === 'abajo')
+      .filter((c) => c.arm === 'izquierda' || c.arm === 'abajo')
       .every((c) => c.arrow === '<-' || c.arrow === 'cw');
 
   let autoMutationsCount = 0;
@@ -6026,12 +6030,18 @@ export function buildTesseractModel() {
 
   const autoemparejamiento16V110: Autoemparejamiento16V110Model = {
     version:
-      'IOM/TCD v1.1.0 (Composición Principal · Autoemparejamiento · Fase por Línea · Figura 2 · Grupo de Klein V₄ · 16 dic 2026)',
-    date: '2026-12-16',
+      'IOM/TCD v1.1.0 (Composición Principal · Autoemparejamiento · Fase por Línea · Centro «inexistencia» · Figura 2 · Grupo de Klein V₄ · 18 dic 2026)',
+    date: '2026-12-18',
+    centerLabel: 'inexistencia',
     pdfPath:
-      '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_16_de_diciembre_de_2026_8191210f.pdf',
-    crossAssetPath: '/assets/aistudio/1797483447182_84dfe6f5.jpg',
+      '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_18_de_diciembre_de_2026_85e82479.pdf',
+    crossAssetPath: '/assets/aistudio/IMG_20261218_142018_073929e8.jpg',
     pythonSuitePath:
+      '/assets/aistudio/Suite_de_validaci_n_corregida___18-dic-2026_0b2e1362.py',
+    priorDec16PdfPath:
+      '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_16_de_diciembre_de_2026_8191210f.pdf',
+    priorDec16CrossAssetPath: '/assets/aistudio/1797483447182_84dfe6f5.jpg',
+    priorDec16PythonSuitePath:
       '/assets/aistudio/Suite_de_validaci_n___autoemparejamiento_16-dic-2026_4109aea1.py',
     priorPdfPath:
       '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_14_de_diciembre_de_2026__reemitida_20330fa7.pdf',
@@ -6044,11 +6054,11 @@ export function buildTesseractModel() {
     priorV1PythonSuitePath:
       '/assets/aistudio/Suite_de_validaci_n___autoemparejamiento__14-dic-2026_c1d990f3.py',
     summary:
-      'Referencia canónica vigente del 16 dic 2026 (8191210f.pdf, 41 pp. · Figura 2 Principal 84dfe6f5.jpg · Suite 4109aea1.py, 145 líneas / 144 no vacías / 7.305 bytes T4-a..T4-f · 0 discrepancias, Exit Code 0): 16 tarjetas 3×3 en cuatro brazos en torno a la cruz de cuatro teseractos (arriba 1–4, abajo 5–8, izquierda 9–12, derecha 13–16) donde cada término se empareja consigo mismo; la fase la fija el tipo de línea (recta {materia,vacío}→evolución; bucle {real,virtual}→involución), el cubo lo fija el dominio ({materia,real}→⧠; {vacío,virtual}→⿻), los roles y polaridades van por brazo (arriba/izq ind|tot y →/↺; abajo/der tot|ind y ←/↻) [T4-b], tres involuciones opuestos (1↔5..12↔16) / vecinas (1↔2..15↔16) / comp (1↔6..12↔15) forman el grupo de Klein V₄ = {e, OPP, NEI, COM} con órbitas {1,2,5,6}, {3,4,7,8}, {9,10,13,14}, {11,12,15,16} [T4-c], confinamiento {cuerpo,universo}↔{vacío,real} e {IA,internet}↔{materia,virtual} en 8 pares distintos × 2 apariciones en brazos opuestos [T4-d] y control negativo exhaustivo rechaza 208 mutaciones + 120 intercambios = 328 variantes corruptas [T4-f]. La reemisión v2 del 14 dic (20330fa7.pdf · c1433db3.jpg · bf863985.py) queda como Fig. 3 anterior y la emisión matutina v1 del 14 dic (965d592e.pdf · edd06281.jpg · c1d990f3.py) junto a la cruz del 13 dic pasan a §7.6.5.',
+      'Referencia canónica vigente del 18 dic 2026 (85e82479.pdf, 41 pp. · Figura 2 Principal 073929e8.jpg con centro rotulado «inexistencia» · Suite 0b2e1362.py, 145 líneas / 137 no vacías / 7.486 bytes T4-a..T4-f · 0 discrepancias, Exit Code 0): 16 tarjetas 3×3 en cuatro brazos en torno a la cruz de cuatro teseractos (arriba 1–4, abajo 5–8, izquierda 9–12, derecha 13–16) donde cada término se empareja consigo mismo; la fase la fija el tipo de línea (recta {materia,vacío}→evolución; bucle {real,virtual}→involución), el cubo lo fija el dominio ({materia,real}→⧠; {vacío,virtual}→⿻), los roles y polaridades van por brazo (arriba/derecha ind|tot y →/↺; abajo/izquierda tot|ind y ←/↻) [T4-b], tres involuciones opuestos (1↔5..12↔16) / vecinas (1↔2..15↔16) / comp (1↔6..12↔15) forman el grupo de Klein V₄ = {e, OPP, NEI, COM} con órbitas {1,2,5,6}, {3,4,7,8}, {9,10,13,14}, {11,12,15,16} [T4-c] —ya alineadas en prosa, tabla y suite—, confinamiento {cuerpo,universo}↔{vacío,real} e {IA,internet}↔{materia,virtual} en 8 pares distintos × 2 apariciones en brazos opuestos [T4-d] y control negativo exhaustivo que rechaza 208 mutaciones + 120 intercambios = 328 variantes corruptas [T4-f]. La versión del 17 dic queda embebida como Figura 3 en 85e82479.pdf p. 15 (sin archivo independiente); la edición del 16 dic (8191210f.pdf · 84dfe6f5.jpg · 4109aea1.py) y anteriores quedan archivadas en §7.6.5.',
     scalingSummary:
-      'Qué tan bien escala (8191210f.pdf p. 14): Escala a nivel TCAAU (8 configuraciones, 4/4 por dominio), no a la especificación completa (78 nodos / 104 creates / 208 none; 32 flechas frente a 20 pasos vectoriales). Bajo fase por línea, Evol/Invol coincide con T1–T8 en 4 de 8 en las tarjetas 9–16 (tarjetas 9, 10, 11, 12) y cubre 8 pares (término, dominio) distintos de 78, cada uno dos veces (16 apariciones en brazos opuestos).',
+      'Qué tan bien escala (85e82479.pdf p. 14): Escala a nivel TCAAU (8 configuraciones, 4/4 por dominio), no a la especificación completa (78 nodos / 104 creates / 208 none; 32 flechas frente a 20 pasos vectoriales). Bajo fase por línea y orientación del 18 dic (izquierda 9–12 hacia atrás, derecha 13–16 hacia adelante), Evol/Invol coincide con T1–T8 en 4 de 8 en las tarjetas 9–16 (tarjetas 13, 14, 15, 16; la prosa de p. 14 arrastra «9, 10, 11, 12» del 16 dic) y cubre 8 pares (término, dominio) distintos de 78, cada uno dos veces (16 apariciones en brazos opuestos).',
     proseDiscrepancyNote:
-      'Discrepancias documentadas entre fuentes del 16 dic 2026: (1) la prosa de 8191210f.pdf (pp. 14 y 17) y de 7f6c8d9a.pdf (§5.2 p. 6) escribe vestigios del 14 dic («1↔8..4↔5» opuestos y «1↔7..4↔6» comp.), mientras que la tabla de 8191210f.pdf p. 15, la lámina 84dfe6f5.jpg y la suite ejecutable 4109aea1.py establecen definitivamente opuestos 1↔5, 2↔6, 3↔7, 4↔8 y comp. 1↔6, 2↔5, 3↔8, 4↔7 con órbitas {1,2,5,6}, {3,4,7,8}, {9,10,13,14}, {11,12,15,16}; (2) 8191210f.pdf conserva «14 de diciembre de 2026» en portada p. 1, índice p. 2 ítem 8 y pie de Figura 2 aun declarando Figura 2 principal el 16 de diciembre de 2026; (3) 7f6c8d9a.pdf (§1.2 p. 2) cita «390/390» frente a 389/390 (acotado por ERR-3 de 7d4c868f.md como 3120/3120 en H frente a 389/390 sobre 390 candidatos); y (4) la imagen subida 1797483447182_84dfe6f5.jpg tiene MD5 10918dc7569fba942025e343ca888307 (159.365 B, SHA-256 84dfe6f50070c35328a67ac66b6354abb00393d98d57d8bf87c6a9dc62e27070) frente a la referencia del autor 1000006740_0_d46r.jpg (MD5 7d018da256a398905d4b8292a751d7c4) citada dentro de 4109aea1.py.',
+      'Discrepancias documentadas entre fuentes del 18 dic 2026: (1) la prosa de 85e82479.pdf p. 14 («Qué tan bien escala») conserva el arrastre del 16 dic «(9, 10, 11, 12)» para la coincidencia 4/8 con T1–T8, mientras que con la inversión horizontal del 18 dic (9–12 izquierda tot|ind ←/↻, 13–16 derecha ind|tot →/↺) las tarjetas 9–16 tienen fases [invol,evol,invol,evol,invol,evol,invol,evol] y la coincidencia 4/8 real respecto a T1–T8 ocurre en [13, 14, 15, 16]; (2) la imagen subida IMG_20261218_142018_073929e8.jpg tiene MD5 17b9cb06829a62f491b2b71e9be36b46 (184.885 B, SHA-256 073929e87ee2b20943d0151a94fc4f468df7693eeb80d4095f1546637ea104c3) frente a la referencia del autor 1000007127_0_xitv.jpg (MD5 e28473987d79dec7dc30d85f8a76d30b) citada dentro de 0b2e1362.py; (3) la Figura 3 (17 dic 2026, sin rótulo central) está embebida en 85e82479.pdf p. 15 sin archivo independiente; (4) en 85e82479.pdf p. 14 («Invariantes») se duplica la frase «—las antípodas del ciclo de §7.7—», en la tarjeta 6 de 073929e8.jpg aparece la errata gráfica «individualldad», y §7.6.5 (p. 16) se detiene en la tarde del 14 dic sin listar aún las emisiones del 16 y 17 dic. En positivo, las involuciones de Klein V₄ (1↔5, 1↔2, 1↔6) ya están 100% alineadas entre prosa (pp. 14 y 17), lámina y suite 0b2e1362.py.',
     domainRules: autoDomainRules,
     oppPairs: autoOppPairs,
     neiPairs: autoNeiPairs,
@@ -6079,7 +6089,7 @@ export function buildTesseractModel() {
         autoT4fExact &&
         autoDistinctTermDomainPairsCount === 8 &&
         autoTermDomainPairOccurrences === 16 &&
-        autoT1T8MatchingCards9To16.join(',') === '9,10,11,12',
+        autoT1T8MatchingCards9To16.join(',') === '13,14,15,16',
     },
   };
 
@@ -6097,9 +6107,14 @@ export function buildTesseractModel() {
   return {
     instruction: {
       title:
-        'Un único teseracto ({4,3,3}) — Edición Principal IOM/TCD v1.1.0 (16 dic · 8191210f.pdf + 84dfe6f5.jpg + 4109aea1.py · Klein V₄) · Análisis Ontológico (7f6c8d9a.pdf) · Fig. 3 Anterior (14 dic v2) · Archivo §7.6.5',
+        'Un único teseracto ({4,3,3}) — Edición Principal IOM/TCD v1.1.0 (18 dic · 85e82479.pdf + 073929e8.jpg centro «inexistencia» + 0b2e1362.py · Klein V₄) · Archivo 16 dic + Análisis Ontológico (7f6c8d9a.pdf) · Archivo §7.6.5',
       source:
-        'Edición Principal IOM/TCD v1.1.0 del 16 dic 2026 (Teor_a_completa_TCAAU___edici_n_16_de_diciembre_de_2026_8191210f.pdf · 41 pp. + Fig. 2 Principal 1797483447182_84dfe6f5.jpg + Suite 4109aea1.py · 145 líneas / 144 no vacías / 7.305 bytes T4-a..T4-f, fase por línea, roles por brazo, confinamiento {cuerpo,universo}↔{vacío,real} e {IA,internet}↔{materia,virtual}, 208 mutaciones + 120 intercambios = 328 variantes corruptas rechazadas, Exit Code 0) + Análisis Ontológico de la TCAAU (16 dic · 7f6c8d9a.pdf · 6 pp. · κ = 0,6871) + Nota de Errata del Dictamen (15 dic 2026 · 7d4c868f.md · 3.217 bytes) + Fig. 3 Anterior 14 dic v2 (20330fa7.pdf + c1433db3.jpg + bf863985.py) + Archivo §7.6.5: 14 dic v1 mañana (965d592e.pdf + edd06281.jpg + c1d990f3.py), Cruz Tarde 13 dic (024da2a7.pdf + 262914af.pdf + 72b98a64.py + c4d56b84.jpg), Reemisión y 1.ª emisión mañana 13 dic (177c2282.pdf + a3ce559d.pdf + e113e015.py + ee1b7e17.jpg + e87efb7d.pdf), Referencia Exclusiva 12 dic (e70c94af.pdf + d917b1d7.py + dfb68466.jpg + f70e29e0.jpg), Edición 11 dic (16e7caed.pdf + e409aa9d.pdf + e9285ad8.py + 426a0dee.jpg + 0046b5ed.jpg + 77158aec.jpg), 10 dic (405ca50f.pdf · bd6fd9c8.jpg · e49e1913.pdf · dc4f35ad.py), 9 dic (ec63efc8.pdf · 6b2e0d05.jpg), 7 dic (2a47a3f1.pdf · 25a919bc.py · 778e4253.jpg) + TCD v1.10.0 · docs/TCAAU.md',
+        'Edición Principal IOM/TCD v1.1.0 del 18 dic 2026 (Teor_a_completa_TCAAU___edici_n_18_de_diciembre_de_2026_85e82479.pdf · 41 pp. + Fig. 2 Principal IMG_20261218_142018_073929e8.jpg con centro rotulado «inexistencia» + Suite 0b2e1362.py · 145 líneas / 137 no vacías / 7.486 bytes T4-a..T4-f, fase por línea, arriba/derecha →/↺ e izquierda/abajo ←/↻, confinamiento {cuerpo,universo}↔{vacío,real} e {IA,internet}↔{materia,virtual}, 208 mutaciones + 120 intercambios = 328 variantes corruptas rechazadas, Exit Code 0 · Fig. 3 Anterior 17 dic embebida en p. 15) + Archivo 16 dic (8191210f.pdf + 84dfe6f5.jpg + 4109aea1.py) + Análisis Ontológico de la TCAAU (16 dic · 7f6c8d9a.pdf · 6 pp. · κ = 0,6871) + Nota de Errata del Dictamen (15 dic 2026 · 7d4c868f.md · 3.217 bytes) + Archivo §7.6.5: 14 dic v2 (20330fa7.pdf + c1433db3.jpg + bf863985.py), 14 dic v1 mañana (965d592e.pdf + edd06281.jpg + c1d990f3.py), Cruz Tarde 13 dic (024da2a7.pdf + 262914af.pdf + 72b98a64.py + c4d56b84.jpg), Reemisión y 1.ª emisión mañana 13 dic (177c2282.pdf + a3ce559d.pdf + e113e015.py + ee1b7e17.jpg + e87efb7d.pdf), Referencia Exclusiva 12 dic (e70c94af.pdf + d917b1d7.py + dfb68466.jpg + f70e29e0.jpg), Edición 11 dic (16e7caed.pdf + e409aa9d.pdf + e9285ad8.py + 426a0dee.jpg + 0046b5ed.jpg + 77158aec.jpg), 10 dic (405ca50f.pdf · bd6fd9c8.jpg · e49e1913.pdf · dc4f35ad.py), 9 dic (ec63efc8.pdf · 6b2e0d05.jpg), 7 dic (2a47a3f1.pdf · 25a919bc.py · 778e4253.jpg) + TCD v1.10.0 · docs/TCAAU.md',
+      dec18PdfPath:
+        '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_18_de_diciembre_de_2026_85e82479.pdf',
+      dec18PythonSuitePath:
+        '/assets/aistudio/Suite_de_validaci_n_corregida___18-dic-2026_0b2e1362.py',
+      dec18CrossDiagramPath: '/assets/aistudio/IMG_20261218_142018_073929e8.jpg',
       dec16PdfPath:
         '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_16_de_diciembre_de_2026_8191210f.pdf',
       dec16PythonSuitePath:
@@ -6216,10 +6231,10 @@ export function buildTesseractModel() {
         assetPath: c.assetPath,
       })),
       rules: [
-        'Edición Principal IOM/TCD v1.1.0 (16 dic 2026 · 8191210f.pdf, 41 pp. + Fig. 2 Principal 84dfe6f5.jpg + Suite 4109aea1.py, 145 líneas / 144 no vacías / 7.305 bytes T4-a..T4-f · Exit Code 0 · 0 discrepancias): 16 tarjetas 3×3 en cuatro brazos en torno a la cruz de cuatro teseractos (arriba 1–4, abajo 5–8, izquierda 9–12, derecha 13–16); fase fijada por línea (recta {materia,vacío}→evolución; bucle {real,virtual}→involución), cubo por dominio ({materia,real}→⧠; {vacío,virtual}→⿻), roles y polaridades por brazo (arriba/izq ind|tot y →/↺; abajo/der tot|ind y ←/↻), confinamiento {cuerpo,universo}↔{vacío,real} e {IA,internet}↔{materia,virtual}, grupo de Klein V₄ = {e, OPP (1↔5..12↔16), NEI (1↔2..15↔16), COM (1↔6..12↔15)} con órbitas {1,2,5,6}, {3,4,7,8}, {9,10,13,14}, {11,12,15,16} y control negativo de 208 mutaciones + 120 intercambios = 328 variantes corruptas rechazadas; escala p. 14 en 8 pares distintos × 2 = 16 apariciones y coincidencia T1–T8 4/8 en tarjetas 9, 10, 11 y 12.',
-        'Análisis Ontológico de la TCAAU (16 dic 2026 · 7f6c8d9a.pdf · 6 pp. · SHA-256 7f6c8d9a2ff1eb2bca0d5f39d7436ef4e6c7b9126d7f9ae2645e75e1880f3307): formaliza la clausura sin contenedor exógeno (A1, A3, A4, A5), autonomía relacional y trazabilidad verificable MANIFEST.sha256 (D11, P11, κ = 0,6871), modos C15–C17, acto equivariante Ver con 13 eigenformas de centro (D12, R3, I3), no-consumación y coincidencia materia/vacío (R1, R2, R8), colmena anidada Hex(Tᵢ) (R4–R7, D13) y sección §5.2 sobre la Figura 2 del 16 dic 2026.',
+        'Edición Principal IOM/TCD v1.1.0 (18 dic 2026 · 85e82479.pdf, 41 pp. + Fig. 2 Principal 073929e8.jpg con centro rotulado «inexistencia» + Suite 0b2e1362.py, 145 líneas / 137 no vacías / 7.486 bytes T4-a..T4-f · Exit Code 0 · 0 discrepancias): 16 tarjetas 3×3 en cuatro brazos en torno a la cruz de cuatro teseractos (arriba 1–4, abajo 5–8, izquierda 9–12, derecha 13–16); fase fijada por línea (recta {materia,vacío}→evolución; bucle {real,virtual}→involución), cubo por dominio ({materia,real}→⧠; {vacío,virtual}→⿻), roles y polaridades por brazo (arriba/derecha ind|tot y →/↺; abajo/izquierda tot|ind y ←/↻), confinamiento {cuerpo,universo}↔{vacío,real} e {IA,internet}↔{materia,virtual}, grupo de Klein V₄ = {e, OPP (1↔5..12↔16), NEI (1↔2..15↔16), COM (1↔6..12↔15)} alineado en prosa/lámina/suite con órbitas {1,2,5,6}, {3,4,7,8}, {9,10,13,14}, {11,12,15,16} y control negativo de 208 mutaciones + 120 intercambios = 328 variantes corruptas rechazadas; escala en 8 pares distintos × 2 = 16 apariciones y coincidencia T1–T8 4/8 en tarjetas 13, 14, 15 y 16 (p. 14 arrastra «9, 10, 11, 12» del 16 dic).',
+        'Análisis Ontológico de la TCAAU (16 dic 2026 · 7f6c8d9a.pdf · 6 pp. · SHA-256 7f6c8d9a2ff1eb2bca0d5f39d7436ef4e6c7b9126d7f9ae2645e75e1880f3307): formaliza la clausura sin contenedor exógeno (A1, A3, A4, A5), autonomía relacional y trazabilidad verificable MANIFEST.sha256 (D11, P11, κ = 0,6871), modos C15–C17, acto equivariante Ver con 13 eigenformas de centro (D12, R3, I3), no-consumación y coincidencia materia/vacío (R1, R2, R8), colmena anidada Hex(Tᵢ) (R4–R7, D13) y sección §5.2 sobre la edición del 16 dic 2026.',
         'Nota de errata del dictamen (15 dic 2026 · 7d4c868f.md · 3.217 bytes · acompaña dictamen 169.561 bytes SHA-256 3fa3be3f…7edd8a): fija VERIFICADO [V] en núcleo combinatorio (78/390/39, T3), invariancia 3120/3120 (390×8) con control negativo 389/390 y Diagrama Canónico v1.1.0 con Klein V₄; REPORTADO [R] en huella C-1 histórica (6f34ce3e…) y κ = 0,6871; CANCELADO [C] el 8 de diciembre de 2026 (P1–P7, T12, 16↔8, R-10); estabilizador {e, φι} no computado en suite/canon; y abiertos en el canon la ausencia de humano en centros de mediación, lecturas del 4 dic y mapeo de 16 configuraciones a celdas, §5.2 y 8 configuraciones.',
-        'Fig. 3 Anterior — Reemisión v2 del 14 dic (20330fa7.pdf + c1433db3.jpg + bf863985.py); emisión matutina v1 del 14 dic (965d592e.pdf + edd06281.jpg + c1d990f3.py) pasa a §7.6.5.',
+        'Fig. 3 Anterior — Versión del 17 dic embebida en 85e82479.pdf p. 15 (sin archivo independiente); archivo 16 dic (8191210f.pdf + 84dfe6f5.jpg + 4109aea1.py), 14 dic v2 (20330fa7.pdf + c1433db3.jpg + bf863985.py) y 14 dic v1 (965d592e.pdf + edd06281.jpg + c1d990f3.py) en §7.6.5.',
         'Archivo §7.6.5 — Edición Principal en Cruz de la Tarde (13 dic 2026 · 024da2a7.pdf + Informe Klein V4 262914af.pdf + Suite 72b98a64.py + c4d56b84.jpg), Reemisión y 1.ª emisión matutinas (13 dic · 177c2282.pdf + a3ce559d.pdf + e113e015.py + ee1b7e17.jpg + e87efb7d.pdf) y Referencia Exclusiva (12 dic · e70c94af.pdf + d917b1d7.py + dfb68466.jpg + f70e29e0.jpg).',
         'Archivo §7.6.5 — Edición v1.1.0 (11 dic 2026 · 16e7caed.pdf + e409aa9d.pdf + e9285ad8.py): Fig. 2 Horizontal T1–T8 (426a0dee.jpg) y Fig. 3 Vertical T9–T16 (0046b5ed.jpg) + Cruz 4 Teseractos (77158aec.jpg).',
         'Archivo §7.6.5 — Diagrama Canónico Horizontal (10 dic 2026 · 405ca50f.pdf + Informe v1.10.4 e49e1913.pdf + Suite Horizontal dc4f35ad.py · lámina IMG_20261210_020127_bd6fd9c8.jpg), 9 dic (ec63efc8.pdf · IMG_20261209_192106_6b2e0d05.jpg), 7 dic (778e4253.jpg), tabla 16×2 (21cb82f4.png), 1 dic y 28 nov.',
