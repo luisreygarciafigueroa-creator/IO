@@ -9,6 +9,16 @@ export default defineConfig({
     port: 3000,
     allowedHosts: true,
     hmr: false,
+    ws: false,
+    watch: {
+      ignored: [
+        '**/public/assets/aistudio/**',
+        '**/docs/**',
+        '**/.aistudio/**',
+        '**/.playwright-cli/**',
+        '**/.git/**',
+      ],
+    },
     fs: {
       deny: [
         '.env',

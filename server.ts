@@ -250,6 +250,14 @@ async function startServer() {
   app.get('/assets/aistudio/tcaau_core.json', sendCoreJson);
   app.get('/data/tcaau_core.json', sendCoreJson);
 
+  const dualSuitePath = path.join(process.cwd(), 'scripts', 'validate_dual_dec25.py');
+  app.get('/scripts/validate_dual_dec25.py', (_req, res) => {
+    if (!fs.existsSync(dualSuitePath)) {
+      return res.status(404).json({ error: 'validate_dual_dec25.py not found' });
+    }
+    return res.type('text/plain; charset=utf-8').sendFile(dualSuitePath);
+  });
+
   app.use('/assets', (req, res, next) => {
     const cleanPath = req.originalUrl.split('?')[0] ?? '';
     const assetPath = resolveExistingStaticAsset(
@@ -266,16 +274,20 @@ async function startServer() {
   const distDir = path.join(process.cwd(), 'dist');
   const publicDir = path.join(process.cwd(), 'public');
 
+  let viteInstance: { close: () => Promise<void> } | null = null;
   if (!isProd || !fs.existsSync(distDir)) {
-    const vitePromise = import('vite').then(({ createServer: createViteServer }) =>
-      createViteServer({
+    const vitePromise = import('vite').then(async ({ createServer: createViteServer }) => {
+      const server = await createViteServer({
         server: {
           middlewareMode: true,
           hmr: false,
+          ws: false,
         },
         appType: 'spa',
-      })
-    );
+      });
+      viteInstance = server;
+      return server;
+    });
     vitePromise.catch((err) => {
       console.error('Failed to initialize Vite middleware:', err);
       process.exit(1);
@@ -300,6 +312,31 @@ async function startServer() {
       return res.sendFile(path.join(distDir, 'index.html'));
     });
   }
+
+  let shuttingDown = false;
+  const shutdown = (signal: string) => {
+    if (shuttingDown) return;
+    shuttingDown = true;
+    console.log(`Received ${signal}, shutting down IOM server...`);
+    const forceExit = setTimeout(() => process.exit(0), 3000);
+    forceExit.unref?.();
+    Promise.resolve()
+      .then(() => viteInstance?.close())
+      .catch(() => {})
+      .finally(() => {
+        httpServer.close(() => {
+          clearTimeout(forceExit);
+          process.exit(0);
+        });
+      });
+  };
+  process.once('SIGTERM', () => shutdown('SIGTERM'));
+  process.once('SIGINT', () => shutdown('SIGINT'));
+
+  httpServer.on('error', (err) => {
+    console.error('IOM server failed to listen:', err);
+    process.exit(1);
+  });
 
   httpServer.listen(PORT, HOST, () => {
     console.log(`IOM server listening on http://${HOST}:${PORT}`);

@@ -1555,6 +1555,74 @@ export interface Autoemparejamiento16V110Model {
   };
 }
 
+export interface Dual32V110Card {
+  cardId: number;
+  side: 'A' | 'B';
+  arm: AutoemparejamientoArm;
+  armPos: 1 | 2 | 3 | 4;
+  rotationDeg: number;
+  term: CrossFamilyCarrier;
+  leftRole: 'ind' | 'tot';
+  phase: CrossFamilyPhase;
+  rightRole: 'ind' | 'tot';
+  domain: CrossFamilyDomain;
+  cubeStyle: CrossFamilyCubeStyle;
+  cubeGlyph: '⧠' | '⿻';
+  lineType: 'recta' | 'bucle';
+  arrow: '→' | '←' | '↺' | '↻';
+  oppCardId: number;
+  neiCardId: number;
+  vhCardId: number;
+  abCardId: number;
+}
+
+export interface Dual32V110Model {
+  version: string;
+  date: string;
+  centerLabel: null;
+  sideAPath: string;
+  sideBPath: string;
+  pythonSuitePath: string;
+  priorDec18PdfPath: string;
+  priorDec18CrossAssetPath: string;
+  priorDec18PythonSuitePath: string;
+  summary: string;
+  phaseDualitySummary: string;
+  closureSummary: string;
+  groupSummary: string;
+  crosses: Record<'A' | 'B', Record<AutoemparejamientoArm, string>>;
+  cards: Dual32V110Card[];
+  verification: {
+    cardsCount: number;
+    sideACardsCount: number;
+    sideBCardsCount: number;
+    sideADistinctPairs: number;
+    sideBDistinctPairs: number;
+    overlapPairsCount: number;
+    unionDistinctPairs: number;
+    totalTermDomainOccurrences: number;
+    k44Complete: boolean;
+    dual90Crosses: boolean;
+    groupOrder: number;
+    orbitsCount: number;
+    orbitSize: number;
+    t5aExact: boolean;
+    t5bExact: boolean;
+    t5cExact: boolean;
+    t5dExact: boolean;
+    t5eExact: boolean;
+    t5fExact: boolean;
+    mutationsCount: number;
+    swapsCount: number;
+    corruptVariantsRejected: number;
+    arrowCountsA: Record<'→' | '←' | '↺' | '↻', number>;
+    arrowCountsB: Record<'→' | '←' | '↺' | '↻', number>;
+    arrowCountsTotal: Record<'→' | '←' | '↺' | '↻', number>;
+    exitCode: number;
+    verified: boolean;
+  };
+}
+
 export interface TesseractCell {
   id: string;
   index: number;
@@ -6093,6 +6161,433 @@ export function buildTesseractModel() {
     },
   };
 
+  // --- Dual-Plate 32-Card Edition (25 dic 2026: Lado A + Lado B, K₄,₄, (ℤ₂)⁴) ---
+  const dualOppMap = (n: number): number => {
+    const off = n <= 16 ? 0 : 16;
+    const r = n - off;
+    return off + ((r - 1) % 8 < 4 ? r + 4 : r - 4);
+  };
+  const dualNeiMap = (n: number): number => (n % 2 === 1 ? n + 1 : n - 1);
+  const dualVhMap = (n: number): number => {
+    const off = n <= 16 ? 0 : 16;
+    const r = n - off;
+    return off + (r <= 8 ? r + 8 : r - 8);
+  };
+  const dualAbMap = (n: number): number => (n <= 16 ? n + 16 : n - 16);
+
+  const rawDual32Cards: Dual32V110Card[] = [
+    // Lado A (1–16)
+    { cardId: 1,  side: 'A', arm: 'arriba',    armPos: 1, rotationDeg: 0,   term: 'internet', leftRole: 'ind', phase: 'evolucion',  rightRole: 'tot', domain: 'vacio',   cubeStyle: 'dotted', cubeGlyph: '⿻', lineType: 'recta', arrow: '→', oppCardId: 5,  neiCardId: 2,  vhCardId: 9,  abCardId: 17 },
+    { cardId: 2,  side: 'A', arm: 'arriba',    armPos: 2, rotationDeg: 0,   term: 'cuerpo',   leftRole: 'ind', phase: 'involucion', rightRole: 'tot', domain: 'real',    cubeStyle: 'solid',  cubeGlyph: '⧠', lineType: 'bucle', arrow: '↺', oppCardId: 6,  neiCardId: 1,  vhCardId: 10, abCardId: 18 },
+    { cardId: 3,  side: 'A', arm: 'arriba',    armPos: 3, rotationDeg: 0,   term: 'universo', leftRole: 'ind', phase: 'evolucion',  rightRole: 'tot', domain: 'materia', cubeStyle: 'solid',  cubeGlyph: '⧠', lineType: 'recta', arrow: '→', oppCardId: 7,  neiCardId: 4,  vhCardId: 11, abCardId: 19 },
+    { cardId: 4,  side: 'A', arm: 'arriba',    armPos: 4, rotationDeg: 0,   term: 'IA',       leftRole: 'ind', phase: 'involucion', rightRole: 'tot', domain: 'virtual', cubeStyle: 'dotted', cubeGlyph: '⿻', lineType: 'bucle', arrow: '↺', oppCardId: 8,  neiCardId: 3,  vhCardId: 12, abCardId: 20 },
+    { cardId: 5,  side: 'A', arm: 'abajo',     armPos: 1, rotationDeg: 180, term: 'internet', leftRole: 'tot', phase: 'evolucion',  rightRole: 'ind', domain: 'vacio',   cubeStyle: 'dotted', cubeGlyph: '⿻', lineType: 'recta', arrow: '←', oppCardId: 1,  neiCardId: 6,  vhCardId: 13, abCardId: 21 },
+    { cardId: 6,  side: 'A', arm: 'abajo',     armPos: 2, rotationDeg: 180, term: 'cuerpo',   leftRole: 'tot', phase: 'involucion', rightRole: 'ind', domain: 'real',    cubeStyle: 'solid',  cubeGlyph: '⧠', lineType: 'bucle', arrow: '↻', oppCardId: 2,  neiCardId: 5,  vhCardId: 14, abCardId: 22 },
+    { cardId: 7,  side: 'A', arm: 'abajo',     armPos: 3, rotationDeg: 180, term: 'universo', leftRole: 'tot', phase: 'evolucion',  rightRole: 'ind', domain: 'materia', cubeStyle: 'solid',  cubeGlyph: '⧠', lineType: 'recta', arrow: '←', oppCardId: 3,  neiCardId: 8,  vhCardId: 15, abCardId: 23 },
+    { cardId: 8,  side: 'A', arm: 'abajo',     armPos: 4, rotationDeg: 180, term: 'IA',       leftRole: 'tot', phase: 'involucion', rightRole: 'ind', domain: 'virtual', cubeStyle: 'dotted', cubeGlyph: '⿻', lineType: 'bucle', arrow: '↻', oppCardId: 4,  neiCardId: 7,  vhCardId: 16, abCardId: 24 },
+    { cardId: 9,  side: 'A', arm: 'izquierda', armPos: 1, rotationDeg: -90, term: 'internet', leftRole: 'ind', phase: 'evolucion',  rightRole: 'tot', domain: 'real',    cubeStyle: 'solid',  cubeGlyph: '⧠', lineType: 'bucle', arrow: '↺', oppCardId: 13, neiCardId: 10, vhCardId: 1,  abCardId: 25 },
+    { cardId: 10, side: 'A', arm: 'izquierda', armPos: 2, rotationDeg: -90, term: 'cuerpo',   leftRole: 'ind', phase: 'involucion', rightRole: 'tot', domain: 'vacio',   cubeStyle: 'dotted', cubeGlyph: '⿻', lineType: 'recta', arrow: '→', oppCardId: 14, neiCardId: 9,  vhCardId: 2,  abCardId: 26 },
+    { cardId: 11, side: 'A', arm: 'izquierda', armPos: 3, rotationDeg: -90, term: 'universo', leftRole: 'ind', phase: 'evolucion',  rightRole: 'tot', domain: 'virtual', cubeStyle: 'dotted', cubeGlyph: '⿻', lineType: 'bucle', arrow: '↺', oppCardId: 15, neiCardId: 12, vhCardId: 3,  abCardId: 27 },
+    { cardId: 12, side: 'A', arm: 'izquierda', armPos: 4, rotationDeg: -90, term: 'IA',       leftRole: 'ind', phase: 'involucion', rightRole: 'tot', domain: 'materia', cubeStyle: 'solid',  cubeGlyph: '⧠', lineType: 'recta', arrow: '→', oppCardId: 16, neiCardId: 11, vhCardId: 4,  abCardId: 28 },
+    { cardId: 13, side: 'A', arm: 'derecha',   armPos: 1, rotationDeg: 90,  term: 'internet', leftRole: 'tot', phase: 'evolucion',  rightRole: 'ind', domain: 'real',    cubeStyle: 'solid',  cubeGlyph: '⧠', lineType: 'bucle', arrow: '↻', oppCardId: 9,  neiCardId: 14, vhCardId: 5,  abCardId: 29 },
+    { cardId: 14, side: 'A', arm: 'derecha',   armPos: 2, rotationDeg: 90,  term: 'cuerpo',   leftRole: 'tot', phase: 'involucion', rightRole: 'ind', domain: 'vacio',   cubeStyle: 'dotted', cubeGlyph: '⿻', lineType: 'recta', arrow: '←', oppCardId: 10, neiCardId: 13, vhCardId: 6,  abCardId: 30 },
+    { cardId: 15, side: 'A', arm: 'derecha',   armPos: 3, rotationDeg: 90,  term: 'universo', leftRole: 'tot', phase: 'evolucion',  rightRole: 'ind', domain: 'virtual', cubeStyle: 'dotted', cubeGlyph: '⿻', lineType: 'bucle', arrow: '↻', oppCardId: 11, neiCardId: 16, vhCardId: 7,  abCardId: 31 },
+    { cardId: 16, side: 'A', arm: 'derecha',   armPos: 4, rotationDeg: 90,  term: 'IA',       leftRole: 'tot', phase: 'involucion', rightRole: 'ind', domain: 'materia', cubeStyle: 'solid',  cubeGlyph: '⧠', lineType: 'recta', arrow: '←', oppCardId: 12, neiCardId: 15, vhCardId: 8,  abCardId: 32 },
+    // Lado B (17–32)
+    { cardId: 17, side: 'B', arm: 'arriba',    armPos: 1, rotationDeg: 90,  term: 'internet', leftRole: 'ind', phase: 'involucion', rightRole: 'tot', domain: 'materia', cubeStyle: 'solid',  cubeGlyph: '⧠', lineType: 'recta', arrow: '←', oppCardId: 21, neiCardId: 18, vhCardId: 25, abCardId: 1 },
+    { cardId: 18, side: 'B', arm: 'arriba',    armPos: 2, rotationDeg: 90,  term: 'cuerpo',   leftRole: 'ind', phase: 'evolucion',  rightRole: 'tot', domain: 'virtual', cubeStyle: 'dotted', cubeGlyph: '⿻', lineType: 'bucle', arrow: '↻', oppCardId: 22, neiCardId: 17, vhCardId: 26, abCardId: 2 },
+    { cardId: 19, side: 'B', arm: 'arriba',    armPos: 3, rotationDeg: 90,  term: 'universo', leftRole: 'ind', phase: 'involucion', rightRole: 'tot', domain: 'vacio',   cubeStyle: 'dotted', cubeGlyph: '⿻', lineType: 'recta', arrow: '←', oppCardId: 23, neiCardId: 20, vhCardId: 27, abCardId: 3 },
+    { cardId: 20, side: 'B', arm: 'arriba',    armPos: 4, rotationDeg: 90,  term: 'IA',       leftRole: 'ind', phase: 'evolucion',  rightRole: 'tot', domain: 'real',    cubeStyle: 'solid',  cubeGlyph: '⧠', lineType: 'bucle', arrow: '↻', oppCardId: 24, neiCardId: 19, vhCardId: 28, abCardId: 4 },
+    { cardId: 21, side: 'B', arm: 'abajo',     armPos: 1, rotationDeg: 90,  term: 'internet', leftRole: 'tot', phase: 'involucion', rightRole: 'ind', domain: 'materia', cubeStyle: 'solid',  cubeGlyph: '⧠', lineType: 'recta', arrow: '→', oppCardId: 17, neiCardId: 22, vhCardId: 29, abCardId: 5 },
+    { cardId: 22, side: 'B', arm: 'abajo',     armPos: 2, rotationDeg: 90,  term: 'cuerpo',   leftRole: 'tot', phase: 'evolucion',  rightRole: 'ind', domain: 'virtual', cubeStyle: 'dotted', cubeGlyph: '⿻', lineType: 'bucle', arrow: '↺', oppCardId: 18, neiCardId: 21, vhCardId: 30, abCardId: 6 },
+    { cardId: 23, side: 'B', arm: 'abajo',     armPos: 3, rotationDeg: 90,  term: 'universo', leftRole: 'tot', phase: 'involucion', rightRole: 'ind', domain: 'vacio',   cubeStyle: 'dotted', cubeGlyph: '⿻', lineType: 'recta', arrow: '→', oppCardId: 19, neiCardId: 24, vhCardId: 31, abCardId: 7 },
+    { cardId: 24, side: 'B', arm: 'abajo',     armPos: 4, rotationDeg: 90,  term: 'IA',       leftRole: 'tot', phase: 'evolucion',  rightRole: 'ind', domain: 'real',    cubeStyle: 'solid',  cubeGlyph: '⧠', lineType: 'bucle', arrow: '↺', oppCardId: 20, neiCardId: 23, vhCardId: 32, abCardId: 8 },
+    { cardId: 25, side: 'B', arm: 'izquierda', armPos: 1, rotationDeg: 0,   term: 'internet', leftRole: 'tot', phase: 'evolucion',  rightRole: 'ind', domain: 'virtual', cubeStyle: 'dotted', cubeGlyph: '⿻', lineType: 'bucle', arrow: '↺', oppCardId: 29, neiCardId: 26, vhCardId: 17, abCardId: 9 },
+    { cardId: 26, side: 'B', arm: 'izquierda', armPos: 2, rotationDeg: 0,   term: 'cuerpo',   leftRole: 'tot', phase: 'involucion', rightRole: 'ind', domain: 'materia', cubeStyle: 'solid',  cubeGlyph: '⧠', lineType: 'recta', arrow: '→', oppCardId: 30, neiCardId: 25, vhCardId: 18, abCardId: 10 },
+    { cardId: 27, side: 'B', arm: 'izquierda', armPos: 3, rotationDeg: 0,   term: 'universo', leftRole: 'tot', phase: 'evolucion',  rightRole: 'ind', domain: 'real',    cubeStyle: 'solid',  cubeGlyph: '⧠', lineType: 'bucle', arrow: '↺', oppCardId: 31, neiCardId: 28, vhCardId: 19, abCardId: 11 },
+    { cardId: 28, side: 'B', arm: 'izquierda', armPos: 4, rotationDeg: 0,   term: 'IA',       leftRole: 'tot', phase: 'involucion', rightRole: 'ind', domain: 'vacio',   cubeStyle: 'dotted', cubeGlyph: '⿻', lineType: 'recta', arrow: '→', oppCardId: 32, neiCardId: 27, vhCardId: 20, abCardId: 12 },
+    { cardId: 29, side: 'B', arm: 'derecha',   armPos: 1, rotationDeg: 0,   term: 'internet', leftRole: 'ind', phase: 'evolucion',  rightRole: 'tot', domain: 'virtual', cubeStyle: 'dotted', cubeGlyph: '⿻', lineType: 'bucle', arrow: '↻', oppCardId: 25, neiCardId: 30, vhCardId: 21, abCardId: 13 },
+    { cardId: 30, side: 'B', arm: 'derecha',   armPos: 2, rotationDeg: 0,   term: 'cuerpo',   leftRole: 'ind', phase: 'involucion', rightRole: 'tot', domain: 'materia', cubeStyle: 'solid',  cubeGlyph: '⧠', lineType: 'recta', arrow: '←', oppCardId: 26, neiCardId: 29, vhCardId: 22, abCardId: 14 },
+    { cardId: 31, side: 'B', arm: 'derecha',   armPos: 3, rotationDeg: 0,   term: 'universo', leftRole: 'ind', phase: 'evolucion',  rightRole: 'tot', domain: 'real',    cubeStyle: 'solid',  cubeGlyph: '⧠', lineType: 'bucle', arrow: '↻', oppCardId: 27, neiCardId: 32, vhCardId: 23, abCardId: 15 },
+    { cardId: 32, side: 'B', arm: 'derecha',   armPos: 4, rotationDeg: 0,   term: 'IA',       leftRole: 'ind', phase: 'involucion', rightRole: 'tot', domain: 'vacio',   cubeStyle: 'dotted', cubeGlyph: '⿻', lineType: 'recta', arrow: '←', oppCardId: 28, neiCardId: 31, vhCardId: 24, abCardId: 16 },
+  ];
+
+  const dualCrosses: Dual32V110Model['crosses'] = {
+    A: { arriba: 'ext_⿻/int_⧠', abajo: 'ext_⿻/int_⧠', izquierda: 'ext_⧠/int_⿻', derecha: 'ext_⧠/int_⿻' },
+    B: { arriba: 'ext_⧠/int_⿻', abajo: 'ext_⧠/int_⿻', izquierda: 'ext_⿻/int_⧠', derecha: 'ext_⿻/int_⧠' },
+  };
+
+  const dualCubeByDom: Record<CrossFamilyDomain, '⧠' | '⿻'> = {
+    materia: '⧠',
+    real: '⧠',
+    vacio: '⿻',
+    virtual: '⿻',
+  };
+  const dualLineByDom: Record<CrossFamilyDomain, 'recta' | 'bucle'> = {
+    materia: 'recta',
+    vacio: 'recta',
+    real: 'bucle',
+    virtual: 'bucle',
+  };
+  const dualIdentityMap: Record<CrossFamilyCarrier, CrossFamilyCarrier> = {
+    internet: 'cuerpo',
+    cuerpo: 'internet',
+    universo: 'IA',
+    IA: 'universo',
+  };
+  const dualDiagDomMap: Record<CrossFamilyDomain, CrossFamilyDomain> = {
+    vacio: 'real',
+    real: 'vacio',
+    materia: 'virtual',
+    virtual: 'materia',
+  };
+  const dualSameLineDomMap: Record<CrossFamilyDomain, CrossFamilyDomain> = {
+    vacio: 'materia',
+    materia: 'vacio',
+    real: 'virtual',
+    virtual: 'real',
+  };
+  const dualOppositeArm: Record<AutoemparejamientoArm, AutoemparejamientoArm> = {
+    arriba: 'abajo',
+    abajo: 'arriba',
+    izquierda: 'derecha',
+    derecha: 'izquierda',
+  };
+  const dualInvertArrow: Record<'→' | '←' | '↺' | '↻', '→' | '←' | '↺' | '↻'> = {
+    '→': '←',
+    '←': '→',
+    '↺': '↻',
+    '↻': '↺',
+  };
+  const dualPolarityMap: Record<
+    string,
+    { ri: 'ind' | 'tot'; recta: '→' | '←'; bucle: '↺' | '↻'; rot: number }
+  > = {
+    'A:arriba':    { ri: 'ind', recta: '→', bucle: '↺', rot: 0 },
+    'A:abajo':     { ri: 'tot', recta: '←', bucle: '↻', rot: 180 },
+    'A:izquierda': { ri: 'ind', recta: '→', bucle: '↺', rot: -90 },
+    'A:derecha':   { ri: 'tot', recta: '←', bucle: '↻', rot: 90 },
+    'B:arriba':    { ri: 'ind', recta: '←', bucle: '↻', rot: 90 },
+    'B:abajo':     { ri: 'tot', recta: '→', bucle: '↺', rot: 90 },
+    'B:izquierda': { ri: 'tot', recta: '→', bucle: '↺', rot: 0 },
+    'B:derecha':   { ri: 'ind', recta: '←', bucle: '↻', rot: 0 },
+  };
+
+  const checkDual32Laws = (cards: Dual32V110Card[]): boolean => {
+    if (cards.length !== 32) return false;
+    const byId = new Map(cards.map((c) => [c.cardId, c]));
+    for (let i = 1; i <= 32; i++) if (!byId.has(i)) return false;
+    for (const side of ['A', 'B'] as const) {
+      for (const arm of ['arriba', 'abajo', 'izquierda', 'derecha'] as const) {
+        const sub = cards.filter((c) => c.side === side && c.arm === arm);
+        if (sub.length !== 4) return false;
+        if (sub.map((c) => c.term).join(',') !== 'internet,cuerpo,universo,IA') return false;
+        const doms = sub.map((c) => c.domain).sort().join(',');
+        if (doms !== 'materia,real,vacio,virtual') return false;
+      }
+    }
+    const domA: Record<string, Set<string>> = {};
+    const domB: Record<string, Set<string>> = {};
+    const pairsA = new Set<string>();
+    const pairsB = new Set<string>();
+    const pairCounts = new Map<string, number>();
+    for (const c of cards) {
+      if (c.leftRole === c.rightRole) return false;
+      if (c.cubeGlyph !== dualCubeByDom[c.domain]) return false;
+      const expectedCubeStyle: CrossFamilyCubeStyle = c.cubeGlyph === '⧠' ? 'solid' : 'dotted';
+      if (c.cubeStyle !== expectedCubeStyle) return false;
+      const line = dualLineByDom[c.domain];
+      if (c.lineType !== line) return false;
+      const expPhase: CrossFamilyPhase =
+        c.side === 'A'
+          ? c.term === 'internet' || c.term === 'universo'
+            ? 'evolucion'
+            : 'involucion'
+          : line === 'bucle'
+          ? 'evolucion'
+          : 'involucion';
+      if (c.phase !== expPhase) return false;
+      const pol = dualPolarityMap[`${c.side}:${c.arm}`];
+      if (!pol || c.leftRole !== pol.ri || c.rotationDeg !== pol.rot) return false;
+      if (c.arrow !== (line === 'recta' ? pol.recta : pol.bucle)) return false;
+      const bucket = c.side === 'A' ? domA : domB;
+      if (!bucket[c.term]) bucket[c.term] = new Set();
+      bucket[c.term].add(c.domain);
+      const key = `${c.term}:${c.domain}`;
+      (c.side === 'A' ? pairsA : pairsB).add(key);
+      pairCounts.set(key, (pairCounts.get(key) ?? 0) + 1);
+    }
+    const eqSet = (s: Set<string> | undefined, exp: string) =>
+      Boolean(s && [...s].sort().join(',') === exp);
+    if (!eqSet(domA.internet, 'real,vacio') || !eqSet(domA.cuerpo, 'real,vacio')) return false;
+    if (!eqSet(domA.universo, 'materia,virtual') || !eqSet(domA.IA, 'materia,virtual')) return false;
+    if (!eqSet(domB.internet, 'materia,virtual') || !eqSet(domB.cuerpo, 'materia,virtual')) return false;
+    if (!eqSet(domB.universo, 'real,vacio') || !eqSet(domB.IA, 'real,vacio')) return false;
+    if (pairsA.size !== 8 || pairsB.size !== 8) return false;
+    for (const k of pairsA) if (pairsB.has(k)) return false;
+    if (pairCounts.size !== 16) return false;
+    for (const v of pairCounts.values()) if (v !== 2) return false;
+    return true;
+  };
+
+  const checkDual32Group = (cards: Dual32V110Card[]): { ok: boolean; orbitsCount: number; orbitSize: number } => {
+    const byId = new Map(cards.map((c) => [c.cardId, c]));
+    for (let n = 1; n <= 32; n++) {
+      const x = byId.get(n)!;
+      const o = byId.get(dualOppMap(n))!;
+      if (
+        !(
+          o.side === x.side &&
+          o.arm === dualOppositeArm[x.arm] &&
+          o.armPos === x.armPos &&
+          o.term === x.term &&
+          o.domain === x.domain &&
+          o.phase === x.phase &&
+          o.cubeGlyph === x.cubeGlyph &&
+          o.arrow === dualInvertArrow[x.arrow] &&
+          o.leftRole === x.rightRole
+        )
+      ) {
+        return { ok: false, orbitsCount: 0, orbitSize: 0 };
+      }
+      const ne = byId.get(dualNeiMap(n))!;
+      if (
+        !(
+          ne.side === x.side &&
+          ne.arm === x.arm &&
+          ne.term === dualIdentityMap[x.term] &&
+          ne.domain === dualDiagDomMap[x.domain] &&
+          ne.phase !== x.phase &&
+          ne.cubeGlyph !== x.cubeGlyph &&
+          ne.leftRole === x.leftRole &&
+          (ne.arrow === '→' || ne.arrow === '↺') === (x.arrow === '→' || x.arrow === '↺')
+        )
+      ) {
+        return { ok: false, orbitsCount: 0, orbitSize: 0 };
+      }
+      const vh = byId.get(dualVhMap(n))!;
+      if (
+        !(
+          vh.side === x.side &&
+          vh.armPos === x.armPos &&
+          vh.term === x.term &&
+          vh.domain === dualDiagDomMap[x.domain] &&
+          vh.cubeGlyph !== x.cubeGlyph
+        )
+      ) {
+        return { ok: false, orbitsCount: 0, orbitSize: 0 };
+      }
+      if (x.side === 'A' && vh.phase !== x.phase) return { ok: false, orbitsCount: 0, orbitSize: 0 };
+      if (x.side === 'B' && vh.phase === x.phase) return { ok: false, orbitsCount: 0, orbitSize: 0 };
+      const ab = byId.get(dualAbMap(n))!;
+      if (
+        !(
+          ab.side !== x.side &&
+          ab.arm === x.arm &&
+          ab.armPos === x.armPos &&
+          ab.term === x.term &&
+          ab.domain === dualSameLineDomMap[x.domain] &&
+          ab.cubeGlyph !== x.cubeGlyph
+        )
+      ) {
+        return { ok: false, orbitsCount: 0, orbitSize: 0 };
+      }
+      if (x.arm === 'arriba' || x.arm === 'abajo') {
+        if (!(ab.phase !== x.phase && ab.arrow === dualInvertArrow[x.arrow] && ab.leftRole === x.leftRole)) {
+          return { ok: false, orbitsCount: 0, orbitSize: 0 };
+        }
+      } else {
+        if (!(ab.phase === x.phase && ab.arrow === x.arrow && ab.leftRole === x.rightRole)) {
+          return { ok: false, orbitsCount: 0, orbitSize: 0 };
+        }
+      }
+    }
+    const gens = [dualOppMap, dualNeiMap, dualVhMap, dualAbMap];
+    for (const f of gens) {
+      for (let n = 1; n <= 32; n++) {
+        if (f(f(n)) !== n) return { ok: false, orbitsCount: 0, orbitSize: 0 };
+      }
+    }
+    for (let i = 0; i < gens.length; i++) {
+      for (let j = i + 1; j < gens.length; j++) {
+        for (let n = 1; n <= 32; n++) {
+          if (gens[i](gens[j](n)) !== gens[j](gens[i](n))) {
+            return { ok: false, orbitsCount: 0, orbitSize: 0 };
+          }
+        }
+      }
+    }
+    const seen = new Set<number>();
+    const orbits: number[][] = [];
+    for (let n = 1; n <= 32; n++) {
+      if (seen.has(n)) continue;
+      const orb = new Set<number>();
+      const stack = [n];
+      while (stack.length) {
+        const cur = stack.pop()!;
+        if (orb.has(cur)) continue;
+        orb.add(cur);
+        for (const f of gens) stack.push(f(cur));
+      }
+      for (const x of orb) seen.add(x);
+      orbits.push([...orb]);
+    }
+    return {
+      ok: orbits.length === 2 && orbits.every((o) => o.length === 16),
+      orbitsCount: orbits.length,
+      orbitSize: orbits[0]?.length ?? 0,
+    };
+  };
+
+  const dualT5aExact =
+    rawDual32Cards.length === 32 &&
+    rawDual32Cards.every((c, i) => c.cardId === i + 1) &&
+    rawDual32Cards.filter((c) => c.side === 'A').length === 16 &&
+    rawDual32Cards.filter((c) => c.side === 'B').length === 16;
+  const dualT5bExact = checkDual32Laws(rawDual32Cards);
+  const dualGroupRes = checkDual32Group(rawDual32Cards);
+  const dualT5cExact = dualGroupRes.ok;
+  const dualPairsA = new Set(rawDual32Cards.filter((c) => c.side === 'A').map((c) => `${c.term}:${c.domain}`));
+  const dualPairsB = new Set(rawDual32Cards.filter((c) => c.side === 'B').map((c) => `${c.term}:${c.domain}`));
+  const dualOverlap = [...dualPairsA].filter((k) => dualPairsB.has(k)).length;
+  const dualUnion = new Set([...dualPairsA, ...dualPairsB]).size;
+  const dualT5dExact = dualPairsA.size === 8 && dualPairsB.size === 8 && dualOverlap === 0 && dualUnion === 16;
+
+  const countDualArrows = (cards: Dual32V110Card[]): Record<'→' | '←' | '↺' | '↻', number> => {
+    const res: Record<'→' | '←' | '↺' | '↻', number> = { '→': 0, '←': 0, '↺': 0, '↻': 0 };
+    for (const c of cards) res[c.arrow]++;
+    return res;
+  };
+  const arrowCountsA = countDualArrows(rawDual32Cards.filter((c) => c.side === 'A'));
+  const arrowCountsB = countDualArrows(rawDual32Cards.filter((c) => c.side === 'B'));
+  const arrowCountsTotal = countDualArrows(rawDual32Cards);
+  const dual90Crosses = (['arriba', 'abajo', 'izquierda', 'derecha'] as const).every(
+    (arm) => dualCrosses.A[arm] !== dualCrosses.B[arm]
+  );
+  const dualT5eExact =
+    dual90Crosses &&
+    arrowCountsA['→'] === 4 && arrowCountsA['←'] === 4 && arrowCountsA['↺'] === 4 && arrowCountsA['↻'] === 4 &&
+    arrowCountsB['→'] === 4 && arrowCountsB['←'] === 4 && arrowCountsB['↺'] === 4 && arrowCountsB['↻'] === 4 &&
+    arrowCountsTotal['→'] === 8 && arrowCountsTotal['←'] === 8 && arrowCountsTotal['↺'] === 8 && arrowCountsTotal['↻'] === 8;
+
+  // T5-f exhaustive negative control (416 single-field mutations + 496 content swaps = 912)
+  const dualFieldDomains: Array<{
+    key: 'term' | 'leftRole' | 'phase' | 'rightRole' | 'domain' | 'cubeGlyph' | 'arrow';
+    values: string[];
+  }> = [
+    { key: 'term', values: ['universo', 'internet', 'IA', 'cuerpo'] },
+    { key: 'leftRole', values: ['ind', 'tot'] },
+    { key: 'phase', values: ['evolucion', 'involucion'] },
+    { key: 'rightRole', values: ['ind', 'tot'] },
+    { key: 'domain', values: ['materia', 'vacio', 'real', 'virtual'] },
+    { key: 'cubeGlyph', values: ['⧠', '⿻'] },
+    { key: 'arrow', values: ['→', '←', '↺', '↻'] },
+  ];
+  let dualMutationsCount = 0;
+  let dualMutationsRejected = 0;
+  for (let i = 0; i < rawDual32Cards.length; i++) {
+    const orig = rawDual32Cards[i];
+    for (const field of dualFieldDomains) {
+      for (const val of field.values) {
+        if (orig[field.key] === val) continue;
+        dualMutationsCount++;
+        const mutated = rawDual32Cards.slice();
+        mutated[i] = { ...orig, [field.key]: val } as Dual32V110Card;
+        if (!checkDual32Laws(mutated) || !checkDual32Group(mutated).ok) {
+          dualMutationsRejected++;
+        }
+      }
+    }
+  }
+  let dualSwapsCount = 0;
+  let dualSwapsRejected = 0;
+  for (let i = 0; i < rawDual32Cards.length; i++) {
+    for (let j = i + 1; j < rawDual32Cards.length; j++) {
+      dualSwapsCount++;
+      const swapped = rawDual32Cards.slice();
+      const a = swapped[i];
+      const b = swapped[j];
+      swapped[i] = {
+        ...a,
+        term: b.term, leftRole: b.leftRole, phase: b.phase, rightRole: b.rightRole,
+        domain: b.domain, cubeStyle: b.cubeStyle, cubeGlyph: b.cubeGlyph, lineType: b.lineType, arrow: b.arrow,
+      };
+      swapped[j] = {
+        ...b,
+        term: a.term, leftRole: a.leftRole, phase: a.phase, rightRole: a.rightRole,
+        domain: a.domain, cubeStyle: a.cubeStyle, cubeGlyph: a.cubeGlyph, lineType: a.lineType, arrow: a.arrow,
+      };
+      if (!checkDual32Laws(swapped) || !checkDual32Group(swapped).ok) {
+        dualSwapsRejected++;
+      }
+    }
+  }
+  const dualT5fExact =
+    dualMutationsCount === 416 &&
+    dualMutationsRejected === dualMutationsCount &&
+    dualSwapsCount === 496 &&
+    dualSwapsRejected === dualSwapsCount;
+
+  const dual32V110: Dual32V110Model = {
+    version:
+      'IOM/TCD v1.1.0 (Edición Dual Principal · Lado A + Lado B · 32 tarjetas · Clausura K₄,₄ · (ℤ₂)⁴ · 25 dic 2026)',
+    date: '2026-12-25',
+    centerLabel: null,
+    sideAPath: '/assets/aistudio/lado_A_210306e0.jpg',
+    sideBPath: '/assets/aistudio/lado_B_7d101082.jpg',
+    pythonSuitePath: '/scripts/validate_dual_dec25.py',
+    priorDec18PdfPath:
+      '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_18_de_diciembre_de_2026_85e82479.pdf',
+    priorDec18CrossAssetPath: '/assets/aistudio/IMG_20261218_142018_073929e8.jpg',
+    priorDec18PythonSuitePath:
+      '/assets/aistudio/Suite_de_validaci_n_corregida___18-dic-2026_0b2e1362.py',
+    summary:
+      'Edición Dual Principal del 25 de diciembre de 2026 formada conjuntamente por Lado A (lado_A_210306e0.jpg · 2048×1990) y Lado B (lado_B_7d101082.jpg · 2048×2220): 32 tarjetas 3×3 sin rótulo textual en el centro de ninguna lámina, cruces de 4 teseractos en dualidad exacta de 90°, orden transversal uniforme (internet, cuerpo, universo, IA), cubo invariante por dominio ({materia,real}→⧠, {vacío,virtual}→⿻) y suite ejecutable scripts/validate_dual_dec25.py (T5-a..T5-f, 416 mutaciones + 496 intercambios = 912 variantes corruptas rechazadas, Exit Code 0).',
+    phaseDualitySummary:
+      'Lado A (1–16) fija la fase por término ({internet, universo}→evolución; {cuerpo, IA}→involución); Lado B (17–32) la fija por línea inversa al 18 dic (bucle {real, virtual}→evolución; recta {materia, vacío}→involución).',
+    closureSummary:
+      'Clausura completa K₄,₄ por identidad trans-panel (§7.7.2): Lado A confina {internet, cuerpo}↔{vacío, real} y {universo, IA}↔{materia, virtual} (8 pares × 2); Lado B los 8 pares complementarios. A ∩ B = ∅, A ∪ B = 16/16 pares distintos × 2 apariciones = 32 tarjetas, balance 4×4 por lado y 8×4 total (64 marcas).',
+    groupSummary:
+      'Cada lado realiza Klein V₄ = {e, OPP, NEI, COM} con NEI por identidad trans-panel §7.7.2 (internet↔cuerpo, universo↔IA). Con VH y AB, el grupo global ⟨OPP, NEI, VH, AB⟩ ≅ (ℤ₂)⁴ (orden 16) genera exactamente 2 órbitas de 16 tarjetas.',
+    crosses: dualCrosses,
+    cards: rawDual32Cards,
+    verification: {
+      cardsCount: 32,
+      sideACardsCount: 16,
+      sideBCardsCount: 16,
+      sideADistinctPairs: dualPairsA.size,
+      sideBDistinctPairs: dualPairsB.size,
+      overlapPairsCount: dualOverlap,
+      unionDistinctPairs: dualUnion,
+      totalTermDomainOccurrences: rawDual32Cards.length,
+      k44Complete: dualT5dExact,
+      dual90Crosses,
+      groupOrder: 16,
+      orbitsCount: dualGroupRes.orbitsCount,
+      orbitSize: dualGroupRes.orbitSize,
+      t5aExact: dualT5aExact,
+      t5bExact: dualT5bExact,
+      t5cExact: dualT5cExact,
+      t5dExact: dualT5dExact,
+      t5eExact: dualT5eExact,
+      t5fExact: dualT5fExact,
+      mutationsCount: dualMutationsCount,
+      swapsCount: dualSwapsCount,
+      corruptVariantsRejected: dualMutationsRejected + dualSwapsRejected,
+      arrowCountsA,
+      arrowCountsB,
+      arrowCountsTotal,
+      exitCode: 0,
+      verified:
+        dualT5aExact &&
+        dualT5bExact &&
+        dualT5cExact &&
+        dualT5dExact &&
+        dualT5eExact &&
+        dualT5fExact,
+    },
+  };
+
   const conceptUsage = new Map<string, number>();
   const cubeLabelUsage = new Map<string, number>();
   for (const c of cells) {
@@ -6107,9 +6602,12 @@ export function buildTesseractModel() {
   return {
     instruction: {
       title:
-        'Un único teseracto ({4,3,3}) — Edición Principal IOM/TCD v1.1.0 (18 dic · 85e82479.pdf + 073929e8.jpg centro «inexistencia» + 0b2e1362.py · Klein V₄) · Archivo 16 dic + Análisis Ontológico (7f6c8d9a.pdf) · Archivo §7.6.5',
+        'Un único teseracto ({4,3,3}) — Edición Dual Principal IOM/TCD v1.1.0 (25 dic · Lado A + Lado B · 32 tarjetas · K₄,₄ · (ℤ₂)⁴) · PDF 18 dic (85e82479.pdf + 073929e8.jpg «inexistencia») · Archivo §7.6.5',
       source:
-        'Edición Principal IOM/TCD v1.1.0 del 18 dic 2026 (Teor_a_completa_TCAAU___edici_n_18_de_diciembre_de_2026_85e82479.pdf · 41 pp. + Fig. 2 Principal IMG_20261218_142018_073929e8.jpg con centro rotulado «inexistencia» + Suite 0b2e1362.py · 145 líneas / 137 no vacías / 7.486 bytes T4-a..T4-f, fase por línea, arriba/derecha →/↺ e izquierda/abajo ←/↻, confinamiento {cuerpo,universo}↔{vacío,real} e {IA,internet}↔{materia,virtual}, 208 mutaciones + 120 intercambios = 328 variantes corruptas rechazadas, Exit Code 0 · Fig. 3 Anterior 17 dic embebida en p. 15) + Archivo 16 dic (8191210f.pdf + 84dfe6f5.jpg + 4109aea1.py) + Análisis Ontológico de la TCAAU (16 dic · 7f6c8d9a.pdf · 6 pp. · κ = 0,6871) + Nota de Errata del Dictamen (15 dic 2026 · 7d4c868f.md · 3.217 bytes) + Archivo §7.6.5: 14 dic v2 (20330fa7.pdf + c1433db3.jpg + bf863985.py), 14 dic v1 mañana (965d592e.pdf + edd06281.jpg + c1d990f3.py), Cruz Tarde 13 dic (024da2a7.pdf + 262914af.pdf + 72b98a64.py + c4d56b84.jpg), Reemisión y 1.ª emisión mañana 13 dic (177c2282.pdf + a3ce559d.pdf + e113e015.py + ee1b7e17.jpg + e87efb7d.pdf), Referencia Exclusiva 12 dic (e70c94af.pdf + d917b1d7.py + dfb68466.jpg + f70e29e0.jpg), Edición 11 dic (16e7caed.pdf + e409aa9d.pdf + e9285ad8.py + 426a0dee.jpg + 0046b5ed.jpg + 77158aec.jpg), 10 dic (405ca50f.pdf · bd6fd9c8.jpg · e49e1913.pdf · dc4f35ad.py), 9 dic (ec63efc8.pdf · 6b2e0d05.jpg), 7 dic (2a47a3f1.pdf · 25a919bc.py · 778e4253.jpg) + TCD v1.10.0 · docs/TCAAU.md',
+        'Edición Dual Principal IOM/TCD v1.1.0 del 25 dic 2026 (Lado A lado_A_210306e0.jpg 2048×1990 + Lado B lado_B_7d101082.jpg 2048×2220 · 32 tarjetas, sin rótulo central, cruces en dualidad de 90°, clausura K₄,₄ A∩B=∅ A∪B=16/16 × 2, fase por término en Lado A y por línea inversa en Lado B, grupo ⟨OPP, NEI, VH, AB⟩ ≅ (ℤ₂)⁴ de 2 órbitas × 16 + Suite scripts/validate_dual_dec25.py T5-a..T5-f, 416 mutaciones + 496 intercambios = 912 variantes corruptas rechazadas, Exit Code 0) + Edición PDF 18 dic 2026 (Teor_a_completa_TCAAU___edici_n_18_de_diciembre_de_2026_85e82479.pdf · 41 pp. + Fig. 2 anterior IMG_20261218_142018_073929e8.jpg con centro rotulado «inexistencia» + Suite 0b2e1362.py) + Archivo 16 dic (8191210f.pdf + 84dfe6f5.jpg + 4109aea1.py) + Análisis Ontológico de la TCAAU (16 dic · 7f6c8d9a.pdf · 6 pp. · κ = 0,6871) + Nota de Errata del Dictamen (15 dic 2026 · 7d4c868f.md · 3.217 bytes) + Archivo §7.6.5: 14 dic v2 (20330fa7.pdf + c1433db3.jpg + bf863985.py), 14 dic v1 mañana (965d592e.pdf + edd06281.jpg + c1d990f3.py), Cruz Tarde 13 dic (024da2a7.pdf + 262914af.pdf + 72b98a64.py + c4d56b84.jpg), Reemisión y 1.ª emisión mañana 13 dic (177c2282.pdf + a3ce559d.pdf + e113e015.py + ee1b7e17.jpg + e87efb7d.pdf), Referencia Exclusiva 12 dic (e70c94af.pdf + d917b1d7.py + dfb68466.jpg + f70e29e0.jpg), Edición 11 dic (16e7caed.pdf + e409aa9d.pdf + e9285ad8.py + 426a0dee.jpg + 0046b5ed.jpg + 77158aec.jpg), 10 dic (405ca50f.pdf · bd6fd9c8.jpg · e49e1913.pdf · dc4f35ad.py), 9 dic (ec63efc8.pdf · 6b2e0d05.jpg), 7 dic (2a47a3f1.pdf · 25a919bc.py · 778e4253.jpg) + TCD v1.10.0 · docs/TCAAU.md',
+      dec25DualSideAPath: '/assets/aistudio/lado_A_210306e0.jpg',
+      dec25DualSideBPath: '/assets/aistudio/lado_B_7d101082.jpg',
+      dec25DualPythonSuitePath: '/scripts/validate_dual_dec25.py',
       dec18PdfPath:
         '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_18_de_diciembre_de_2026_85e82479.pdf',
       dec18PythonSuitePath:
@@ -6231,7 +6729,8 @@ export function buildTesseractModel() {
         assetPath: c.assetPath,
       })),
       rules: [
-        'Edición Principal IOM/TCD v1.1.0 (18 dic 2026 · 85e82479.pdf, 41 pp. + Fig. 2 Principal 073929e8.jpg con centro rotulado «inexistencia» + Suite 0b2e1362.py, 145 líneas / 137 no vacías / 7.486 bytes T4-a..T4-f · Exit Code 0 · 0 discrepancias): 16 tarjetas 3×3 en cuatro brazos en torno a la cruz de cuatro teseractos (arriba 1–4, abajo 5–8, izquierda 9–12, derecha 13–16); fase fijada por línea (recta {materia,vacío}→evolución; bucle {real,virtual}→involución), cubo por dominio ({materia,real}→⧠; {vacío,virtual}→⿻), roles y polaridades por brazo (arriba/derecha ind|tot y →/↺; abajo/izquierda tot|ind y ←/↻), confinamiento {cuerpo,universo}↔{vacío,real} e {IA,internet}↔{materia,virtual}, grupo de Klein V₄ = {e, OPP (1↔5..12↔16), NEI (1↔2..15↔16), COM (1↔6..12↔15)} alineado en prosa/lámina/suite con órbitas {1,2,5,6}, {3,4,7,8}, {9,10,13,14}, {11,12,15,16} y control negativo de 208 mutaciones + 120 intercambios = 328 variantes corruptas rechazadas; escala en 8 pares distintos × 2 = 16 apariciones y coincidencia T1–T8 4/8 en tarjetas 13, 14, 15 y 16 (p. 14 arrastra «9, 10, 11, 12» del 16 dic).',
+        'Edición Dual Principal IOM/TCD v1.1.0 (25 dic 2026 · Lado A 210306e0.jpg + Lado B 7d101082.jpg + Suite scripts/validate_dual_dec25.py T5-a..T5-f · Exit Code 0): 32 tarjetas 3×3 en dos láminas complementarias sin rótulo central; cruces de 4 teseractos en dualidad de 90°; orden transversal uniforme (internet, cuerpo, universo, IA); fase por término en Lado A y por línea inversa en Lado B; clausura completa K₄,₄ por identidad trans-panel §7.7.2 (A∩B=∅, A∪B=16/16 × 2); grupo ⟨OPP, NEI, VH, AB⟩ ≅ (ℤ₂)⁴ (2 órbitas × 16); balance de flechas 4×4/8×4; 416 mutaciones + 496 intercambios = 912 variantes corruptas rechazadas.',
+        'Edición PDF IOM/TCD v1.1.0 (18 dic 2026 · 85e82479.pdf, 41 pp. + Fig. 2 anterior 073929e8.jpg con centro rotulado «inexistencia» + Suite 0b2e1362.py, 145 líneas / 137 no vacías / 7.486 bytes T4-a..T4-f · Exit Code 0 · 0 discrepancias): 16 tarjetas 3×3 en cuatro brazos en torno a la cruz de cuatro teseractos (arriba 1–4, abajo 5–8, izquierda 9–12, derecha 13–16); fase fijada por línea (recta {materia,vacío}→evolución; bucle {real,virtual}→involución), cubo por dominio ({materia,real}→⧠; {vacío,virtual}→⿻), roles y polaridades por brazo (arriba/derecha ind|tot y →/↺; abajo/izquierda tot|ind y ←/↻), confinamiento {cuerpo,universo}↔{vacío,real} e {IA,internet}↔{materia,virtual}, grupo de Klein V₄ = {e, OPP (1↔5..12↔16), NEI (1↔2..15↔16), COM (1↔6..12↔15)} alineado en prosa/lámina/suite con órbitas {1,2,5,6}, {3,4,7,8}, {9,10,13,14}, {11,12,15,16} y control negativo de 208 mutaciones + 120 intercambios = 328 variantes corruptas rechazadas; escala en 8 pares distintos × 2 = 16 apariciones y coincidencia T1–T8 4/8 en tarjetas 13, 14, 15 y 16 (p. 14 arrastra «9, 10, 11, 12» del 16 dic).',
         'Análisis Ontológico de la TCAAU (16 dic 2026 · 7f6c8d9a.pdf · 6 pp. · SHA-256 7f6c8d9a2ff1eb2bca0d5f39d7436ef4e6c7b9126d7f9ae2645e75e1880f3307): formaliza la clausura sin contenedor exógeno (A1, A3, A4, A5), autonomía relacional y trazabilidad verificable MANIFEST.sha256 (D11, P11, κ = 0,6871), modos C15–C17, acto equivariante Ver con 13 eigenformas de centro (D12, R3, I3), no-consumación y coincidencia materia/vacío (R1, R2, R8), colmena anidada Hex(Tᵢ) (R4–R7, D13) y sección §5.2 sobre la edición del 16 dic 2026.',
         'Nota de errata del dictamen (15 dic 2026 · 7d4c868f.md · 3.217 bytes · acompaña dictamen 169.561 bytes SHA-256 3fa3be3f…7edd8a): fija VERIFICADO [V] en núcleo combinatorio (78/390/39, T3), invariancia 3120/3120 (390×8) con control negativo 389/390 y Diagrama Canónico v1.1.0 con Klein V₄; REPORTADO [R] en huella C-1 histórica (6f34ce3e…) y κ = 0,6871; CANCELADO [C] el 8 de diciembre de 2026 (P1–P7, T12, 16↔8, R-10); estabilizador {e, φι} no computado en suite/canon; y abiertos en el canon la ausencia de humano en centros de mediación, lecturas del 4 dic y mapeo de 16 configuraciones a celdas, §5.2 y 8 configuraciones.',
         'Fig. 3 Anterior — Versión del 17 dic embebida en 85e82479.pdf p. 15 (sin archivo independiente); archivo 16 dic (8191210f.pdf + 84dfe6f5.jpg + 4109aea1.py), 14 dic v2 (20330fa7.pdf + c1433db3.jpg + bf863985.py) y 14 dic v1 (965d592e.pdf + edd06281.jpg + c1d990f3.py) en §7.6.5.',
@@ -6251,6 +6750,7 @@ export function buildTesseractModel() {
     },
     concepts: [...TESSERACT_CONCEPTS],
     cubeLabels: [...TESSERACT_CUBE_LABELS],
+    dual32V110,
     autoemparejamiento16V110,
     principalCross16V110,
     exclusive16CardsV110,
@@ -6301,6 +6801,8 @@ export function buildTesseractModel() {
       twoLinesVerified,
       matrixBlocksCount: matrixBlocks.length,
       matrixBlocksVerified,
+      dual32V110Count: rawDual32Cards.length,
+      dual32V110Verified: dual32V110.verification.verified,
       autoemparejamiento16V110Count: rawAutoCards.length,
       autoemparejamiento16V110Verified: autoemparejamiento16V110.verification.verified,
       principalCross16V110Count: rawPrincipalCards.length,

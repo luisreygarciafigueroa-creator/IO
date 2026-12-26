@@ -13,7 +13,22 @@ import {
 test('tcaauCore extracts complete canonical formal core (A1–A8, D10–D13, Corolario D11/P11, R1–R8, T1–T12, I1–I8, P1–P7)', () => {
   const core = loadTcaauCore();
 
-  assert.equal(core.canonical_edition.date, '2026-12-18');
+  assert.equal(core.canonical_edition.date, '2026-12-25');
+  assert.equal(core.canonical_edition.dec25_dual_side_a_path, '/assets/aistudio/lado_A_210306e0.jpg');
+  assert.equal(core.canonical_edition.dec25_dual_side_b_path, '/assets/aistudio/lado_B_7d101082.jpg');
+  assert.equal(core.canonical_edition.dec25_dual_python_suite_path, '/scripts/validate_dual_dec25.py');
+  assert.equal(
+    fs.existsSync(path.join(process.cwd(), core.canonical_edition.dec25_dual_side_a_workspace_path!)),
+    true
+  );
+  assert.equal(
+    fs.existsSync(path.join(process.cwd(), core.canonical_edition.dec25_dual_side_b_workspace_path!)),
+    true
+  );
+  assert.equal(
+    fs.existsSync(path.join(process.cwd(), core.canonical_edition.dec25_dual_python_suite_workspace_path!)),
+    true
+  );
   assert.equal(
     core.canonical_edition.dec18_pdf_path,
     '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_18_de_diciembre_de_2026_85e82479.pdf'
@@ -714,7 +729,10 @@ test('verifyTcaauCore confirms live agreement with iomEngine 78/390/39(26+13) an
   assert.equal(v.resonancesAndBordersVerified.morningDec13PythonSuiteExists, true);
   assert.equal(v.resonancesAndBordersVerified.updatedCanonicalPdfExists, true);
   assert.equal(v.resonancesAndBordersVerified.priorDec10CanonicalPdfExists, true);
-  assert.equal(v.resonancesAndBordersVerified.sourceDocumentsCount, 57);
+  assert.equal(v.resonancesAndBordersVerified.dec25DualSideAExists, true);
+  assert.equal(v.resonancesAndBordersVerified.dec25DualSideBExists, true);
+  assert.equal(v.resonancesAndBordersVerified.dec25DualPythonSuiteExists, true);
+  assert.equal(v.resonancesAndBordersVerified.sourceDocumentsCount, 60);
   assert.equal(v.resonancesAndBordersVerified.technicalSpecPdfExists, true);
   assert.equal(v.resonancesAndBordersVerified.positionPaperPdfExists, true);
   assert.equal(v.resonancesAndBordersVerified.ontologicalDictamenPdfExists, true);
@@ -745,6 +763,23 @@ test('verifyTcaauCore confirms live agreement with iomEngine 78/390/39(26+13) an
   assert.equal(v.resonancesAndBordersVerified.pythonAuditSuiteVerified, true);
   assert.equal(v.resonancesAndBordersVerified.pythonAuditSuiteC1MatchesLiveEngine, true);
   assert.equal(v.resonancesAndBordersVerified.verified, true);
+  assert.equal(v.dual32V110Verified.assetPathsMatch, true);
+  assert.equal(v.dual32V110Verified.cardsCount, 32);
+  assert.equal(v.dual32V110Verified.sideACardsCount, 16);
+  assert.equal(v.dual32V110Verified.sideBCardsCount, 16);
+  assert.equal(v.dual32V110Verified.overlapPairsCount, 0);
+  assert.equal(v.dual32V110Verified.unionDistinctPairs, 16);
+  assert.equal(v.dual32V110Verified.totalTermDomainOccurrences, 32);
+  assert.equal(v.dual32V110Verified.k44Complete, true);
+  assert.equal(v.dual32V110Verified.dual90Crosses, true);
+  assert.equal(v.dual32V110Verified.groupOrder, 16);
+  assert.equal(v.dual32V110Verified.orbitsCount, 2);
+  assert.equal(v.dual32V110Verified.orbitSize, 16);
+  assert.equal(v.dual32V110Verified.mutationsCount, 416);
+  assert.equal(v.dual32V110Verified.swapsCount, 496);
+  assert.equal(v.dual32V110Verified.corruptVariantsRejected, 912);
+  assert.equal(v.dual32V110Verified.exitCode, 0);
+  assert.equal(v.dual32V110Verified.verified, true);
   assert.equal(v.autoemparejamiento16V110Verified.assetPathsMatch, true);
   assert.equal(v.autoemparejamiento16V110Verified.cardsCount, 16);
   assert.equal(v.autoemparejamiento16V110Verified.t4aExact, true);
@@ -844,7 +879,7 @@ test('verifyTcaauCore confirms live agreement with iomEngine 78/390/39(26+13) an
     { cell: 'T7', coordinates: [1, 1, 1] },
     { cell: 'T8', coordinates: [0, 1, 0] },
   ]);
-  assert.equal(snapshot.core.external_resonances_and_borders.source_documents.length, 57);
+  assert.equal(snapshot.core.external_resonances_and_borders.source_documents.length, 60);
   const ontDec16 = snapshot.core.external_resonances_and_borders.ontological_analysis_dec16;
   assert.ok(ontDec16);
   assert.equal(ontDec16.cutoff_date, '2026-12-16');

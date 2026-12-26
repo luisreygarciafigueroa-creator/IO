@@ -40,6 +40,8 @@ import {
   oppositeArmPrincipalCrossV110Card,
   type Autoemparejamiento16V110Model,
   type ChiralCrossFamilyV110Model,
+  type Dual32V110Card,
+  type Dual32V110Model,
   type Exclusive16CardsV110Model,
   type MatrixBlocksDiagramModel,
   type PrincipalCross16V110Model,
@@ -322,6 +324,9 @@ interface TesseractResponse {
     analysisAssetPath?: string;
     monochromeAssetPath?: string;
     pdfPath?: string;
+    dec25DualSideAPath?: string;
+    dec25DualSideBPath?: string;
+    dec25DualPythonSuitePath?: string;
     dec18PdfPath?: string;
     dec18PythonSuitePath?: string;
     dec18CrossDiagramPath?: string;
@@ -388,6 +393,7 @@ interface TesseractResponse {
   };
   concepts: string[];
   cubeLabels: string[];
+  dual32V110?: Dual32V110Model;
   autoemparejamiento16V110?: Autoemparejamiento16V110Model;
   principalCross16V110?: PrincipalCross16V110Model;
   exclusive16CardsV110?: Exclusive16CardsV110Model;
@@ -510,6 +516,8 @@ interface TesseractResponse {
     allCubeLabelsCovered: boolean;
     conceptCounts: Array<{ id: string; count: number }>;
     cubeLabelCounts: Array<{ id: string; count: number }>;
+    dual32V110Count?: number;
+    dual32V110Verified?: boolean;
     autoemparejamiento16V110Count?: number;
     autoemparejamiento16V110Verified?: boolean;
     principalCross16V110Count?: number;
@@ -564,6 +572,8 @@ export default function App() {
   const [selectedCellId, setSelectedCellId] = useState<string>('T1');
   const [selectedTwoLineCellId, setSelectedTwoLineCellId] = useState<number>(1);
   const [selectedMatrixBlockId, setSelectedMatrixBlockId] = useState<number>(1);
+  const [selectedDualCardId, setSelectedDualCardId] = useState<number>(1);
+  const [dualViewMode, setDualViewMode] = useState<'both' | 'A' | 'B'>('both');
   const [selectedAutoCardId, setSelectedAutoCardId] = useState<number>(1);
   const [selectedPrincipalCardId, setSelectedPrincipalCardId] = useState<number>(1);
   const [selectedExclusiveCardId, setSelectedExclusiveCardId] = useState<number>(1);
@@ -835,16 +845,55 @@ export default function App() {
                 </span>
                 <a
                   href={
+                    tesseractData?.instruction.dec25DualSideAPath ??
+                    '/assets/aistudio/lado_A_210306e0.jpg'
+                  }
+                  target="_blank"
+                  rel="noreferrer"
+                  title="Edición Dual Principal · Lado A (25 dic 2026 · lado_A_210306e0.jpg · 2048×1990 · tarjetas 1–16 · fase por término)"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-mono rounded bg-emerald-500/25 hover:bg-emerald-500/35 text-emerald-100 border border-emerald-400/75 font-semibold transition"
+                >
+                  <Layers className="w-3 h-3" />
+                  Lado A (25 dic)
+                </a>
+                <a
+                  href={
+                    tesseractData?.instruction.dec25DualSideBPath ??
+                    '/assets/aistudio/lado_B_7d101082.jpg'
+                  }
+                  target="_blank"
+                  rel="noreferrer"
+                  title="Edición Dual Principal · Lado B (25 dic 2026 · lado_B_7d101082.jpg · 2048×2220 · tarjetas 17–32 · fase por línea inversa)"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-mono rounded bg-indigo-500/25 hover:bg-indigo-500/35 text-indigo-100 border border-indigo-400/75 font-semibold transition"
+                >
+                  <Layers className="w-3 h-3" />
+                  Lado B (25 dic)
+                </a>
+                <a
+                  href={
+                    tesseractData?.instruction.dec25DualPythonSuitePath ??
+                    '/scripts/validate_dual_dec25.py'
+                  }
+                  target="_blank"
+                  rel="noreferrer"
+                  title="Suite de validación Dual (25 dic 2026 · scripts/validate_dual_dec25.py · T5-a..T5-f · 416 mutaciones + 496 intercambios = 912 rechazadas · Exit Code 0)"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-mono rounded bg-cyan-500/25 hover:bg-cyan-500/35 text-cyan-100 border border-cyan-400/70 font-semibold transition"
+                >
+                  <FileText className="w-3 h-3" />
+                  Suite Dual (.py · 25 dic)
+                </a>
+                <a
+                  href={
                     tesseractData?.instruction.dec18PdfPath ??
                     '/assets/aistudio/Teor_a_completa_TCAAU___edici_n_18_de_diciembre_de_2026_85e82479.pdf'
                   }
                   target="_blank"
                   rel="noreferrer"
-                  title="Teoría completa TCAAU — Edición Principal 18 de diciembre de 2026 (85e82479.pdf · 41 pp. · Fig. 2 073929e8.jpg con centro «inexistencia» · Fig. 3 ant. 17 dic en PDF p. 15 · Suite 0b2e1362.py 145 líneas / 137 no vacías / 7.486 bytes · Klein V₄)"
-                  className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-mono rounded bg-emerald-500/25 hover:bg-emerald-500/35 text-emerald-100 border border-emerald-400/70 font-semibold transition"
+                  title="Archivo §7.6.5 · Teoría completa TCAAU — Edición 18 de diciembre de 2026 (85e82479.pdf · 41 pp. · Fig. 2 anterior 073929e8.jpg con centro «inexistencia» · Suite 0b2e1362.py)"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-mono rounded bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700 transition"
                 >
                   <FileText className="w-3 h-3" />
-                  Edición Principal (18 dic · PDF)
+                  Archivo 18 dic (PDF)
                 </a>
                 <a
                   href={
@@ -853,11 +902,11 @@ export default function App() {
                   }
                   target="_blank"
                   rel="noreferrer"
-                  title="Suite de validación Principal (18 dic 2026 · 0b2e1362.py · 145 líneas / 137 no vacías / 7.486 bytes · T4-a..T4-f · 208 mutaciones + 120 intercambios = 328 rechazadas · Exit Code 0)"
-                  className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-mono rounded bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-100 border border-cyan-400/60 font-semibold transition"
+                  title="Archivo §7.6.5 · Suite de validación 18 dic 2026 (0b2e1362.py · 145 líneas / 137 no vacías / 7.486 bytes · T4-a..T4-f · 208 mutaciones + 120 intercambios = 328 rechazadas · Exit Code 0)"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-mono rounded bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700 transition"
                 >
                   <FileText className="w-3 h-3" />
-                  Suite Principal (.py · 18 dic)
+                  Suite 18 dic (.py)
                 </a>
                 <a
                   href={
@@ -866,10 +915,10 @@ export default function App() {
                   }
                   target="_blank"
                   rel="noreferrer"
-                  title="Figura 2 Principal · Diagrama Canónico v1.1.0 (18 dic 2026 · 073929e8.jpg · centro «inexistencia» · arriba/derecha →/↺ · izquierda/abajo ←/↻ · MD5 subida 17b9cb06…)"
-                  className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-mono rounded bg-teal-500/20 hover:bg-teal-500/30 text-teal-100 border border-teal-400/55 font-semibold transition"
+                  title="Archivo §7.6.5 · Fig. 2 anterior Diagrama Canónico v1.1.0 (18 dic 2026 · 073929e8.jpg · centro «inexistencia» · arriba/derecha →/↺ · izquierda/abajo ←/↻)"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-mono rounded bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700 transition"
                 >
-                  Fig. 2 Principal (18 dic)
+                  Fig. 2 Ant. (18 dic)
                 </a>
                 <a
                   href={
@@ -1672,7 +1721,7 @@ export default function App() {
                     1 teseracto · {tesseractData.geometry.cubicCells} proyecciones (2 × 4)
                   </span>
                   <span className="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-                    v1.1.0: 16 autoemp. (18 dic · «inexistencia» · V₄) · Fig. 3 ant. (17 dic en PDF p.15) · §7.6.5 · {allColorings.length} cromáticas ·{' '}
+                    v1.1.0: 32 duales (25 dic · A+B · K₄,₄ · (ℤ₂)⁴) · 16 (18 dic · «inexistencia») · §7.6.5 · {allColorings.length} cromáticas ·{' '}
                     {tesseractData.verification.totalRelations} transiciones
                   </span>
                 </div>
@@ -1682,6 +1731,9 @@ export default function App() {
                 <span className="text-slate-500 mr-1">
                   Láminas fuente (
                   {[
+                    tesseractData.instruction.dec25DualSideAPath,
+                    tesseractData.instruction.dec25DualSideBPath,
+                    tesseractData.instruction.dec25DualPythonSuitePath,
                     tesseractData.instruction.dec18PdfPath,
                     tesseractData.instruction.dec18PythonSuitePath,
                     tesseractData.instruction.dec18CrossDiagramPath,
@@ -1759,16 +1811,52 @@ export default function App() {
                     new Set((tesseractData.instruction.colorAssets ?? []).map((a) => a.assetPath)).size}
                   ):
                 </span>
+                {tesseractData.instruction.dec25DualSideAPath && (
+                  <a
+                    href={tesseractData.instruction.dec25DualSideAPath}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded border bg-emerald-500/25 hover:bg-emerald-500/35 text-emerald-100 border-emerald-400/75 font-semibold transition"
+                    title="Edición Dual Principal · Lado A (25 dic 2026 · lado_A_210306e0.jpg · 2048×1990 · tarjetas 1–16)"
+                  >
+                    <Layers className="w-3 h-3" />
+                    Dual · Lado A (25 dic)
+                  </a>
+                )}
+                {tesseractData.instruction.dec25DualSideBPath && (
+                  <a
+                    href={tesseractData.instruction.dec25DualSideBPath}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded border bg-indigo-500/25 hover:bg-indigo-500/35 text-indigo-100 border-indigo-400/75 font-semibold transition"
+                    title="Edición Dual Principal · Lado B (25 dic 2026 · lado_B_7d101082.jpg · 2048×2220 · tarjetas 17–32)"
+                  >
+                    <Layers className="w-3 h-3" />
+                    Dual · Lado B (25 dic)
+                  </a>
+                )}
+                {tesseractData.instruction.dec25DualPythonSuitePath && (
+                  <a
+                    href={tesseractData.instruction.dec25DualPythonSuitePath}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded border bg-cyan-500/25 hover:bg-cyan-500/35 text-cyan-100 border-cyan-400/70 font-semibold transition"
+                    title="Suite Dual (25 dic 2026 · scripts/validate_dual_dec25.py · T5-a..T5-f · 912 rechazadas · Exit Code 0)"
+                  >
+                    <FileText className="w-3 h-3" />
+                    Suite Dual (.py · 25 dic)
+                  </a>
+                )}
                 {tesseractData.instruction.dec18PdfPath && (
                   <a
                     href={tesseractData.instruction.dec18PdfPath}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded border bg-emerald-500/25 hover:bg-emerald-500/35 text-emerald-100 border-emerald-400/75 font-semibold transition"
-                    title="Teoría completa TCAAU — Edición Principal 18 de diciembre de 2026 (85e82479.pdf · 41 pp.)"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded border bg-slate-800/80 hover:bg-slate-700 text-slate-300 border-slate-700 transition"
+                    title="Archivo §7.6.5 · Teoría completa TCAAU — Edición 18 de diciembre de 2026 (85e82479.pdf · 41 pp.)"
                   >
                     <FileText className="w-3 h-3" />
-                    Edición Principal (PDF · 18 dic)
+                    Archivo 18 dic (PDF)
                   </a>
                 )}
                 {tesseractData.instruction.dec18PythonSuitePath && (
@@ -1776,11 +1864,11 @@ export default function App() {
                     href={tesseractData.instruction.dec18PythonSuitePath}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded border bg-cyan-500/25 hover:bg-cyan-500/35 text-cyan-100 border-cyan-400/70 font-semibold transition"
-                    title="Suite determinista Principal (18 dic 2026 · 0b2e1362.py · 145 líneas / 137 no vacías / 7.486 bytes · T4-a..T4-f · 328 variantes corruptas rechazadas · Exit Code 0)"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded border bg-slate-800/80 hover:bg-slate-700 text-slate-300 border-slate-700 transition"
+                    title="Archivo §7.6.5 · Suite determinista 18 dic 2026 (0b2e1362.py · 145 líneas / 137 no vacías / 7.486 bytes · T4-a..T4-f · 328 variantes corruptas rechazadas · Exit Code 0)"
                   >
                     <FileText className="w-3 h-3" />
-                    Suite Principal (.py · 18 dic)
+                    Suite 18 dic (.py)
                   </a>
                 )}
                 {tesseractData.instruction.dec18CrossDiagramPath && (
@@ -1788,10 +1876,10 @@ export default function App() {
                     href={tesseractData.instruction.dec18CrossDiagramPath}
                     target="_blank"
                     rel="noreferrer"
-                    className="px-2 py-0.5 rounded border bg-emerald-500/25 hover:bg-emerald-500/35 text-emerald-100 border-emerald-400/70 font-semibold transition"
-                    title="Figura 2 Principal · Diagrama Canónico v1.1.0 (18 dic 2026 · 073929e8.jpg · centro «inexistencia» · arriba/derecha →/↺ · izquierda/abajo ←/↻)"
+                    className="px-2 py-0.5 rounded border bg-slate-800/80 hover:bg-slate-700 text-slate-300 border-slate-700 transition"
+                    title="Archivo §7.6.5 · Fig. 2 anterior Diagrama Canónico v1.1.0 (18 dic 2026 · 073929e8.jpg · centro «inexistencia» · arriba/derecha →/↺ · izquierda/abajo ←/↻)"
                   >
-                    Fig. 2 Principal (18 dic)
+                    Fig. 2 Ant. (18 dic)
                   </a>
                 )}
                 {tesseractData.instruction.dec16PdfPath && (
@@ -2626,7 +2714,9 @@ export default function App() {
                 )}
               </div>
 
-              {(tesseractData.instruction.dec18CrossDiagramPath ||
+              {(tesseractData.instruction.dec25DualSideAPath ||
+                tesseractData.instruction.dec25DualSideBPath ||
+                tesseractData.instruction.dec18CrossDiagramPath ||
                 tesseractData.instruction.dec16CrossDiagramPath ||
                 tesseractData.instruction.dec14AutoemparejamientoCrossDiagramPath ||
                 tesseractData.instruction.priorDec14AutoemparejamientoCrossDiagramPath ||
@@ -2647,14 +2737,14 @@ export default function App() {
                   data-testid="canonical-diagrams-gallery"
                   className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"
                 >
-                  {tesseractData.instruction.dec18CrossDiagramPath && (
+                  {tesseractData.instruction.dec25DualSideAPath && (
                     <figure className="bg-slate-950/95 border border-emerald-400/85 rounded-xl p-3 space-y-2">
                       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                         <span className="font-mono font-semibold text-emerald-200">
-                          Fig. 2 Principal · Autoemp. (18 dic · «inexistencia»)
+                          Edición Dual · Lado A (25 dic · 1–16)
                         </span>
                         <a
-                          href={tesseractData.instruction.dec18CrossDiagramPath}
+                          href={tesseractData.instruction.dec25DualSideAPath}
                           target="_blank"
                           rel="noreferrer"
                           className="font-mono text-[11px] text-amber-300 hover:underline whitespace-nowrap shrink-0"
@@ -2663,19 +2753,83 @@ export default function App() {
                         </a>
                       </div>
                       <a
-                        href={tesseractData.instruction.dec18CrossDiagramPath}
+                        href={tesseractData.instruction.dec25DualSideAPath}
                         target="_blank"
                         rel="noreferrer"
                         className="block bg-black rounded-lg p-2 border border-emerald-500/50 hover:border-emerald-300 transition overflow-hidden"
                       >
                         <img
-                          src={tesseractData.instruction.dec18CrossDiagramPath}
-                          alt="Figura 2 Principal · Diagrama Canónico v1.1.0 16 Tarjetas con centro «inexistencia» (18 dic 2026 · 073929e8.jpg)"
+                          src={tesseractData.instruction.dec25DualSideAPath}
+                          alt="Edición Dual Principal · Lado A (25 dic 2026 · lado_A_210306e0.jpg · tarjetas 1–16)"
                           className="w-full h-auto max-h-64 object-contain mx-auto rounded"
                         />
                       </a>
                       <figcaption className="text-[11px] text-slate-300 leading-relaxed">
-                        Composición principal vigente (85e82479.pdf · 0b2e1362.py · 145 líneas / 137 no vacías / 7.486 B · 0 discrepancias): centro rotulado «inexistencia», fase por línea (recta → evolución, bucle → involución), brazos arriba/derecha (1–4, 13–16: ind|tot, →/↺) e izquierda/abajo (9–12, 5–8: tot|ind, ←/↻), Klein V₄ alineado (OPP 1↔5..12↔16, NEI 1↔2..15↔16, COM 1↔6..12↔15), 208 + 120 = 328 rechazadas; T1–T8 4/8 en 13, 14, 15, 16 (p. 14 arrastra 9, 10, 11, 12). Fig. 3 anterior (17 dic, sin rótulo central) incluida en PDF p. 15.
+                        Lámina A (2048×1990 · MD5 3a67c4e8… · sin rótulo central): tarjetas 1–16 en cruz con V ext ⿻/int ⧠ y H ext ⧠/int ⿻; fase por término (internet/universo → evolución, cuerpo/IA → involución); confina {'{internet,cuerpo}'}↔{'{vacío,real}'} y {'{universo,IA}'}↔{'{materia,virtual}'} (8/16 pares × 2).
+                      </figcaption>
+                    </figure>
+                  )}
+                  {tesseractData.instruction.dec25DualSideBPath && (
+                    <figure className="bg-slate-950/95 border border-indigo-400/85 rounded-xl p-3 space-y-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <span className="font-mono font-semibold text-indigo-200">
+                          Edición Dual · Lado B (25 dic · 17–32)
+                        </span>
+                        <a
+                          href={tesseractData.instruction.dec25DualSideBPath}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="font-mono text-[11px] text-amber-300 hover:underline whitespace-nowrap shrink-0"
+                        >
+                          Abrir lámina ↗
+                        </a>
+                      </div>
+                      <a
+                        href={tesseractData.instruction.dec25DualSideBPath}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="block bg-black rounded-lg p-2 border border-indigo-500/50 hover:border-indigo-300 transition overflow-hidden"
+                      >
+                        <img
+                          src={tesseractData.instruction.dec25DualSideBPath}
+                          alt="Edición Dual Principal · Lado B (25 dic 2026 · lado_B_7d101082.jpg · tarjetas 17–32)"
+                          className="w-full h-auto max-h-64 object-contain mx-auto rounded"
+                        />
+                      </a>
+                      <figcaption className="text-[11px] text-slate-300 leading-relaxed">
+                        Lámina B (2048×2220 · MD5 889be283… · sin rótulo central): tarjetas 17–32 en cruz dual de 90° (V ext ⧠/int ⿻, H ext ⿻/int ⧠); fase por línea inversa (bucle → evolución, recta → involución); cierra los 8 pares complementarios de K₄,₄ (A∩B=∅, A∪B=16/16 × 2).
+                      </figcaption>
+                    </figure>
+                  )}
+                  {tesseractData.instruction.dec18CrossDiagramPath && (
+                    <figure className="bg-slate-950/90 border border-slate-700 rounded-xl p-3 space-y-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <span className="font-mono font-semibold text-slate-200">
+                          §7.6.5 · Autoemp. (18 dic · «inexistencia»)
+                        </span>
+                        <a
+                          href={tesseractData.instruction.dec18CrossDiagramPath}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="font-mono text-[11px] text-amber-300 hover:underline whitespace-nowrap shrink-0"
+                        >
+                          Abrir archivo ↗
+                        </a>
+                      </div>
+                      <a
+                        href={tesseractData.instruction.dec18CrossDiagramPath}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="block bg-black rounded-lg p-2 border border-slate-700 hover:border-teal-400/60 transition overflow-hidden"
+                      >
+                        <img
+                          src={tesseractData.instruction.dec18CrossDiagramPath}
+                          alt="Archivo §7.6.5 · Diagrama Canónico v1.1.0 16 Tarjetas con centro «inexistencia» (18 dic 2026 · 073929e8.jpg)"
+                          className="w-full h-auto max-h-64 object-contain mx-auto rounded"
+                        />
+                      </a>
+                      <figcaption className="text-[11px] text-slate-300 leading-relaxed">
+                        Composición del 18 dic (85e82479.pdf · 0b2e1362.py · 145 líneas / 137 no vacías / 7.486 B): centro rotulado «inexistencia», fase por línea (recta → evolución, bucle → involución), Klein V₄ alineado, 208 + 120 = 328 rechazadas; archivada como referencia previa tras la edición dual del 25 dic.
                       </figcaption>
                     </figure>
                   )}
@@ -3288,6 +3442,313 @@ export default function App() {
 
                 return (
                   <>
+                    {tesseractData.dual32V110 && (() => {
+                      const dualModel = tesseractData.dual32V110;
+                      const dualById = new Map(dualModel.cards.map((c) => [c.cardId, c]));
+                      const activeDual = dualById.get(selectedDualCardId) ?? dualModel.cards[0];
+                      const oppCard = dualById.get(activeDual.oppCardId)!;
+                      const neiCard = dualById.get(activeDual.neiCardId)!;
+                      const vhCard = dualById.get(activeDual.vhCardId)!;
+                      const abCard = dualById.get(activeDual.abCardId)!;
+
+                      const selectDualCard = (id: number) => {
+                        const target = dualById.get(id);
+                        setSelectedDualCardId(id);
+                        if (target && dualViewMode !== 'both' && dualViewMode !== target.side) {
+                          setDualViewMode(target.side);
+                        }
+                      };
+
+                      const fmtRole = (r: 'ind' | 'tot') => (r === 'ind' ? 'ind' : 'tot');
+                      const fmtPhase = (p: 'evolucion' | 'involucion') =>
+                        p === 'evolucion' ? 'evol' : 'invol';
+                      const fmtDom = (d: 'materia' | 'real' | 'virtual' | 'vacio') =>
+                        d === 'vacio' ? 'vacío' : d;
+
+                      const renderDualCard = (card: Dual32V110Card) => {
+                        const isSelected = card.cardId === activeDual.cardId;
+                        const isOpp = card.cardId === activeDual.oppCardId;
+                        const isNei = card.cardId === activeDual.neiCardId;
+                        const isVh = card.cardId === activeDual.vhCardId;
+                        const isAb = card.cardId === activeDual.abCardId;
+                        let cardCls = 'border-slate-800 bg-black/85 hover:border-slate-500';
+                        let tag: { label: string; cls: string } | null = null;
+                        if (isSelected) {
+                          cardCls = 'border-emerald-400 bg-emerald-500/20 ring-1 ring-emerald-400/60';
+                          tag = { label: 'Activa', cls: 'text-emerald-200' };
+                        } else if (isOpp) {
+                          cardCls = 'border-amber-400/80 bg-amber-500/15';
+                          tag = { label: 'OPP', cls: 'text-amber-300' };
+                        } else if (isNei) {
+                          cardCls = 'border-sky-400/80 bg-sky-500/15';
+                          tag = { label: 'NEI', cls: 'text-sky-300' };
+                        } else if (isVh) {
+                          cardCls = 'border-violet-400/80 bg-violet-500/15';
+                          tag = { label: 'VH', cls: 'text-violet-300' };
+                        } else if (isAb) {
+                          cardCls = 'border-indigo-400/85 bg-indigo-500/20';
+                          tag = { label: 'AB', cls: 'text-indigo-200' };
+                        }
+                        return (
+                          <button
+                            key={card.cardId}
+                            type="button"
+                            onClick={() => selectDualCard(card.cardId)}
+                            className={`w-full text-left rounded border p-1 transition cursor-pointer font-mono text-[9.5px] leading-tight ${cardCls}`}
+                          >
+                            <div className="flex items-center justify-between gap-1 text-[8.5px] text-slate-400 mb-0.5">
+                              <span>#{card.cardId}</span>
+                              <span className={tag ? `${tag.cls} font-semibold` : 'text-slate-500'}>
+                                {tag ? tag.label : `${card.rotationDeg}°`}
+                              </span>
+                            </div>
+                            <div className="grid grid-cols-3 text-center gap-x-0.5 items-center">
+                              <span className="text-slate-400">{fmtRole(card.leftRole)}</span>
+                              <span className={card.phase === 'evolucion' ? 'text-amber-200' : 'text-cyan-200'}>
+                                {fmtPhase(card.phase)}
+                              </span>
+                              <span className="text-slate-400">{fmtRole(card.rightRole)}</span>
+                              <span className="text-white font-semibold truncate">{card.term}</span>
+                              <span className="text-slate-200 text-[11px]">{card.cubeGlyph}</span>
+                              <span className="text-white font-semibold truncate">{card.term}</span>
+                              <span className="text-emerald-300">{card.arrow}</span>
+                              <span className="text-slate-300">{fmtDom(card.domain)}</span>
+                              <span className="text-emerald-300">{card.arrow}</span>
+                            </div>
+                          </button>
+                        );
+                      };
+
+                      const renderDualPlate = (side: 'A' | 'B') => {
+                        const sideCards = dualModel.cards.filter((c) => c.side === side);
+                        const up = sideCards.filter((c) => c.arm === 'arriba');
+                        const down = sideCards.filter((c) => c.arm === 'abajo');
+                        const left = sideCards.filter((c) => c.arm === 'izquierda');
+                        const right = sideCards.filter((c) => c.arm === 'derecha');
+                        const cross = dualModel.crosses[side];
+                        const sideAccent =
+                          side === 'A'
+                            ? 'border-emerald-500/45 bg-emerald-950/15'
+                            : 'border-indigo-500/45 bg-indigo-950/15';
+                        const sideHeader =
+                          side === 'A'
+                            ? 'Lado A (1–16) · fase por término'
+                            : 'Lado B (17–32) · fase por línea inversa';
+                        const renderMiniCrossCell = (label: string, posClass: string) => {
+                          const extSolid = label.startsWith('ext_⧠');
+                          return (
+                            <div
+                              className={`flex flex-col items-center justify-center rounded border px-1 py-1 text-[9px] font-mono ${posClass} ${
+                                extSolid
+                                  ? 'border-slate-300/70 bg-slate-900/90 text-slate-100'
+                                  : 'border-dashed border-slate-400/75 bg-black/80 text-slate-200'
+                              }`}
+                            >
+                              <span className="text-[11px] leading-none">
+                                {extSolid ? '⧠' : '⿻'}
+                              </span>
+                              <span className="text-[8px] text-slate-400 leading-none mt-0.5">
+                                {extSolid ? 'ext⧠/int⿻' : 'ext⿻/int⧠'}
+                              </span>
+                            </div>
+                          );
+                        };
+                        return (
+                          <div key={side} className={`rounded-xl border p-3 space-y-2.5 ${sideAccent}`}>
+                            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
+                              <span className={side === 'A' ? 'text-emerald-200 font-semibold' : 'text-indigo-200 font-semibold'}>
+                                {sideHeader}
+                              </span>
+                              <span className="text-slate-400">
+                                Cruz 90°: V {cross.arriba} · H {cross.izquierda}
+                              </span>
+                            </div>
+                            <div className="grid grid-cols-3 gap-1.5 items-center">
+                              <div />
+                              <div className="space-y-1">{up.map(renderDualCard)}</div>
+                              <div />
+                              <div className="space-y-1">{left.map(renderDualCard)}</div>
+                              <div className="grid grid-cols-3 grid-rows-3 gap-1 p-1.5 rounded-lg bg-black/85 border border-slate-800 items-center justify-items-center">
+                                <div />
+                                {renderMiniCrossCell(cross.arriba, 'w-full')}
+                                <div />
+                                {renderMiniCrossCell(cross.izquierda, 'w-full')}
+                                <div className="text-[8px] font-mono text-slate-500 text-center leading-tight">
+                                  sin
+                                  <br />
+                                  rótulo
+                                </div>
+                                {renderMiniCrossCell(cross.derecha, 'w-full')}
+                                <div />
+                                {renderMiniCrossCell(cross.abajo, 'w-full')}
+                                <div />
+                              </div>
+                              <div className="space-y-1">{right.map(renderDualCard)}</div>
+                              <div />
+                              <div className="space-y-1">{down.map(renderDualCard)}</div>
+                              <div />
+                            </div>
+                          </div>
+                        );
+                      };
+
+                      const k44Terms: Array<'internet' | 'cuerpo' | 'universo' | 'IA'> = [
+                        'internet',
+                        'cuerpo',
+                        'universo',
+                        'IA',
+                      ];
+                      const k44Domains: Array<'vacio' | 'real' | 'materia' | 'virtual'> = [
+                        'vacio',
+                        'real',
+                        'materia',
+                        'virtual',
+                      ];
+
+                      return (
+                        <div
+                          data-testid="dual-32-v110-explorer"
+                          className="bg-slate-950/90 border border-emerald-400/75 rounded-xl p-4 space-y-4"
+                        >
+                          <div className="flex flex-wrap items-start justify-between gap-3">
+                            <div className="space-y-1 min-w-0 flex-1">
+                              <h3 className="text-sm font-semibold text-white flex items-center gap-2 [overflow-wrap:anywhere]">
+                                <Layers className="w-4 h-4 shrink-0 text-emerald-300" />
+                                Explorador Dual 32 Tarjetas (25 dic 2026 · Lado A + Lado B · K₄,₄ · (ℤ₂)⁴)
+                              </h3>
+                              <p className="text-xs font-mono text-slate-300 leading-relaxed [overflow-wrap:anywhere]">
+                                {dualModel.phaseDualitySummary} {dualModel.closureSummary}
+                              </p>
+                            </div>
+                            <div className="flex flex-wrap items-center gap-1.5 font-mono text-[11px]">
+                              {(['both', 'A', 'B'] as const).map((mode) => (
+                                <button
+                                  key={mode}
+                                  type="button"
+                                  data-testid={`dual-view-${mode}-btn`}
+                                  onClick={() => setDualViewMode(mode)}
+                                  className={`px-2.5 py-1 rounded border cursor-pointer transition ${
+                                    dualViewMode === mode
+                                      ? 'bg-emerald-500/25 border-emerald-400 text-emerald-100 font-semibold'
+                                      : 'bg-slate-900 border-slate-700 text-slate-300 hover:border-slate-500'
+                                  }`}
+                                >
+                                  {mode === 'both'
+                                    ? 'Ambos (A+B)'
+                                    : mode === 'A'
+                                    ? 'Lado A (1–16)'
+                                    : 'Lado B (17–32)'}
+                                </button>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="grid grid-cols-1 xl:grid-cols-3 gap-3 text-xs font-mono">
+                            <div className="xl:col-span-2 bg-slate-900/70 border border-slate-800 rounded-lg p-3 space-y-2">
+                              <div className="flex flex-wrap items-center justify-between gap-2">
+                                <span className="text-emerald-200 font-semibold">
+                                  Tarjeta #{activeDual.cardId} · Lado {activeDual.side} · {activeDual.arm} ({activeDual.rotationDeg}°) · {activeDual.term} · {fmtDom(activeDual.domain)} {activeDual.cubeGlyph} · {fmtPhase(activeDual.phase)} · {activeDual.arrow}
+                                </span>
+                                <span className="text-[10.5px] text-slate-400">
+                                  ⟨OPP, NEI, VH, AB⟩ ≅ (ℤ₂)⁴ · {dualModel.verification.orbitsCount} órbitas × {dualModel.verification.orbitSize}
+                                </span>
+                              </div>
+                              <div className="flex flex-wrap gap-2">
+                                <button
+                                  type="button"
+                                  data-testid="dual-v4-opp-btn"
+                                  onClick={() => selectDualCard(oppCard.cardId)}
+                                  className="px-2.5 py-1 rounded bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/60 text-amber-100 text-[11px] cursor-pointer transition"
+                                >
+                                  OPP → #{oppCard.cardId} ({oppCard.arm})
+                                </button>
+                                <button
+                                  type="button"
+                                  data-testid="dual-v4-nei-btn"
+                                  onClick={() => selectDualCard(neiCard.cardId)}
+                                  className="px-2.5 py-1 rounded bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/60 text-sky-100 text-[11px] cursor-pointer transition"
+                                >
+                                  NEI → #{neiCard.cardId} ({neiCard.term} · {fmtDom(neiCard.domain)})
+                                </button>
+                                <button
+                                  type="button"
+                                  data-testid="dual-z2-vh-btn"
+                                  onClick={() => selectDualCard(vhCard.cardId)}
+                                  className="px-2.5 py-1 rounded bg-violet-500/20 hover:bg-violet-500/30 border border-violet-400/60 text-violet-100 text-[11px] cursor-pointer transition"
+                                >
+                                  VH → #{vhCard.cardId} ({vhCard.arm} · {fmtDom(vhCard.domain)})
+                                </button>
+                                <button
+                                  type="button"
+                                  data-testid="dual-z2-ab-btn"
+                                  onClick={() => selectDualCard(abCard.cardId)}
+                                  className="px-2.5 py-1 rounded bg-indigo-500/25 hover:bg-indigo-500/35 border border-indigo-400/70 text-indigo-100 text-[11px] cursor-pointer transition"
+                                >
+                                  AB → #{abCard.cardId} (Lado {abCard.side} · {fmtDom(abCard.domain)})
+                                </button>
+                              </div>
+                            </div>
+
+                            <div className="bg-slate-900/70 border border-slate-800 rounded-lg p-3 space-y-1.5">
+                              <div className="flex items-center justify-between text-[11px]">
+                                <span className="text-white font-semibold">Matriz K₄,₄ (A ∪ B = 16/16)</span>
+                                <span className="text-emerald-300">A∩B=0</span>
+                              </div>
+                              <div className="overflow-x-auto">
+                                <table className="w-full text-[9.5px] font-mono border-collapse">
+                                  <thead>
+                                    <tr>
+                                      <th className="p-0.5 text-left text-slate-500" />
+                                      {k44Domains.map((d) => (
+                                        <th key={d} className="p-0.5 text-center text-slate-400 font-normal">
+                                          {fmtDom(d)}
+                                        </th>
+                                      ))}
+                                    </tr>
+                                  </thead>
+                                  <tbody>
+                                    {k44Terms.map((t) => (
+                                      <tr key={t}>
+                                        <td className="p-0.5 pr-1 text-slate-300 font-semibold">{t}</td>
+                                        {k44Domains.map((d) => {
+                                          const matches = dualModel.cards.filter((c) => c.term === t && c.domain === d);
+                                          const side = matches[0]?.side ?? 'A';
+                                          const activePair = activeDual.term === t && activeDual.domain === d;
+                                          return (
+                                            <td key={d} className="p-0.5">
+                                              <button
+                                                type="button"
+                                                onClick={() => selectDualCard(matches[0].cardId)}
+                                                className={`w-full rounded px-1 py-0.5 text-center border cursor-pointer transition ${
+                                                  side === 'A'
+                                                    ? 'bg-emerald-500/20 border-emerald-500/45 text-emerald-200'
+                                                    : 'bg-indigo-500/20 border-indigo-500/45 text-indigo-200'
+                                                } ${activePair ? 'ring-1 ring-white' : ''}`}
+                                              >
+                                                {side}({matches.map((m) => m.cardId).join(',')})
+                                              </button>
+                                            </td>
+                                          );
+                                        })}
+                                      </tr>
+                                    ))}
+                                  </tbody>
+                                </table>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div
+                            className={`grid gap-4 ${
+                              dualViewMode === 'both' ? 'grid-cols-1 2xl:grid-cols-2' : 'grid-cols-1'
+                            }`}
+                          >
+                            {(dualViewMode === 'both' || dualViewMode === 'A') && renderDualPlate('A')}
+                            {(dualViewMode === 'both' || dualViewMode === 'B') && renderDualPlate('B')}
+                          </div>
+                        </div>
+                      );
+                    })()}
                     {tesseractData.autoemparejamiento16V110 && (() => {
                       const autoModel = tesseractData.autoemparejamiento16V110;
                       const autoById = new Map(autoModel.cards.map((c) => [c.cardId, c]));

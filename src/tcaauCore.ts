@@ -104,6 +104,12 @@ export interface TcaauCoreDocument {
     reference_url: string;
     canonical_pdf_path: string;
     canonical_pdf_workspace_path: string;
+    dec25_dual_side_a_path?: string;
+    dec25_dual_side_a_workspace_path?: string;
+    dec25_dual_side_b_path?: string;
+    dec25_dual_side_b_workspace_path?: string;
+    dec25_dual_python_suite_path?: string;
+    dec25_dual_python_suite_workspace_path?: string;
     dec18_pdf_path?: string;
     dec18_pdf_workspace_path?: string;
     dec18_python_suite_path?: string;
@@ -558,6 +564,76 @@ export interface TcaauCoreDocument {
         t4_b2_matching_sides: number;
         t4_b2_total_loop_sides: number;
         t4_b2_flagged_cards: number[];
+      };
+    };
+    dual_32_v1_1_0?: {
+      version: string;
+      date: string;
+      center_label: string | null;
+      side_a_path: string;
+      side_a_workspace_path: string;
+      side_a_md5: string;
+      side_a_sha256: string;
+      side_a_dimensions: string;
+      side_b_path: string;
+      side_b_workspace_path: string;
+      side_b_md5: string;
+      side_b_sha256: string;
+      side_b_dimensions: string;
+      python_suite_path: string;
+      python_suite_workspace_path: string;
+      prior_dec18_pdf_path: string;
+      prior_dec18_cross_asset_path: string;
+      prior_dec18_python_suite_path: string;
+      summary: string;
+      phase_duality_summary: string;
+      closure_summary: string;
+      group_summary: string;
+      crosses: Record<'A' | 'B', Record<'arriba' | 'abajo' | 'izquierda' | 'derecha', string>>;
+      cards: Array<{
+        card_id: number;
+        side: 'A' | 'B';
+        arm: 'arriba' | 'abajo' | 'izquierda' | 'derecha';
+        arm_pos: 1 | 2 | 3 | 4;
+        rotation_deg: number;
+        term: 'internet' | 'cuerpo' | 'universo' | 'IA';
+        left_role: 'ind' | 'tot';
+        phase: 'evolucion' | 'involucion';
+        right_role: 'ind' | 'tot';
+        domain: 'materia' | 'vacio' | 'real' | 'virtual';
+        cube_style: 'solid' | 'dotted';
+        cube_glyph: '⧠' | '⿻';
+        line_type: 'recta' | 'bucle';
+        arrow: '->' | '<-' | 'ccw' | 'cw';
+        opp_card_id: number;
+        nei_card_id: number;
+        vh_card_id: number;
+        ab_card_id: number;
+      }>;
+      invariants: {
+        cards_count: number;
+        side_a_cards_count: number;
+        side_b_cards_count: number;
+        side_a_distinct_pairs: number;
+        side_b_distinct_pairs: number;
+        overlap_pairs_count: number;
+        union_distinct_pairs: number;
+        total_term_domain_occurrences: number;
+        k44_complete: boolean;
+        dual_90_crosses: boolean;
+        group_order: number;
+        orbits_count: number;
+        orbit_size: number;
+        t5a_exact: boolean;
+        t5b_exact: boolean;
+        t5c_exact: boolean;
+        t5d_exact: boolean;
+        t5e_exact: boolean;
+        t5f_exact: boolean;
+        mutations_count: number;
+        swaps_count: number;
+        corrupt_variants_rejected: number;
+        exit_code: number;
       };
     };
     matrix_blocks_diagram_8?: {
@@ -1474,6 +1550,27 @@ export interface TcaauCoreVerification {
     mictlanAbsent: boolean;
     verified: boolean;
   };
+  dual32V110Verified: {
+    assetPathsMatch: boolean;
+    cardsCount: number;
+    sideACardsCount: number;
+    sideBCardsCount: number;
+    sideADistinctPairs: number;
+    sideBDistinctPairs: number;
+    overlapPairsCount: number;
+    unionDistinctPairs: number;
+    totalTermDomainOccurrences: number;
+    k44Complete: boolean;
+    dual90Crosses: boolean;
+    groupOrder: number;
+    orbitsCount: number;
+    orbitSize: number;
+    mutationsCount: number;
+    swapsCount: number;
+    corruptVariantsRejected: number;
+    exitCode: number;
+    verified: boolean;
+  };
   autoemparejamiento16V110Verified: {
     assetPathsMatch: boolean;
     cardsCount: number;
@@ -1580,6 +1677,9 @@ export interface TcaauCoreVerification {
     carrierStabilizerTrivial: boolean;
     fixedPointHashMatchesEngine: boolean;
     fixedPointC1MatchesEngine: boolean;
+    dec25DualSideAExists: boolean;
+    dec25DualSideBExists: boolean;
+    dec25DualPythonSuiteExists: boolean;
     dec18PdfExists: boolean;
     dec18PythonSuiteExists: boolean;
     dec16PdfExists: boolean;
@@ -1647,6 +1747,9 @@ export interface TcaauCoreVerification {
 }
 
 export interface TcaauCoreFilePresence {
+  dec25DualSideA?: boolean;
+  dec25DualSideB?: boolean;
+  dec25DualPythonSuite?: boolean;
   dec18Pdf?: boolean;
   dec18PythonSuite?: boolean;
   dec18CrossDiagram?: boolean;
@@ -2213,6 +2316,100 @@ export function verifyTcaauCore(
     ),
   };
 
+  const dualArrowMap: Record<'->' | '<-' | 'ccw' | 'cw', '→' | '←' | '↺' | '↻'> = {
+    '->': '→',
+    '<-': '←',
+    ccw: '↺',
+    cw: '↻',
+  };
+  const dualCore = core.tesseract_and_projections.dual_32_v1_1_0;
+  const liveDual = tesseract.dual32V110;
+  const dualAssetPathsMatch = Boolean(
+    dualCore &&
+      dualCore.center_label === null &&
+      dualCore.side_a_path === core.canonical_edition.dec25_dual_side_a_path &&
+      dualCore.side_a_path === liveDual.sideAPath &&
+      dualCore.side_b_path === core.canonical_edition.dec25_dual_side_b_path &&
+      dualCore.side_b_path === liveDual.sideBPath &&
+      dualCore.python_suite_path === core.canonical_edition.dec25_dual_python_suite_path &&
+      dualCore.python_suite_path === liveDual.pythonSuitePath &&
+      dualCore.prior_dec18_pdf_path === core.canonical_edition.dec18_pdf_path &&
+      dualCore.prior_dec18_cross_asset_path === core.canonical_edition.dec18_cross_diagram_path &&
+      dualCore.prior_dec18_python_suite_path === core.canonical_edition.dec18_python_suite_path
+  );
+  const dualCardsMatchEngine = Boolean(
+    dualCore &&
+      dualCore.cards.length === liveDual.cards.length &&
+      dualCore.cards.every((c, idx) => {
+        const live = liveDual.cards[idx];
+        return Boolean(
+          live &&
+            c.card_id === live.cardId &&
+            c.side === live.side &&
+            c.arm === live.arm &&
+            c.arm_pos === live.armPos &&
+            c.rotation_deg === live.rotationDeg &&
+            c.term === live.term &&
+            c.left_role === live.leftRole &&
+            c.phase === live.phase &&
+            c.right_role === live.rightRole &&
+            c.domain === live.domain &&
+            c.cube_style === live.cubeStyle &&
+            c.cube_glyph === live.cubeGlyph &&
+            c.line_type === live.lineType &&
+            dualArrowMap[c.arrow] === live.arrow &&
+            c.opp_card_id === live.oppCardId &&
+            c.nei_card_id === live.neiCardId &&
+            c.vh_card_id === live.vhCardId &&
+            c.ab_card_id === live.abCardId
+        );
+      })
+  );
+  const dualInv = dualCore?.invariants;
+  const dual32V110Verified = {
+    assetPathsMatch: dualAssetPathsMatch,
+    cardsCount: liveDual.verification.cardsCount,
+    sideACardsCount: liveDual.verification.sideACardsCount,
+    sideBCardsCount: liveDual.verification.sideBCardsCount,
+    sideADistinctPairs: liveDual.verification.sideADistinctPairs,
+    sideBDistinctPairs: liveDual.verification.sideBDistinctPairs,
+    overlapPairsCount: liveDual.verification.overlapPairsCount,
+    unionDistinctPairs: liveDual.verification.unionDistinctPairs,
+    totalTermDomainOccurrences: liveDual.verification.totalTermDomainOccurrences,
+    k44Complete: liveDual.verification.k44Complete,
+    dual90Crosses: liveDual.verification.dual90Crosses,
+    groupOrder: liveDual.verification.groupOrder,
+    orbitsCount: liveDual.verification.orbitsCount,
+    orbitSize: liveDual.verification.orbitSize,
+    mutationsCount: liveDual.verification.mutationsCount,
+    swapsCount: liveDual.verification.swapsCount,
+    corruptVariantsRejected: liveDual.verification.corruptVariantsRejected,
+    exitCode: liveDual.verification.exitCode,
+    verified: Boolean(
+      dualCore &&
+        dualInv &&
+        dualAssetPathsMatch &&
+        dualCardsMatchEngine &&
+        dualInv.cards_count === 32 &&
+        dualInv.k44_complete &&
+        dualInv.dual_90_crosses &&
+        dualInv.group_order === 16 &&
+        dualInv.orbits_count === 2 &&
+        dualInv.orbit_size === 16 &&
+        dualInv.t5a_exact &&
+        dualInv.t5b_exact &&
+        dualInv.t5c_exact &&
+        dualInv.t5d_exact &&
+        dualInv.t5e_exact &&
+        dualInv.t5f_exact &&
+        dualInv.mutations_count === 416 &&
+        dualInv.swaps_count === 496 &&
+        dualInv.corrupt_variants_rejected === 912 &&
+        dualInv.exit_code === 0 &&
+        liveDual.verification.verified
+    ),
+  };
+
   const autoCore = core.tesseract_and_projections.autoemparejamiento_16_v1_1_0;
   const liveAuto = tesseract.autoemparejamiento16V110;
   const autoAssetPathsMatch = Boolean(
@@ -2604,6 +2801,18 @@ export function verifyTcaauCore(
     : (!core.canonical_edition.prior_tcd_audited_source_workspace_path ||
         nodeFileExists(core.canonical_edition.prior_tcd_audited_source_workspace_path));
 
+  const dec25DualSideAExists = options?.filePresence
+    ? (options.filePresence.dec25DualSideA ?? Boolean(options.filePresence.canonicalDiagram))
+    : (!core.canonical_edition.dec25_dual_side_a_workspace_path ||
+        nodeFileExists(core.canonical_edition.dec25_dual_side_a_workspace_path));
+  const dec25DualSideBExists = options?.filePresence
+    ? (options.filePresence.dec25DualSideB ?? Boolean(options.filePresence.canonicalDiagram))
+    : (!core.canonical_edition.dec25_dual_side_b_workspace_path ||
+        nodeFileExists(core.canonical_edition.dec25_dual_side_b_workspace_path));
+  const dec25DualPythonSuiteExists = options?.filePresence
+    ? (options.filePresence.dec25DualPythonSuite ?? Boolean(options.filePresence.canonicalPdf))
+    : (!core.canonical_edition.dec25_dual_python_suite_workspace_path ||
+        nodeFileExists(core.canonical_edition.dec25_dual_python_suite_workspace_path));
   const dec18PdfExists = options?.filePresence
     ? (options.filePresence.dec18Pdf ?? Boolean(options.filePresence.canonicalPdf))
     : (!core.canonical_edition.dec18_pdf_workspace_path ||
@@ -3233,6 +3442,9 @@ export function verifyTcaauCore(
     carrierStabilizerTrivial,
     fixedPointHashMatchesEngine,
     fixedPointC1MatchesEngine,
+    dec25DualSideAExists,
+    dec25DualSideBExists,
+    dec25DualPythonSuiteExists,
     dec18PdfExists,
     dec18PythonSuiteExists,
     dec16PdfExists,
@@ -3284,7 +3496,7 @@ export function verifyTcaauCore(
     pythonAuditSuiteC1MatchesLiveEngine,
     verified: Boolean(
       erb &&
-        erb.source_documents?.length >= 57 &&
+        erb.source_documents?.length >= 60 &&
         firewallPresent &&
         circuitTotalSteps === 20 &&
         trajectoriesCount === 4 &&
@@ -3296,6 +3508,9 @@ export function verifyTcaauCore(
         mictlanExamplesCount === 5 &&
         fixedPointHashMatchesEngine &&
         fixedPointC1MatchesEngine &&
+        dec25DualSideAExists &&
+        dec25DualSideBExists &&
+        dec25DualPythonSuiteExists &&
         dec18PdfExists &&
         dec18PythonSuiteExists &&
         dec16PdfExists &&
@@ -3373,6 +3588,7 @@ export function verifyTcaauCore(
     zeroInterTriadCrossings &&
     twoLinesDiagramVerified.verified &&
     matrixBlocksDiagramVerified.verified &&
+    dual32V110Verified.verified &&
     autoemparejamiento16V110Verified.verified &&
     principalCross16V110Verified.verified &&
     exclusive16CardsV110Verified.verified &&
@@ -3425,6 +3641,7 @@ export function verifyTcaauCore(
     },
     twoLinesDiagramVerified,
     matrixBlocksDiagramVerified,
+    dual32V110Verified,
     autoemparejamiento16V110Verified,
     principalCross16V110Verified,
     exclusive16CardsV110Verified,

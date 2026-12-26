@@ -1113,7 +1113,17 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
     model.instruction.dec15DictamenErrataPath,
     '/assets/aistudio/Nota_de_errata_del_dictamen___15_de_diciembre_de_2026_7d4c868f.md'
   );
-  assert.equal(model.instruction.rules.length, 8);
+  assert.equal(model.instruction.rules.length, 9);
+  assert.ok(
+    model.instruction.rules.some(
+      (r) =>
+        r.includes('25 dic 2026') &&
+        r.includes('210306e0.jpg') &&
+        r.includes('7d101082.jpg') &&
+        r.includes('validate_dual_dec25.py') &&
+        r.includes('912 variantes corruptas rechazadas')
+    )
+  );
   assert.ok(
     model.instruction.rules.some(
       (r) =>
@@ -1292,6 +1302,52 @@ test('buildTesseractModel enforces canonical 8-tesseract specification and invar
   assert.deepEqual([...domainsByTerm.get('universo')!].sort(), ['real', 'vacio']);
   assert.deepEqual([...domainsByTerm.get('IA')!].sort(), ['materia', 'virtual']);
   assert.deepEqual([...domainsByTerm.get('internet')!].sort(), ['materia', 'virtual']);
+});
+
+test('buildTesseractModel verifies Dec 25 dual-plate edition (dual32V110: K₄,₄, 90° dual crosses, (ℤ₂)⁴, 912 rejected)', () => {
+  const model = buildTesseractModel();
+  assert.equal(model.instruction.dec25DualSideAPath, '/assets/aistudio/lado_A_210306e0.jpg');
+  assert.equal(model.instruction.dec25DualSideBPath, '/assets/aistudio/lado_B_7d101082.jpg');
+  assert.equal(model.instruction.dec25DualPythonSuitePath, '/scripts/validate_dual_dec25.py');
+  assert.equal(model.verification.dual32V110Count, 32);
+  assert.equal(model.verification.dual32V110Verified, true);
+
+  const dual = model.dual32V110;
+  assert.equal(dual.date, '2026-12-25');
+  assert.equal(dual.centerLabel, null);
+  assert.equal(dual.sideAPath, '/assets/aistudio/lado_A_210306e0.jpg');
+  assert.equal(dual.sideBPath, '/assets/aistudio/lado_B_7d101082.jpg');
+  assert.equal(dual.pythonSuitePath, '/scripts/validate_dual_dec25.py');
+  assert.equal(dual.cards.length, 32);
+
+  const v = dual.verification;
+  assert.equal(v.cardsCount, 32);
+  assert.equal(v.sideACardsCount, 16);
+  assert.equal(v.sideBCardsCount, 16);
+  assert.equal(v.sideADistinctPairs, 8);
+  assert.equal(v.sideBDistinctPairs, 8);
+  assert.equal(v.overlapPairsCount, 0);
+  assert.equal(v.unionDistinctPairs, 16);
+  assert.equal(v.totalTermDomainOccurrences, 32);
+  assert.equal(v.k44Complete, true);
+  assert.equal(v.dual90Crosses, true);
+  assert.equal(v.groupOrder, 16);
+  assert.equal(v.orbitsCount, 2);
+  assert.equal(v.orbitSize, 16);
+  assert.equal(v.t5aExact, true);
+  assert.equal(v.t5bExact, true);
+  assert.equal(v.t5cExact, true);
+  assert.equal(v.t5dExact, true);
+  assert.equal(v.t5eExact, true);
+  assert.equal(v.t5fExact, true);
+  assert.equal(v.mutationsCount, 416);
+  assert.equal(v.swapsCount, 496);
+  assert.equal(v.corruptVariantsRejected, 912);
+  assert.deepEqual(v.arrowCountsA, { '→': 4, '←': 4, '↺': 4, '↻': 4 });
+  assert.deepEqual(v.arrowCountsB, { '→': 4, '←': 4, '↺': 4, '↻': 4 });
+  assert.deepEqual(v.arrowCountsTotal, { '→': 8, '←': 8, '↺': 8, '↻': 8 });
+  assert.equal(v.exitCode, 0);
+  assert.equal(v.verified, true);
 });
 
 test('evaluatePairRule derives expected mirrorOf, creates, and none relations', () => {

@@ -58,16 +58,52 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          {core.canonical_edition.dec25_dual_side_a_path && (
+            <a
+              href={core.canonical_edition.dec25_dual_side_a_path}
+              target="_blank"
+              rel="noreferrer"
+              title="Edición Dual Principal · Lado A (25 dic 2026 · lado_A_210306e0.jpg · 2048×1990 · tarjetas 1–16 · fase por término)"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/25 hover:bg-emerald-500/35 border border-emerald-400/80 text-emerald-50 text-xs font-semibold transition"
+            >
+              <Layers className="w-3.5 h-3.5" />
+              Lado A (25 dic)
+            </a>
+          )}
+          {core.canonical_edition.dec25_dual_side_b_path && (
+            <a
+              href={core.canonical_edition.dec25_dual_side_b_path}
+              target="_blank"
+              rel="noreferrer"
+              title="Edición Dual Principal · Lado B (25 dic 2026 · lado_B_7d101082.jpg · 2048×2220 · tarjetas 17–32 · fase por línea inversa)"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-500/25 hover:bg-indigo-500/35 border border-indigo-400/80 text-indigo-50 text-xs font-semibold transition"
+            >
+              <Layers className="w-3.5 h-3.5" />
+              Lado B (25 dic)
+            </a>
+          )}
+          {core.canonical_edition.dec25_dual_python_suite_path && (
+            <a
+              href={core.canonical_edition.dec25_dual_python_suite_path}
+              target="_blank"
+              rel="noreferrer"
+              title="Suite de Validación Dual (25 dic 2026 · scripts/validate_dual_dec25.py · T5-a..T5-f · 416 mutaciones + 496 intercambios = 912 rechazadas · Exit Code 0)"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-cyan-500/25 hover:bg-cyan-500/35 border border-cyan-400/75 text-cyan-50 text-xs font-semibold transition"
+            >
+              <Download className="w-3.5 h-3.5" />
+              Suite Dual (.py · 25 dic)
+            </a>
+          )}
           {core.canonical_edition.dec18_pdf_path && (
             <a
               href={core.canonical_edition.dec18_pdf_path}
               target="_blank"
               rel="noreferrer"
-              title="Texto Principal TCAAU — Edición 18 de diciembre de 2026 (85e82479.pdf · 41 pp. · centro «inexistencia» · fase por línea · arriba/der →/↺ e izq/abajo ←/↻ · confinamiento {cuerpo,universo}↔{vacío,real} e {IA,internet}↔{materia,virtual} · Klein V₄ alineado · escala real 13–16 [prosa p. 14 arrastra 9–12] · Fig. 2 073929e8.jpg · Suite 0b2e1362.py 145 líneas / 137 no vacías / 7.486 bytes)"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/25 hover:bg-emerald-500/35 border border-emerald-400/75 text-emerald-50 text-xs font-semibold transition"
+              title="Archivo §7.6.5 · Texto TCAAU — Edición 18 de diciembre de 2026 (85e82479.pdf · 41 pp. · centro «inexistencia» · Fig. 2 073929e8.jpg · Suite 0b2e1362.py)"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700/80 border border-slate-600/70 text-slate-200 text-xs font-semibold transition"
             >
               <FileText className="w-3.5 h-3.5" />
-              Edición Principal (PDF · 18 dic)
+              Archivo 18 dic (PDF)
             </a>
           )}
           {core.canonical_edition.dec18_python_suite_path && (
@@ -75,11 +111,11 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
               href={core.canonical_edition.dec18_python_suite_path}
               target="_blank"
               rel="noreferrer"
-              title="Suite de Validación Corregida Principal (18 dic 2026 · 0b2e1362.py · 145 líneas / 137 no vacías / 7.486 bytes · T4-a..T4-f · 208+120=328 rechazadas · Exit Code 0)"
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-cyan-500/25 hover:bg-cyan-500/35 border border-cyan-400/70 text-cyan-50 text-xs font-semibold transition"
+              title="Archivo §7.6.5 · Suite de Validación Corregida (18 dic 2026 · 0b2e1362.py · 145 líneas / 137 no vacías / 7.486 bytes · T4-a..T4-f · 208+120=328 rechazadas · Exit Code 0)"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700/80 border border-slate-600/70 text-slate-200 text-xs font-semibold transition"
             >
               <Download className="w-3.5 h-3.5" />
-              Suite Principal (.py · 18 dic)
+              Suite 18 dic (.py)
             </a>
           )}
           {core.canonical_edition.dec18_cross_diagram_path && (
@@ -87,11 +123,11 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
               href={core.canonical_edition.dec18_cross_diagram_path}
               target="_blank"
               rel="noreferrer"
-              title="Figura 2 Principal · Diagrama Canónico v1.1.0 con centro «inexistencia» (18 dic 2026 · 073929e8.jpg · 16 tarjetas 3×3)"
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-teal-500/25 hover:bg-teal-500/35 border border-teal-400/70 text-teal-50 text-xs font-semibold transition"
+              title="Archivo §7.6.5 · Fig. 2 anterior Diagrama Canónico v1.1.0 con centro «inexistencia» (18 dic 2026 · 073929e8.jpg · 16 tarjetas 3×3)"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700/80 border border-slate-600/70 text-slate-200 text-xs font-semibold transition"
             >
               <Layers className="w-3.5 h-3.5" />
-              Fig. 2 Principal (18 dic)
+              Fig. 2 Ant. (18 dic)
             </a>
           )}
           {core.canonical_edition.dec16_pdf_path && (
@@ -689,15 +725,16 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
           </div>
         </div>
         <div className="bg-slate-950/70 border border-slate-800 rounded-lg p-2.5">
-          <div className="text-[11px] text-slate-400">Edición Principal (18 dic) · Autoemp. V₄ &amp; §7.6.5</div>
+          <div className="text-[11px] text-slate-400">Edición Dual (25 dic) · K₄,₄ &amp; (ℤ₂)⁴</div>
           <div className="font-mono text-amber-300 font-semibold mt-0.5">
-            {verification.autoemparejamiento16V110Verified.cardsCount} autoemp. ·{' '}
-            {verification.autoemparejamiento16V110Verified.corruptVariantsRejected} rech. ·{' '}
-            {verification.principalCross16V110Verified.cardsCount} §7.6.5
+            {verification.dual32V110Verified.cardsCount} duales ·{' '}
+            {verification.dual32V110Verified.corruptVariantsRejected} rech. ·{' '}
+            {verification.autoemparejamiento16V110Verified.cardsCount} (18 dic)
           </div>
           <div className="text-[10.5px] text-slate-500">
             {verification.valid &&
             verification.protocolT0T4.allPassed &&
+            verification.dual32V110Verified.verified &&
             verification.autoemparejamiento16V110Verified.verified &&
             verification.principalCross16V110Verified.verified &&
             verification.resonancesAndBordersVerified.dec16OntologicalAnalysisVerified &&
@@ -707,7 +744,7 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
             verification.matrixBlocksDiagramVerified.verified &&
             verification.resonancesAndBordersVerified.v110ExclusiveAuditReportVerified &&
             verification.resonancesAndBordersVerified.v110AuditReportVerified
-              ? `Exit ${verification.autoemparejamiento16V110Verified.exitCode} · Klein V₄ · ${verification.resonancesAndBordersVerified.sourceDocumentsCount} fuentes`
+              ? `Exit ${verification.dual32V110Verified.exitCode} · (ℤ₂)⁴ · ${verification.resonancesAndBordersVerified.sourceDocumentsCount} fuentes`
               : 'revisar'}
           </div>
         </div>
@@ -932,17 +969,37 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="font-semibold text-white flex items-center gap-1.5">
                   <Compass className="w-3.5 h-3.5 text-amber-400" />
-                  Fig. 2 Principal (18 dic), Archivo 16 dic y §7.6.5
+                  Edición Dual (25 dic), Archivo 18/16 dic y §7.6.5
                 </div>
                 <div className="flex flex-wrap items-center gap-2 text-[10.5px] font-mono">
+                  {core.canonical_edition.dec25_dual_side_a_path && (
+                    <a
+                      href={core.canonical_edition.dec25_dual_side_a_path}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-emerald-300 font-semibold hover:underline"
+                    >
+                      Lado A (25 dic)
+                    </a>
+                  )}
+                  {core.canonical_edition.dec25_dual_side_b_path && (
+                    <a
+                      href={core.canonical_edition.dec25_dual_side_b_path}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-indigo-300 font-semibold hover:underline"
+                    >
+                      Lado B (25 dic)
+                    </a>
+                  )}
                   {core.canonical_edition.dec18_cross_diagram_path && (
                     <a
                       href={core.canonical_edition.dec18_cross_diagram_path}
                       target="_blank"
                       rel="noreferrer"
-                      className="text-emerald-300 font-semibold hover:underline"
+                      className="text-slate-300 hover:underline"
                     >
-                      Fig. 2 Principal (18 dic)
+                      §7.6.5 · Fig. 2 (18 dic)
                     </a>
                   )}
                   {core.canonical_edition.dec16_cross_diagram_path && (
@@ -1071,8 +1128,12 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                 {core.tesseract_and_projections.two_lines_diagram_16.reading_rules.superpuestas}
               </p>
               <div className="flex flex-wrap gap-1.5 text-[10.5px] font-mono">
-                <span className="px-2 py-0.5 rounded bg-emerald-500/20 border border-emerald-500/45 text-emerald-100 font-semibold">
-                  Principal (18 dic · 85e82479.pdf · «inexistencia») · {verification.autoemparejamiento16V110Verified.cardsCount} tarjetas · {verification.autoemparejamiento16V110Verified.corruptVariantsRejected} rech. · 4/8 T1–T8 ({verification.autoemparejamiento16V110Verified.t1T8MatchingCards9To16.join(',')}) · Klein V₄:{' '}
+                <span className="px-2 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/55 text-emerald-50 font-semibold">
+                  Dual (25 dic · A+B) · {verification.dual32V110Verified.cardsCount} tarjetas · K₄,₄ {verification.dual32V110Verified.unionDistinctPairs}/16×2 · (ℤ₂)⁴ · {verification.dual32V110Verified.corruptVariantsRejected} rech.:{' '}
+                  {verification.dual32V110Verified.verified ? '[V]' : 'revisar'}
+                </span>
+                <span className="px-2 py-0.5 rounded bg-teal-500/15 border border-teal-500/35 text-teal-100">
+                  18 dic (85e82479.pdf · «inexistencia») · {verification.autoemparejamiento16V110Verified.cardsCount} tarjetas · {verification.autoemparejamiento16V110Verified.corruptVariantsRejected} rech.:{' '}
                   {verification.autoemparejamiento16V110Verified.verified ? '[V]' : 'revisar'}
                 </span>
                 <span className="px-2 py-0.5 rounded bg-sky-500/15 border border-sky-500/30 text-sky-200">
@@ -1107,22 +1168,60 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
                 data-testid="inventory-diagrams-preview"
                 className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"
               >
+                {core.canonical_edition.dec25_dual_side_a_path && (
+                  <a
+                    href={core.canonical_edition.dec25_dual_side_a_path}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="block bg-emerald-950/40 border border-emerald-500/60 hover:border-emerald-300 rounded-lg p-2 space-y-1.5 transition"
+                  >
+                    <div className="bg-black rounded p-1.5 h-28 flex items-center justify-center overflow-hidden">
+                      <img
+                        src={core.canonical_edition.dec25_dual_side_a_path}
+                        alt="Edición Dual Principal · Lado A (25 dic 2026 · lado_A_210306e0.jpg)"
+                        className="w-full h-full object-contain mx-auto"
+                      />
+                    </div>
+                    <div className="font-mono text-[10.5px] text-emerald-200 font-semibold leading-snug break-words">
+                      Dual · Lado A (25 dic · 1–16)
+                    </div>
+                  </a>
+                )}
+                {core.canonical_edition.dec25_dual_side_b_path && (
+                  <a
+                    href={core.canonical_edition.dec25_dual_side_b_path}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="block bg-indigo-950/40 border border-indigo-500/60 hover:border-indigo-300 rounded-lg p-2 space-y-1.5 transition"
+                  >
+                    <div className="bg-black rounded p-1.5 h-28 flex items-center justify-center overflow-hidden">
+                      <img
+                        src={core.canonical_edition.dec25_dual_side_b_path}
+                        alt="Edición Dual Principal · Lado B (25 dic 2026 · lado_B_7d101082.jpg)"
+                        className="w-full h-full object-contain mx-auto"
+                      />
+                    </div>
+                    <div className="font-mono text-[10.5px] text-indigo-200 font-semibold leading-snug break-words">
+                      Dual · Lado B (25 dic · 17–32)
+                    </div>
+                  </a>
+                )}
                 {core.canonical_edition.dec18_cross_diagram_path && (
                   <a
                     href={core.canonical_edition.dec18_cross_diagram_path}
                     target="_blank"
                     rel="noreferrer"
-                    className="block bg-emerald-950/40 border border-emerald-500/55 hover:border-emerald-400 rounded-lg p-2 space-y-1.5 transition"
+                    className="block bg-slate-900/90 border border-slate-700 hover:border-teal-400/60 rounded-lg p-2 space-y-1.5 transition"
                   >
                     <div className="bg-black rounded p-1.5 h-28 flex items-center justify-center overflow-hidden">
                       <img
                         src={core.canonical_edition.dec18_cross_diagram_path}
-                        alt="Figura 2 Principal · Diagrama Canónico v1.1.0 con centro «inexistencia» (18 dic 2026 · 073929e8.jpg)"
+                        alt="Archivo §7.6.5 · Diagrama Canónico v1.1.0 con centro «inexistencia» (18 dic 2026 · 073929e8.jpg)"
                         className="w-full h-full object-contain mx-auto"
                       />
                     </div>
-                    <div className="font-mono text-[10.5px] text-emerald-200 font-semibold leading-snug break-words">
-                      Fig. 2 Principal (18 dic · «inexistencia»)
+                    <div className="font-mono text-[10.5px] text-slate-200 leading-snug break-words">
+                      §7.6.5 · Autoemp. (18 dic · «inexistencia»)
                     </div>
                   </a>
                 )}
@@ -1965,18 +2064,98 @@ export function TcaauCoreSection({ data }: TcaauCoreSectionProps) {
             );
           })()}
 
-          {core.tesseract_and_projections.autoemparejamiento_16_v1_1_0 && (() => {
-            const auto = core.tesseract_and_projections.autoemparejamiento_16_v1_1_0!;
+          {core.tesseract_and_projections.dual_32_v1_1_0 && (() => {
+            const dual = core.tesseract_and_projections.dual_32_v1_1_0!;
             return (
               <div
-                data-testid="v110-autoemparejamiento-report-card"
-                className="bg-emerald-500/15 border border-emerald-400/75 rounded-lg p-3.5 space-y-3"
+                data-testid="v110-dual32-report-card"
+                className="bg-emerald-500/15 border border-emerald-400/80 rounded-lg p-3.5 space-y-3"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="space-y-0.5 min-w-0">
                     <span className="font-mono font-semibold text-emerald-50 flex items-center gap-1.5 [overflow-wrap:anywhere]">
                       <Shield className="w-3.5 h-3.5 shrink-0 text-emerald-300" />
-                      Edición Principal · Autoemparejamiento V₄ (18 dic 2026 · «inexistencia»)
+                      Edición Dual Principal · Lado A + Lado B (25 dic 2026 · K₄,₄ · (ℤ₂)⁴)
+                    </span>
+                    <div className="text-[10.5px] font-mono text-slate-300 [overflow-wrap:anywhere]">
+                      {dual.invariants.cards_count} tarjetas (16 A + 16 B) · T5-a..T5-f · {dual.invariants.mutations_count} mutaciones + {dual.invariants.swaps_count} intercambios = {dual.invariants.corrupt_variants_rejected} rechazadas · Exit Code {dual.invariants.exit_code} ·{' '}
+                      {verification.resonancesAndBordersVerified.sourceDocumentsCount} fuentes ·{' '}
+                      A∩B={dual.invariants.overlap_pairs_count} · A∪B={dual.invariants.union_distinct_pairs}/16 × 2 ·{' '}
+                      {verification.dual32V110Verified.verified ? 'VERIFICADO [V]' : 'revisar'}
+                    </div>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <a
+                      href={dual.side_a_path}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-emerald-500/25 hover:bg-emerald-500/35 border border-emerald-400/65 font-mono text-[10.5px] text-emerald-50 transition"
+                    >
+                      <Layers className="w-3 h-3" />
+                      Lado A ↗
+                    </a>
+                    <a
+                      href={dual.side_b_path}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-indigo-500/25 hover:bg-indigo-500/35 border border-indigo-400/65 font-mono text-[10.5px] text-indigo-50 transition"
+                    >
+                      <Layers className="w-3 h-3" />
+                      Lado B ↗
+                    </a>
+                    <a
+                      href={dual.python_suite_path}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/55 font-mono text-[10.5px] text-cyan-100 transition"
+                    >
+                      <Download className="w-3 h-3" />
+                      Suite Dual (.py)
+                    </a>
+                    <a
+                      href={dual.prior_dec18_pdf_path}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-slate-800/80 hover:bg-slate-700/80 border border-slate-600/60 font-mono text-[10.5px] text-slate-200 transition"
+                    >
+                      <FileText className="w-3 h-3" />
+                      PDF 18 dic ↗
+                    </a>
+                  </div>
+                </div>
+                <p className="text-[11px] font-mono text-emerald-100 bg-emerald-500/15 border border-emerald-400/45 rounded px-3 py-2 [overflow-wrap:anywhere]">
+                  {dual.summary}
+                </p>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-2 text-[10.5px] font-mono">
+                  <div className="bg-slate-950/70 border border-emerald-500/35 rounded px-2.5 py-2 text-emerald-100 [overflow-wrap:anywhere]">
+                    <div className="text-emerald-300 font-semibold mb-0.5">Dualidad de fase</div>
+                    {dual.phase_duality_summary}
+                  </div>
+                  <div className="bg-slate-950/70 border border-indigo-500/35 rounded px-2.5 py-2 text-indigo-100 [overflow-wrap:anywhere]">
+                    <div className="text-indigo-300 font-semibold mb-0.5">Clausura completa K₄,₄</div>
+                    {dual.closure_summary}
+                  </div>
+                  <div className="bg-slate-950/70 border border-cyan-500/35 rounded px-2.5 py-2 text-cyan-100 [overflow-wrap:anywhere]">
+                    <div className="text-cyan-300 font-semibold mb-0.5">Grupo ⟨OPP, NEI, VH, AB⟩ ≅ (ℤ₂)⁴</div>
+                    {dual.group_summary}
+                  </div>
+                </div>
+              </div>
+            );
+          })()}
+
+          {core.tesseract_and_projections.autoemparejamiento_16_v1_1_0 && (() => {
+            const auto = core.tesseract_and_projections.autoemparejamiento_16_v1_1_0!;
+            return (
+              <div
+                data-testid="v110-autoemparejamiento-report-card"
+                className="bg-slate-900/75 border border-teal-500/45 rounded-lg p-3.5 space-y-3"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="space-y-0.5 min-w-0">
+                    <span className="font-mono font-semibold text-emerald-50 flex items-center gap-1.5 [overflow-wrap:anywhere]">
+                      <Shield className="w-3.5 h-3.5 shrink-0 text-emerald-300" />
+                      Archivo §7.6.5 · Autoemparejamiento V₄ (18 dic 2026 · «inexistencia»)
                     </span>
                     <div className="text-[10.5px] font-mono text-slate-300">
                       {auto.version} · {auto.invariants.cards_count} tarjetas · T4-a..T4-f · {auto.invariants.mutations_count} mutaciones + {auto.invariants.swaps_count} intercambios = {auto.invariants.corrupt_variants_rejected} rechazadas · Exit Code {auto.invariants.exit_code} ·{' '}
